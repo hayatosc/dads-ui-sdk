@@ -1,18 +1,11 @@
 import type { ReactNode } from 'react';
+import { stepProgressSummary, stepStateLabels } from '@dads-ui/core/step-navigation.model';
 import {
   stepBadgeClasses,
   stepNavigationClasses,
   type StepState,
 } from '@dads-ui/styles/step-navigation';
 import '@dads-ui/styles/theme.css';
-
-const stateLabels = {
-  reached: '到達済み',
-  completed: '完了',
-  editing: '編集中',
-  error: 'エラー',
-  skipped: 'スキップされました',
-};
 
 export interface NavigationStep {
   id: string;
@@ -61,7 +54,7 @@ function StepBadge({ state, small }: { state: StepState; small: boolean }) {
           </svg>
         </span>
       )}
-      <span className={classes.label}>{stateLabels[state]}</span>
+      <span className={classes.label}>{stepStateLabels[state]}</span>
     </>
   );
 }
@@ -85,12 +78,7 @@ export function StepNavigation({
       data-size={size}
       data-orientation={orientation}
     >
-      <p className={classes.summary}>
-        {summary ??
-          (index >= 0
-            ? `全${steps.length}ステップ中、現在は${index + 1}ステップ目`
-            : `全${steps.length}ステップ`)}
-      </p>
+      <p className={classes.summary}>{summary ?? stepProgressSummary(steps.length, index)}</p>
       <ol role="list" className={classes.list}>
         {steps.map((step, i) => {
           const current = step.id === currentId;

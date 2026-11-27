@@ -232,6 +232,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'scroll-top-button': ['scroll-top-button.styles.ts'],
     'notification-banner': ['notification-banner.styles.ts'],
     'page-navigation': ['page-navigation.styles.ts'],
+    'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
     table: ['table.styles.ts'],
     'table-control': ['table-control.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
@@ -310,6 +311,19 @@ await test('the Vue carousel installs its sibling parts and Vue Disclosure with 
     `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(carousel.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/disclosure']);
+});
+
+await test('Vue step navigation installs its badge without interactive SDK dependencies', () => {
+  const item = vue.items.find((i) => i.name === 'step-navigation');
+  assert.ok(item);
+  assert.deepEqual(item.files.map((file) => file.path).sort(), [
+    'step-navigation.badge.vue',
+    'step-navigation.model.ts',
+    'step-navigation.styles.ts',
+    'step-navigation.vue',
+  ]);
+  assert.deepEqual(item.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(item.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {

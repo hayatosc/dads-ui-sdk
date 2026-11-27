@@ -32,6 +32,7 @@
     "./resource-list": "./src/resource-list.vue",
     "./scroll-top-button": "./src/scroll-top-button.vue",
     "./select": "./src/select.vue",
+    "./step-navigation": "./src/step-navigation.vue",
     "./table": "./src/table.vue",
     "./table-control": "./src/table-control.vue",
     "./toc": "./src/toc.vue",
