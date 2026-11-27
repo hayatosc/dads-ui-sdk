@@ -2,7 +2,7 @@
 
 import { cn } from 'cn';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { clampDate, formatDate, isISODate, todayDate } from '@ui-sdk/core/date';
+import { clampDate, formatDate, todayDate } from '@ui-sdk/core/date';
 import { Calendar as CalendarRoot, createCalendarController } from '@ui-sdk/react/calendar';
 import {
   CalendarDay,
@@ -25,6 +25,7 @@ import {
   validateDate,
   fromDate,
   calendarBounds,
+  dateFieldsMonth,
 } from '@dads-ui/core/date-picker.model';
 import {
   styles,
@@ -336,8 +337,8 @@ export function DatePicker({
             open={open}
             onOpenChange={(next) => {
               if (next) {
-                const month = `${draft.year}-${draft.month.padStart(2, '0')}`;
-                if (isISODate(`${month}-01`)) setViewMonth(month);
+                const month = dateFieldsMonth(draft);
+                if (month) setViewMonth(month);
               }
               setOpen(next);
             }}

@@ -15,6 +15,7 @@
     "./chip-label": "./src/chip-label.vue",
     "./chip-tag": "./src/chip-tag.vue",
     "./combobox": "./src/combobox.vue",
+    "./date-picker": "./src/date-picker.vue",
     "./description-list": "./src/description-list.vue",
     "./disclosure": "./src/disclosure.vue",
     "./divider": "./src/divider.vue",

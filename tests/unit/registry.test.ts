@@ -290,6 +290,40 @@ await test('Vue SearchBox installs its native scope and icon with the shared fie
   assert.equal(helper?.content, text('packages/vue/src/field-parts.text-edit.ts'));
 });
 
+await test('Vue DatePicker installs both calendar adapters and uses the single Select recipe', () => {
+  const picker = vue.items.find(({ name }) => name === 'date-picker');
+  assert.ok(picker);
+  assert.deepEqual(picker.files.map(({ path }) => path).sort(), [
+    'date-picker.calendar.vue',
+    'date-picker.model.ts',
+    'date-picker.panel.vue',
+    'date-picker.styles.ts',
+    'date-picker.today.ts',
+    'date-picker.vue',
+  ]);
+  assert.deepEqual(picker.registryDependencies, [
+    '@dads-vue/button',
+    '@dads-vue/dads-theme',
+    '@dads-vue/field-parts',
+    '@dads-vue/select',
+  ]);
+  assert.deepEqual(picker.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+  const panel = picker.files.find(({ path }) => path === 'date-picker.panel.vue');
+  const select = vue.items.find(({ name }) => name === 'select');
+  const selectSource = select?.files.find(({ path }) => path === 'select.vue');
+  assert.match(panel?.content ?? '', /import \{ selectStyles \} from '\.\/select\.vue'/);
+  assert.match(selectSource?.content ?? '', /export \{ selectStyles \} from '\.\/select\.styles'/);
+  assert.equal(
+    vue.items.flatMap(({ files }) => files).filter(({ path }) => path === 'select.styles.ts')
+      .length,
+    1,
+  );
+});
+
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     accordion: ['accordion.styles.ts'],
@@ -302,6 +336,7 @@ await test('the adapters install identical editable recipes and models', () => {
     card: ['card.styles.ts'],
     carousel: ['carousel.styles.ts', 'carousel.model.ts'],
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
+    'date-picker': ['date-picker.styles.ts', 'date-picker.model.ts'],
     disclosure: ['disclosure.styles.ts'],
     divider: ['divider.styles.ts'],
     'description-list': ['description-list.styles.ts'],

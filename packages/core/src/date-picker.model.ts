@@ -10,6 +10,11 @@ export function fromDate(date: string | null) {
   };
 }
 
+export function dateFieldsMonth({ year, month }: DateFields) {
+  const candidate = `${year}-${month.padStart(2, '0')}`;
+  return isISODate(`${candidate}-01`) ? candidate : undefined;
+}
+
 export function validateDate(
   { year, month, day }: DateFields,
   required: boolean,
