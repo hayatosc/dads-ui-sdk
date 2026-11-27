@@ -12,7 +12,8 @@
     "./divider": "./src/divider.vue",
     "./heading": "./src/heading.vue",
     "./image": "./src/image.vue",
-    "./list": "./src/list.vue"
+    "./list": "./src/list.vue",
+    "./notice-block": "./src/notice-block.vue"
   },
   "dependencies": {
     "@dads-ui/styles": "workspace:*",
