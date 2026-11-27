@@ -1,7 +1,6 @@
 'use client';
 
 import { cn } from 'cn';
-import { useId, useRef, useState } from 'react';
 import {
   Combobox as ComboboxRoot,
   ComboboxContent,
@@ -15,130 +14,36 @@ import {
   ComboboxTrigger,
   ComboboxValue,
 } from '@ui-sdk/react/combobox';
-import {
-  acceptsChange,
-  announce,
-  listedValue,
-  returnsToTrigger,
-  type ComboboxMode,
-} from '@dads-ui/core/combobox.model';
+import { comboboxCopy } from '@dads-ui/core/combobox.model';
+import { useDadsCombobox, type ComboboxProps } from './combobox.hook';
 import { styles } from '@dads-ui/styles/combobox';
 import '@dads-ui/styles/theme.css';
 
-export interface ComboboxProps {
-  value?: string | null;
-  defaultValue?: string | null;
-  onValueChange?: (value: string | null) => void;
-  name?: string;
-  disabled?: boolean;
-  required?: boolean;
-  mode: ComboboxMode;
-  label: string;
-  /** Each distinct label is also its submitted value. */
-  options: readonly string[];
-  description?: string;
-  error?: string;
-  className?: string;
-}
+export type { ComboboxProps } from './combobox.hook';
 
-export function Combobox({
-  label,
-  mode,
-  options,
-  description,
-  error,
-  className = '',
-  name,
-  required = false,
-  disabled = false,
-  ...valueProps
-}: ComboboxProps) {
-  const { value, defaultValue, onValueChange } = valueProps;
-  const id = useId();
-  const [button, setButton] = useState<HTMLButtonElement | null>(null);
-  const [query, setQuery] = useState('');
-  const returnFocus = useRef(false);
-  const selection = mode === 'selection';
-  const [uncontrolledSelection, setSelection] = useState(() => listedValue(defaultValue, options));
-  const selected = listedValue(value === undefined ? uncontrolledSelection : value, options);
-  if (selection && value === undefined && selected !== uncontrolledSelection)
-    setSelection(selected);
-  const descriptionIds =
-    [description && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
-  const input = (
-    <ComboboxInput
-      className={styles.input}
-      autoFocus={selection}
-      aria-label={selection ? `${label}の候補を検索` : label}
-      {...(!selection && { name, required })}
-      aria-invalid={error ? true : undefined}
-      aria-describedby={descriptionIds}
-    />
-  );
+export function Combobox(props: ComboboxProps) {
+  const { label, description, error, options, className } = props;
+  const view = useDadsCombobox(props);
+  const { selection } = view;
+  const input = <ComboboxInput className={styles.input} autoFocus={selection} {...view.input} />;
   return (
     <div
       className={cn(styles.root, className)}
-      onFocus={(event) => {
-        // Native validation focuses the SDK form control; its input is unmounted when the popup is closed.
-        if (
-          selection &&
-          event.target.matches(':invalid') &&
-          button?.getAttribute('aria-expanded') === 'false'
-        )
-          button.focus();
-      }}
+      onFocus={(event) => view.focusInvalid(event.target)}
     >
-      <ComboboxRoot<string>
-        disabled={disabled}
-        allowCustomValue={!selection}
-        itemToLabel={(item) => item}
-        announcement={announce}
-        {...(selection
-          ? {
-              ...(name !== undefined && { name }),
-              required,
-              value: selected,
-              // Leave controlled values alone on reset unless the caller supplied a default.
-              ...((value === undefined || defaultValue !== undefined) && {
-                defaultValue: listedValue(defaultValue, options),
-              }),
-              onValueChange(next, details) {
-                if (!acceptsChange(mode, details.reason)) return details.cancel();
-                if (value === undefined) setSelection(next);
-                onValueChange?.(next);
-              },
-              query,
-              onQueryChange: setQuery,
-              onOpenChange(open, { reason }) {
-                if (open) setQuery('');
-                returnFocus.current = returnsToTrigger(mode, open, reason);
-              },
-              onOpenChangeComplete(open) {
-                if (!open && returnFocus.current) button?.focus();
-              },
-            }
-          : valueProps)}
-      >
+      <ComboboxRoot<string> {...view.root} itemToLabel={(item) => item}>
         {selection ? (
-          <label id={`${id}-label`} htmlFor={`${id}-trigger`}>
+          <label id={view.labelId} htmlFor={view.trigger.id}>
             {label}
           </label>
         ) : (
           <ComboboxLabel>{label}</ComboboxLabel>
         )}
-        {description && <p id={`${id}-hint`}>{description}</p>}
+        {description && <p id={view.hintId}>{description}</p>}
         {selection ? (
-          <ComboboxTrigger
-            ref={setButton}
-            id={`${id}-trigger`}
-            aria-labelledby={`${id}-label ${id}-value`}
-            aria-describedby={descriptionIds}
-            aria-invalid={error ? true : undefined}
-            className={styles.trigger}
-            aria-haspopup="listbox"
-          >
-            <span id={`${id}-value`}>
-              <ComboboxValue>{(state) => state.label || '選択してください'}</ComboboxValue>
+          <ComboboxTrigger ref={view.setAnchor} {...view.trigger} className={styles.trigger}>
+            <span id={view.valueId}>
+              <ComboboxValue>{(state) => state.label || comboboxCopy.placeholder}</ComboboxValue>
             </span>
             <span aria-hidden="true">⌄</span>
           </ComboboxTrigger>
@@ -148,15 +53,15 @@ export function Combobox({
             {input}
           </div>
         )}
-        <ComboboxContent className={styles.popup} {...(selection && { anchor: button })}>
+        <ComboboxContent className={styles.popup} {...(selection && { anchor: view.anchor })}>
           {selection && (
             <div className={styles.search}>
               <SearchIcon />
               {input}
             </div>
           )}
-          <ComboboxEmpty>該当する候補はありません。</ComboboxEmpty>
-          <ComboboxList aria-label={`${label}の候補`}>
+          <ComboboxEmpty>{comboboxCopy.empty}</ComboboxEmpty>
+          <ComboboxList {...view.list}>
             {options.map((option) => (
               <ComboboxItem key={option} value={option} label={option} className={styles.option}>
                 <ComboboxItemText>{option}</ComboboxItemText>
@@ -166,7 +71,7 @@ export function Combobox({
           </ComboboxList>
         </ComboboxContent>
         {error && (
-          <p id={`${id}-error`} className={styles.error}>
+          <p id={view.errorId} className={styles.error}>
             {error}
           </p>
         )}
