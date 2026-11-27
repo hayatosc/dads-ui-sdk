@@ -3,16 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
-  "engines": { "bun": ">=1.4.5" },
-  "workspaces": ["packages/*"],
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "tokens": "style-dictionary build --config packages/tokens/config.json",
+    "dev": "bun run vite",
+    "build": "bun run vite build",
+    "tokens": "bun tokens.ts",
+    "fmt": "oxfmt",
     "check": "tsrs --fast --noEmit && bun run --cwd packages/vue typecheck && TSRS_FAST=1 oxlint --type-aware --deny-warnings",
-    "test": "bun test && vitest run",
-    "test:e2e": "playwright test"
+    "test": "bun test && bun run vitest run",
+    "test:e2e": "bun run playwright test"
   },
   "dependencies": {
     "@dads-ui/core": "workspace:*",
@@ -28,21 +30,20 @@
     "vue": "3.5.46"
   },
   "devDependencies": {
-    "@babel/parser": "7.29.15",
     "@playwright/test": "1.65.1",
     "@shadcn/registry": "0.2.2",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
     "@vitejs/plugin-vue": "6.0.11",
     "@vitest/browser-playwright": "5.1.2",
     "@vue/compiler-sfc": "3.5.46",
     "axe-core": "4.14.1",
+    "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "playwright": "1.65.1",
-    "postcss": "8.5.33",
-    "style-dictionary": "5.8.0",
     "tailwindcss": "4.3.5",
     "tsrs": "7.1.0-beta.tsrs5",
     "typescript": "7.0.2",

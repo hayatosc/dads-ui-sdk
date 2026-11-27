@@ -31,8 +31,10 @@ const styles = {
     '[&_:focus-visible]:[box-shadow:0_0_0_2px_#ffd43d]',
   ].join(' '),
   exampleFrame: 'example-frame text-dads-black leading-[normal] p-6',
-  mastInner: 'mast-inner w-[min(72rem,100%_-_3rem)] mx-auto flex items-center gap-[0.7rem] min-h-16',
-  catalogueMark: 'catalogue-mark [font-family:monospace] text-[2rem] font-bold leading-none text-dads-key-900',
+  mastInner:
+    'mast-inner w-[min(72rem,100%_-_3rem)] mx-auto flex items-center gap-[0.7rem] min-h-16',
+  catalogueMark:
+    'catalogue-mark [font-family:monospace] text-[2rem] font-bold leading-none text-dads-key-900',
   mastVersion: 'mast-version ms-auto text-[.8rem]',
   intro: [
     'intro',
@@ -105,41 +107,163 @@ const styles = {
 };
 
 const routes = import.meta.glob<{ default: ComponentType }>('../examples/*.tsx');
-const fixtures = import.meta.env.MODE === 'e2e' ? import.meta.glob<{ default: ComponentType }>('../tests/fixtures/browser/*.tsx') : {};
+const fixtures =
+  import.meta.env.MODE === 'e2e'
+    ? import.meta.glob<{ default: ComponentType }>('../tests/fixtures/browser/*.tsx')
+    : {};
 const id = new URLSearchParams(location.search).get('component');
-const current = catalog.components.find(c => c.id === id);
-const load = id && (routes[`../examples/${id}.tsx`] ?? fixtures[`../tests/fixtures/browser/${id}.tsx`]);
+const current = catalog.components.find((c) => c.id === id);
+const load =
+  id && (routes[`../examples/${id}.tsx`] ?? fixtures[`../tests/fixtures/browser/${id}.tsx`]);
 const Example = load ? lazy(load) : null;
-const groups = [ ['display', '表示・情報'], ['forms', '入力・選択'], ['interaction', '操作・移動'] ] as const;
+const groups = [
+  ['display', '表示・情報'],
+  ['forms', '入力・選択'],
+  ['interaction', '操作・移動'],
+] as const;
 
 function Index() {
   const [filter, setFilter] = useState('');
   const query = filter.trim().toLowerCase();
-  const matches = catalog.components.filter(c => c.label.includes(query) || c.id.includes(query));
-  return <>
-    <a className={styles.skip} href="#components">部品の一覧へ</a>
-    <header className={styles.mast}><div className={styles.mastInner}><span className={styles.catalogueMark} aria-hidden="true">▤</span><strong>DADS 部品帳</strong><span className={styles.mastVersion}>非公式レジストリ</span></div></header>
-    <main className={styles.catalogue}>
-      <div className={styles.intro}>
-        <div><p className={styles.eyebrow}>COMPONENT FIELD GUIDE <span>/ 01</span></p><h1>アプリで育てる、<br />DADS の部品帳。</h1><p className={styles.lead}>必要な部品を選び、コードごと取り込む。デジタル庁デザインシステムを出発点に、アプリの目的に合わせて変更できます。</p><a className={styles.jump} href="#components">49 件の部品を見る <span aria-hidden="true">↓</span></a></div>
-        <aside className={styles.specimen} aria-label="部品見本"><p className={styles.eyebrow}>SPECIMEN <span>001 / 049</span></p><div className={styles.sampleGrid}><ButtonLink href="?component=button">ボタンを見る</ButtonLink></div><div className={styles.sampleCaption}><strong>ボタン</strong><code>button · solid-fill / md</code></div></aside>
-      </div>
-      <section id="components" aria-labelledby="index-title"><div className={styles.sectionHead}><div><p className={styles.eyebrow}>INDEX</p><h2 id="index-title">部品の一覧</h2></div><label className={styles.filter}>部品を検索<input type="search" value={filter} onChange={e => setFilter(e.target.value)} placeholder="例：ボタン、button" /></label></div>
-        <p className={styles.count} role="status">{matches.length} 件 / 全 {catalog.components.length} 件</p>
-        {matches.length === 0 && <Button variant="outline" onClick={() => setFilter('')}>検索を解除</Button>}
-        {groups.map(([group, title]) => {
-          const items = matches.filter(c => c.group === group);
-          return items.length > 0 && <section key={group} className={styles.shelf}><h3>{title}<small>{String(items.length).padStart(2, '0')}</small></h3><ul>{items.map(c => <li key={c.id}><a href={`?component=${c.id}`}><span>{c.label}{c.deprecated && <small>（非推奨）</small>}</span><code>{c.id}</code></a></li>)}</ul></section>;
-        })}</section>
-      <footer><p>DADS β {catalog.version} 対応 · React 19 / Tailwind CSS 4</p><a href="?component=agent-bridge">アプリ内 AI・WebMCP の連携例</a><a href={catalog.guide}>デジタル庁の公式ガイド</a></footer>
-    </main></>;
+  const matches = catalog.components.filter((c) => c.label.includes(query) || c.id.includes(query));
+  return (
+    <>
+      <a className={styles.skip} href="#components">
+        部品の一覧へ
+      </a>
+      <header className={styles.mast}>
+        <div className={styles.mastInner}>
+          <span className={styles.catalogueMark} aria-hidden="true">
+            ▤
+          </span>
+          <strong>DADS 部品帳</strong>
+          <span className={styles.mastVersion}>非公式レジストリ</span>
+        </div>
+      </header>
+      <main className={styles.catalogue}>
+        <div className={styles.intro}>
+          <div>
+            <p className={styles.eyebrow}>
+              COMPONENT FIELD GUIDE <span>/ 01</span>
+            </p>
+            <h1>
+              アプリで育てる、
+              <br />
+              DADS の部品帳。
+            </h1>
+            <p className={styles.lead}>
+              必要な部品を選び、コードごと取り込む。デジタル庁デザインシステムを出発点に、アプリの目的に合わせて変更できます。
+            </p>
+            <nav aria-label="フレームワーク別の部品見本" className="flex flex-wrap gap-x-6">
+              <a className={styles.jump} href="#components">
+                React の部品を見る <span aria-hidden="true">↓</span>
+              </a>
+              <a className={styles.jump} href="/vue/">
+                Vue の部品見本を見る
+              </a>
+            </nav>
+          </div>
+          <aside className={styles.specimen} aria-label="部品見本">
+            <p className={styles.eyebrow}>
+              SPECIMEN <span>001 / 049</span>
+            </p>
+            <div className={styles.sampleGrid}>
+              <ButtonLink href="?component=button">ボタンを見る</ButtonLink>
+            </div>
+            <div className={styles.sampleCaption}>
+              <strong>ボタン</strong>
+              <code>button · solid-fill / md</code>
+            </div>
+          </aside>
+        </div>
+        <section id="components" aria-labelledby="index-title">
+          <div className={styles.sectionHead}>
+            <div>
+              <p className={styles.eyebrow}>INDEX</p>
+              <h2 id="index-title">部品の一覧</h2>
+            </div>
+            <label className={styles.filter}>
+              部品を検索
+              <input
+                type="search"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                placeholder="例：ボタン、button"
+              />
+            </label>
+          </div>
+          <p className={styles.count} role="status">
+            {matches.length} 件 / 全 {catalog.components.length} 件
+          </p>
+          {matches.length === 0 && (
+            <Button variant="outline" onClick={() => setFilter('')}>
+              検索を解除
+            </Button>
+          )}
+          {groups.map(([group, title]) => {
+            const items = matches.filter((c) => c.group === group);
+            return (
+              items.length > 0 && (
+                <section key={group} className={styles.shelf}>
+                  <h3>
+                    {title}
+                    <small>{String(items.length).padStart(2, '0')}</small>
+                  </h3>
+                  <ul>
+                    {items.map((c) => (
+                      <li key={c.id}>
+                        <a href={`?component=${c.id}`}>
+                          <span>
+                            {c.label}
+                            {c.deprecated && <small>（非推奨）</small>}
+                          </span>
+                          <code>{c.id}</code>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )
+            );
+          })}
+        </section>
+        <footer>
+          <p>DADS β {catalog.version} 対応 · React 19 / Tailwind CSS 4</p>
+          <a href="?component=agent-bridge">アプリ内 AI・WebMCP の連携例</a>
+          <a href={catalog.guide}>デジタル庁の公式ガイド</a>
+        </footer>
+      </main>
+    </>
+  );
 }
 
 function Detail() {
-  const label = current?.label ?? (id === 'agent-bridge' ? '許可制の AI 連携' : '部品が見つかりません');
-  return <><main className={styles.exampleFrame}><h1 className={styles.exampleTitle}>{label}の使用例</h1>
-    {Example ? <Suspense fallback={<p className="example-loading" aria-busy="true">読み込み中…</p>}><Example /></Suspense> : <p>この部品の使用例はありません。</p>}
-    </main><footer className={styles.exampleFoot}><a href="/">部品の一覧に戻る</a>{current && <a href={`${catalog.guide}${current.id}/`}>公式ガイド：{current.label}</a>}</footer></>;
+  const label =
+    current?.label ?? (id === 'agent-bridge' ? '許可制の AI 連携' : '部品が見つかりません');
+  return (
+    <>
+      <main className={styles.exampleFrame}>
+        <h1 className={styles.exampleTitle}>{label}の使用例</h1>
+        {Example ? (
+          <Suspense
+            fallback={
+              <p className="example-loading" aria-busy="true">
+                読み込み中…
+              </p>
+            }
+          >
+            <Example />
+          </Suspense>
+        ) : (
+          <p>この部品の使用例はありません。</p>
+        )}
+      </main>
+      <footer className={styles.exampleFoot}>
+        <a href="/">部品の一覧に戻る</a>
+        {current && <a href={`${catalog.guide}${current.id}/`}>公式ガイド：{current.label}</a>}
+      </footer>
+    </>
+  );
 }
 
 const container = document.getElementById('root');

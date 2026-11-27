@@ -6,14 +6,16 @@ This is an **unofficial** implementation of DADS β 2.18.3, not a Digital Agency
 
 ## 1. Serve the registry
 
-Use Bun 1.4.5. The examples use `@antfu/ni`: `ni` installs with Bun and `nr` runs package scripts. From this checkout:
+Use pnpm 12.16.1 for dependencies and Bun 1.4.5 for the development server, build and tests. The examples use `@antfu/ni`: `ni` installs with pnpm and `nr` runs package scripts. From this checkout:
 
 ```sh
 ni --frozen-lockfile
 nr dev
 ```
 
-Open `http://127.0.0.1:4321` for the searchable Japanese catalogue. The same server provides both registries: `/r/registry.json` for React and `/r/vue/registry.json` for Vue. Keep it running while installing components. `nr build` writes the catalogue and both registries to `dist/` for static hosting. Nothing is published automatically.
+Open the [React catalogue](http://127.0.0.1:4321/) to search all 49 components, or the [Vue catalogue](http://127.0.0.1:4321/vue/) to try the Button and Combobox in a working form. They are separate HTML entries in the same [Vite project](vite.config.ts), using the official React (Fast Refresh) and Vue (SFC and hot reload) plugins.
+
+The same server provides `/r/registry.json` for React and `/r/vue/registry.json` for Vue. Keep it running while installing components. `nr build` writes both pages and registries to `dist/` for static hosting. Nothing is published automatically.
 
 ## 2. Install into your app
 
@@ -86,7 +88,13 @@ const city = ref<string | null>(null);
 </script>
 
 <template>
-  <DadsCombobox v-model="city" mode="selection" label="市区町村" name="city" :options="['札幌', '東京', '大阪']" />
+  <DadsCombobox
+    v-model="city"
+    mode="selection"
+    label="市区町村"
+    name="city"
+    :options="['札幌', '東京', '大阪']"
+  />
   <DadsButton variant="outline" @click="city = null">選択を解除</DadsButton>
 </template>
 ```
@@ -103,7 +111,7 @@ To change the brand once, override the installed tokens in the app's stylesheet,
   --color-key-1000: #004c38;
   --color-key-1200: #003426;
   --dads-radius-md: 1rem;
-  --dads-space: .375rem;
+  --dads-space: 0.375rem;
 }
 ```
 
@@ -115,12 +123,13 @@ For a structural change, edit the installed TSX directly. For example, keep the 
 
 ## Run the checks
 
-Install Chromium once with `na run playwright install chromium` (or set `CHROME_PATH` to a compatible executable). No separate dev server is needed for tests.
+Install Chromium once with `na exec playwright install chromium` (or set `CHROME_PATH` to a compatible executable). No separate dev server is needed for tests.
 
-| Command | What it checks |
-|---|---|
-| `nr check` | Strict TS/TSX, strict Vue templates and type-aware Oxlint. |
-| `nr test` | Bun tests for the registry, tokens and tool lifecycle, then Vitest Browser Mode for React and Vue. To run a mounted test alone: `na run vitest run textarea`. |
+| Command       | What it checks                                                                                                                                                                                                        |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nr fmt`      | Format the workspace with oxfmt. Use `nr fmt --check` to verify it or pass paths to format selected files.                                                                                                            |
+| `nr check`    | Strict TS/TSX, strict Vue templates and type-aware Oxlint.                                                                                                                                                            |
+| `nr test`     | Bun tests for the registry, tokens and tool lifecycle, then Vitest Browser Mode for React and Vue. To run a mounted test alone: `na exec vitest run textarea`.                                                        |
 | `nr test:e2e` | Playwright builds and drives the catalogue: page and form interactions, WebMCP, registry URLs, and automated accessibility and overflow checks at 320px and 1280px. For one flow: `nr test:e2e agent-bridge.spec.ts`. |
 
 ## Developer references

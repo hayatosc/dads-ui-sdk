@@ -4,6 +4,7 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
     "jsx": "react-jsx",
     "strict": true,
     "exactOptionalPropertyTypes": true,
@@ -15,6 +16,15 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["packages/react/src", "packages/styles/src", "packages/core/src", "examples", "app", "tests", "registry.ts", "*.config.ts"],
+  "include": [
+    "packages/react/src",
+    "packages/styles/src",
+    "packages/core/src",
+    "examples",
+    "app",
+    "tests",
+    "registry.ts",
+    "*.config.ts"
+  ],
   "exclude": ["tests/vue"]
 }
