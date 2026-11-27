@@ -51,5 +51,5 @@ export const styles = {
 };
 
 export const parts = {
-  span: "sr-only",
+  span: 'sr-only',
 };

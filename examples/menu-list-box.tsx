@@ -8,11 +8,20 @@ export default function MenuListBoxExample() {
   return (
     <div className="space-y-4">
       <MenuListBox label="表示設定" appearance="outlined">
-        <MenuListBoxItem value="enlarge" disabled={large} onSelect={() => setLarge(true)}>文字を大きくする</MenuListBoxItem>
-        <MenuListBoxItem value="restore" disabled={!large} onSelect={() => setLarge(false)}>標準に戻す</MenuListBoxItem>
-        <MenuListBoxItem value="guide" href="#reading-guide">利用案内へ</MenuListBoxItem>
+        <MenuListBoxItem value="enlarge" disabled={large} onSelect={() => setLarge(true)}>
+          文字を大きくする
+        </MenuListBoxItem>
+        <MenuListBoxItem value="restore" disabled={!large} onSelect={() => setLarge(false)}>
+          標準に戻す
+        </MenuListBoxItem>
+        <MenuListBoxItem value="guide" href="#reading-guide">
+          利用案内へ
+        </MenuListBoxItem>
       </MenuListBox>
-      <section id="reading-guide"><h2 className="font-bold">利用案内</h2><p className={large ? 'text-2xl' : 'text-base'}>窓口で申請書をご提出ください。</p></section>
+      <section id="reading-guide">
+        <h2 className="font-bold">利用案内</h2>
+        <p className={large ? 'text-2xl' : 'text-base'}>窓口で申請書をご提出ください。</p>
+      </section>
     </div>
   );
 }

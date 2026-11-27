@@ -4,21 +4,45 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Textarea } from '@dads-ui/react/textarea';
 
-function Note({ label = 'メモ', limit = 100, submit }: { label?: string; limit?: number; submit?: () => void }) {
+function Note({
+  label = 'メモ',
+  limit = 100,
+  submit,
+}: {
+  label?: string;
+  limit?: number;
+  submit?: () => void;
+}) {
   const [note, setNote] = useState('');
-  return <form onSubmit={event => { event.preventDefault(); submit?.(); }}>
-    <Textarea label={label} name="note" characterLimit={limit} value={note} onChange={event => setNote(event.target.value)}
-      supportText="個人を特定できる情報は記入しないでください。" />
-    <button>送信</button>
-  </form>;
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        submit?.();
+      }}
+    >
+      <Textarea
+        label={label}
+        name="note"
+        characterLimit={limit}
+        value={note}
+        onChange={(event) => setNote(event.target.value)}
+        supportText="個人を特定できる情報は記入しないでください。"
+      />
+      <button>送信</button>
+    </form>
+  );
 }
 
 test('counts multiline text without truncating it and clears excess validity on correction', async () => {
   const screen = await render(<Note />);
   const field = screen.getByRole('textbox', { name: 'メモ' });
   const node = field.element();
-  if (!(node instanceof HTMLTextAreaElement) || !node.form) throw new Error('Expected a native form field');
-  await expect.element(field).toHaveAccessibleDescription('個人を特定できる情報は記入しないでください。');
+  if (!(node instanceof HTMLTextAreaElement) || !node.form)
+    throw new Error('Expected a native form field');
+  await expect
+    .element(field)
+    .toHaveAccessibleDescription('個人を特定できる情報は記入しないでください。');
   await expect.element(field).toHaveStyle({ resize: 'vertical', paddingLeft: '16px' });
   await userEvent.tab();
   await expect.element(field).toHaveFocus();

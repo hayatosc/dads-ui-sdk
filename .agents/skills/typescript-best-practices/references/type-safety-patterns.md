@@ -22,7 +22,7 @@ Model data from APIs, files, JSON, local storage, the DOM, environment variables
 const payload: unknown = await response.json();
 
 if (!isUser(payload)) {
-  throw new Error("Invalid user payload");
+  throw new Error('Invalid user payload');
 }
 ```
 
@@ -50,7 +50,7 @@ Prefer one of these patterns:
 
 ```ts
 const config = {
-  mode: "strict",
+  mode: 'strict',
   retries: 3,
 } satisfies AppConfig;
 ```
@@ -88,39 +88,42 @@ Actively model core domain models (like unique identifiers, units of measurement
 Choose the level of strictness that matches your safety requirements:
 
 #### 1. Strong Branding (Property-Based)
+
 Use a shared generic utility to quickly define branded primitives. This is suitable for general domain boundaries where standardizing brand keys is preferred.
 
 ```ts
 type Branded<T, Brand> = T & { readonly __brand: Brand };
 
-type UserId = Branded<string, "UserId">;
-type OrderId = Branded<string, "OrderId">;
+type UserId = Branded<string, 'UserId'>;
+type OrderId = Branded<string, 'OrderId'>;
 
 // @ts-expect-error - Different brands cannot be assigned to each other
-const bad: UserId = "order_123" as OrderId;
+const bad: UserId = 'order_123' as OrderId;
 ```
 
 #### 2. Strict Branding (Symbol-Based)
+
 For sensitive domain boundaries (e.g., security tokens, critical database keys, or money/currency), use a non-exported `unique symbol` as the brand key. This makes it impossible for code outside the defining module to manually cast a primitive using a plain property brand.
 
 ```ts
 // In user-domain.ts
 declare const userIdBrand: unique symbol;
-export type UserId = string & { readonly [userIdBrand]: "UserId" };
+export type UserId = string & { readonly [userIdBrand]: 'UserId' };
 
 // Only functions exported from user-domain.ts can construct a UserId
 ```
 
 #### 3. Weak Branding (Flavored Types)
+
 If strong branding is too restrictive (e.g., you want to allow passing raw string literals to functions accepting branded IDs, but still prevent passing a `UserId` to an `OrderId` parameter), make the brand property optional.
 
 ```ts
 type Flavored<T, Brand> = T & { readonly __flavor?: Brand };
 
-type UserId = Flavored<string, "UserId">;
-type OrderId = Flavored<string, "OrderId">;
+type UserId = Flavored<string, 'UserId'>;
+type OrderId = Flavored<string, 'OrderId'>;
 
-let raw: string = "user_123";
+let raw: string = 'user_123';
 let userId: UserId = raw; // OK: primitives can be assigned to flavored types
 
 // @ts-expect-error - Different flavors cannot be assigned to each other
@@ -132,10 +135,11 @@ let orderId: OrderId = userId;
 Never cast a value to a branded type (`as UserId`) directly in the application flow. Instead, encapsulate the type assertion inside a dedicated validation boundary or constructor helper.
 
 #### 1. Runtime Type Predicates (`is`)
+
 Use type predicates when you want to safely check and narrow a primitive's type dynamically:
 
 ```ts
-type Positive = Branded<number, "Positive">;
+type Positive = Branded<number, 'Positive'>;
 
 function isPositive(n: number): n is Positive {
   return n > 0;
@@ -143,6 +147,7 @@ function isPositive(n: number): n is Positive {
 ```
 
 #### 2. Assertion Functions (`asserts is`)
+
 Use assertion functions at entry points (like API boundaries or form submissions) to validate and enforce invariants, throwing readable errors when invariants fail.
 
 ```ts
@@ -154,12 +159,13 @@ function assertPositive(n: number): asserts n is Positive {
 ```
 
 #### 3. Reusable Constructor Factories
+
 Use factories to bundle runtime validation with type casting, ensuring that every branded value in the system has passed validation rules:
 
 ```ts
 function createBrandedConstructor<T, Brand>(
   validator: (val: T) => boolean,
-  errorMessage: (val: T) => string
+  errorMessage: (val: T) => string,
 ) {
   return (val: T): Branded<T, Brand> => {
     if (!validator(val)) {
@@ -169,9 +175,9 @@ function createBrandedConstructor<T, Brand>(
   };
 }
 
-export const asEmailAddress = createBrandedConstructor<string, "EmailAddress">(
-  (email) => email.includes("@"),
-  (email) => `Invalid email format: ${email}`
+export const asEmailAddress = createBrandedConstructor<string, 'EmailAddress'>(
+  (email) => email.includes('@'),
+  (email) => `Invalid email format: ${email}`,
 );
 ```
 
@@ -194,13 +200,13 @@ To guarantee your brands behave correctly in the type system, write compile-time
 
 ```ts
 // type-tests.ts
-import { asEmailAddress } from "./email";
-import type { UserId } from "./user";
+import { asEmailAddress } from './email';
+import type { UserId } from './user';
 
-const email = asEmailAddress("test@example.com");
+const email = asEmailAddress('test@example.com');
 
 // @ts-expect-error - Raw string cannot be assigned to strong brand EmailAddress
-const badEmail: EmailAddress = "plain-string";
+const badEmail: EmailAddress = 'plain-string';
 
 // @ts-expect-error - Different brands must not be compatible
 const badUser: UserId = email;
@@ -212,9 +218,9 @@ Treat non-exhaustive union handling as a bug. The missing branch should fail dur
 
 ```ts
 switch (result.kind) {
-  case "ok":
+  case 'ok':
     return result.value;
-  case "error":
+  case 'error':
     throw result.error;
   default: {
     const _exhaustive: never = result;
@@ -230,11 +236,11 @@ Use compile-time type tests for exported utility types, generic helpers, branded
 Prefer existing repository tooling first. If the repository already uses `tsd`, `expectTypeOf`, or framework-native type tests, extend that pattern. If not, prefer small `.ts` fixtures validated by the normal typecheck command.
 
 ```ts
-const userId = parseUserId("user_123");
+const userId = parseUserId('user_123');
 const ok: UserId = userId;
 
 // @ts-expect-error plain strings are not branded IDs
-const bad: UserId = "user_123";
+const bad: UserId = 'user_123';
 ```
 
 Keep these tests focused on type behavior. Do not add a new dependency only to test types unless the user asks for it.

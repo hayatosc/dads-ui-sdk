@@ -30,20 +30,48 @@ export default function NotificationBannerExample() {
     else localStorage.removeItem(noticeKey);
     flushSync(() => {
       window.dispatchEvent(new Event(noticeChanged));
-      setStatus(hide ? 'お知らせを閉じました。' : 'お知らせを再表示しました。受付時間を変更します。');
+      setStatus(
+        hide ? 'お知らせを閉じました。' : 'お知らせを再表示しました。受付時間を変更します。',
+      );
     });
     (hide ? restore : close).current?.focus();
   }
-  return <>
-    <NotificationBannerStatus>{status}</NotificationBannerStatus>
-    {dismissed ? <button type="button" ref={restore} onClick={() => changeVisibility(false)}>お知らせを再表示する</button> :
-      <NotificationBanner heading="受付時間を変更します" type="info-1" timestamp={{ dateTime: '2026-09-01', label: '2026年9月1日' }} href="#counter-hours" linkLabel="新しい受付時間を確認する" onDismiss={() => changeVisibility(true)} closeRef={close}>
-        <p>来庁前に新しい受付時間をご確認ください。</p>
-      </NotificationBanner>}
-    <NotificationBanner type="success" heading="申請を受け付けました"><p>控えを保管してください。</p></NotificationBanner>
-    <NotificationBanner type="error" heading="申請を送信できませんでした"><p>入力内容を確認してください。</p></NotificationBanner>
-    <NotificationBanner type="warning" heading="申請期限が近づいています"><p>期限までに手続きを完了してください。</p></NotificationBanner>
-    <NotificationBanner type="info-2" heading="必要書類をご案内します"><p>本人確認書類をご用意ください。</p></NotificationBanner>
-    <section id="counter-hours" tabIndex={-1}><h2>新しい受付時間</h2><p>平日9時から17時まで</p></section>
-  </>;
+  return (
+    <>
+      <NotificationBannerStatus>{status}</NotificationBannerStatus>
+      {dismissed ? (
+        <button type="button" ref={restore} onClick={() => changeVisibility(false)}>
+          お知らせを再表示する
+        </button>
+      ) : (
+        <NotificationBanner
+          heading="受付時間を変更します"
+          type="info-1"
+          timestamp={{ dateTime: '2026-09-01', label: '2026年9月1日' }}
+          href="#counter-hours"
+          linkLabel="新しい受付時間を確認する"
+          onDismiss={() => changeVisibility(true)}
+          closeRef={close}
+        >
+          <p>来庁前に新しい受付時間をご確認ください。</p>
+        </NotificationBanner>
+      )}
+      <NotificationBanner type="success" heading="申請を受け付けました">
+        <p>控えを保管してください。</p>
+      </NotificationBanner>
+      <NotificationBanner type="error" heading="申請を送信できませんでした">
+        <p>入力内容を確認してください。</p>
+      </NotificationBanner>
+      <NotificationBanner type="warning" heading="申請期限が近づいています">
+        <p>期限までに手続きを完了してください。</p>
+      </NotificationBanner>
+      <NotificationBanner type="info-2" heading="必要書類をご案内します">
+        <p>本人確認書類をご用意ください。</p>
+      </NotificationBanner>
+      <section id="counter-hours" tabIndex={-1}>
+        <h2>新しい受付時間</h2>
+        <p>平日9時から17時まで</p>
+      </section>
+    </>
+  );
 }

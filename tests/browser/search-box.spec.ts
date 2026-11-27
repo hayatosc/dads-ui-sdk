@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('submits the search term, scope and expanded detail options with real results', async ({ page }) => {
+test('submits the search term, scope and expanded detail options with real results', async ({
+  page,
+}) => {
   await page.goto('/?component=search-box');
   const form = page.getByRole('search', { name: '資料検索' });
   const query = form.getByRole('searchbox', { name: '資料を検索' });
@@ -32,7 +34,9 @@ test('submits the search term, scope and expanded detail options with real resul
 });
 
 for (const submitWith of ['Enter', 'button']) {
-  test(`a narrow form with details open submits the typed query by ${submitWith}`, async ({ page }) => {
+  test(`a narrow form with details open submits the typed query by ${submitWith}`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/?component=search-box');
     const form = page.getByRole('search', { name: '資料検索' });
@@ -40,17 +44,25 @@ for (const submitWith of ['Enter', 'button']) {
     const submit = form.getByRole('button', { name: '検索', exact: true });
     await expect(query).toHaveCSS('height', '56px');
     await expect(submit).toBeInViewport();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
     await form.getByText('詳細検索', { exact: true }).click();
     await query.pressSequentially('手引きx');
     await page.keyboard.press('Backspace');
     await expect(query).toBeFocused();
     await expect(query).toHaveValue('手引き');
     await expect(page.getByRole('region', { name: '検索結果' })).toHaveCount(0);
-    await page.$eval('form', element => element.addEventListener('formdata', event => {
-      const term = event.formData.get('q');
-      if (typeof term === 'string') element.dataset.submittedQuery = term;
-    }, { once: true }));
+    await page.$eval('form', (element) =>
+      element.addEventListener(
+        'formdata',
+        (event) => {
+          const term = event.formData.get('q');
+          if (typeof term === 'string') element.dataset.submittedQuery = term;
+        },
+        { once: true },
+      ),
+    );
     if (submitWith === 'Enter') await page.keyboard.press('Enter');
     else await submit.click();
     await expect(form).toHaveAttribute('data-submitted-query', '手引き');

@@ -12,14 +12,20 @@ export default function CardExample() {
         </CardLink>
         <CardContent>
           <p>案内人と一緒に春の草花を探します。</p>
-          <CardFooter><a className="underline" href="#meeting-point">集合場所を確認する</a></CardFooter>
+          <CardFooter>
+            <a className="underline" href="#meeting-point">
+              集合場所を確認する
+            </a>
+          </CardFooter>
         </CardContent>
       </Card>
       <section id="walk-details" tabIndex={-1}>
-        <h2>観察会の内容</h2><p>散策路を一時間ほど歩きます。</p>
+        <h2>観察会の内容</h2>
+        <p>散策路を一時間ほど歩きます。</p>
       </section>
       <section id="meeting-point" tabIndex={-1}>
-        <h2>集合場所</h2><p>公園南口の案内板前です。</p>
+        <h2>集合場所</h2>
+        <p>公園南口の案内板前です。</p>
       </section>
     </div>
   );

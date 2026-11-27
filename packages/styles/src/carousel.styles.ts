@@ -108,7 +108,8 @@ export const styles = {
     '[&>button:focus-visible]:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
     String.raw`@min-[64rem]/dads-carousel-wide:[.dads-carousel:has(.dads-carousel\_\_others[open])_&]:hidden`,
   ].join(' '),
-  nextImageContainer: 'dads-carousel__next-image-container [&_img]:block [&_img]:w-auto [&_img]:max-w-full [&_img]:h-auto',
+  nextImageContainer:
+    'dads-carousel__next-image-container [&_img]:block [&_img]:w-auto [&_img]:max-w-full [&_img]:h-auto',
   nextImageLabel: [
     'dads-carousel__next-image-label',
     'block [border-top:1px_solid_var(--color-neutral-solid-gray-420)] p-4 font-bold text-base leading-[1.7]',
@@ -199,5 +200,5 @@ export const styles = {
 };
 
 export const parts = {
-  span: "sr-only",
+  span: 'sr-only',
 };

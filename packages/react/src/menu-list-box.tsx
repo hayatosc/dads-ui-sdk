@@ -19,19 +19,43 @@ export type MenuListBoxProps = {
   disabled?: boolean;
 };
 
-export function MenuListBox({ label, icon, children, className = '', size = 'md', appearance = 'text', fontWeight = 'normal', align = 'start', disabled = false }: MenuListBoxProps) {
+export function MenuListBox({
+  label,
+  icon,
+  children,
+  className = '',
+  size = 'md',
+  appearance = 'text',
+  fontWeight = 'normal',
+  align = 'start',
+  disabled = false,
+}: MenuListBoxProps) {
   return (
     <div className={cn(styles.root, className)}>
       <Menu modal={false}>
         <MenuTrigger
-          disabled={disabled} className={styles.opener} data-size={size} data-style={appearance} data-text-weight={fontWeight}
-          onPointerDown={event => {
+          disabled={disabled}
+          className={styles.opener}
+          data-size={size}
+          data-style={appearance}
+          data-text-weight={fontWeight}
+          onPointerDown={(event) => {
             // Use the SDK's click-to-first-item path, not its press-and-drag menu on pointerdown.
             if (event.button === 0 && event.pointerType !== 'touch') event.preventDefault();
           }}
         >
-          {icon && <span aria-hidden="true" className={styles.openerIcon}>{icon}</span>}{label}
-          <svg aria-hidden="true" className={styles.openerArrow} viewBox="0 0 24 24" fill="currentColor">
+          {icon && (
+            <span aria-hidden="true" className={styles.openerIcon}>
+              {icon}
+            </span>
+          )}
+          {label}
+          <svg
+            aria-hidden="true"
+            className={styles.openerArrow}
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
             <path d="m20.5 6.6-8 8-8-8L3.1 8l9.4 9.4L21.9 8l-1.4-1.4Z" />
           </svg>
         </MenuTrigger>
@@ -47,11 +71,39 @@ export type MenuListBoxItemProps = {
   value: string;
   children: ReactNode;
   className?: string;
-} & ({ href: string; onSelect?: never; disabled?: never } | { href?: never; onSelect: () => void; disabled?: boolean });
+} & (
+  | { href: string; onSelect?: never; disabled?: never }
+  | { href?: never; onSelect: () => void; disabled?: boolean }
+);
 
-export function MenuListBoxItem({ value, children, href, onSelect, disabled = false, className }: MenuListBoxItemProps) {
+export function MenuListBoxItem({
+  value,
+  children,
+  href,
+  onSelect,
+  disabled = false,
+  className,
+}: MenuListBoxItemProps) {
   const style = menuListItemAttributes({ variant: 'box', className });
-  return href !== undefined
-    ? <MenuItem value={value} render={(props, state) => <a {...props} href={href} tabIndex={state.highlighted ? 0 : -1} />} {...style}>{children}</MenuItem>
-    : <MenuItem value={value} disabled={disabled} onSelect={onSelect} render={(props, state) => <button {...props} type="button" tabIndex={state.highlighted ? 0 : -1} />} {...style}>{children}</MenuItem>;
+  return href !== undefined ? (
+    <MenuItem
+      value={value}
+      render={(props, state) => <a {...props} href={href} tabIndex={state.highlighted ? 0 : -1} />}
+      {...style}
+    >
+      {children}
+    </MenuItem>
+  ) : (
+    <MenuItem
+      value={value}
+      disabled={disabled}
+      onSelect={onSelect}
+      render={(props, state) => (
+        <button {...props} type="button" tabIndex={state.highlighted ? 0 : -1} />
+      )}
+      {...style}
+    >
+      {children}
+    </MenuItem>
+  );
 }

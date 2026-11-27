@@ -112,5 +112,6 @@ export const styles = {
     '[.dads-tab[data-position=left]_&]:grow [.dads-tab[data-position=left]_&]:[border-width:1px_1px_1px_0]',
     '[.dads-tab[data-position=right]_&]:grow [.dads-tab[data-position=right]_&]:[border-width:1px_0_1px_1px]',
   ].join(' '),
-  panelHeading: 'dads-tab__panel-heading absolute [clip-path:inset(50%)] size-px overflow-hidden whitespace-nowrap',
+  panelHeading:
+    'dads-tab__panel-heading absolute [clip-path:inset(50%)] size-px overflow-hidden whitespace-nowrap',
 };

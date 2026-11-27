@@ -16,7 +16,8 @@ export const styles = {
     String.raw`[&[data-type=stacked-underlay]:has(_.dads-progress-indicator\_\_spinner,.dads-progress-indicator\_\_static_)]:p-4`,
     String.raw`[&[data-type=stacked-underlay]:has(_.dads-progress-indicator\_\_linear_)]:p-6`,
   ].join(' '),
-  track: 'dads-progress-indicator__track stroke-current text-dads-key-100 forced-colors:text-[Canvas]',
+  track:
+    'dads-progress-indicator__track stroke-current text-dads-key-100 forced-colors:text-[Canvas]',
   bar: [
     'dads-progress-indicator__bar',
     'text-dads-key-1200 [stroke-dashoffset:calc(100_-_clamp(0,var(--value,35),100))]',
@@ -38,7 +39,8 @@ export const styles = {
     'motion-reduce:animate-none!',
     'motion-reduce:[&_*]:animate-none!',
   ].join(' '),
-  linear: 'dads-progress-indicator__linear max-w-full motion-reduce:animate-none! motion-reduce:[&_*]:animate-none!',
+  linear:
+    'dads-progress-indicator__linear max-w-full motion-reduce:animate-none! motion-reduce:[&_*]:animate-none!',
   static: 'dads-progress-indicator__static text-dads-key-1200 forced-colors:text-[CanvasText]',
   percentage: [
     'dads-progress-indicator__percentage',

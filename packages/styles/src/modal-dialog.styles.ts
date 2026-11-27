@@ -23,7 +23,8 @@ export const styles = {
     String.raw`[.dads-modal-dialog[data-scroll=inner]:not(_:has(.dads-modal-dialog\_\_scroll-area)_)_&]:overflow-y-auto`,
     'md:gap-y-4',
   ].join(' '),
-  header: 'dads-modal-dialog__header flex items-start shrink-0 gap-x-4 min-w-0 pt-2 pb-0 px-4 md:pt-6 md:pb-0 md:px-6',
+  header:
+    'dads-modal-dialog__header flex items-start shrink-0 gap-x-4 min-w-0 pt-2 pb-0 px-4 md:pt-6 md:pb-0 md:px-6',
   heading: [
     'dads-modal-dialog__heading',
     'm-0 grow min-w-0 font-bold text-2xl leading-normal tracking-[0.02em]',
@@ -61,5 +62,5 @@ export const styles = {
 };
 
 export const parts = {
-  root: "dads-native-modal [html:has(&:modal)]:overflow-clip [html:has(&:modal)]:[scrollbar-gutter:auto] [body:has(&:modal)]:overflow-auto [body:has(&:modal)]:[scrollbar-gutter:stable]",
+  root: 'dads-native-modal [html:has(&:modal)]:overflow-clip [html:has(&:modal)]:[scrollbar-gutter:auto] [body:has(&:modal)]:overflow-auto [body:has(&:modal)]:[scrollbar-gutter:stable]',
 };

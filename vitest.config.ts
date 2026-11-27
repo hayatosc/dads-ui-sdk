@@ -6,14 +6,30 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [vue(), tailwind()],
-  optimizeDeps: { include: ['cn', 'react', 'react/jsx-runtime', 'react-dom/client', 'vue', 'vitest-browser-react', 'vitest-browser-vue', '@ui-sdk/react/progress', '@ui-sdk/react/scroll-area', '@ui-sdk/vue/combobox'] },
+  optimizeDeps: {
+    include: [
+      'cn',
+      'react',
+      'react/jsx-runtime',
+      'react-dom/client',
+      'vue',
+      'vitest-browser-react',
+      'vitest-browser-vue',
+      '@ui-sdk/react/progress',
+      '@ui-sdk/react/scroll-area',
+      '@ui-sdk/vue/combobox',
+    ],
+  },
   test: {
     include: ['tests/components/*.test.tsx', 'tests/vue/*.test.ts'],
     setupFiles: ['./app/style.css'],
     maxWorkers: 3,
     browser: {
-      enabled: true, headless: true,
-      provider: playwright({ launchOptions: { executablePath: process.env.CHROME_PATH ?? chromium.executablePath() } }),
+      enabled: true,
+      headless: true,
+      provider: playwright({
+        launchOptions: { executablePath: process.env.CHROME_PATH ?? chromium.executablePath() },
+      }),
       instances: [{ browser: 'chromium' }],
     },
   },

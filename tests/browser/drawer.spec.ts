@@ -10,7 +10,9 @@ test('a right drawer blocks the page and restores its keyboard invoker', async (
   await expect(drawer).toBeVisible();
   expect(await drawer.evaluate((element) => element.matches(':modal'))).toBe(true);
   await expect(drawer).toHaveCSS('width', '288px');
-  expect(await drawer.evaluate((element) => element.getBoundingClientRect().right)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+  expect(await drawer.evaluate((element) => element.getBoundingClientRect().right)).toBe(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  );
   await expect(close).toBeFocused();
   await page.locator('footer a[href="/"]').focus();
   await expect(close).toBeFocused();

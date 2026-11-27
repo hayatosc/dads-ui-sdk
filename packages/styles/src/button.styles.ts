@@ -32,7 +32,8 @@ export const variants = {
   ].join(' '),
 };
 
-export const smallTarget = "relative after:absolute after:inset-0 after:m-auto after:h-11 after:content-['']";
+export const smallTarget =
+  "relative after:absolute after:inset-0 after:m-auto after:h-11 after:content-['']";
 
 export const sizes = {
   lg: 'min-h-14 min-w-34 rounded-lg px-4 py-3 text-base/none',
@@ -43,6 +44,10 @@ export const sizes = {
 
 export type Appearance = { variant?: keyof typeof variants; size?: keyof typeof sizes };
 
-export function buttonClasses(variant: keyof typeof variants, size: keyof typeof sizes, className = '') {
+export function buttonClasses(
+  variant: keyof typeof variants,
+  size: keyof typeof sizes,
+  className = '',
+) {
   return cn(base, variants[variant], sizes[size], className);
 }

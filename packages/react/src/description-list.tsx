@@ -9,12 +9,23 @@ export function DescriptionList({ marker, className = '', ...props }: Descriptio
   return <dl className={cn(styles.root, className)} data-marker={marker} {...props} />;
 }
 
-export type DescriptionListItemProps = ComponentProps<'div'> & { term: ReactNode; marker?: ReactNode };
+export type DescriptionListItemProps = ComponentProps<'div'> & {
+  term: ReactNode;
+  marker?: ReactNode;
+};
 
-export function DescriptionListItem({ term, marker, children, ...props }: DescriptionListItemProps) {
+export function DescriptionListItem({
+  term,
+  marker,
+  children,
+  ...props
+}: DescriptionListItemProps) {
   return (
     <div {...props}>
-      <dt>{marker != null && <span>{marker}</span>}{term}</dt>
+      <dt>
+        {marker != null && <span>{marker}</span>}
+        {term}
+      </dt>
       <dd>{children}</dd>
     </div>
   );

@@ -21,5 +21,5 @@ export const styles = {
 };
 
 export const parts = {
-  h2: "sr-only",
+  h2: 'sr-only',
 };

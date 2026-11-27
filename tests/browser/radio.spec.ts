@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('validates the labeled set; arrow keys move the single successful choice', async ({ page }) => {
+test('validates the labeled set; arrow keys move the single successful choice', async ({
+  page,
+}) => {
   await page.goto('/?component=radio');
   const group = page.getByRole('group', { name: '書類の受け取り方法（必須）' });
   const mail = group.getByRole('radio', { name: '郵送' });
@@ -23,7 +25,9 @@ test('validates the labeled set; arrow keys move the single successful choice', 
   await delivery.click({ force: true });
   await expect(delivery).not.toBeChecked();
   await expect(counter).toBeChecked();
-  expect(await page.$eval('form', (form) => new FormData(form).getAll('method'))).toEqual(['counter']);
+  expect(await page.$eval('form', (form) => new FormData(form).getAll('method'))).toEqual([
+    'counter',
+  ]);
   await counter.press('ArrowDown');
   await expect(mail).toBeFocused();
   await expect(mail).toBeChecked();

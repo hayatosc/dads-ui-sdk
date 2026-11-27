@@ -3,6 +3,6 @@ export const styles = {
 };
 
 export const parts = {
-  root: "dads-mobile-menu",
-  endIcon: "dads-menu-list__end-icon",
+  root: 'dads-mobile-menu',
+  endIcon: 'dads-menu-list__end-icon',
 };

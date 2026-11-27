@@ -15,14 +15,20 @@ test('navigation links stay links while a disclosure toggles a nested list', asy
   await page.keyboard.press('Enter');
   await expect(branch).toHaveAttribute('aria-expanded', 'true');
   const link = nav.getByRole('link', { name: '概要', exact: true });
-  await expect(link).toHaveAttribute('href', 'https://design.digital.go.jp/dads/components/menu-list/');
+  await expect(link).toHaveAttribute(
+    'href',
+    'https://design.digital.go.jp/dads/components/menu-list/',
+  );
   await expect(link).toHaveCSS('margin-left', '16px');
   await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
   await page.keyboard.press('Tab');
   const usage = nav.getByRole('link', { name: '使い方' });
   await expect(usage).toBeFocused();
-  await expect(usage).toHaveAttribute('href', 'https://design.digital.go.jp/dads/components/menu-list/usage/');
+  await expect(usage).toHaveAttribute(
+    'href',
+    'https://design.digital.go.jp/dads/components/menu-list/usage/',
+  );
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Space');

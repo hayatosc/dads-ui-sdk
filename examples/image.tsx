@@ -7,12 +7,18 @@ export default function ImageExample() {
     <>
       <Image>
         <ImageAreaLink href="#park-directions" aria-label="公園南口からの道順を読む">
-          <img src={map} alt="公園南口から北に延びる道の突き当たりに案内所があります。" width={420} height={180} />
+          <img
+            src={map}
+            alt="公園南口から北に延びる道の突き当たりに案内所があります。"
+            width={420}
+            height={180}
+          />
         </ImageAreaLink>
         <ImageCaption>図1　公園南口と案内所の位置</ImageCaption>
       </Image>
       <section id="park-directions" tabIndex={-1}>
-        <h2>公園南口からの道順</h2><p>入口の遊歩道をまっすぐ北へ進むと案内所に着きます。</p>
+        <h2>公園南口からの道順</h2>
+        <p>入口の遊歩道をまっすぐ北へ進むと案内所に着きます。</p>
       </section>
     </>
   );

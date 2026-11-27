@@ -13,7 +13,10 @@ test('nests the numbered items inside their bullet parent and retains copyable f
   expect(parent).toHaveStyle({ display: 'list-item' });
   await expect.element(nested).toHaveStyle({ listStyleType: 'none' });
   const items = nested.getByRole('listitem');
-  expect(items.elements().map(item => item.textContent)).toEqual(['1. 参加申込書', '2. 本人確認書類']);
+  expect(items.elements().map((item) => item.textContent)).toEqual([
+    '1. 参加申込書',
+    '2. 本人確認書類',
+  ]);
   await expect.element(items.first()).toHaveStyle({ paddingTop: '4px' });
   for (const number of ['1.', '2.']) {
     const marker = nested.getByText(number, { exact: true });

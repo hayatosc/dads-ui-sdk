@@ -34,5 +34,5 @@ export const styles = {
 };
 
 export const parts = {
-  root: "dads-disclosure",
+  root: 'dads-disclosure',
 };

@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react';
-import { stepBadgeClasses, stepNavigationClasses, type StepState } from '@dads-ui/styles/step-navigation';
+import {
+  stepBadgeClasses,
+  stepNavigationClasses,
+  type StepState,
+} from '@dads-ui/styles/step-navigation';
 import '@dads-ui/styles/theme.css';
 
 const stateLabels = {
@@ -57,9 +61,7 @@ function StepBadge({ state, small }: { state: StepState; small: boolean }) {
           </svg>
         </span>
       )}
-      <span className={classes.label}>
-        {stateLabels[state]}
-      </span>
+      <span className={classes.label}>{stateLabels[state]}</span>
     </>
   );
 }
@@ -100,11 +102,7 @@ export function StepNavigation({
                 {i + 1}
                 {state && <StepBadge state={state} small={size === 'small'} />}
               </span>
-              {step.title && (
-                <span className={classes.title}>
-                  {step.title}
-                </span>
-              )}
+              {step.title && <span className={classes.title}>{step.title}</span>}
             </>
           );
           return (
@@ -117,22 +115,13 @@ export function StepNavigation({
               data-last={i === steps.length - 1 || undefined}
             >
               {step.href ? (
-                <a
-                  className={classes.link}
-                  href={step.href}
-                >
+                <a className={classes.link} href={step.href}>
                   {header}
                 </a>
               ) : (
                 <span className={classes.header}>{header}</span>
               )}
-              {step.description && (
-                <p
-                  className={classes.description}
-                >
-                  {step.description}
-                </p>
-              )}
+              {step.description && <p className={classes.description}>{step.description}</p>}
             </li>
           );
         })}

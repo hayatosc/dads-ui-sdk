@@ -4,10 +4,15 @@ export type ChipVariant = 'text' | 'outlined' | 'filled-1' | 'filled-2';
 export function chipClasses(variant: ChipVariant, color: keyof typeof colors, className?: string) {
   const palette = colors[color];
   const variants = {
-    text: ['py-1 px-2', palette.text], outlined: ['border bg-dads-white', palette.border, palette.text],
-    'filled-1': ['border', palette.border, palette.light], 'filled-2': ['border border-transparent text-dads-white', palette.solid],
+    text: ['py-1 px-2', palette.text],
+    outlined: ['border bg-dads-white', palette.border, palette.text],
+    'filled-1': ['border', palette.border, palette.light],
+    'filled-2': ['border border-transparent text-dads-white', palette.solid],
   };
-  return { root: cn(base, variants[variant], className), icon: cn(parts.icon, variant === 'filled-1' && palette.icon) };
+  return {
+    root: cn(base, variants[variant], className),
+    icon: cn(parts.icon, variant === 'filled-1' && palette.icon),
+  };
 }
 
 const base =
@@ -94,5 +99,5 @@ export const colors = {
 };
 
 export const parts = {
-  icon: "dads-chip-label__icon relative top-[calc((1.5rem-1cap)/2)] -mt-[calc((1.5rem-1cap)/2)] mr-1 mb-[calc((1.5rem-1cap)/2)] shrink-0 forced-colors:fill-[CanvasText] [&>svg]:block [&>svg]:size-6",
+  icon: 'dads-chip-label__icon relative top-[calc((1.5rem-1cap)/2)] -mt-[calc((1.5rem-1cap)/2)] mr-1 mb-[calc((1.5rem-1cap)/2)] shrink-0 forced-colors:fill-[CanvasText] [&>svg]:block [&>svg]:size-6',
 };

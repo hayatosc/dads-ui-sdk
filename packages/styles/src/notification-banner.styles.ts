@@ -1,10 +1,26 @@
 import { cn } from 'cn';
 
-export function bannerClasses(type: keyof typeof palettes, variant: 'standard' | 'color-chip', className?: string) {
+export function bannerClasses(
+  type: keyof typeof palettes,
+  variant: 'standard' | 'color-chip',
+  className?: string,
+) {
   const palette = palettes[type];
-  return { root: cn(styles.root, palette.border, variant === 'color-chip'
-    ? ['border-2 pl-6 inset-shadow-[8px_0_0_0] md:pl-10 md:inset-shadow-[16px_0_0_0]', palette.stripe] : 'rounded-xl border-3', className),
-    icon: cn(styles.icon, palette.icon), actions: cn(styles.actions, palette.actions) };
+  return {
+    root: cn(
+      styles.root,
+      palette.border,
+      variant === 'color-chip'
+        ? [
+            'border-2 pl-6 inset-shadow-[8px_0_0_0] md:pl-10 md:inset-shadow-[16px_0_0_0]',
+            palette.stripe,
+          ]
+        : 'rounded-xl border-3',
+      className,
+    ),
+    icon: cn(styles.icon, palette.icon),
+    actions: cn(styles.actions, palette.actions),
+  };
 }
 
 const palettes = {
@@ -54,7 +70,8 @@ export const styles = {
     'md:-mt-1 md:-mb-1 md:size-11 md:p-0',
     'forced-colors:text-current',
   ].join(' '),
-  heading: 'dads-notification-banner__heading col-span-2 mt-0 mb-0 grid grid-cols-subgrid gap-[inherit]',
+  heading:
+    'dads-notification-banner__heading col-span-2 mt-0 mb-0 grid grid-cols-subgrid gap-[inherit]',
   headingText: [
     'dads-notification-banner__heading-text',
     'pt-0.75 text-dads-gray-900 font-bold text-[1.0625rem] leading-[1.7]',

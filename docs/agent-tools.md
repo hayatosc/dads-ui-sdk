@@ -16,20 +16,22 @@ type Tab = 'overview' | 'hours';
 
 export function publishGuide(control: Pick<PublicTabControl<Tab>, 'read' | 'select'>) {
   return createAgentBridge<Tab>({
-    id: 'public-guide', values: ['overview', 'hours'],
-    read: () => control.read(), select: value => control.select(value),
+    id: 'public-guide',
+    values: ['overview', 'hours'],
+    read: () => control.read(),
+    select: (value) => control.select(value),
   });
 }
 ```
 
 Hand `bridge.tool.name`, `description`, `inputSchema` and `execute` to your model-independent tool dispatcher **only for the authorized session**. Pass the model's arguments as `unknown` to `execute`, not directly to the controller. A model can propose an action; it does not decide which surface gets published.
 
-| Input to `bridge.tool.execute` | Result for a mounted, enabled group |
-|---|---|
-| `{ "id": "public-guide", "action": "read" }` | `{ "ok": true, "id": "public-guide", "value": "overview" }` initially |
-| `{ "id": "public-guide", "action": "select", "value": "hours" }` | The visible panel changes; subsequent reads return `hours`. |
-| Another ID, action, value or extra field | `{ "ok": false, "error": "denied" }`, with no mutation. |
-| Valid request after disposal, for a detached group, or selecting a disabled tab | `{ "ok": false, "error": "unavailable" }`. |
+| Input to `bridge.tool.execute`                                                  | Result for a mounted, enabled group                                   |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `{ "id": "public-guide", "action": "read" }`                                    | `{ "ok": true, "id": "public-guide", "value": "overview" }` initially |
+| `{ "id": "public-guide", "action": "select", "value": "hours" }`                | The visible panel changes; subsequent reads return `hours`.           |
+| Another ID, action, value or extra field                                        | `{ "ok": false, "error": "denied" }`, with no mutation.               |
+| Valid request after disposal, for a detached group, or selecting a disabled tab | `{ "ok": false, "error": "unavailable" }`.                            |
 
 The tool returns no private input values, arbitrary HTML, component tree, exception text or unrelated SDK snapshots. The demonstration has a private memo so these limits can be exercised. Do not wire `select` to business transactions. For broader capabilities, add a separate narrow schema, explicit permission and appropriate human confirmation at the application boundary.
 

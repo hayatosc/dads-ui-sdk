@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('a panel opens on activation and exposes its overview and every child destination', async ({ page }) => {
+test('a panel opens on activation and exposes its overview and every child destination', async ({
+  page,
+}) => {
   await page.goto('/?component=mega-menu');
   const nav = page.getByRole('navigation', { name: '手続メニュー' });
   const trigger = nav.getByRole('button', { name: '窓口案内' });
@@ -13,11 +15,19 @@ test('a panel opens on activation and exposes its overview and every child desti
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   const panel = page.locator('.dads-mega-menu__viewport');
   await expect(panel).toHaveCSS('border-top-width', '1px');
-  await expect(panel.getByRole('link')).toHaveText(['窓口案内の概要', '受付時間', '交通アクセス', '庁舎案内図']);
-  const [panelBounds, navBounds, brandBounds] = await Promise.all([
-    panel.boundingBox(), nav.boundingBox(), page.getByRole('link', { name: '市民サービスセンター' }).boundingBox(),
+  await expect(panel.getByRole('link')).toHaveText([
+    '窓口案内の概要',
+    '受付時間',
+    '交通アクセス',
+    '庁舎案内図',
   ]);
-  if (!panelBounds || !navBounds || !brandBounds) throw new Error('The panel, navigation and brand must have visible boxes');
+  const [panelBounds, navBounds, brandBounds] = await Promise.all([
+    panel.boundingBox(),
+    nav.boundingBox(),
+    page.getByRole('link', { name: '市民サービスセンター' }).boundingBox(),
+  ]);
+  if (!panelBounds || !navBounds || !brandBounds)
+    throw new Error('The panel, navigation and brand must have visible boxes');
   expect(navBounds.x).toBeGreaterThanOrEqual(brandBounds.x + brandBounds.width);
   expect(navBounds.y).toBeLessThan(brandBounds.y + brandBounds.height);
   expect(panelBounds.width).toBeGreaterThanOrEqual(navBounds.width - 2);
@@ -59,7 +69,9 @@ test('the compact header has a usable mobile route to the same destinations', as
   await expect(nav).toHaveCount(0);
 });
 
-test('switching to a compact viewport removes an open desktop panel from the tab order', async ({ page }) => {
+test('switching to a compact viewport removes an open desktop panel from the tab order', async ({
+  page,
+}) => {
   await page.goto('/?component=mega-menu');
   await page.getByRole('button', { name: '窓口案内' }).click();
   const overview = page.getByRole('link', { name: '窓口案内の概要' });

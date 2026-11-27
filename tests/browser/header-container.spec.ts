@@ -9,17 +9,27 @@ test('full header places the brand and utility above the navigation', async ({ p
   await expect(nav).toBeVisible();
   await expect(header.getByRole('button')).toHaveCount(0);
   await expect(header).toHaveCSS('border-bottom', '1px solid rgb(148, 148, 148)');
-  const [brandBox, utilityBox, navBox] = await Promise.all([brand.boundingBox(), utility.boundingBox(), nav.boundingBox()]);
+  const [brandBox, utilityBox, navBox] = await Promise.all([
+    brand.boundingBox(),
+    utility.boundingBox(),
+    nav.boundingBox(),
+  ]);
   if (!brandBox || !utilityBox || !navBox) throw new Error('Header slots must have visible boxes');
   expect(brandBox.x + brandBox.width).toBeLessThan(utilityBox.x);
   expect(utilityBox.y + utilityBox.height).toBeLessThanOrEqual(navBox.y);
   const links = header.getByRole('link');
-  const destinations = await links.evaluateAll(items => items.map(item => [item.textContent, item.getAttribute('href')]));
+  const destinations = await links.evaluateAll((items) =>
+    items.map((item) => [item.textContent, item.getAttribute('href')]),
+  );
   await nav.getByRole('link', { name: '引っ越し' }).click();
   await expect(page).toHaveURL(/#city-moving$/);
   await page.setViewportSize({ width: 375, height: 812 });
   await header.getByRole('button', { name: 'メニュー' }).click();
-  expect(await links.evaluateAll(items => items.map(item => [item.textContent, item.getAttribute('href')]))).toEqual(destinations);
+  expect(
+    await links.evaluateAll((items) =>
+      items.map((item) => [item.textContent, item.getAttribute('href')]),
+    ),
+  ).toEqual(destinations);
 });
 
 test('narrow disclosure includes the displaced utilities and navigation', async ({ page }) => {
@@ -52,7 +62,9 @@ test('narrow disclosure includes the displaced utilities and navigation', async 
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Escape dismisses a compact navigation drawer before its enclosing disclosure', async ({ page }) => {
+test('Escape dismisses a compact navigation drawer before its enclosing disclosure', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/?component=header-container');
   await page.getByLabel('ヘッダーの構成').selectOption('mobile');
@@ -64,12 +76,17 @@ test('Escape dismisses a compact navigation drawer before its enclosing disclosu
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog:modal')).toHaveCount(0);
   await expect(opener).toBeFocused();
-  await expect(page.getByRole('button', { name: '閉じる' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('button', { name: '閉じる' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 });
 
-test('changing navigation layout unmounts the outgoing variant and clears modality', async ({ page }) => {
+test('changing navigation layout unmounts the outgoing variant and clears modality', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/?component=header-container');
   await page.getByLabel('ヘッダーの構成').selectOption('mobile');

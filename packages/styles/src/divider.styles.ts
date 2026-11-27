@@ -9,5 +9,5 @@ export const widths = { 1: 'border-t', 2: 'border-t-2', 3: 'border-t-3', 4: 'bor
 export const lines = { solid: 'border-solid', dashed: 'border-dashed' };
 
 export const parts = {
-  root: "dads-divider m-0 border-0 opacity-100",
+  root: 'dads-divider m-0 border-0 opacity-100',
 };

@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('arrow keys choose the associated panel but cannot activate a disabled tab', async ({ page }) => {
+test('arrow keys choose the associated panel but cannot activate a disabled tab', async ({
+  page,
+}) => {
   await page.goto('/?component=tab');
   const list = page.getByRole('tablist', { name: '施設情報' });
   const hours = list.getByRole('tab', { name: '開館時間' });
@@ -22,7 +24,9 @@ test('arrow keys choose the associated panel but cannot activate a disabled tab'
   await expect(hours).toHaveAttribute('aria-selected', 'true');
   await hours.press('ArrowDown');
   await expect(access).toBeFocused();
-  await expect(page.getByRole('tabpanel', { name: '交通案内' })).toHaveText('中央駅の東口から徒歩五分です。');
+  await expect(page.getByRole('tabpanel', { name: '交通案内' })).toHaveText(
+    '中央駅の東口から徒歩五分です。',
+  );
   await expect(page.getByText('火曜日から日曜日の午前九時に開館します。')).toBeHidden();
   await access.press('ArrowDown');
   await expect(events).toBeFocused();
@@ -67,7 +71,9 @@ test('vertical manual tabs separate moving focus from activation', async ({ page
   await expect(first).toHaveAttribute('aria-selected', 'true');
 });
 
-test('service links are separate Tab stops and activation focuses the revealed heading', async ({ page }) => {
+test('service links are separate Tab stops and activation focuses the revealed heading', async ({
+  page,
+}) => {
   await page.goto('/?component=tab');
   const list = page.getByRole('list', { name: '手続きの流れ' });
   const before = list.getByRole('link', { name: '申請前' });
@@ -101,7 +107,9 @@ test('service links are separate Tab stops and activation focuses the revealed h
   await expect(page).toHaveURL('/?component=tab');
 });
 
-test('page links navigate to different documents and expose only the current page', async ({ page }) => {
+test('page links navigate to different documents and expose only the current page', async ({
+  page,
+}) => {
   await page.goto('/?component=tab');
   const list = page.getByRole('list', { name: '案内ページ' });
   const overview = list.getByRole('link', { name: '申請の概要' });

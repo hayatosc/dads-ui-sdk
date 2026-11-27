@@ -2,54 +2,538 @@
   "version": "2.18.3",
   "guide": "https://design.digital.go.jp/dads/components/",
   "components": [
-    {"id":"accordion","label":"アコーディオン","group":"interaction","behavior":"Expand related sections independently using named keyboard-operable triggers.","verify":["Operate the summary with Enter and Space","Collapsed content is outside the tab sequence"]},
-    {"id":"image-slider","label":"イメージスライダー","group":"interaction","behavior":"Use the narrow multi-image Carousel composition, not a separate autoplay engine.","verify":["Navigate between 2–6 labelled images in both directions","Expand all images and hide pagination; collapse without losing position"]},
-    {"id":"input-text","label":"インプットテキスト","group":"forms","behavior":"Use a labelled native single-line input so typing, autofill and form submission work normally.","verify":["Click the label to focus the input","Associate hint and error text with the input","Disabled and invalid states remain distinguishable"]},
-    {"id":"blockquote","label":"引用ブロック","group":"display","behavior":"Mark a block quotation and distinguish the quoted material from its attribution.","verify":["Render a blockquote rather than indenting ordinary text","When provided, expose the attribution and its destination"]},
-    {"id":"card","label":"カード","group":"display","behavior":"Group one subject and make its destination clear without nesting interactive targets.","verify":["Associate title, description and optional media","Keyboard focus reaches the card destination once"]},
-    {"id":"list","label":"箇条書きリスト","group":"display","behavior":"Use ordered or unordered list semantics rather than manually numbered paragraphs.","verify":["List items remain discoverable when nested","Ordered and unordered markers remain visible under Tailwind preflight"]},
-    {"id":"image","label":"画像","group":"display","behavior":"Keep native image alternatives; group a caption with its image when provided.","verify":["Meaningful images expose their alt text","Decorative images have an empty alt","A caption stays associated with the image"]},
-    {"id":"carousel","label":"カルーセル","group":"interaction","behavior":"Offer user-controlled movement, position and access to all slides without automatic motion.","verify":["Previous and next wrap and communicate the new position","All slides can be inspected without repeated navigation","On the wide numbered navigation, Down/Right select the next slide and Up/Left the previous, wrapping at both ends; focus, the sole selected marker and visible named panel stay in sync"]},
-    {"id":"emergency-banner","label":"緊急時バナー","group":"display","behavior":"Reserve a prominent, unambiguous message and destination for an actual emergency.","verify":["Expose the emergency heading in reading order","Make the message and action understandable without color"]},
-    {"id":"search-box","label":"検索ボックス","group":"forms","behavior":"Submit a named search field, preserving the query and a keyboard-equivalent submit action.","verify":["Enter submits the same query as the search button","The input has a persistent accessible name","Optional search controls do not intercept normal typing"]},
-    {"id":"combobox","label":"コンボボックス","group":"forms","behavior":"Use UI SDK popup/list selection for constrained choices; distinguish free-text suggestions from selection-only values.","verify":["Type to filter the list and inspect its expanded state","Arrow and Enter select; Escape dismisses","Selection assistance rejects unlisted text; input assistance retains it"]},
-    {"id":"switch","label":"スイッチ","group":"forms","behavior":"Immediately apply an on/off preference; keep its name stable when the state changes.","verify":["Activate with Space and inspect checked state","Observe the effect without pressing a separate submit button","A disabled switch cannot change"]},
-    {"id":"horizontal-menu","label":"水平メニュー","group":"interaction","behavior":"Present site destinations in a consistent horizontal navigation landmark.","verify":["Distinguish the current page programmatically and visually","Tab to a link and follow its actual URL"]},
-    {"id":"scroll-top-button","label":"スクロールトップボタン","group":"interaction","deprecated":true,"behavior":"Legacy only: restore the beginning of the page without obscuring content. Prefer browser navigation for new designs.","verify":["Identify the upward action without interpreting an icon","Activate with the keyboard","The standard application does not install this control by default"]},
-    {"id":"step-navigation","label":"ステップナビゲーション","group":"interaction","behavior":"Show ordered progress; steps are links only when they lead to a destination.","verify":["Identify the current step and completed/error states without color","Do not present future unavailable steps as active links"]},
-    {"id":"description-list","label":"説明リスト","group":"display","behavior":"Pair each term with its description in a native description list.","verify":["Each term precedes its associated description","Preserve meaningful grouping with multiple pairs"]},
-    {"id":"select","label":"セレクトボックス","group":"forms","behavior":"Prefer a native labelled select for a short unfiltered set of choices.","verify":["Change the selected value with the keyboard","Expose submitted value, disabled state and associated field error"]},
-    {"id":"tab","label":"タブ","group":"interaction","behavior":"Offer three patterns: service links in the native Tab order (default), an application tablist with arrow-key selection, and ordinary links between pages.","verify":["Tab to each service link without selecting it; Enter sets aria-current, reveals its target panel and focuses its heading one level below the section","Application Tab enters the group once; arrow navigation moves focus, with selection following automatically or only after manual activation","The selected application tab labels its single visible panel; a disabled tab cannot be activated","Page links have real destinations and aria-current=page on the current page; Enter and browser Back navigate without switching local panels"]},
-    {"id":"checkbox","label":"チェックボックス","group":"forms","behavior":"Make independent selections with native checkboxes and clickable labels.","verify":["Space toggles a focused checkbox","Selected values are included in form data","Disabled and mixed states are not confused with checked"]},
-    {"id":"chip-tag","label":"チップタグ","group":"forms","behavior":"Show a selected value with an individually named, reversible remove action.","verify":["Removing one chip leaves the other selections unchanged","Use a labelled keyboard-accessible removal button","Do not use this action for irreversible deletion"]},
-    {"id":"chip-label","label":"チップラベル","group":"display","behavior":"Represent a category or status using text and an optional decorative mark, not an interactive button.","verify":["Status text is present even without color","The label does not add a tab stop"]},
-    {"id":"notice-block","label":"注釈ブロック","group":"display","behavior":"Distinguish supplementary help from field constraints and essential instructions.","verify":["Expose the body with or without a heading","Keep required information visible","Leading accent and fill distinguish the configured variant"]},
-    {"id":"disclosure","label":"ディスクロージャー","group":"interaction","behavior":"Use native details with summary first for supplementary information.","verify":["Toggle with the keyboard","A closed disclosure does not expose focusable descendants"]},
-    {"id":"divider","label":"ディバイダー","group":"display","behavior":"Differentiate a thematic break from a purely decorative separator.","verify":["A thematic break has separator semantics","Changing the line style does not introduce a focus stop"]},
-    {"id":"table-control","label":"テーブルコントロール","group":"forms","behavior":"Group named controls outside a data table to filter, reset or page its rows.","verify":["Filtering changes displayed rows and result count","Reset restores results","Keep sorting and row selection with the table, not remote unlabeled controls"]},
-    {"id":"table","label":"テーブル／データテーブル","group":"display","behavior":"Use native rows and associated column/row headers for two-dimensional data.","verify":["The table has an accessible name or caption","Headers remain associated with data cells","Wide content can be reached on a narrow viewport"]},
-    {"id":"textarea","label":"テキストエリア","group":"forms","behavior":"Accept multiline text in a labelled native textarea with associated supporting information.","verify":["Preserve line breaks and native form value","Identify errors in text as well as by color","Disabled fields do not accept editing"]},
-    {"id":"drawer","label":"ドロワー","group":"interaction","behavior":"Reveal content from a viewport edge and manage focus according to its modality.","verify":["Identify the open drawer and its close control","Dismiss with Escape and restore focus","Modal content prevents interaction with the background"]},
-    {"id":"notification-banner","label":"ノティフィケーションバナー","group":"display","behavior":"Communicate a notice's meaning in text; make dismissal and any actions distinct.","verify":["Expose a heading/message for each severity","An optional close action is named and keyboard accessible","Do not force focus to routine notices"]},
-    {"id":"breadcrumb","label":"パンくずナビゲーション","group":"interaction","behavior":"Identify the current location in a named hierarchy of navigable ancestors.","verify":["Ancestors link to real destinations","The current page is identifiable","Decorative separators do not become extra links"]},
-    {"id":"hamburger-menu-button","label":"ハンバーガーメニューボタン","group":"interaction","behavior":"A named native button communicates whether its controlled menu is open.","verify":["Accessible name describes the available action","Expanded state changes with the menu","The target menu can be identified"]},
-    {"id":"date-picker","label":"日付ピッカー／カレンダー","group":"forms","behavior":"Provide consolidated and separated direct date input, an optional popup and a standalone calendar. Without explicit bounds the calendar spans from the previous local anniversary up to, but not including, the next. Today selects the local date; Clear removes the selection.","verify":["Choose a date using a keyboard and observe the input value","Navigate across a month boundary","Reject or explain invalid dates","Dismiss and return focus","In the standalone grid, use the keyboard to select Today from another month and Clear to return to no selection","Do not select Today outside an explicit date range or when disabled","In the popup, compare year options and selection immediately before, on and after each default boundary; an explicit max remains inclusive","Open a year/month draft with no day at that month or the nearest allowed month; do not select or submit a day until the user chooses it","Submit valid direct input in either layout without rendering a calendar trigger or applying the implicit navigation range"]},
-    {"id":"file-upload","label":"ファイルアップロード／ドロップエリア","group":"forms","behavior":"Keep a labelled native file chooser, removable file rows and client-side count, total, type and individual size limits. Expand the drop target to the window only when selected.","verify":["Choose files by keyboard and receive the same selection from a drop","Keep good and invalid files from a mixed batch, identify errors on each affected row and remove just that file","Enforce count and total size across batches, accept exact limits and recover after removal","Toggle whole-window drops, announce the active drop area and never consume non-file content","Restore the next remove button or the chooser after removal; submit the remaining native files"]},
-    {"id":"progress-indicator","label":"プログレスインジケーター","group":"display","behavior":"Represent known progress with its exact finite value clamped to 0–100. Round only the visible percentage, not the accessible value or the fill. Distinguish an unknown wait from zero or completion.","verify":["Expose a named progressbar without aria-valuenow when indeterminate","At 99.6, expose 99.6 and render a 99.6% fill even if the printed label is 100%; reserve the completion announcement for the end of the task","Check fractional values, both bounds, indeterminate transitions and reduced motion"]},
-    {"id":"page-navigation","label":"ページナビゲーション","group":"interaction","behavior":"Navigate paged content using named destinations and a clearly marked current page.","verify":["Identify the current page and adjacent destinations","First and last pages do not lead outside the range"]},
-    {"id":"header-container","label":"ヘッダーコンテナ","group":"interaction","behavior":"Keep the service identity and useful navigation accessible in wide and compact header layouts.","verify":["Wide and compact layouts retain the same destinations","A compact menu trigger reveals displaced items","Closed compact content is not tabbable"]},
-    {"id":"button","label":"ボタン","group":"interaction","behavior":"Run actions with a native button and navigate with a link. Keep priority, disabled, hover, active and focus states distinct.","verify":["Activate with Enter or Space; normal actions do not submit an enclosing form","A disabled action cannot run","Check key color, focus outline and touch target in the default theme"]},
-    {"id":"bottom-navigation","label":"ボトムナビゲーション","group":"interaction","deprecated":true,"behavior":"Legacy only: identify a small set of destinations and current location. Prefer top navigation or a mobile menu.","verify":["Expose named links in a navigation landmark","Indicate the current destination without color","Do not obscure content or include this pattern in the standard application"]},
-    {"id":"heading","label":"見出し","group":"display","behavior":"Choose heading rank from document structure independently of visual size or decorative rules.","verify":["The requested rank exists in the accessibility tree","Shoulder text is not a second heading","Changing decoration does not change rank"]},
-    {"id":"mega-menu","label":"メガメニュー","group":"interaction","behavior":"Activate a wide navigation panel deliberately; include its parent destination and all associated child destinations.","verify":["Hover alone does not open the panel","Keyboard activation and dismissal work","All listed destinations are links"]},
-    {"id":"menu-list","label":"メニューリスト","group":"interaction","behavior":"Organize related destinations/actions; distinguish following a link from expanding a group.","verify":["Links have identifiable destinations","Current-item and expanded states are distinguishable","Tab order follows reading order"]},
-    {"id":"menu-list-box","label":"メニューリストボックス","group":"interaction","behavior":"A labelled opener reveals a collection of menu items; keep closed items out of the focus order.","verify":["Click focuses the first item, the only item with tabindex=0; Down moves to the second and Enter executes it, closes and restores the opener","Open with Down or Up at the first or last item; navigate, dismiss with Escape and follow native links","Communicate open/closed state and keep disabled commands from executing"]},
-    {"id":"modal-dialog","label":"モーダルダイアログ","group":"interaction","behavior":"Use real modality, a named dialog and intentional focus placement and restoration.","verify":["Focus enters and stays in the dialog until dismissal","Escape or an explicit close button dismisses it","Focus returns to the invoker"]},
-    {"id":"toc","label":"目次","group":"display","behavior":"Name an in-page navigation landmark with its visible heading and mirror destination headings in its links.","verify":["Each link targets a real unique heading ID","The visible heading labels the navigation","Nested sections preserve list hierarchy"]},
-    {"id":"mobile-menu","label":"モバイルメニュー","group":"interaction","behavior":"Use a drawer and menu list; distinguish drill-down with Back from inline accordion expansion.","verify":["Reach a nested destination using only a keyboard","Back or collapse returns to the correct level","Closing the drawer restores the opener"]},
-    {"id":"utility-link","label":"ユーティリティリンク","group":"interaction","behavior":"Group compact secondary destinations while retaining native link semantics.","verify":["Every link has a readable name and real URL","Keyboard focus remains visible next to separators"]},
-    {"id":"radio","label":"ラジオボタン","group":"forms","behavior":"Group labelled native radios by name for mutually exclusive selection.","verify":["Arrow keys change selection within one group","The submitted value matches the single selected item","Disabled choices cannot be selected"]},
-    {"id":"language-selector","label":"ランゲージセレクター","group":"interaction","behavior":"Expose the current language and named native links. Enter or Space toggles the list without moving focus off the opener; arrows navigate only while open.","verify":["Closed Up/Down keep the opener focused and do not prevent the browser default","While open, Down/Up on the opener enter the first/last link; arrows wrap and Home/End move to the extremes","Escape closes and restores opener focus; Tab follows the links in reading order","Identify the current language, visible autonyms and target languages; native link activation follows its destination"]},
-    {"id":"resource-list","label":"リソースリスト","group":"display","behavior":"Display comparable resources with distinct titles, metadata, states and actions.","verify":["Identify each resource and its destination or action","Status is conveyed in text","Avoid nested interactive elements"]}
+    {
+      "id": "accordion",
+      "label": "アコーディオン",
+      "group": "interaction",
+      "behavior": "Expand related sections independently using named keyboard-operable triggers.",
+      "verify": [
+        "Operate the summary with Enter and Space",
+        "Collapsed content is outside the tab sequence"
+      ]
+    },
+    {
+      "id": "image-slider",
+      "label": "イメージスライダー",
+      "group": "interaction",
+      "behavior": "Use the narrow multi-image Carousel composition, not a separate autoplay engine.",
+      "verify": [
+        "Navigate between 2–6 labelled images in both directions",
+        "Expand all images and hide pagination; collapse without losing position"
+      ]
+    },
+    {
+      "id": "input-text",
+      "label": "インプットテキスト",
+      "group": "forms",
+      "behavior": "Use a labelled native single-line input so typing, autofill and form submission work normally.",
+      "verify": [
+        "Click the label to focus the input",
+        "Associate hint and error text with the input",
+        "Disabled and invalid states remain distinguishable"
+      ]
+    },
+    {
+      "id": "blockquote",
+      "label": "引用ブロック",
+      "group": "display",
+      "behavior": "Mark a block quotation and distinguish the quoted material from its attribution.",
+      "verify": [
+        "Render a blockquote rather than indenting ordinary text",
+        "When provided, expose the attribution and its destination"
+      ]
+    },
+    {
+      "id": "card",
+      "label": "カード",
+      "group": "display",
+      "behavior": "Group one subject and make its destination clear without nesting interactive targets.",
+      "verify": [
+        "Associate title, description and optional media",
+        "Keyboard focus reaches the card destination once"
+      ]
+    },
+    {
+      "id": "list",
+      "label": "箇条書きリスト",
+      "group": "display",
+      "behavior": "Use ordered or unordered list semantics rather than manually numbered paragraphs.",
+      "verify": [
+        "List items remain discoverable when nested",
+        "Ordered and unordered markers remain visible under Tailwind preflight"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "画像",
+      "group": "display",
+      "behavior": "Keep native image alternatives; group a caption with its image when provided.",
+      "verify": [
+        "Meaningful images expose their alt text",
+        "Decorative images have an empty alt",
+        "A caption stays associated with the image"
+      ]
+    },
+    {
+      "id": "carousel",
+      "label": "カルーセル",
+      "group": "interaction",
+      "behavior": "Offer user-controlled movement, position and access to all slides without automatic motion.",
+      "verify": [
+        "Previous and next wrap and communicate the new position",
+        "All slides can be inspected without repeated navigation",
+        "On the wide numbered navigation, Down/Right select the next slide and Up/Left the previous, wrapping at both ends; focus, the sole selected marker and visible named panel stay in sync"
+      ]
+    },
+    {
+      "id": "emergency-banner",
+      "label": "緊急時バナー",
+      "group": "display",
+      "behavior": "Reserve a prominent, unambiguous message and destination for an actual emergency.",
+      "verify": [
+        "Expose the emergency heading in reading order",
+        "Make the message and action understandable without color"
+      ]
+    },
+    {
+      "id": "search-box",
+      "label": "検索ボックス",
+      "group": "forms",
+      "behavior": "Submit a named search field, preserving the query and a keyboard-equivalent submit action.",
+      "verify": [
+        "Enter submits the same query as the search button",
+        "The input has a persistent accessible name",
+        "Optional search controls do not intercept normal typing"
+      ]
+    },
+    {
+      "id": "combobox",
+      "label": "コンボボックス",
+      "group": "forms",
+      "behavior": "Use UI SDK popup/list selection for constrained choices; distinguish free-text suggestions from selection-only values.",
+      "verify": [
+        "Type to filter the list and inspect its expanded state",
+        "Arrow and Enter select; Escape dismisses",
+        "Selection assistance rejects unlisted text; input assistance retains it"
+      ]
+    },
+    {
+      "id": "switch",
+      "label": "スイッチ",
+      "group": "forms",
+      "behavior": "Immediately apply an on/off preference; keep its name stable when the state changes.",
+      "verify": [
+        "Activate with Space and inspect checked state",
+        "Observe the effect without pressing a separate submit button",
+        "A disabled switch cannot change"
+      ]
+    },
+    {
+      "id": "horizontal-menu",
+      "label": "水平メニュー",
+      "group": "interaction",
+      "behavior": "Present site destinations in a consistent horizontal navigation landmark.",
+      "verify": [
+        "Distinguish the current page programmatically and visually",
+        "Tab to a link and follow its actual URL"
+      ]
+    },
+    {
+      "id": "scroll-top-button",
+      "label": "スクロールトップボタン",
+      "group": "interaction",
+      "deprecated": true,
+      "behavior": "Legacy only: restore the beginning of the page without obscuring content. Prefer browser navigation for new designs.",
+      "verify": [
+        "Identify the upward action without interpreting an icon",
+        "Activate with the keyboard",
+        "The standard application does not install this control by default"
+      ]
+    },
+    {
+      "id": "step-navigation",
+      "label": "ステップナビゲーション",
+      "group": "interaction",
+      "behavior": "Show ordered progress; steps are links only when they lead to a destination.",
+      "verify": [
+        "Identify the current step and completed/error states without color",
+        "Do not present future unavailable steps as active links"
+      ]
+    },
+    {
+      "id": "description-list",
+      "label": "説明リスト",
+      "group": "display",
+      "behavior": "Pair each term with its description in a native description list.",
+      "verify": [
+        "Each term precedes its associated description",
+        "Preserve meaningful grouping with multiple pairs"
+      ]
+    },
+    {
+      "id": "select",
+      "label": "セレクトボックス",
+      "group": "forms",
+      "behavior": "Prefer a native labelled select for a short unfiltered set of choices.",
+      "verify": [
+        "Change the selected value with the keyboard",
+        "Expose submitted value, disabled state and associated field error"
+      ]
+    },
+    {
+      "id": "tab",
+      "label": "タブ",
+      "group": "interaction",
+      "behavior": "Offer three patterns: service links in the native Tab order (default), an application tablist with arrow-key selection, and ordinary links between pages.",
+      "verify": [
+        "Tab to each service link without selecting it; Enter sets aria-current, reveals its target panel and focuses its heading one level below the section",
+        "Application Tab enters the group once; arrow navigation moves focus, with selection following automatically or only after manual activation",
+        "The selected application tab labels its single visible panel; a disabled tab cannot be activated",
+        "Page links have real destinations and aria-current=page on the current page; Enter and browser Back navigate without switching local panels"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "label": "チェックボックス",
+      "group": "forms",
+      "behavior": "Make independent selections with native checkboxes and clickable labels.",
+      "verify": [
+        "Space toggles a focused checkbox",
+        "Selected values are included in form data",
+        "Disabled and mixed states are not confused with checked"
+      ]
+    },
+    {
+      "id": "chip-tag",
+      "label": "チップタグ",
+      "group": "forms",
+      "behavior": "Show a selected value with an individually named, reversible remove action.",
+      "verify": [
+        "Removing one chip leaves the other selections unchanged",
+        "Use a labelled keyboard-accessible removal button",
+        "Do not use this action for irreversible deletion"
+      ]
+    },
+    {
+      "id": "chip-label",
+      "label": "チップラベル",
+      "group": "display",
+      "behavior": "Represent a category or status using text and an optional decorative mark, not an interactive button.",
+      "verify": ["Status text is present even without color", "The label does not add a tab stop"]
+    },
+    {
+      "id": "notice-block",
+      "label": "注釈ブロック",
+      "group": "display",
+      "behavior": "Distinguish supplementary help from field constraints and essential instructions.",
+      "verify": [
+        "Expose the body with or without a heading",
+        "Keep required information visible",
+        "Leading accent and fill distinguish the configured variant"
+      ]
+    },
+    {
+      "id": "disclosure",
+      "label": "ディスクロージャー",
+      "group": "interaction",
+      "behavior": "Use native details with summary first for supplementary information.",
+      "verify": [
+        "Toggle with the keyboard",
+        "A closed disclosure does not expose focusable descendants"
+      ]
+    },
+    {
+      "id": "divider",
+      "label": "ディバイダー",
+      "group": "display",
+      "behavior": "Differentiate a thematic break from a purely decorative separator.",
+      "verify": [
+        "A thematic break has separator semantics",
+        "Changing the line style does not introduce a focus stop"
+      ]
+    },
+    {
+      "id": "table-control",
+      "label": "テーブルコントロール",
+      "group": "forms",
+      "behavior": "Group named controls outside a data table to filter, reset or page its rows.",
+      "verify": [
+        "Filtering changes displayed rows and result count",
+        "Reset restores results",
+        "Keep sorting and row selection with the table, not remote unlabeled controls"
+      ]
+    },
+    {
+      "id": "table",
+      "label": "テーブル／データテーブル",
+      "group": "display",
+      "behavior": "Use native rows and associated column/row headers for two-dimensional data.",
+      "verify": [
+        "The table has an accessible name or caption",
+        "Headers remain associated with data cells",
+        "Wide content can be reached on a narrow viewport"
+      ]
+    },
+    {
+      "id": "textarea",
+      "label": "テキストエリア",
+      "group": "forms",
+      "behavior": "Accept multiline text in a labelled native textarea with associated supporting information.",
+      "verify": [
+        "Preserve line breaks and native form value",
+        "Identify errors in text as well as by color",
+        "Disabled fields do not accept editing"
+      ]
+    },
+    {
+      "id": "drawer",
+      "label": "ドロワー",
+      "group": "interaction",
+      "behavior": "Reveal content from a viewport edge and manage focus according to its modality.",
+      "verify": [
+        "Identify the open drawer and its close control",
+        "Dismiss with Escape and restore focus",
+        "Modal content prevents interaction with the background"
+      ]
+    },
+    {
+      "id": "notification-banner",
+      "label": "ノティフィケーションバナー",
+      "group": "display",
+      "behavior": "Communicate a notice's meaning in text; make dismissal and any actions distinct.",
+      "verify": [
+        "Expose a heading/message for each severity",
+        "An optional close action is named and keyboard accessible",
+        "Do not force focus to routine notices"
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "label": "パンくずナビゲーション",
+      "group": "interaction",
+      "behavior": "Identify the current location in a named hierarchy of navigable ancestors.",
+      "verify": [
+        "Ancestors link to real destinations",
+        "The current page is identifiable",
+        "Decorative separators do not become extra links"
+      ]
+    },
+    {
+      "id": "hamburger-menu-button",
+      "label": "ハンバーガーメニューボタン",
+      "group": "interaction",
+      "behavior": "A named native button communicates whether its controlled menu is open.",
+      "verify": [
+        "Accessible name describes the available action",
+        "Expanded state changes with the menu",
+        "The target menu can be identified"
+      ]
+    },
+    {
+      "id": "date-picker",
+      "label": "日付ピッカー／カレンダー",
+      "group": "forms",
+      "behavior": "Provide consolidated and separated direct date input, an optional popup and a standalone calendar. Without explicit bounds the calendar spans from the previous local anniversary up to, but not including, the next. Today selects the local date; Clear removes the selection.",
+      "verify": [
+        "Choose a date using a keyboard and observe the input value",
+        "Navigate across a month boundary",
+        "Reject or explain invalid dates",
+        "Dismiss and return focus",
+        "In the standalone grid, use the keyboard to select Today from another month and Clear to return to no selection",
+        "Do not select Today outside an explicit date range or when disabled",
+        "In the popup, compare year options and selection immediately before, on and after each default boundary; an explicit max remains inclusive",
+        "Open a year/month draft with no day at that month or the nearest allowed month; do not select or submit a day until the user chooses it",
+        "Submit valid direct input in either layout without rendering a calendar trigger or applying the implicit navigation range"
+      ]
+    },
+    {
+      "id": "file-upload",
+      "label": "ファイルアップロード／ドロップエリア",
+      "group": "forms",
+      "behavior": "Keep a labelled native file chooser, removable file rows and client-side count, total, type and individual size limits. Expand the drop target to the window only when selected.",
+      "verify": [
+        "Choose files by keyboard and receive the same selection from a drop",
+        "Keep good and invalid files from a mixed batch, identify errors on each affected row and remove just that file",
+        "Enforce count and total size across batches, accept exact limits and recover after removal",
+        "Toggle whole-window drops, announce the active drop area and never consume non-file content",
+        "Restore the next remove button or the chooser after removal; submit the remaining native files"
+      ]
+    },
+    {
+      "id": "progress-indicator",
+      "label": "プログレスインジケーター",
+      "group": "display",
+      "behavior": "Represent known progress with its exact finite value clamped to 0–100. Round only the visible percentage, not the accessible value or the fill. Distinguish an unknown wait from zero or completion.",
+      "verify": [
+        "Expose a named progressbar without aria-valuenow when indeterminate",
+        "At 99.6, expose 99.6 and render a 99.6% fill even if the printed label is 100%; reserve the completion announcement for the end of the task",
+        "Check fractional values, both bounds, indeterminate transitions and reduced motion"
+      ]
+    },
+    {
+      "id": "page-navigation",
+      "label": "ページナビゲーション",
+      "group": "interaction",
+      "behavior": "Navigate paged content using named destinations and a clearly marked current page.",
+      "verify": [
+        "Identify the current page and adjacent destinations",
+        "First and last pages do not lead outside the range"
+      ]
+    },
+    {
+      "id": "header-container",
+      "label": "ヘッダーコンテナ",
+      "group": "interaction",
+      "behavior": "Keep the service identity and useful navigation accessible in wide and compact header layouts.",
+      "verify": [
+        "Wide and compact layouts retain the same destinations",
+        "A compact menu trigger reveals displaced items",
+        "Closed compact content is not tabbable"
+      ]
+    },
+    {
+      "id": "button",
+      "label": "ボタン",
+      "group": "interaction",
+      "behavior": "Run actions with a native button and navigate with a link. Keep priority, disabled, hover, active and focus states distinct.",
+      "verify": [
+        "Activate with Enter or Space; normal actions do not submit an enclosing form",
+        "A disabled action cannot run",
+        "Check key color, focus outline and touch target in the default theme"
+      ]
+    },
+    {
+      "id": "bottom-navigation",
+      "label": "ボトムナビゲーション",
+      "group": "interaction",
+      "deprecated": true,
+      "behavior": "Legacy only: identify a small set of destinations and current location. Prefer top navigation or a mobile menu.",
+      "verify": [
+        "Expose named links in a navigation landmark",
+        "Indicate the current destination without color",
+        "Do not obscure content or include this pattern in the standard application"
+      ]
+    },
+    {
+      "id": "heading",
+      "label": "見出し",
+      "group": "display",
+      "behavior": "Choose heading rank from document structure independently of visual size or decorative rules.",
+      "verify": [
+        "The requested rank exists in the accessibility tree",
+        "Shoulder text is not a second heading",
+        "Changing decoration does not change rank"
+      ]
+    },
+    {
+      "id": "mega-menu",
+      "label": "メガメニュー",
+      "group": "interaction",
+      "behavior": "Activate a wide navigation panel deliberately; include its parent destination and all associated child destinations.",
+      "verify": [
+        "Hover alone does not open the panel",
+        "Keyboard activation and dismissal work",
+        "All listed destinations are links"
+      ]
+    },
+    {
+      "id": "menu-list",
+      "label": "メニューリスト",
+      "group": "interaction",
+      "behavior": "Organize related destinations/actions; distinguish following a link from expanding a group.",
+      "verify": [
+        "Links have identifiable destinations",
+        "Current-item and expanded states are distinguishable",
+        "Tab order follows reading order"
+      ]
+    },
+    {
+      "id": "menu-list-box",
+      "label": "メニューリストボックス",
+      "group": "interaction",
+      "behavior": "A labelled opener reveals a collection of menu items; keep closed items out of the focus order.",
+      "verify": [
+        "Click focuses the first item, the only item with tabindex=0; Down moves to the second and Enter executes it, closes and restores the opener",
+        "Open with Down or Up at the first or last item; navigate, dismiss with Escape and follow native links",
+        "Communicate open/closed state and keep disabled commands from executing"
+      ]
+    },
+    {
+      "id": "modal-dialog",
+      "label": "モーダルダイアログ",
+      "group": "interaction",
+      "behavior": "Use real modality, a named dialog and intentional focus placement and restoration.",
+      "verify": [
+        "Focus enters and stays in the dialog until dismissal",
+        "Escape or an explicit close button dismisses it",
+        "Focus returns to the invoker"
+      ]
+    },
+    {
+      "id": "toc",
+      "label": "目次",
+      "group": "display",
+      "behavior": "Name an in-page navigation landmark with its visible heading and mirror destination headings in its links.",
+      "verify": [
+        "Each link targets a real unique heading ID",
+        "The visible heading labels the navigation",
+        "Nested sections preserve list hierarchy"
+      ]
+    },
+    {
+      "id": "mobile-menu",
+      "label": "モバイルメニュー",
+      "group": "interaction",
+      "behavior": "Use a drawer and menu list; distinguish drill-down with Back from inline accordion expansion.",
+      "verify": [
+        "Reach a nested destination using only a keyboard",
+        "Back or collapse returns to the correct level",
+        "Closing the drawer restores the opener"
+      ]
+    },
+    {
+      "id": "utility-link",
+      "label": "ユーティリティリンク",
+      "group": "interaction",
+      "behavior": "Group compact secondary destinations while retaining native link semantics.",
+      "verify": [
+        "Every link has a readable name and real URL",
+        "Keyboard focus remains visible next to separators"
+      ]
+    },
+    {
+      "id": "radio",
+      "label": "ラジオボタン",
+      "group": "forms",
+      "behavior": "Group labelled native radios by name for mutually exclusive selection.",
+      "verify": [
+        "Arrow keys change selection within one group",
+        "The submitted value matches the single selected item",
+        "Disabled choices cannot be selected"
+      ]
+    },
+    {
+      "id": "language-selector",
+      "label": "ランゲージセレクター",
+      "group": "interaction",
+      "behavior": "Expose the current language and named native links. Enter or Space toggles the list without moving focus off the opener; arrows navigate only while open.",
+      "verify": [
+        "Closed Up/Down keep the opener focused and do not prevent the browser default",
+        "While open, Down/Up on the opener enter the first/last link; arrows wrap and Home/End move to the extremes",
+        "Escape closes and restores opener focus; Tab follows the links in reading order",
+        "Identify the current language, visible autonyms and target languages; native link activation follows its destination"
+      ]
+    },
+    {
+      "id": "resource-list",
+      "label": "リソースリスト",
+      "group": "display",
+      "behavior": "Display comparable resources with distinct titles, metadata, states and actions.",
+      "verify": [
+        "Identify each resource and its destination or action",
+        "Status is conveyed in text",
+        "Avoid nested interactive elements"
+      ]
+    }
   ]
 }

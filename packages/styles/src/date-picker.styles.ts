@@ -129,7 +129,8 @@ export const styles = {
     '[&_h2]:self-center [&_h2]:m-0 [&_h2]:text-center [&_h2]:w-14 [&_h2]:[font-family:inherit]',
     '[&_h2]:[font-size:inherit] [&_h2]:[font-weight:inherit] [&_h2]:leading-[inherit] [&_h2]:[font-style:inherit]',
   ].join(' '),
-  calendarFooter: 'dads-calendar__footer flex items-center justify-between gap-2 p-4 w-full gap-x-4',
+  calendarFooter:
+    'dads-calendar__footer flex items-center justify-between gap-2 p-4 w-full gap-x-4',
   calendarNavigation: 'dads-calendar__navigation flex items-stretch min-h-10',
   calendarNavButton: [
     'dads-calendar__nav-button',

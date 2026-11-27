@@ -14,7 +14,11 @@ test('names the navigation and links to matching headings at each level', async 
   await expect(links).toHaveText(['申し込み方法', '必要書類', '問い合わせ先']);
   const nested = nav.locator('li > ul').getByRole('link', { name: '必要書類' });
   await expect(nested).toHaveCSS('text-decoration-line', 'underline');
-  for (const [name, level] of [['申し込み方法', 2], ['必要書類', 3], ['問い合わせ先', 2]] as const) {
+  for (const [name, level] of [
+    ['申し込み方法', 2],
+    ['必要書類', 3],
+    ['問い合わせ先', 2],
+  ] as const) {
     const link = nav.getByRole('link', { name, exact: true });
     await link.focus();
     await expect(link).toHaveCSS('outline-width', '4px');

@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('horizontal menu opens by activation, restores focus, and follows grouped links', async ({ page }) => {
+test('horizontal menu opens by activation, restores focus, and follows grouped links', async ({
+  page,
+}) => {
   await page.goto('/?component=horizontal-menu&section=forms');
   const nav = page.getByRole('navigation', { name: 'サイト内メニュー' });
   const home = nav.getByRole('link', { name: '利用案内' });

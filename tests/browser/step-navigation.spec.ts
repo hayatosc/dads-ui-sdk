@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('step navigation describes progress without making future steps actionable', async ({ page }) => {
+test('step navigation describes progress without making future steps actionable', async ({
+  page,
+}) => {
   await page.goto('/?component=step-navigation');
   const steps = page.getByRole('navigation', { name: '来庁の準備' });
   await expect(steps.getByRole('listitem')).toHaveCount(3);

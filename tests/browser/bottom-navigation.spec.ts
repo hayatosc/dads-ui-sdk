@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('legacy bottom navigation stays in flow and identifies the selected destination', async ({ page }) => {
+test('legacy bottom navigation stays in flow and identifies the selected destination', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('/?component=bottom-navigation');
   const nav = page.getByRole('navigation', { name: '既存サイトのメニュー' });
@@ -20,7 +22,9 @@ test('legacy bottom navigation stays in flow and identifies the selected destina
   await expect(news).not.toHaveAttribute('aria-current', 'page');
 });
 
-test('the catalogue links to the deprecated example without mounting the control', async ({ page }) => {
+test('the catalogue links to the deprecated example without mounting the control', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page.locator('a[href="?component=bottom-navigation"]')).toBeVisible();
   await expect(page.locator('.dads-bottom-navigation')).toHaveCount(0);

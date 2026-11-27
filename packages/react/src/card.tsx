@@ -15,7 +15,11 @@ export function CardImage({ className = '', ...props }: ComponentProps<'img'> & 
   return <img className={cn(styles.image, className)} {...props} />;
 }
 
-export function CardTitle({ level: Title = 'h2', className = '', ...props }: ComponentProps<'h2'> & { level?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }) {
+export function CardTitle({
+  level: Title = 'h2',
+  className = '',
+  ...props
+}: ComponentProps<'h2'> & { level?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }) {
   return <Title className={cn(styles.title, className)} {...props} />;
 }
 

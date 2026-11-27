@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('click enters the first item; Down followed by Enter invokes the second and restores the opener', async ({ page }) => {
+test('click enters the first item; Down followed by Enter invokes the second and restores the opener', async ({
+  page,
+}) => {
   await page.goto('/?component=menu-list-box');
   const trigger = page.getByRole('button', { name: '表示設定' });
   const menu = page.getByRole('menu', { name: '表示設定' });
@@ -29,7 +31,9 @@ test('click enters the first item; Down followed by Enter invokes the second and
   await expect(trigger).toBeFocused();
 });
 
-test('the menu button supports roving focus, disabled actions, selection and native links', async ({ page }) => {
+test('the menu button supports roving focus, disabled actions, selection and native links', async ({
+  page,
+}) => {
   await page.goto('/?component=menu-list-box');
   const trigger = page.getByRole('button', { name: '表示設定' });
   await expect(trigger).toHaveCSS('min-height', '44px');

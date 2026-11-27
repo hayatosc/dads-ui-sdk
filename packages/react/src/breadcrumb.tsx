@@ -13,15 +13,25 @@ export interface BreadcrumbProps {
   className?: string;
 }
 
-export function Breadcrumb({ ancestors, current, label = '現在位置', showLabel = false, className = '' }: BreadcrumbProps) {
+export function Breadcrumb({
+  ancestors,
+  current,
+  label = '現在位置',
+  showLabel = false,
+  className = '',
+}: BreadcrumbProps) {
   const labelId = useId();
   return (
     <nav aria-labelledby={labelId} className={cn(styles.root, className)}>
-      <span id={labelId} className={showLabel ? styles.label : styles.hiddenLabel}>{label}</span>
+      <span id={labelId} className={showLabel ? styles.label : styles.hiddenLabel}>
+        {label}
+      </span>
       <ol role="list" className={styles.list}>
         {ancestors.map(({ href, label: text }) => (
           <li key={href} className={styles.item}>
-            <a className={styles.link} href={href}>{text}</a>
+            <a className={styles.link} href={href}>
+              {text}
+            </a>
             <span aria-hidden="true" className={styles.separator}>
               <svg className={styles.separatorIcon} width="12" height="12" viewBox="0 0 12 12">
                 <path d="M4.5 11L4 10.5L8 6.5L4 2.5L4.5 2L9 6.5L4.5 11Z" fill="currentColor" />
@@ -29,7 +39,9 @@ export function Breadcrumb({ ancestors, current, label = '現在位置', showLab
             </span>
           </li>
         ))}
-        <li className={styles.item} aria-current="page">{current}</li>
+        <li className={styles.item} aria-current="page">
+          {current}
+        </li>
       </ol>
     </nav>
   );

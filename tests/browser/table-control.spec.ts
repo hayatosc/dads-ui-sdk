@@ -18,7 +18,9 @@ test('page navigation and page size change the actual displayed rows', async ({ 
   await next.click();
   await expect(table.getByRole('cell', { name: '児童手当' })).toBeVisible();
   await expect(next).toBeDisabled();
-  const size = page.getByRole('group', { name: '1ページあたりの表示件数' }).getByRole('button', { name: '4件' });
+  const size = page
+    .getByRole('group', { name: '1ページあたりの表示件数' })
+    .getByRole('button', { name: '4件' });
   await size.click();
   await expect(size).toHaveAttribute('aria-pressed', 'true');
   await expect(previous).toBeDisabled();
@@ -46,7 +48,7 @@ test('submitted keywords filter all rows; reset recovers an empty search', async
   const exportLink = page.getByRole('link', { name: 'CSVダウンロード' });
   const [download] = await Promise.all([page.waitForEvent('download'), exportLink.click()]);
   expect(download.suggestedFilename()).toBe('手続一覧.csv');
-  const csv = decodeURIComponent(await exportLink.getAttribute('href') ?? '');
+  const csv = decodeURIComponent((await exportLink.getAttribute('href')) ?? '');
   expect(csv).toContain('戸籍証明書,市民窓口');
   expect(csv).not.toContain('納税証明書');
   await search.fill('見つからない手続');

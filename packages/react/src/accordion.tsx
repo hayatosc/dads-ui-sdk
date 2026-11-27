@@ -23,21 +23,10 @@ export function Accordion({
   const summaryId = useId();
   return (
     <details {...props} className={cn(parts.root, className)}>
-      <summary
-        id={summaryId}
-        className={parts.summary}
-      >
+      <summary id={summaryId} className={parts.summary}>
         <Heading className={parts.Heading}>
-          <span
-            aria-hidden="true"
-            className={parts.icon}
-          >
-            <svg
-              className={parts.iconSvg}
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-            >
+          <span aria-hidden="true" className={parts.icon}>
+            <svg className={parts.iconSvg} width="24" height="24" viewBox="0 0 24 24">
               <path d="M3.3 7.3L12 16L20.7 7.3" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </span>
@@ -47,10 +36,7 @@ export function Accordion({
       <div className={parts.content}>
         {children}
         {backLinkLabel && (
-          <a
-            className={parts.backLink}
-            href={`#${summaryId}`}
-          >
+          <a className={parts.backLink} href={`#${summaryId}`}>
             <svg
               className={parts.backLinkIcon}
               width="24"

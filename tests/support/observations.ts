@@ -9,7 +9,14 @@ export function submittedText(form: HTMLFormElement, name: string) {
   return value;
 }
 
-export async function recordObservations(info: TestInfo, observations: { action: string; expected: Reading; observed: Reading }[]) {
-  await info.attach('browser-observations', { contentType: 'application/json', body: JSON.stringify(observations) });
-  for (const { action, expected, observed } of observations) expect(observed, action).toBe(expected);
+export async function recordObservations(
+  info: TestInfo,
+  observations: { action: string; expected: Reading; observed: Reading }[],
+) {
+  await info.attach('browser-observations', {
+    contentType: 'application/json',
+    body: JSON.stringify(observations),
+  });
+  for (const { action, expected, observed } of observations)
+    expect(observed, action).toBe(expected);
 }

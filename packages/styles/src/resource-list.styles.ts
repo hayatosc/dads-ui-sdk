@@ -1,10 +1,14 @@
 import { cn } from 'cn';
 
 export function resourceClasses(variant: 'list' | 'frame', whole: boolean, className?: string) {
-  return cn(styles.root, variant === 'list'
-    ? 'border-transparent border-b-dads-gray-420 has-[:checked:enabled]:border-b-dads-gray-500 has-[:disabled]:border-b-dads-gray-300'
-    : 'rounded-2xl border-dads-gray-420 has-[:checked:enabled]:border-dads-gray-500 has-[:disabled]:border-dads-gray-300',
-    whole && 'has-[:disabled]:bg-dads-gray-50 has-[:disabled]:text-dads-gray-420', className);
+  return cn(
+    styles.root,
+    variant === 'list'
+      ? 'border-transparent border-b-dads-gray-420 has-[:checked:enabled]:border-b-dads-gray-500 has-[:disabled]:border-b-dads-gray-300'
+      : 'rounded-2xl border-dads-gray-420 has-[:checked:enabled]:border-dads-gray-500 has-[:disabled]:border-dads-gray-300',
+    whole && 'has-[:disabled]:bg-dads-gray-50 has-[:disabled]:text-dads-gray-420',
+    className,
+  );
 }
 
 export const styles = {
@@ -92,5 +96,5 @@ export const styles = {
 };
 
 export const parts = {
-  label: "flex self-stretch items-center -my-4 -ml-4 py-4 pl-4",
+  label: 'flex self-stretch items-center -my-4 -ml-4 py-4 pl-4',
 };

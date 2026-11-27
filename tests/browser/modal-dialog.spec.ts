@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test('confirmation is genuinely modal, with non-destructive Escape and a working action', async ({ page }) => {
+test('confirmation is genuinely modal, with non-destructive Escape and a working action', async ({
+  page,
+}) => {
   await page.goto('/?component=modal-dialog');
   const trigger = page.getByRole('button', { name: '下書きを消去', exact: true });
   const field = page.getByRole('textbox', { name: '下書き' });
   const root = page.locator('html');
-  const closedOverflow = await root.evaluate(element => getComputedStyle(element).overflow);
+  const closedOverflow = await root.evaluate((element) => getComputedStyle(element).overflow);
   await field.fill('更新したメモ');
   await trigger.focus();
   await page.keyboard.press('Space');

@@ -1,12 +1,26 @@
 import { cn } from 'cn';
 
 export type NoticeVariant = 'border-rounded' | 'border-solid' | 'fill-rounded' | 'fill-solid';
-export function noticeClasses(color: 'gray' | 'light-blue', variant: NoticeVariant, className?: string) {
+export function noticeClasses(
+  color: 'gray' | 'light-blue',
+  variant: NoticeVariant,
+  className?: string,
+) {
   const filled = variant.startsWith('fill-');
-  const palette = color === 'light-blue'
-    ? filled ? 'border-dads-light-blue-800 bg-dads-light-blue-50' : 'border-dads-light-blue-900'
-    : filled ? 'border-dads-gray-420 bg-dads-gray-50' : 'border-dads-gray-536';
-  return cn(styles.root, palette, variant.endsWith('-rounded') ? 'rounded-xl' : 'border-l-5 pl-3', className);
+  const palette =
+    color === 'light-blue'
+      ? filled
+        ? 'border-dads-light-blue-800 bg-dads-light-blue-50'
+        : 'border-dads-light-blue-900'
+      : filled
+        ? 'border-dads-gray-420 bg-dads-gray-50'
+        : 'border-dads-gray-536';
+  return cn(
+    styles.root,
+    palette,
+    variant.endsWith('-rounded') ? 'rounded-xl' : 'border-l-5 pl-3',
+    className,
+  );
 }
 
 export const styles = {

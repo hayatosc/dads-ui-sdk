@@ -4,7 +4,14 @@ import { render } from 'vitest-browser-react';
 import { Divider } from '@dads-ui/react/divider';
 
 test('only the thematic break has separator semantics and neither divider takes focus', async () => {
-  const screen = await render(<><button>前へ</button><Divider /><Divider decorative width={2} lineStyle="dashed" /><a href="#after">次へ</a></>);
+  const screen = await render(
+    <>
+      <button>前へ</button>
+      <Divider />
+      <Divider decorative width={2} lineStyle="dashed" />
+      <a href="#after">次へ</a>
+    </>,
+  );
   const thematic = screen.getByRole('separator');
   expect(thematic.elements()).toHaveLength(1);
   await expect.element(thematic).toHaveStyle({ borderTop: '1px solid rgb(148, 148, 148)' });

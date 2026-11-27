@@ -7,12 +7,21 @@ const value = ref<string | null>(null);
 const options = ref(['Sapporo', 'Tokyo', 'Osaka']);
 const result = ref('not submitted');
 function submit(event: SubmitEvent) {
-  if (event.currentTarget instanceof HTMLFormElement) result.value = JSON.stringify([...new FormData(event.currentTarget)]);
+  if (event.currentTarget instanceof HTMLFormElement)
+    result.value = JSON.stringify([...new FormData(event.currentTarget)]);
 }
 </script>
 <template>
   <form @submit.prevent="submit">
-    <DadsCombobox v-model="value" :mode="props.mode" label="City" name="city" required description="Choose a destination" :options="options">
+    <DadsCombobox
+      v-model="value"
+      :mode="props.mode"
+      label="City"
+      name="city"
+      required
+      description="Choose a destination"
+      :options="options"
+    >
       <template #option="{ option }">{{ option }}<span aria-hidden="true"> •</span></template>
     </DadsCombobox>
     <p>Model: {{ value ?? 'none' }}</p>

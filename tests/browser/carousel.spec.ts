@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('wide carousel uses numbered tabs, a preview button and a cyclic expanded list', async ({ page }) => {
+test('wide carousel uses numbered tabs, a preview button and a cyclic expanded list', async ({
+  page,
+}) => {
   await page.goto('/?component=carousel');
   const carousel = page.getByRole('region', { name: '海辺の風景' });
   const tab = (i: number) => carousel.getByRole('tab', { name: `スライド${i}`, exact: true });
@@ -8,13 +10,17 @@ test('wide carousel uses numbered tabs, a preview button and a cyclic expanded l
   await expect(tab(1)).toHaveAttribute('aria-selected', 'true');
   await expect(tab(1)).toHaveCSS('border-radius', '50%');
   await expect(tab(1)).toHaveCSS('width', '32px');
-  await expect(carousel.getByRole('tabpanel', { name: 'スライド1' }).getByRole('img')).toHaveAccessibleName('港に浮かぶヨット');
+  await expect(
+    carousel.getByRole('tabpanel', { name: 'スライド1' }).getByRole('img'),
+  ).toHaveAccessibleName('港に浮かぶヨット');
   await carousel.getByRole('button', { name: '次のスライド', exact: true }).click();
   await expect(tab(2)).toHaveAttribute('aria-selected', 'true');
   await tab(2).focus();
   await tab(2).press('ArrowRight');
   await expect(tab(3)).toBeFocused();
-  await expect(carousel.getByRole('tabpanel', { name: 'スライド3' }).getByRole('img')).toHaveAccessibleName('水平線に並ぶ緑の島');
+  await expect(
+    carousel.getByRole('tabpanel', { name: 'スライド3' }).getByRole('img'),
+  ).toHaveAccessibleName('水平線に並ぶ緑の島');
   await tab(3).press('ArrowRight');
   await expect(tab(1)).toBeFocused();
   await tab(2).click();
@@ -30,7 +36,9 @@ test('wide carousel uses numbered tabs, a preview button and a cyclic expanded l
   await expect(tab(2)).toHaveAttribute('aria-selected', 'true');
 });
 
-test('all four numbering keys synchronize focus, selection and the visible slide across both ends', async ({ page }) => {
+test('all four numbering keys synchronize focus, selection and the visible slide across both ends', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto('/?component=carousel');
   const carousel = page.getByRole('region', { name: '海辺の風景' });
@@ -38,8 +46,14 @@ test('all four numbering keys synchronize focus, selection and the visible slide
   const tabs = carousel.getByRole('tab');
   await tabs.first().focus();
   for (const [key, index] of [
-    ['ArrowDown', 1], ['ArrowUp', 0], ['ArrowUp', 2], ['ArrowDown', 0],
-    ['ArrowLeft', 2], ['ArrowRight', 0], ['ArrowRight', 1], ['ArrowLeft', 0],
+    ['ArrowDown', 1],
+    ['ArrowUp', 0],
+    ['ArrowUp', 2],
+    ['ArrowDown', 0],
+    ['ArrowLeft', 2],
+    ['ArrowRight', 0],
+    ['ArrowRight', 1],
+    ['ArrowLeft', 0],
   ] as const) {
     await page.keyboard.press(key);
     await expect(tabs.nth(index)).toBeFocused();
@@ -64,7 +78,9 @@ test('container width switches the controls without losing the current slide', a
   await expect(carousel.getByRole('tablist')).toHaveCount(0);
   await expect(carousel.getByText('3 / 3')).toBeVisible();
   await carousel.getByRole('button', { name: '次のスライド', exact: true }).click();
-  await expect(carousel.locator('[aria-live="polite"]').getByRole('img')).toHaveAccessibleName('港に浮かぶヨット');
+  await expect(carousel.locator('[aria-live="polite"]').getByRole('img')).toHaveAccessibleName(
+    '港に浮かぶヨット',
+  );
   await expect(carousel.getByText('1 / 3')).toBeVisible();
   await carousel.getByRole('button', { name: '前のスライド', exact: true }).click();
   await expect(carousel.getByText('3 / 3')).toBeVisible();

@@ -20,25 +20,39 @@ async function localCall(page: Page, input: Request): Promise<unknown> {
 
 /** Use Chromium's document methods, never a polyfill or the local executor. */
 async function native(page: Page, input?: Request): Promise<unknown> {
-  return page.evaluate(async ({ name, input }) => {
-    const context = 'modelContext' in document ? document.modelContext : undefined;
-    if (!context || typeof context !== 'object' || !('getTools' in context) || typeof context.getTools !== 'function' ||
-      !('executeTool' in context) || typeof context.executeTool !== 'function') throw new Error('Native WebMCP is missing');
-    const tools: unknown = await context.getTools();
-    if (!Array.isArray(tools)) throw new Error('Expected native tool list');
-    const entries: readonly unknown[] = tools;
-    const tool = entries.find(item => !!item && typeof item === 'object' && 'name' in item && item.name === name);
-    if (!input) return !!tool;
-    if (!tool) throw new Error('Tool was not registered');
-    const result: unknown = await context.executeTool(tool, input);
-    if (typeof result !== 'string') throw new Error('Expected native WebMCP response');
-    const parsed: unknown = JSON.parse(result);
-    return parsed;
-  }, { name, input });
+  return page.evaluate(
+    async ({ name, input }) => {
+      const context = 'modelContext' in document ? document.modelContext : undefined;
+      if (
+        !context ||
+        typeof context !== 'object' ||
+        !('getTools' in context) ||
+        typeof context.getTools !== 'function' ||
+        !('executeTool' in context) ||
+        typeof context.executeTool !== 'function'
+      )
+        throw new Error('Native WebMCP is missing');
+      const tools: unknown = await context.getTools();
+      if (!Array.isArray(tools)) throw new Error('Expected native tool list');
+      const entries: readonly unknown[] = tools;
+      const tool = entries.find(
+        (item) => !!item && typeof item === 'object' && 'name' in item && item.name === name,
+      );
+      if (!input) return !!tool;
+      if (!tool) throw new Error('Tool was not registered');
+      const result: unknown = await context.executeTool(tool, input);
+      if (typeof result !== 'string') throw new Error('Expected native WebMCP response');
+      const parsed: unknown = JSON.parse(result);
+      return parsed;
+    },
+    { name, input },
+  );
 }
 
 for (const path of ['app', 'native'] as const) {
-  test(`${path}: only the opted-in public tab and finite action are accessible`, async ({ page }) => {
+  test(`${path}: only the opted-in public tab and finite action are accessible`, async ({
+    page,
+  }) => {
     await page.goto(url);
     const start = page.getByRole('button', { name: 'アプリ内連携を開始' });
     await expect(start).toBeVisible();
@@ -74,9 +88,13 @@ for (const path of ['app', 'native'] as const) {
     expect(await invoke(page, read)).toEqual(selected('overview'));
 
     for (const input of [
-      { id: 'private-memo', action: 'read' }, { ...select('hours'), id: 'private-memo' },
-      { ...read, action: 'press' }, select('private'), { ...select('hours'), expect: sentinel },
-      { ...read, value: 'hours' }, { id, action: 'select' },
+      { id: 'private-memo', action: 'read' },
+      { ...select('hours'), id: 'private-memo' },
+      { ...read, action: 'press' },
+      select('private'),
+      { ...select('hours'), expect: sentinel },
+      { ...read, value: 'hours' },
+      { id, action: 'select' },
     ]) {
       expect(await invoke(page, input)).toEqual({ ok: false, error: 'denied' });
       await expect(overview).toHaveAttribute('aria-selected', 'true');
@@ -98,17 +116,32 @@ for (const path of ['app', 'native'] as const) {
   });
 }
 
-test('a conflicting native tool registration can be retried after the owner withdraws it', async ({ page }) => {
+test('a conflicting native tool registration can be retried after the owner withdraws it', async ({
+  page,
+}) => {
   const errors: Error[] = [];
-  page.on('pageerror', error => errors.push(error));
+  page.on('pageerror', (error) => errors.push(error));
   await page.goto(url);
-  const owner = await page.evaluateHandle(async name => {
+  const owner = await page.evaluateHandle(async (name) => {
     const context = 'modelContext' in document ? document.modelContext : undefined;
-    if (!context || typeof context !== 'object' || !('registerTool' in context) || typeof context.registerTool !== 'function') {
+    if (
+      !context ||
+      typeof context !== 'object' ||
+      !('registerTool' in context) ||
+      typeof context.registerTool !== 'function'
+    ) {
       throw new Error('Native WebMCP is missing');
     }
     const owner = new AbortController();
-    await context.registerTool({ name, description: 'Conflicting tool', inputSchema: { type: 'object', properties: {} }, execute: () => 'occupied' }, { signal: owner.signal });
+    await context.registerTool(
+      {
+        name,
+        description: 'Conflicting tool',
+        inputSchema: { type: 'object', properties: {} },
+        execute: () => 'occupied',
+      },
+      { signal: owner.signal },
+    );
     return owner;
   }, name);
   await page.getByRole('button', { name: 'アプリ内連携を開始' }).click();
@@ -116,7 +149,7 @@ test('a conflicting native tool registration can be retried after the owner with
   await publish.click();
   await expect(page.getByText('ブラウザーへの公開：登録できませんでした')).toBeVisible();
   expect(await localCall(page, read)).toEqual(selected('overview'));
-  await owner.evaluate(controller => controller.abort());
+  await owner.evaluate((controller) => controller.abort());
   expect(await native(page)).toBe(false);
   await publish.click();
   await expect(page.getByText('ブラウザーへの公開：登録済み')).toBeVisible();
@@ -128,15 +161,24 @@ test('a delayed native acknowledgement cannot update the next bridge session', a
   await page.goto(url);
   await page.evaluate(() => {
     const context = 'modelContext' in document ? document.modelContext : undefined;
-    if (!context || typeof context !== 'object' || !('registerTool' in context) || typeof context.registerTool !== 'function') {
+    if (
+      !context ||
+      typeof context !== 'object' ||
+      !('registerTool' in context) ||
+      typeof context.registerTool !== 'function'
+    ) {
       throw new Error('Native WebMCP is missing');
     }
     const register = context.registerTool.bind(context);
-    const acknowledgement = new Promise<void>(resolve => document.addEventListener('acknowledge-registration', () => resolve(), { once: true }));
-    Object.defineProperty(context, 'registerTool', { value: async (...args: unknown[]) => {
-      await register(...args);
-      await acknowledgement;
-    } });
+    const acknowledgement = new Promise<void>((resolve) =>
+      document.addEventListener('acknowledge-registration', () => resolve(), { once: true }),
+    );
+    Object.defineProperty(context, 'registerTool', {
+      value: async (...args: unknown[]) => {
+        await register(...args);
+        await acknowledgement;
+      },
+    });
   });
   const start = page.getByRole('button', { name: 'アプリ内連携を開始' });
   const publish = page.getByRole('button', { name: 'ブラウザーにも公開' });
@@ -152,9 +194,16 @@ test('a delayed native acknowledgement cannot update the next bridge session', a
   await expect(page.getByText('ブラウザーへの公開：未登録')).toBeVisible();
 });
 
-test('explicit registration reports absence without disabling the application tool', async ({ playwright, baseURL, launchOptions }) => {
+test('explicit registration reports absence without disabling the application tool', async ({
+  playwright,
+  baseURL,
+  launchOptions,
+}) => {
   if (!baseURL) throw new Error('Missing catalogue base URL');
-  const browser = await playwright.chromium.launch({ ...launchOptions, args: ['--disable-blink-features=WebMCP'] });
+  const browser = await playwright.chromium.launch({
+    ...launchOptions,
+    args: ['--disable-blink-features=WebMCP'],
+  });
   try {
     const page = await browser.newPage({ baseURL });
     await page.goto(url);
@@ -163,7 +212,10 @@ test('explicit registration reports absence without disabling the application to
     await page.getByRole('button', { name: 'ブラウザーにも公開' }).click();
     await expect(page.getByText('ブラウザーへの公開：このブラウザーは未対応です')).toBeVisible();
     expect(await localCall(page, select('hours'))).toEqual(selected('hours'));
-    await expect(page.getByRole('tab', { name: '受付時間' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tab', { name: '受付時間' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
   } finally {
     await browser.close();
   }

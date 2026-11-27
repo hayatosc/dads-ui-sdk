@@ -1,6 +1,10 @@
 import { cn } from 'cn';
 
-export function listClasses(spacing: keyof typeof spacingClasses, fixedNumbers: boolean, className?: string) {
+export function listClasses(
+  spacing: keyof typeof spacingClasses,
+  fixedNumbers: boolean,
+  className?: string,
+) {
   return cn(parts.root, spacingClasses[spacing], fixedNumbers && numbered, className);
 }
 
@@ -18,5 +22,5 @@ export const numbered = [
 ].join(' ');
 
 export const parts = {
-  root: "dads-list my-0 pl-8 [list-style-type:revert]",
+  root: 'dads-list my-0 pl-8 [list-style-type:revert]',
 };

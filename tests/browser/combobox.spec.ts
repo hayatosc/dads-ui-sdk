@@ -44,12 +44,15 @@ test.describe('native form integration', () => {
   const fixture = '/?component=combobox.fixture';
 
   for (const control of ['controlled', 'uncontrolled']) {
-    test(`${control} selection rejects an unlisted default and a removed choice`, async ({ page }) => {
+    test(`${control} selection rejects an unlisted default and a removed choice`, async ({
+      page,
+    }) => {
       await page.goto(`${fixture}&${control}&default=Unlisted`);
       const trigger = page.getByRole('button', { name: /^Choice / });
       const submit = page.getByRole('button', { name: 'Submit' });
       const search = page.getByRole('combobox');
-      const formEntries = () => page.locator('form').evaluate((form: HTMLFormElement) => [...new FormData(form)]);
+      const formEntries = () =>
+        page.locator('form').evaluate((form: HTMLFormElement) => [...new FormData(form)]);
       await expect(trigger).toHaveAccessibleName('Choice 選択してください');
       await expect.poll(formEntries).toEqual([['choice', '']]);
       await submit.click();
@@ -96,10 +99,21 @@ test.describe('native form integration', () => {
       await page.getByRole('button', { name: 'Remove A' }).click();
       await reset.click();
       await expect(trigger).toHaveAccessibleName('Choice 選択してください');
-      await expect.poll(() => page.locator('form').evaluate((form: HTMLFormElement) => [form.checkValidity(), new FormData(form).get('choice')])).toEqual([false, '']);
+      await expect
+        .poll(() =>
+          page
+            .locator('form')
+            .evaluate((form: HTMLFormElement) => [
+              form.checkValidity(),
+              new FormData(form).get('choice'),
+            ]),
+        )
+        .toEqual([false, '']);
     });
 
-    test(`${control} suggestion submits the focused draft and resets to its default`, async ({ page }) => {
+    test(`${control} suggestion submits the focused draft and resets to its default`, async ({
+      page,
+    }) => {
       await page.goto(`${fixture}&${control}&suggestion&default=Previous`);
       const input = page.getByRole('combobox', { name: 'Choice' });
       const form = page.locator('form');
@@ -114,15 +128,22 @@ test.describe('native form integration', () => {
       await expect(page.locator('output')).toHaveText('[["choice","Free text"]]');
       await form.evaluate((el: HTMLFormElement) => el.reset());
       await expect(input).toHaveValue('Previous');
-      await expect.poll(() => form.evaluate((el: HTMLFormElement) => [...new FormData(el)])).toEqual([['choice', 'Previous']]);
+      await expect
+        .poll(() => form.evaluate((el: HTMLFormElement) => [...new FormData(el)]))
+        .toEqual([['choice', 'Previous']]);
     });
   }
 
   for (const mode of ['selection', 'suggestion']) {
     for (const disabledBy of ['prop', 'fieldset']) {
-      test(`${mode} disabled by ${disabledBy} is omitted and does not block submission`, async ({ page }) => {
+      test(`${mode} disabled by ${disabledBy} is omitted and does not block submission`, async ({
+        page,
+      }) => {
         await page.goto(`${fixture}&${mode}&${disabledBy}`);
-        const visibleControl = mode === 'selection' ? page.getByRole('button', { name: /^Choice / }) : page.getByRole('combobox');
+        const visibleControl =
+          mode === 'selection'
+            ? page.getByRole('button', { name: /^Choice / })
+            : page.getByRole('combobox');
         const toggle = page.getByRole('button', { name: 'Toggle disabled' });
         await toggle.click();
         await expect(visibleControl).toBeDisabled();

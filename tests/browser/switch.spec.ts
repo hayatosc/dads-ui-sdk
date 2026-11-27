@@ -1,13 +1,19 @@
 import { expect, test } from '@playwright/test';
 
-test('binary switch changes presentation immediately without submitting its form', async ({ page }) => {
+test('binary switch changes presentation immediately without submitting its form', async ({
+  page,
+}) => {
   await page.goto('/?component=switch');
   const toggle = page.getByRole('switch', { name: 'ふりがな表示' });
   await expect(toggle).toHaveAttribute('type', 'button');
   await expect(toggle).not.toBeChecked();
   await expect(toggle).toHaveAccessibleDescription('見出しのふりがなの表示を切り替えます。');
   await expect(toggle.locator('.dads-switch-on-off__track')).toHaveCSS('width', '56px');
-  await page.$eval('form', (form) => form.addEventListener('submit', () => { form.dataset.submitted = 'true'; }));
+  await page.$eval('form', (form) =>
+    form.addEventListener('submit', () => {
+      form.dataset.submitted = 'true';
+    }),
+  );
   await page.keyboard.press('Tab');
   await expect(toggle).toBeFocused();
   await expect(toggle).toHaveCSS('outline-width', '4px');
@@ -52,10 +58,12 @@ test('a locked unchecked preference remains off without blocking submission', as
   await expect(toggle).not.toBeChecked();
   await page.getByRole('button', { name: '送信', exact: true }).click();
   await expect(page.getByText('送信：1回')).toBeVisible();
-  expect(await page.$eval('form', form => new FormData(form).has('notifications'))).toBe(false);
+  expect(await page.$eval('form', (form) => new FormData(form).has('notifications'))).toBe(false);
 });
 
-test('a disabled preference stays on but only its read-only peer is focusable and successful', async ({ page }) => {
+test('a disabled preference stays on but only its read-only peer is focusable and successful', async ({
+  page,
+}) => {
   await page.goto('/?component=switch.fixture');
   const disabled = page.getByRole('switch', { name: '自動更新' });
   const readOnly = page.getByRole('switch', { name: '通知 編集不可' });
@@ -68,5 +76,7 @@ test('a disabled preference stays on but only its read-only peer is focusable an
   await expect(readOnly).toBeChecked();
   await disabled.click({ force: true });
   await expect(disabled).toBeChecked();
-  expect(await page.$eval('form', form => [...new FormData(form).keys()])).toEqual(['notifications']);
+  expect(await page.$eval('form', (form) => [...new FormData(form).keys()])).toEqual([
+    'notifications',
+  ]);
 });

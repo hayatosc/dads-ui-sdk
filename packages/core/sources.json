@@ -46,7 +46,10 @@
       "react": "src/components/Carousel/Carousel.tsx",
       "html": "src/components/carousel/component.json",
       "variants": {
-        "Four-direction numbered navigation": { "react": "src/components/Carousel/Carousel.tsx", "html": "src/components/carousel/carousel.js" }
+        "Four-direction numbered navigation": {
+          "react": "src/components/Carousel/Carousel.tsx",
+          "html": "src/components/carousel/carousel.js"
+        }
       }
     },
     "emergency-banner": {
@@ -89,9 +92,18 @@
       "react": "src/components/Tab/Tab.tsx",
       "html": "src/components/tab/component.json",
       "variants": {
-        "Service links and focused panel headings": { "react": "src/components/Tab/useTab.ts", "html": "src/components/tab/basic.html" },
-        "Application tablist": { "react": "src/components/Tab/useTabAria.ts", "html": "src/components/tab/basic-aria.html" },
-        "Links between pages": { "react": "src/components/Tab/Tab.stories.tsx", "html": "src/components/tab/basic-static.html" }
+        "Service links and focused panel headings": {
+          "react": "src/components/Tab/useTab.ts",
+          "html": "src/components/tab/basic.html"
+        },
+        "Application tablist": {
+          "react": "src/components/Tab/useTabAria.ts",
+          "html": "src/components/tab/basic-aria.html"
+        },
+        "Links between pages": {
+          "react": "src/components/Tab/Tab.stories.tsx",
+          "html": "src/components/tab/basic-static.html"
+        }
       }
     },
     "checkbox": {
@@ -180,7 +192,10 @@
       "react": "src/components/ProgressIndicator/ProgressIndicator.tsx",
       "html": "src/components/progress-indicator/component.json",
       "variants": {
-        "Determinate and indeterminate values": { "react": "src/components/ProgressIndicator/ProgressIndicator.tsx", "html": "src/components/progress-indicator/progress-indicator.js" }
+        "Determinate and indeterminate values": {
+          "react": "src/components/ProgressIndicator/ProgressIndicator.tsx",
+          "html": "src/components/progress-indicator/progress-indicator.js"
+        }
       }
     },
     "page-navigation": {
@@ -215,7 +230,10 @@
       "react": "src/components/MenuListBox/MenuListBox.tsx",
       "html": "src/components/menu-list-box/component.json",
       "variants": {
-        "Pointer to keyboard entry": { "react": "src/components/MenuListBox/useMenuListBox.ts", "html": "src/components/menu-list-box/menu-list-box.js" }
+        "Pointer to keyboard entry": {
+          "react": "src/components/MenuListBox/useMenuListBox.ts",
+          "html": "src/components/menu-list-box/menu-list-box.js"
+        }
       }
     },
     "modal-dialog": {

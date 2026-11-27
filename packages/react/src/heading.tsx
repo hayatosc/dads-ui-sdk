@@ -32,10 +32,7 @@ export function Heading({
   const title = (
     <>
       {icon != null && (
-        <span
-          className={classes.icon}
-          aria-hidden="true"
-        >
+        <span className={classes.icon} aria-hidden="true">
           {icon}
         </span>
       )}

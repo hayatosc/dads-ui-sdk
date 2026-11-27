@@ -16,12 +16,7 @@ type NotificationType = keyof typeof typeNames;
 
 function NotificationIcon({ type, className }: { type: NotificationType; className: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      role="img"
-      aria-label={typeNames[type]}
-    >
+    <svg className={className} viewBox="0 0 24 24" role="img" aria-label={typeNames[type]}>
       {type === 'success' ? (
         <>
           <circle cx="12" cy="12" r="10" fill="currentColor" />
@@ -29,7 +24,10 @@ function NotificationIcon({ type, className }: { type: NotificationType; classNa
         </>
       ) : type === 'error' ? (
         <>
-          <path d="M8.25 21 3 15.75v-7.5L8.25 3h7.5L21 8.25v7.5L15.75 21h-7.5Z" fill="currentColor" />
+          <path
+            d="M8.25 21 3 15.75v-7.5L8.25 3h7.5L21 8.25v7.5L15.75 21h-7.5Z"
+            fill="currentColor"
+          />
           <path
             d="m12 13.4-2.85 2.85-1.4-1.4L10.6 12 7.75 9.15l1.4-1.4L12 10.6l2.85-2.85 1.4 1.4L13.4 12l2.85 2.85-1.4 1.4L12 13.4Z"
             fill="Canvas"
@@ -61,7 +59,11 @@ export function NotificationBannerStatus({
   priority?: 'polite' | 'assertive';
 }) {
   return (
-    <span className={styles.status} role={priority === 'assertive' ? 'alert' : 'status'} aria-atomic="true">
+    <span
+      className={styles.status}
+      role={priority === 'assertive' ? 'alert' : 'status'}
+      aria-atomic="true"
+    >
       {children}
     </span>
   );

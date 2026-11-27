@@ -10,7 +10,22 @@ export type DividerProps = Omit<ComponentPropsWithoutRef<'hr'>, 'children' | 'co
   width?: keyof typeof widths;
 };
 
-export function Divider({ decorative = false, color = 'solid-gray-420', lineStyle = 'solid', width = 1, className, ...props }: DividerProps) {
+export function Divider({
+  decorative = false,
+  color = 'solid-gray-420',
+  lineStyle = 'solid',
+  width = 1,
+  className,
+  ...props
+}: DividerProps) {
   const Element = decorative ? 'div' : 'hr';
-  return <Element {...props} className={cn(parts.root, colors[color], lines[lineStyle], widths[width], className)} data-color={color} data-style={lineStyle} data-width={width} />;
+  return (
+    <Element
+      {...props}
+      className={cn(parts.root, colors[color], lines[lineStyle], widths[width], className)}
+      data-color={color}
+      data-style={lineStyle}
+      data-width={width}
+    />
+  );
 }

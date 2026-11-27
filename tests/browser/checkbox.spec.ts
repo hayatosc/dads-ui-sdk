@@ -21,7 +21,10 @@ test('mixed selection, group feedback and successful checkbox values', async ({ 
   await expect(all).not.toBeChecked({ indeterminate: true });
   await events.click({ force: true });
   await expect(events).not.toBeChecked();
-  expect(await page.$eval('form', (form) => new FormData(form).getAll('topic'))).toEqual(['広報', '防災']);
+  expect(await page.$eval('form', (form) => new FormData(form).getAll('topic'))).toEqual([
+    '広報',
+    '防災',
+  ]);
   await all.press('Space');
   await expect(news).not.toBeChecked();
   await expect(news).toHaveAttribute('aria-invalid', 'true');

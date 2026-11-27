@@ -19,17 +19,9 @@ export function ChipLabel({
 }: ChipLabelProps) {
   const classes = chipClasses(variant, color, className);
   return (
-    <span
-      {...props}
-      className={classes.root}
-      data-style={variant}
-      data-color={color}
-    >
+    <span {...props} className={classes.root} data-style={variant} data-color={color}>
       {icon && (
-        <span
-          aria-hidden="true"
-          className={classes.icon}
-        >
+        <span aria-hidden="true" className={classes.icon}>
           {icon}
         </span>
       )}

@@ -1,9 +1,21 @@
 import { cn } from 'cn';
 
-export function tableClasses(dense: boolean, striped: boolean, highlightRows: boolean, className?: string) {
-  return cn(styles.table, dense ? '[&_:is(td,th)]:py-3' : '[&_:is(td,th)]:py-5',
-    striped || highlightRows ? '[&_:where(td,th)]:border-dads-gray-500' : '[&_:where(td,th)]:border-dads-gray-420',
-    striped && '[&_tr:nth-child(even)]:bg-dads-gray-50', highlightRows && 'hover:[&_tr:hover]:bg-dads-key-50', className);
+export function tableClasses(
+  dense: boolean,
+  striped: boolean,
+  highlightRows: boolean,
+  className?: string,
+) {
+  return cn(
+    styles.table,
+    dense ? '[&_:is(td,th)]:py-3' : '[&_:is(td,th)]:py-5',
+    striped || highlightRows
+      ? '[&_:where(td,th)]:border-dads-gray-500'
+      : '[&_:where(td,th)]:border-dads-gray-420',
+    striped && '[&_tr:nth-child(even)]:bg-dads-gray-50',
+    highlightRows && 'hover:[&_tr:hover]:bg-dads-key-50',
+    className,
+  );
 }
 
 export const styles = {

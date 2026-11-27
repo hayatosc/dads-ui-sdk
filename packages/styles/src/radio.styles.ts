@@ -3,11 +3,21 @@ import { cn } from 'cn';
 export function radioClasses(size: keyof typeof sizes, invalid: boolean, className?: string) {
   const variant = sizes[size];
   return {
-    root: cn(parts.root, variant.gap), control: cn(parts.radio, variant.box), label: cn(parts.label, variant.label),
-    input: cn(parts.input, invalid
-      ? 'border-dads-error-1 text-dads-error-1 enabled:hover:border-dads-red-1000 enabled:hover:text-dads-red-1000'
-      : 'border-dads-gray-600 text-dads-key-900 enabled:hover:border-dads-black enabled:hover:text-dads-key-1100',
-      parts.state, parts.mark, parts.focus, parts.forcedColors, variant.input, className),
+    root: cn(parts.root, variant.gap),
+    control: cn(parts.radio, variant.box),
+    label: cn(parts.label, variant.label),
+    input: cn(
+      parts.input,
+      invalid
+        ? 'border-dads-error-1 text-dads-error-1 enabled:hover:border-dads-red-1000 enabled:hover:text-dads-red-1000'
+        : 'border-dads-gray-600 text-dads-key-900 enabled:hover:border-dads-black enabled:hover:text-dads-key-1100',
+      parts.state,
+      parts.mark,
+      parts.focus,
+      parts.forcedColors,
+      variant.input,
+      className,
+    ),
   };
 }
 
@@ -33,12 +43,15 @@ const sizes = {
 };
 
 const parts = {
-  root: "dads-radio flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2",
-  radio: "dads-radio__radio relative flex shrink-0 items-center justify-center rounded-full hover:has-[input:enabled:not(:focus):hover]:bg-dads-gray-420",
-  label: "dads-radio__label font-dads font-normal tracking-normal text-dads-gray-800",
-  input: "dads-radio__input relative m-0 box-border appearance-none rounded-[51%] bg-dads-white",
-  state: "checked:border-current enabled:checked:hover:border-current disabled:border-dads-gray-300 disabled:bg-dads-gray-50 disabled:text-dads-gray-300",
-  mark: "checked:before:absolute checked:before:inset-0 checked:before:m-auto checked:before:rounded-[51%] checked:before:bg-current",
-  focus: "focus:outline-4 focus:outline-offset-2 focus:outline-dads-black focus:ring-2 focus:ring-dads-yellow-300",
-  forcedColors: "forced-colors:appearance-auto forced-colors:checked:before:hidden",
+  root: 'dads-radio flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2',
+  radio:
+    'dads-radio__radio relative flex shrink-0 items-center justify-center rounded-full hover:has-[input:enabled:not(:focus):hover]:bg-dads-gray-420',
+  label: 'dads-radio__label font-dads font-normal tracking-normal text-dads-gray-800',
+  input: 'dads-radio__input relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
+  state:
+    'checked:border-current enabled:checked:hover:border-current disabled:border-dads-gray-300 disabled:bg-dads-gray-50 disabled:text-dads-gray-300',
+  mark: 'checked:before:absolute checked:before:inset-0 checked:before:m-auto checked:before:rounded-[51%] checked:before:bg-current',
+  focus:
+    'focus:outline-4 focus:outline-offset-2 focus:outline-dads-black focus:ring-2 focus:ring-dads-yellow-300',
+  forcedColors: 'forced-colors:appearance-auto forced-colors:checked:before:hidden',
 };

@@ -27,5 +27,7 @@ test('announces dismissal, remembers it and supports keyboard restoration', asyn
   await restore.press('Enter');
   await expect(banner).toBeVisible();
   await expect(close).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('お知らせを再表示しました。受付時間を変更します。');
+  await expect(page.getByRole('status')).toHaveText(
+    'お知らせを再表示しました。受付時間を変更します。',
+  );
 });

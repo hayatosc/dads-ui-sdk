@@ -15,7 +15,8 @@ export const styles = {
     'data-dragover:[outline:4px_solid_var(--color-semantic-success-1)] data-dragover:-outline-offset-4',
   ].join(' '),
   picker: 'dads-file-upload__picker mt-2',
-  buttonArea: 'dads-file-upload__button-area flex flex-wrap items-center gap-y-2 gap-x-4 [&_p]:flex-[1_1_12em]',
+  buttonArea:
+    'dads-file-upload__button-area flex flex-wrap items-center gap-y-2 gap-x-4 [&_p]:flex-[1_1_12em]',
   choose: [
     'dads-file-upload__choose',
     'relative',
@@ -39,7 +40,8 @@ export const styles = {
     'dads-file-upload__empty-message',
     '[.dads-file-upload_&]:mt-4 [.dads-file-upload_&]:mb-0 [.dads-file-upload_&]:mx-0',
   ].join(' '),
-  fileList: 'dads-file-upload__file-list mt-4 mb-0 mx-0 p-0 list-none [counter-reset:dads-upload-file]',
+  fileList:
+    'dads-file-upload__file-list mt-4 mb-0 mx-0 p-0 list-none [counter-reset:dads-upload-file]',
   fileItem: [
     'dads-file-upload__file-item',
     'flex items-baseline [counter-increment:dads-upload-file]',
@@ -91,6 +93,6 @@ export const styles = {
 };
 
 export const parts = {
-  area: "dads-file-upload__area",
-  div: "sr-only",
+  area: 'dads-file-upload__area',
+  div: 'sr-only',
 };

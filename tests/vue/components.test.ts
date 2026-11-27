@@ -6,12 +6,20 @@ import ModelForm from './ModelForm.vue';
 
 test('Button uses the same default recipe, native keyboard events, slots and caller overrides', async () => {
   let clicks = 0;
-  const view = await render(Button, { slots: { default: 'Save' }, attrs: { onClick: () => { clicks++; } } });
+  const view = await render(Button, {
+    slots: { default: 'Save' },
+    attrs: {
+      onClick: () => {
+        clicks++;
+      },
+    },
+  });
   const button = view.getByRole('button', { name: 'Save' });
   await expect.element(button).toHaveStyle('background-color: rgb(0, 23, 193)');
   await expect.element(button).toHaveStyle('min-width: 96px');
   await expect.element(button).toHaveAttribute('type', 'button');
-  await userEvent.tab(); await userEvent.keyboard('{Space}');
+  await userEvent.tab();
+  await userEvent.keyboard('{Space}');
   expect(clicks).toBe(1);
   await view.rerender({ variant: 'outline', size: 'sm', class: 'rounded-none', disabled: true });
   await expect.element(button).toBeDisabled();
@@ -33,8 +41,10 @@ test('selection filters without committing, restores trigger focus and submits o
   await expect.element(view.getByRole('status')).toHaveTextContent('[["city","Tokyo"]]');
   await view.getByRole('button', { name: 'Set Osaka' }).click();
   await expect.element(trigger).toHaveAccessibleName('City Osaka');
-  await trigger.click(); await expect.element(filter).toHaveFocus();
-  await userEvent.keyboard('{Escape}'); await expect.element(trigger).toHaveFocus();
+  await trigger.click();
+  await expect.element(filter).toHaveFocus();
+  await userEvent.keyboard('{Escape}');
+  await expect.element(trigger).toHaveFocus();
   await view.getByRole('button', { name: 'Remove Osaka' }).click();
   await expect.element(view.getByText('Model: none')).toBeVisible();
 });

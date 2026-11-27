@@ -3,9 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { "./button": "./src/button.vue", "./combobox": "./src/combobox.vue" },
-  "dependencies": { "@dads-ui/styles": "workspace:*", "@dads-ui/core": "workspace:*", "@ui-sdk/core": "0.1.0-beta.17", "@ui-sdk/vue": "0.1.0-beta.17", "cn": "0.5.2" },
-  "peerDependencies": { "vue": "^3.5.0" },
-  "devDependencies": { "typescript": "6.0.3", "vue-tsc": "3.3.14" },
-  "scripts": { "typecheck": "vue-tsc --noEmit -p tsconfig.json" }
+  "exports": {
+    "./button": "./src/button.vue",
+    "./combobox": "./src/combobox.vue"
+  },
+  "dependencies": {
+    "@dads-ui/styles": "workspace:*",
+    "@dads-ui/core": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/vue": "0.1.0-beta.17",
+    "cn": "0.5.2"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  }
 }

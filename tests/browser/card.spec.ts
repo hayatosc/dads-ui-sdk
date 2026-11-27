@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('offers separate primary and footer destinations in DOM and keyboard order', async ({ page }) => {
+test('offers separate primary and footer destinations in DOM and keyboard order', async ({
+  page,
+}) => {
   await page.goto('/?component=card');
   const main = page.getByRole('main');
   const card = main.getByRole('article', { name: '里山の観察会' });

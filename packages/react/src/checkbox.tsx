@@ -8,7 +8,10 @@ import '@dads-ui/styles/theme.css';
 
 export { FieldGroup as CheckboxGroup };
 
-export type CheckboxProps = Omit<ComponentProps<'input'>, 'children' | 'size' | 'type' | 'aria-disabled'> & {
+export type CheckboxProps = Omit<
+  ComponentProps<'input'>,
+  'children' | 'size' | 'type' | 'aria-disabled'
+> & {
   label: ReactNode;
   size?: FieldSize;
   indeterminate?: boolean;

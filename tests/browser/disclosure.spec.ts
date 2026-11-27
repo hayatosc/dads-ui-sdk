@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('details reveals supplementary information and supports keyboard return and collapse', async ({ page }) => {
+test('details reveals supplementary information and supports keyboard return and collapse', async ({
+  page,
+}) => {
   await page.goto('/?component=disclosure');
   const summary = page.locator('details > summary').filter({ hasText: '資料の形式について' });
   const content = page.getByText('大きな文字で印刷した資料もご用意しています。');

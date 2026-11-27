@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { "./catalog.json": "./catalog.json", "./sources.json": "./sources.json", "./*": "./src/*.ts" },
-  "dependencies": { "@ui-sdk/core": "0.1.0-beta.17" }
+  "exports": {
+    "./catalog.json": "./catalog.json",
+    "./sources.json": "./sources.json",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.17"
+  }
 }

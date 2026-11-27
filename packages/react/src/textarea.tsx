@@ -8,13 +8,23 @@ import type { FieldText } from './field-parts';
 import { styles, parts } from '@dads-ui/styles/textarea';
 import '@dads-ui/styles/theme.css';
 
-type NativeTextareaProps = Omit<ComponentProps<'textarea'>, 'children' | 'placeholder' | 'maxLength' | 'aria-disabled'>;
-export type TextareaProps = NativeTextareaProps & FieldText & (
-  | { characterLimit?: never }
-  | { characterLimit: number; value: string; defaultValue?: never }
-);
+type NativeTextareaProps = Omit<
+  ComponentProps<'textarea'>,
+  'children' | 'placeholder' | 'maxLength' | 'aria-disabled'
+>;
+export type TextareaProps = NativeTextareaProps &
+  FieldText &
+  ({ characterLimit?: never } | { characterLimit: number; value: string; defaultValue?: never });
 
-function CharacterCounter({ count, limit, composing }: { count: number; limit: number; composing: boolean }) {
+function CharacterCounter({
+  count,
+  limit,
+  composing,
+}: {
+  count: number;
+  limit: number;
+  composing: boolean;
+}) {
   const previous = useRef(count);
   const [announcement, setAnnouncement] = useState({ exceeded: false, text: '' });
   const remaining = limit - count;
@@ -23,46 +33,93 @@ function CharacterCounter({ count, limit, composing }: { count: number; limit: n
     const delay = remaining < 0 ? 0 : Math.max(1, Math.log10(Math.max(1, remaining))) * 1000;
     const timer = window.setTimeout(() => {
       previous.current = count;
-      setAnnouncement({ exceeded: remaining < 0, text: remaining < 0 ? `${-remaining}文字超過` : `残り${remaining}文字` });
+      setAnnouncement({
+        exceeded: remaining < 0,
+        text: remaining < 0 ? `${-remaining}文字超過` : `残り${remaining}文字`,
+      });
     }, delay);
     return () => window.clearTimeout(timer);
   }, [count, remaining, composing]);
-  return <span className={styles.counter} data-exceeded={remaining < 0 || undefined}>
-    {count} / {limit}
-    <span className={parts.span} aria-live="polite">{!announcement.exceeded && announcement.text}</span>
-    <span className={parts.span} aria-live="assertive">{announcement.exceeded && announcement.text}</span>
-  </span>;
+  return (
+    <span className={styles.counter} data-exceeded={remaining < 0 || undefined}>
+      {count} / {limit}
+      <span className={parts.span} aria-live="polite">
+        {!announcement.exceeded && announcement.text}
+      </span>
+      <span className={parts.span} aria-live="assertive">
+        {announcement.exceeded && announcement.text}
+      </span>
+    </span>
+  );
 }
 
-export function Textarea({ label, supportText, errorText, characterLimit, className, ref, ...textarea }: TextareaProps) {
+export function Textarea({
+  label,
+  supportText,
+  errorText,
+  characterLimit,
+  className,
+  ref,
+  ...textarea
+}: TextareaProps) {
   const counterError = useRef<string | undefined>(undefined);
   const [compositionStartCount, setCompositionStartCount] = useState<number | null>(null);
-  const count = compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);
+  const count =
+    compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);
   const exceeded = characterLimit !== undefined && count > characterLimit;
   const lengthError = exceeded ? `${count - characterLimit}文字超過しています。` : undefined;
   return (
-    <Field label={label} supportText={supportText} errorText={errorText || lengthError} id={textarea.id} required={textarea.required} disabled={textarea.disabled} readOnly={textarea.readOnly}
-      aria-describedby={textarea['aria-describedby']} aria-invalid={textarea['aria-invalid']}>
-      {(control) => <span className={styles.root}>
-        <textarea {...textarea} {...control} className={cn(styles.textarea, className)}
-          ref={(node) => {
-            if (node) {
-              // Native custom validity is shared with the consumer. Only replace our own error.
-              const ownsError = counterError.current !== undefined && node.validationMessage === counterError.current;
-              if (ownsError || (lengthError && !node.validity.customError)) {
-                node.setCustomValidity(lengthError ?? '');
-                counterError.current = lengthError;
-              } else if (node.willValidate) {
-                counterError.current = undefined;
+    <Field
+      label={label}
+      supportText={supportText}
+      errorText={errorText || lengthError}
+      id={textarea.id}
+      required={textarea.required}
+      disabled={textarea.disabled}
+      readOnly={textarea.readOnly}
+      aria-describedby={textarea['aria-describedby']}
+      aria-invalid={textarea['aria-invalid']}
+    >
+      {(control) => (
+        <span className={styles.root}>
+          <textarea
+            {...textarea}
+            {...control}
+            className={cn(styles.textarea, className)}
+            ref={(node) => {
+              if (node) {
+                // Native custom validity is shared with the consumer. Only replace our own error.
+                const ownsError =
+                  counterError.current !== undefined &&
+                  node.validationMessage === counterError.current;
+                if (ownsError || (lengthError && !node.validity.customError)) {
+                  node.setCustomValidity(lengthError ?? '');
+                  counterError.current = lengthError;
+                } else if (node.willValidate) {
+                  counterError.current = undefined;
+                }
               }
-            }
-            if (typeof ref === 'function') return ref(node);
-            if (ref) ref.current = node;
-          }}
-          onCompositionStart={(event) => { setCompositionStartCount(count); textarea.onCompositionStart?.(event); }}
-          onCompositionEnd={(event) => { setCompositionStartCount(null); textarea.onCompositionEnd?.(event); }} />
-        {characterLimit !== undefined && <CharacterCounter count={count} limit={characterLimit} composing={compositionStartCount !== null} />}
-      </span>}
+              if (typeof ref === 'function') return ref(node);
+              if (ref) ref.current = node;
+            }}
+            onCompositionStart={(event) => {
+              setCompositionStartCount(count);
+              textarea.onCompositionStart?.(event);
+            }}
+            onCompositionEnd={(event) => {
+              setCompositionStartCount(null);
+              textarea.onCompositionEnd?.(event);
+            }}
+          />
+          {characterLimit !== undefined && (
+            <CharacterCounter
+              count={count}
+              limit={characterLimit}
+              composing={compositionStartCount !== null}
+            />
+          )}
+        </span>
+      )}
     </Field>
   );
 }

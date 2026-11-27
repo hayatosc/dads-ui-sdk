@@ -20,7 +20,9 @@ function TocList({ items }: { items: readonly TocItem[] }) {
     <List spacing={8} role="list">
       {items.map(({ targetId, label, items: nested }) => (
         <li key={targetId}>
-          <a className={styles.link} href={`#${encodeURIComponent(targetId)}`}>{label}</a>
+          <a className={styles.link} href={`#${encodeURIComponent(targetId)}`}>
+            {label}
+          </a>
           {nested && nested.length > 0 && <TocList items={nested} />}
         </li>
       ))}
@@ -28,11 +30,25 @@ function TocList({ items }: { items: readonly TocItem[] }) {
   );
 }
 
-export function Toc({ items, heading = 'このページの目次', level: Title = 'h2', border, className = '', ...props }: TocProps) {
+export function Toc({
+  items,
+  heading = 'このページの目次',
+  level: Title = 'h2',
+  border,
+  className = '',
+  ...props
+}: TocProps) {
   const headingId = useId();
   return (
-    <nav className={cn(styles.root, className)} data-border={border} aria-labelledby={headingId} {...props}>
-      <Title className={styles.heading} id={headingId}>{heading}</Title>
+    <nav
+      className={cn(styles.root, className)}
+      data-border={border}
+      aria-labelledby={headingId}
+      {...props}
+    >
+      <Title className={styles.heading} id={headingId}>
+        {heading}
+      </Title>
       <TocList items={items} />
     </nav>
   );

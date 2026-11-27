@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('legacy scroll-top button returns both viewport and keyboard focus to the top', async ({ page }) => {
+test('legacy scroll-top button returns both viewport and keyboard focus to the top', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 480 });
   await page.goto('/?component=scroll-top-button');
   const button = page.getByRole('button', { name: 'ページの先頭へ戻る' });
@@ -14,7 +16,9 @@ test('legacy scroll-top button returns both viewport and keyboard focus to the t
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test('the catalogue links to the deprecated example without mounting the control', async ({ page }) => {
+test('the catalogue links to the deprecated example without mounting the control', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page.locator('a[href="?component=scroll-top-button"]')).toBeVisible();
   await expect(page.locator('.dads-scroll-top-button')).toHaveCount(0);

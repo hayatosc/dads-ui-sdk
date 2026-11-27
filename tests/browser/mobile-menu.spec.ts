@@ -28,7 +28,9 @@ test('drill-down moves focus into the new level and back to its exact opener', a
   await expect(drawer).toBeHidden();
 });
 
-test('inline expansion leaves sibling links in place and Escape restores focus', async ({ page }) => {
+test('inline expansion leaves sibling links in place and Escape restores focus', async ({
+  page,
+}) => {
   await page.goto('/?component=mobile-menu');
   const trigger = page.getByRole('button', { name: '案内メニュー' });
   await trigger.click();
@@ -48,7 +50,9 @@ test('inline expansion leaves sibling links in place and Escape restores focus',
   await expect(trigger).toBeFocused();
 });
 
-test('refreshing item data keeps focus on the same link in the active section', async ({ page }) => {
+test('refreshing item data keeps focus on the same link in the active section', async ({
+  page,
+}) => {
   await page.goto('/?component=mobile-menu');
   await page.getByRole('button', { name: '手続きメニュー' }).click();
   const drawer = page.getByRole('dialog');

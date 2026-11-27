@@ -14,13 +14,36 @@ export type DrawerProps = Omit<NativeModalProps, 'initialFocus'> & {
   closeLabel?: string;
 };
 
-export function Drawer({ title, closeLabel = '閉じる', placement = 'right', className = '', children, onOpenChange, id, ...props }: DrawerProps) {
+export function Drawer({
+  title,
+  closeLabel = '閉じる',
+  placement = 'right',
+  className = '',
+  children,
+  onOpenChange,
+  id,
+  ...props
+}: DrawerProps) {
   const titleId = useId();
   return (
-    <NativeModal {...props} id={id} aria-labelledby={titleId} className={cn(styles.root, className)} data-placement={placement} onOpenChange={onOpenChange}>
-      <h2 className={parts.h2} id={titleId}>{title}</h2>
+    <NativeModal
+      {...props}
+      id={id}
+      aria-labelledby={titleId}
+      className={cn(styles.root, className)}
+      data-placement={placement}
+      onOpenChange={onOpenChange}
+    >
+      <h2 className={parts.h2} id={titleId}>
+        {title}
+      </h2>
       <div className={styles.header}>
-        <HamburgerMenuButton expanded closeLabel={closeLabel} aria-controls={id} onClick={() => onOpenChange(false)} />
+        <HamburgerMenuButton
+          expanded
+          closeLabel={closeLabel}
+          aria-controls={id}
+          onClick={() => onOpenChange(false)}
+        />
       </div>
       <div className={styles.body}>{children}</div>
     </NativeModal>
