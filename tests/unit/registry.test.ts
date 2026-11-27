@@ -143,6 +143,7 @@ await test('the adapters install identical editable recipes and models', () => {
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
     divider: ['divider.styles.ts'],
     'description-list': ['description-list.styles.ts'],
+    'emergency-banner': ['emergency-banner.styles.ts'],
     heading: ['heading.styles.ts'],
     image: ['image.styles.ts'],
     list: ['list.styles.ts'],

@@ -11,6 +11,7 @@
     "./combobox": "./src/combobox.vue",
     "./description-list": "./src/description-list.vue",
     "./divider": "./src/divider.vue",
+    "./emergency-banner": "./src/emergency-banner.vue",
     "./heading": "./src/heading.vue",
     "./image": "./src/image.vue",
     "./list": "./src/list.vue",
