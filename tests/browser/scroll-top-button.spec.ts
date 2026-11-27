@@ -23,3 +23,13 @@ test('the catalogue links to the deprecated example without mounting the control
   await expect(page.locator('a[href="?component=scroll-top-button"]')).toBeVisible();
   await expect(page.locator('.dads-scroll-top-button')).toHaveCount(0);
 });
+
+test('the Vue catalogue links to the scroll-top example without mounting it on landing', async ({
+  page,
+}) => {
+  await page.goto('/vue/');
+  const link = page.locator('a[href="?component=scroll-top-button"]');
+  await expect(link).toHaveAccessibleName(/（非推奨）$/);
+  await expect(link).toBeVisible();
+  await expect(page.locator('.dads-scroll-top-button')).toHaveCount(0);
+});
