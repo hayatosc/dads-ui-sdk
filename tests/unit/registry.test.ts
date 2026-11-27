@@ -240,6 +240,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'modal-dialog': ['modal-dialog.styles.ts'],
     'menu-list': ['menu-list.styles.ts'],
     toc: ['toc.styles.ts'],
+    'menu-list-box': ['menu-list-box.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(
@@ -399,6 +400,22 @@ await test('the Vue table-control installs all parts and its pinned pagination d
     `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(control.registryDependencies, ['@dads-vue/dads-theme']);
+});
+
+await test('the Vue menu-list-box installs its item part, menu list, and pinned SDK dependencies', () => {
+  const box = vue.items.find((i) => i.name === 'menu-list-box');
+  assert.ok(box);
+  assert.deepEqual(box.files.map((file) => file.path).sort(), [
+    'menu-list-box.item.vue',
+    'menu-list-box.styles.ts',
+    'menu-list-box.vue',
+  ]);
+  assert.deepEqual(box.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/menu-list']);
+  assert.deepEqual(box.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
 });
 
 await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {
