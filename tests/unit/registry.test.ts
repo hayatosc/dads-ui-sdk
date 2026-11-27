@@ -242,6 +242,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'menu-list': ['menu-list.styles.ts'],
     toc: ['toc.styles.ts'],
     'menu-list-box': ['menu-list-box.styles.ts'],
+    'mobile-menu': ['mobile-menu.model.ts', 'mobile-menu.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(
@@ -348,6 +349,25 @@ await test('the Vue horizontal menu installs its local recipe and pinned SDK dep
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
   ]);
   assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme']);
+});
+
+await test('the Vue MobileMenu installs both navigation parts and composes the Drawer and MenuList', () => {
+  const menu = vue.items.find((i) => i.name === 'mobile-menu');
+  assert.ok(menu);
+  assert.deepEqual(menu.files.map((file) => file.path).sort(), [
+    'mobile-menu.link.vue',
+    'mobile-menu.model.ts',
+    'mobile-menu.navigation.vue',
+    'mobile-menu.styles.ts',
+    'mobile-menu.vue',
+  ]);
+  assert.deepEqual(menu.registryDependencies, [
+    '@dads-vue/dads-theme',
+    '@dads-vue/drawer',
+    '@dads-vue/hamburger-menu-button',
+    '@dads-vue/menu-list',
+  ]);
+  assert.deepEqual(menu.dependencies, []);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {

@@ -5,15 +5,20 @@ import { Drawer } from './drawer';
 import type { DrawerProps } from './drawer';
 import { HamburgerMenuButton } from './hamburger-menu-button';
 import { MenuList, MenuListButton, MenuListDisclosure, MenuListLink } from './menu-list';
+import {
+  findMobileMenuSection,
+  type MobileMenuItem,
+  type MobileMenuLink,
+  type MobileMenuMode,
+} from '@dads-ui/core/mobile-menu.model';
 import { styles, parts } from '@dads-ui/styles/mobile-menu';
 import '@dads-ui/styles/theme.css';
 
-export type MobileMenuLink = { id: string; label: string; href: string; current?: boolean };
-export type MobileMenuSection = { id: string; label: string; links: readonly MobileMenuLink[] };
+export type { MobileMenuLink, MobileMenuSection } from '@dads-ui/core/mobile-menu.model';
 export type MobileMenuProps = {
   label?: string;
-  items: readonly (MobileMenuLink | MobileMenuSection)[];
-  mode?: 'drill-down' | 'inline';
+  items: readonly MobileMenuItem[];
+  mode?: MobileMenuMode;
   placement?: DrawerProps['placement'];
   className?: string;
   backLabel?: string;
@@ -32,9 +37,7 @@ function Navigation({
   close: () => void;
 }) {
   const [sectionId, setSectionId] = useState<string | null>(null);
-  const section = items.find(
-    (item): item is MobileMenuSection => 'links' in item && item.id === sectionId,
-  );
+  const section = findMobileMenuSection(items, sectionId);
   const backButton = useRef<HTMLButtonElement>(null);
   const origin = useRef<HTMLButtonElement | null>(null);
   const activeSectionId = section?.id;

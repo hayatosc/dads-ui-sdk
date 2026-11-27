@@ -27,6 +27,7 @@
     "./list": "./src/list.vue",
     "./menu-list": "./src/menu-list.vue",
     "./menu-list-box": "./src/menu-list-box.vue",
+    "./mobile-menu": "./src/mobile-menu.vue",
     "./modal-dialog": "./src/modal-dialog.vue",
     "./notice-block": "./src/notice-block.vue",
     "./notification-banner": "./src/notification-banner.vue",
