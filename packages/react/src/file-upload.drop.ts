@@ -2,8 +2,20 @@
 
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-export type DropArea = 'expandable' | 'local' | 'none';
-const owners = new WeakMap<Document, () => void>();
+import {
+  claimFileDrop,
+  fileDragAction,
+  fileDragExpiryMs,
+  fileDropIntent,
+  idleFileDrag,
+  nextFileDrag,
+  ownsFileDrop,
+  releaseFileDrop,
+  type DropArea,
+  type FileDragAction,
+} from '@dads-ui/core/file-upload.drop-model';
+
+export type { DropArea } from '@dads-ui/core/file-upload.drop-model';
 
 export function useFileDrop(
   input: RefObject<HTMLInputElement | null>,
@@ -39,94 +51,69 @@ export function useFileDrop(
     const doc = input.current?.ownerDocument;
     if (!doc) return;
     if (checked && mode === 'expandable' && input.current?.matches(':enabled')) {
-      owners.get(doc)?.();
-      owners.set(doc, collapse);
+      claimFileDrop(doc, collapse);
       resetDrag();
       setOwnerDocument(doc);
     } else collapse();
   }
   useEffect(() => {
     if (!ownerDocument) return;
-    return () => {
-      if (owners.get(ownerDocument) === collapse) owners.delete(ownerDocument);
-    };
+    return () => releaseFileDrop(ownerDocument, collapse);
   }, [ownerDocument, collapse]);
 
   useEffect(() => {
-    const target: HTMLElement | null = expanded ? ownerDocument.documentElement : area.current;
-    const doc = target?.ownerDocument;
-    const view = doc?.defaultView;
-    if (!target || !doc || !view || mode === 'none' || disabled) return;
+    const target = expanded ? ownerDocument.documentElement : area.current;
+    if (!target || mode === 'none' || disabled) return;
+    const doc = target.ownerDocument;
+    const view = doc.defaultView;
+    if (!view) return;
     const controller = new AbortController();
     const options = { signal: controller.signal, capture: expanded };
-    let depth = 0,
-      timer = 0,
-      active = false;
-    function end(message = '') {
-      view?.clearTimeout(timer);
-      depth = 0;
-      if (active) {
-        active = false;
-        setDragging(false);
-        announce(message);
+    let drag = idleFileDrag;
+    let timer = 0;
+
+    const applyDrag = (action: FileDragAction) => {
+      const next = nextFileDrag(drag, action);
+      if (!next.active) view.clearTimeout(timer);
+      if (next.active !== drag.active || next.message !== drag.message) {
+        setDragging(next.active);
+        announce(next.message);
       }
-    }
-    function eligible(event: DragEvent) {
-      return (
-        event.dataTransfer?.types.includes('Files') &&
-        (!expanded || (doc && owners.get(doc) === collapse))
+      drag = next;
+    };
+
+    const handle = (event: DragEvent, action: 'dragenter' | 'dragover' | 'drop') => {
+      const transfer = event.dataTransfer;
+      if (!transfer) return;
+      const intent = fileDropIntent(
+        transfer.types,
+        input.current?.matches(':enabled') === true,
+        expanded ? (ownsFileDrop(doc, collapse) ? 'window' : 'unowned-window') : 'local',
       );
-    }
-    function track(event: DragEvent) {
-      if (!eligible(event)) return;
-      const enabled = input.current?.matches(':enabled') === true;
-      if (!enabled && expanded) {
-        end();
-        return;
-      }
+      if (intent === 'ignore') return;
+      applyDrag(fileDragAction(intent, action));
+      if (intent === 'end') return;
       event.preventDefault();
       if (expanded) event.stopPropagation();
-      if (event.dataTransfer) event.dataTransfer.dropEffect = enabled ? 'copy' : 'none';
-      if (!enabled) {
-        end();
-        return;
-      }
-      if (!active) {
-        active = true;
-        setDragging(true);
-        announce('ここにドロップできます。');
-      }
-      if (event.type === 'dragenter') depth++;
-      view?.clearTimeout(timer);
-      if (view) timer = view.setTimeout(() => end('ドロップエリア外。'), 1200);
-    }
-    target.addEventListener('dragenter', track, options);
-    target.addEventListener('dragover', track, options);
-    target.addEventListener(
-      'dragleave',
-      () => {
-        if (active && --depth <= 0) end('ドロップエリア外。');
-      },
-      options,
-    );
-    target.addEventListener(
-      'drop',
-      (event) => {
-        if (!eligible(event) || !event.dataTransfer) return;
-        const enabled = input.current?.matches(':enabled') === true;
-        end();
-        if (!enabled && expanded) return;
-        event.preventDefault();
-        if (expanded) event.stopPropagation();
-        if (enabled) {
-          addFiles.current(event.dataTransfer.files);
+      if (action === 'drop') {
+        if (intent === 'accept') {
+          addFiles.current(transfer.files);
           input.current?.focus();
         }
-      },
-      options,
-    );
-    view.addEventListener('blur', () => end(), options);
-    view.addEventListener('dragend', () => end(), options);
+      } else {
+        transfer.dropEffect = intent === 'accept' ? 'copy' : 'none';
+        if (intent === 'reject') return;
+        view.clearTimeout(timer);
+        timer = view.setTimeout(() => applyDrag('expire'), fileDragExpiryMs);
+      }
+    };
+
+    target.addEventListener('dragenter', (event) => handle(event, 'dragenter'), options);
+    target.addEventListener('dragover', (event) => handle(event, 'dragover'), options);
+    target.addEventListener('dragleave', () => applyDrag('dragleave'), options);
+    target.addEventListener('drop', (event) => handle(event, 'drop'), options);
+    view.addEventListener('blur', () => applyDrag('cancel'), options);
+    view.addEventListener('dragend', () => applyDrag('cancel'), options);
     return () => {
       controller.abort();
       view.clearTimeout(timer);

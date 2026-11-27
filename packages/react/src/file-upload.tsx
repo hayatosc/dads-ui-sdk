@@ -12,6 +12,7 @@ import {
   type FileLimits,
   type UploadRow,
   formatBytes,
+  selectFiles,
   storedRows,
   validateFiles,
 } from '@dads-ui/core/file-upload.model';
@@ -81,13 +82,9 @@ export function FileUpload({
   const add = useCallback(
     (incoming: FileList) => {
       if (!chooser.current?.matches(':enabled') || !incoming.length) return;
-      const files = Array.from(incoming).slice(0, multiple ? incoming.length : 1);
-      const added: UploadRow[] = files.map((file) => ({
-        key: `local-${++serial.current}`,
-        source: 'local',
-        file,
-      }));
-      commit(multiple ? [...current.current, ...added] : added);
+      const selected = selectFiles(current.current, incoming, multiple, serial.current);
+      serial.current = selected.serial;
+      commit(selected.rows);
     },
     [commit, multiple],
   );

@@ -583,6 +583,92 @@ await test('the Vue table installs the scroll part and its pinned SDK dependenci
   assert.deepEqual(table.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
+await test('FileUpload installs portable models and adapter-local native helpers', () => {
+  const vueUpload = vue.items.find((item) => item.name === 'file-upload');
+  const reactUpload = react.items.find((item) => item.name === 'file-upload');
+  assert.ok(vueUpload && reactUpload);
+  assert.deepEqual(reactUpload.files.map(({ path }) => path).sort(), [
+    'packages/core/src/file-upload.drop-model.ts',
+    'packages/core/src/file-upload.model.ts',
+    'packages/react/src/file-upload.drop.ts',
+    'packages/react/src/file-upload.files.ts',
+    'packages/react/src/file-upload.tsx',
+    'packages/styles/src/file-upload.styles.ts',
+  ]);
+  assert.deepEqual(vueUpload.files.map(({ path }) => path).sort(), [
+    'file-upload.drop-model.ts',
+    'file-upload.files.ts',
+    'file-upload.model.ts',
+    'file-upload.styles.ts',
+    'file-upload.vue',
+  ]);
+  assert.equal(existsSync('packages/core/src/file-upload.drop-events.ts'), false);
+  assert.equal(existsSync('packages/core/src/file-upload.files.ts'), false);
+  for (const path of [
+    'packages/core/src/file-upload.drop-model.ts',
+    'packages/core/src/file-upload.model.ts',
+    'packages/styles/src/file-upload.styles.ts',
+  ]) {
+    const content = text(path);
+    assert.equal(reactUpload.files.find((file) => file.path === path)?.content, content);
+    assert.equal(vueUpload.files.find((file) => file.path === basename(path))?.content, content);
+    assert.doesNotMatch(
+      content,
+      /\b(?:Document|HTMLElement|HTMLInputElement|DragEvent|DataTransfer|FileList|ownerDocument|defaultView|addEventListener|removeEventListener|setTimeout|clearTimeout)\b|\.focus\(|\.files\s*=/,
+    );
+  }
+  for (const [framework, upload, component, listener] of [
+    ['react', reactUpload, 'file-upload.tsx', 'file-upload.drop.ts'],
+    ['vue', vueUpload, 'file-upload.vue', 'file-upload.vue'],
+  ] as const) {
+    const nativeFiles = upload.files.find((file) => basename(file.path) === 'file-upload.files.ts');
+    assert.ok(nativeFiles);
+    assert.equal(
+      nativeFiles.content,
+      text(`packages/${framework}/src/file-upload.files.ts`).replace(
+        '@dads-ui/core/file-upload.model',
+        './file-upload.model',
+      ),
+    );
+    assert.match(nativeFiles.content, /new DataTransfer\(\)/);
+    assert.match(nativeFiles.content, /input\.files\s*=/);
+    const entry = upload.files.find((file) => basename(file.path) === component);
+    assert.ok(
+      entry &&
+        sourceImports(entry.path, entry.content).some(({ name }) => name === './file-upload.files'),
+    );
+    const drop = upload.files.find((file) => basename(file.path) === listener);
+    assert.ok(drop);
+    assert.match(drop.content, /\.addEventListener\('drop'/);
+    assert.match(drop.content, /\.focus\(/);
+  }
+});
+
+await test('Vue FileUpload resolves the Button-owned recipe', () => {
+  const upload = vue.items.find((item) => item.name === 'file-upload');
+  const button = vue.items.find((item) => item.name === 'button');
+  assert.ok(upload && button);
+  assert.deepEqual(upload.registryDependencies, [
+    '@dads-vue/button',
+    '@dads-vue/checkbox',
+    '@dads-vue/dads-theme',
+  ]);
+  assert.deepEqual(button.files.map(({ path }) => path).sort(), [
+    'button.classes.ts',
+    'button.styles.ts',
+    'button.vue',
+  ]);
+  for (const [item, path] of [
+    [upload, 'file-upload.vue'],
+    [button, 'button.vue'],
+  ] as const) {
+    const file = item.files.find((file) => file.path === path);
+    assert.ok(
+      file && sourceImports(path, file.content).some(({ name }) => name === './button.classes'),
+    );
+  }
+});
+
 await test('Vue progress-indicator installs its graphic and uses the existing theme and notices', () => {
   const item = vue.items.find((item) => item.name === 'progress-indicator');
   assert.ok(item);

@@ -11,6 +11,7 @@ export default defineConfig({
       'cn',
       'react',
       'react/jsx-runtime',
+      'react-dom',
       'react-dom/client',
       'vue',
       'vue/server-renderer',

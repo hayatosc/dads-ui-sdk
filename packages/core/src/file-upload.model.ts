@@ -20,6 +20,25 @@ export function storedRows(files: readonly ExistingUpload[]): UploadRow[] {
   return files.map((file, index) => ({ key: `stored-${index}`, source: 'stored', file }));
 }
 
+export function selectFiles(
+  rows: readonly UploadRow[],
+  incoming: ArrayLike<File>,
+  multiple: boolean,
+  serial: number,
+) {
+  const files = Array.from(incoming).slice(0, multiple ? incoming.length : 1);
+  const added = files.map((file, index): UploadRow => ({
+    key: `local-${serial + index + 1}`,
+    source: 'local',
+    file,
+  }));
+  return { rows: multiple ? [...rows, ...added] : added, serial: serial + added.length };
+}
+
+export function localFiles(rows: readonly UploadRow[]) {
+  return rows.flatMap((row) => (row.source === 'local' ? [row.file] : []));
+}
+
 const units = ['B', 'KB', 'MB', 'GB'] as const;
 export function formatBytes(bytes: number) {
   const exponent = Math.min(

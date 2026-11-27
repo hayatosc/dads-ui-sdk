@@ -1,19 +1,22 @@
 <script setup lang="ts">
-import { normalizeClass, type HTMLAttributes } from 'vue';
-import { buttonClasses, type Appearance } from '@dads-ui/styles/button';
+import { normalizeClass, type ButtonHTMLAttributes } from 'vue';
+import { buttonClasses, type Appearance } from './button.classes';
+
+interface ButtonProps extends /* @vue-ignore */ ButtonHTMLAttributes {
+  variant?: NonNullable<Appearance['variant']>;
+  size?: NonNullable<Appearance['size']>;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  ariaDisabled?: boolean | 'true' | 'false';
+  class?: ButtonHTMLAttributes['class'];
+}
 
 defineOptions({ inheritAttrs: false });
-const props = withDefaults(
-  defineProps<{
-    variant?: NonNullable<Appearance['variant']>;
-    size?: NonNullable<Appearance['size']>;
-    type?: 'button' | 'submit' | 'reset';
-    disabled?: boolean;
-    ariaDisabled?: boolean | 'true' | 'false';
-    class?: HTMLAttributes['class'];
-  }>(),
-  { variant: 'solid-fill', size: 'md', type: 'button' },
-);
+const props = withDefaults(defineProps<ButtonProps>(), {
+  variant: 'solid-fill',
+  size: 'md',
+  type: 'button',
+});
 </script>
 
 <template>
