@@ -15,6 +15,7 @@
     "./hamburger-menu-button": "./src/hamburger-menu-button.vue",
     "./heading": "./src/heading.vue",
     "./image": "./src/image.vue",
+    "./input-text": "./src/input-text.vue",
     "./list": "./src/list.vue",
     "./menu-list": "./src/menu-list.vue",
     "./modal-dialog": "./src/modal-dialog.vue",

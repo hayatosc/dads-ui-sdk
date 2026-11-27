@@ -134,6 +134,32 @@ await test('both registries install complete, acyclic graphs with the theme and 
   );
 });
 
+await test('InputText installs a private shared field-parts helper in both registries', () => {
+  for (const { index, items } of [react, vue]) {
+    const input = items.find(({ name }) => name === 'input-text');
+    const field = items.find(({ name }) => name === 'field-parts');
+    assert.ok(input && field);
+    assert.equal(input.type, 'registry:ui');
+    assert.equal(field.type, 'registry:lib');
+    assert.deepEqual(input.registryDependencies, [
+      `@${index.name}/dads-theme`,
+      `@${index.name}/field-parts`,
+    ]);
+    assert.deepEqual(field.registryDependencies, [`@${index.name}/dads-theme`]);
+    assert.deepEqual(input.dependencies, ['cn@0.5.2']);
+    assert.ok(
+      field.files.some(
+        ({ path }) =>
+          basename(path) === (index.name === 'dads' ? 'field-parts.tsx' : 'field-parts.vue'),
+      ),
+    );
+    assert.equal(
+      field.files.find(({ path }) => basename(path) === 'field-parts.text-edit.ts')?.content,
+      index.name === 'dads-vue' ? text('packages/vue/src/field-parts.text-edit.ts') : undefined,
+    );
+  }
+});
+
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     blockquote: ['blockquote.styles.ts'],
@@ -145,7 +171,9 @@ await test('the adapters install identical editable recipes and models', () => {
     'description-list': ['description-list.styles.ts'],
     'emergency-banner': ['emergency-banner.styles.ts'],
     'hamburger-menu-button': ['hamburger-menu-button.styles.ts', 'hamburger-menu-button.model.ts'],
+    'field-parts': ['field-parts.styles.ts', 'field-parts.model.ts'],
     heading: ['heading.styles.ts'],
+    'input-text': ['input-text.styles.ts'],
     image: ['image.styles.ts'],
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],

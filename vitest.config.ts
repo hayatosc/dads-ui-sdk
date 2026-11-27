@@ -13,6 +13,7 @@ export default defineConfig({
       'react/jsx-runtime',
       'react-dom/client',
       'vue',
+      'vue/server-renderer',
       'vitest-browser-react',
       'vitest-browser-vue',
       '@ui-sdk/react/progress',

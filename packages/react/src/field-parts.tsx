@@ -2,7 +2,12 @@
 
 import { cn } from 'cn';
 import { createContext, useContext, useId } from 'react';
-import type { AriaAttributes, ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import {
+  fieldAssociation,
+  mergeFieldGroupAssociation,
+  type FieldAssociation,
+} from '@dads-ui/core/field-parts.model';
 import { styles } from '@dads-ui/styles/field-parts';
 import '@dads-ui/styles/theme.css';
 
@@ -14,38 +19,19 @@ export type FieldText = {
   errorText?: string | undefined;
 };
 
-type FieldAssociation = Pick<AriaAttributes, 'aria-describedby' | 'aria-invalid'>;
 const FieldGroupContext = createContext<FieldAssociation>({});
 
-function descriptionIds(...ids: (string | undefined)[]) {
-  return ids.filter(Boolean).join(' ') || undefined;
-}
-
-function fieldAssociation(
-  id: string,
-  { supportText, errorText, ...aria }: Omit<FieldText, 'label'> & FieldAssociation,
-) {
-  return {
-    'aria-invalid': errorText ? true : aria['aria-invalid'],
-    'aria-describedby': descriptionIds(
-      errorText ? `${id}-error` : undefined,
-      supportText ? `${id}-support` : undefined,
-      aria['aria-describedby'],
-    ),
-  };
-}
-
-function SupportText({ id, text }: { id: string; text?: string | undefined }) {
+function SupportText({ id, text }: { id: string | undefined; text?: string | undefined }) {
   return text ? (
-    <p className={styles.supportText} id={`${id}-support`}>
+    <p className={styles.supportText} id={id}>
       {text}
     </p>
   ) : null;
 }
 
-function ErrorText({ id, text }: { id: string; text?: string | undefined }) {
+function ErrorText({ id, text }: { id: string | undefined; text?: string | undefined }) {
   return text ? (
-    <p className={styles.errorText} id={`${id}-error`}>
+    <p className={styles.errorText} id={id}>
       {text}
     </p>
   ) : null;
@@ -71,6 +57,7 @@ export function Field({
   }) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
+  const { aria, supportId, errorId } = fieldAssociation(controlId, text);
   return (
     <div className={styles.root} data-size={size}>
       <label className={styles.label} htmlFor={controlId}>
@@ -84,10 +71,10 @@ export function Field({
           <span className={styles.status}>{disabled ? '無効' : '編集不可'}</span>
         )}
       </label>
-      <SupportText id={controlId} text={text.supportText} />
+      <SupportText id={supportId} text={text.supportText} />
       <div className={styles.field}>
-        {children({ id: controlId, ...fieldAssociation(controlId, text) })}
-        <ErrorText id={controlId} text={text.errorText} />
+        {children({ id: controlId, ...aria })}
+        <ErrorText id={errorId} text={text.errorText} />
       </div>
     </div>
   );
@@ -110,7 +97,7 @@ export function FieldGroup({
 }: FieldGroupProps) {
   const generatedId = useId();
   const groupId = id ?? generatedId;
-  const association = fieldAssociation(groupId, {
+  const { aria, supportId, errorId } = fieldAssociation(groupId, {
     supportText,
     errorText,
     'aria-invalid': invalid,
@@ -119,7 +106,7 @@ export function FieldGroup({
   return (
     <fieldset
       {...props}
-      {...association}
+      {...aria}
       id={groupId}
       className={cn(styles.root, className)}
       data-size={size}
@@ -127,10 +114,10 @@ export function FieldGroup({
       <legend className={styles.legend}>
         <span className={styles.label}>{label}</span>
       </legend>
-      <SupportText id={groupId} text={supportText} />
+      <SupportText id={supportId} text={supportText} />
       <div className={styles.field}>
-        <FieldGroupContext value={association}>{children}</FieldGroupContext>
-        <ErrorText id={groupId} text={errorText} />
+        <FieldGroupContext value={aria}>{children}</FieldGroupContext>
+        <ErrorText id={errorId} text={errorText} />
       </div>
     </fieldset>
   );
@@ -138,10 +125,7 @@ export function FieldGroup({
 
 export function useFieldGroupAssociation(own: FieldAssociation = {}): FieldAssociation {
   const group = useContext(FieldGroupContext);
-  return {
-    'aria-describedby': descriptionIds(own['aria-describedby'], group['aria-describedby']),
-    'aria-invalid': own['aria-invalid'] ?? group['aria-invalid'],
-  };
+  return mergeFieldGroupAssociation(own, group);
 }
 
 export function FieldChoice({
