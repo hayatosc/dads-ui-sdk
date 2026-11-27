@@ -132,6 +132,13 @@ await test('both registries install complete, acyclic graphs with the theme and 
     react.items.find((i) => i.name === 'dads-theme')?.cssVars?.theme['color-dads-key-900'],
     'var(--color-key-900)',
   );
+  const toc = vue.items.find((i) => i.name === 'toc');
+  assert.deepEqual(toc?.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/list']);
+  assert.deepEqual(toc?.files.map((file) => file.path).sort(), [
+    'toc.list.vue',
+    'toc.styles.ts',
+    'toc.vue',
+  ]);
 });
 
 await test('InputText installs a private shared field-parts helper in both registries', () => {
@@ -186,6 +193,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
     'menu-list': ['menu-list.styles.ts'],
+    toc: ['toc.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(

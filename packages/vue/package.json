@@ -26,6 +26,7 @@
     "./notice-block": "./src/notice-block.vue",
     "./progress-indicator": "./src/progress-indicator.vue",
     "./table": "./src/table.vue",
+    "./toc": "./src/toc.vue",
     "./utility-link": "./src/utility-link.vue"
   },
   "dependencies": {
