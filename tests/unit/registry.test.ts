@@ -229,6 +229,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
     select: ['select.styles.ts'],
     'scroll-top-button': ['scroll-top-button.styles.ts'],
+    'notification-banner': ['notification-banner.styles.ts'],
     table: ['table.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
@@ -274,6 +275,18 @@ await test('the Vue bottom navigation installs only its source, recipe and theme
   assert.deepEqual(nav.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
   assert.deepEqual(nav.registryDependencies, ['@dads-vue/dads-theme']);
   assert.match(nav.description, /^Legacy only:/);
+});
+
+await test('the Vue notification banner installs the status part and shared styles without an SDK binding', () => {
+  const banner = vue.items.find((i) => i.name === 'notification-banner');
+  assert.ok(banner);
+  assert.deepEqual(banner.files.map((file) => file.path).sort(), [
+    'notification-banner.status.vue',
+    'notification-banner.styles.ts',
+    'notification-banner.vue',
+  ]);
+  assert.deepEqual(banner.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(banner.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {
