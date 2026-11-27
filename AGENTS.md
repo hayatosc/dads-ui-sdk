@@ -1,0 +1,7 @@
+# Contributing
+
+This is an unofficial, source-owned shadcn registry. DADS guidance defines the contract; React is the first adapter, not the contract itself. Keep IDs, tokens, interaction requirements and inspection criteria in `core/`, without a framework dependency. Source code and repository documentation are in English; component examples may use Japanese UI copy.
+
+Follow [TypeScript best practices](.agents/skills/typescript-best-practices/SKILL.md) for TypeScript work. Run `nr typecheck` (the full strict program, Oxc tsrs) and `nr lint` (Oxlint with tsrs-lint); neither replaces the other. Never trade a passing check for an unchecked cast or suppressed diagnostic. Test fine-grained UI behavior by mounting the component in Vitest Browser Mode (`tests/components/<id>.test.tsx`, `nr test:browser`). Reserve Playwright E2E (`tests/browser/<id>.spec.ts`, `nr test:e2e`) for behavior that depends on the assembled page, navigation, browser integration or a full user flow. Do not duplicate the same scenario in both layers. Refer to `node_modules/@ui-sdk/react/docs/llms.txt` before changing a UI SDK interaction.
+
+Keep component styling in the installed TSX as complete Tailwind 4 utility names. Compose defaults, selected variants and caller `className` with `cn` from `cn`, in that order; don't use it for ARIA ID lists. Keep user-controlled markup local to the installed component. Do not register AI tools globally by default. Preserve attribution notices in distributed items. Do not claim official endorsement or unconditional accessibility conformance.

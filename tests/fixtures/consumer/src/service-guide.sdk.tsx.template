@@ -1,0 +1,67 @@
+import { useState } from 'react';
+import { Calendar, DatePicker } from './components/ui/dads/date-picker';
+import { Carousel } from './components/ui/dads/carousel';
+import { FileUpload } from './components/ui/dads/file-upload';
+import { LanguageSelector } from './components/ui/dads/language-selector';
+import { MenuListBox, MenuListBoxItem } from './components/ui/dads/menu-list-box';
+import { Tab } from './components/ui/dads/tab';
+import { ProgressIndicator } from './components/ui/dads/progress-indicator';
+
+export function ServiceGuide() {
+  const [value, setValue] = useState<string | null>(null);
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('carousel')) return <Carousel heading="施設からのお知らせ" slides={([
+    ['garden', '庭園の開園', '#28674b'], ['coast', '海辺の展示', '#284c78'],
+    ['walk', '遊歩道の案内', '#815719'], ['hill', '丘の見学会', '#72435f'],
+  ] as const).map(([id, alt, color]) => ({ id, alt, width: 696, height: 232,
+    src: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="696" height="232"><rect width="696" height="232" fill="${color}"/></svg>`)}`,
+  }))} />;
+  if (params.has('progress')) return <>
+    <ProgressIndicator kind="linear" label="受信した割合" value={value === null ? null : Number(value)} />
+    <button type="button" onClick={() => setValue('99.6')}>99.6% に更新</button>
+    <button type="button" onClick={() => setValue('100')}>100% に更新</button>
+    <button type="button" onClick={() => setValue(null)}>未確定に戻す</button>
+  </>;
+  if (params.get('tabmode') === 'service') return <Tab label="申請の手順" items={[
+    { value: 'before', label: '申請前', panel: <p>必要書類を揃えます。</p> },
+    { value: 'after', label: '申請後', panel: <p>結果を確認します。</p> },
+  ]} />;
+  if (params.get('tabmode') === 'links') return <Tab mode="links" label="案内のページ" currentValue={params.get('section') ?? 'before'} items={[
+    { value: 'before', label: '申請の準備', href: '?tabmode=links' },
+    { value: 'after', label: '結果の確認', href: '?tabmode=links&section=after' },
+  ]} />;
+  if (params.has('menu')) return <>
+    <MenuListBox label="受付案内の絞り込み">
+      <MenuListBoxItem value="today" onSelect={() => setValue('本日受付中')}>本日のみ</MenuListBoxItem>
+      <MenuListBoxItem value="all" onSelect={() => setValue('すべての窓口')}>すべて表示</MenuListBoxItem>
+    </MenuListBox>
+    <output aria-label="受付窓口の表示">{value ?? '選択なし'}</output>
+  </>;
+  if (params.has('language')) return <LanguageSelector currentLocale="ja" languages={[
+    { locale: 'ja', name: '日本語', href: '?language=ja' }, { locale: 'en', name: 'English', href: '?language=en' },
+    { locale: 'ko', name: '한국어', href: '?language=ko' },
+  ]} />;
+  if (params.has('files')) return <form onSubmit={e => {
+    e.preventDefault();
+    setValue(new FormData(e.currentTarget).getAll('files').flatMap(file => file instanceof File && file.name ? [file.name] : []).join('、'));
+  }}>
+    <FileUpload label="添付資料" name="files" accept=".pdf" multiple maxFiles={5} maxFileBytes={5 * 1024 ** 2} maxTotalBytes={10 * 1024 ** 2} />
+    <button type="submit">添付を確認</button><output aria-label="送信する添付">{value}</output>
+  </form>;
+  if (params.has('date')) return <form onSubmit={e => {
+    e.preventDefault();
+    const date = new FormData(e.currentTarget).get('visit');
+    setValue(typeof date === 'string' ? date : null);
+  }}>
+    <DatePicker label="対象日" name="visit" layout={params.get('date') === 'separated' ? 'separated' : 'consolidated'} withCalendar={params.get('date') === 'popup'} />
+    <button type="submit">対象日を確認</button><output aria-label="送信した対象日">{value}</output>
+  </form>;
+  if (params.has('calendar')) return <>
+    <Calendar label="申請予定日" value={value} onValueChange={setValue} />
+    <output aria-label="選択した申請予定日">{value ?? '未選択'}</output>
+  </>;
+  return <Tab mode="application" label="手続き案内" items={[
+    { value: 'draft', label: '下書き', panel: '送信する前に内容を保存できます。' },
+    { value: 'hours', label: '受付時間', panel: '平日の午前９時から受付します。' },
+  ]} />;
+}

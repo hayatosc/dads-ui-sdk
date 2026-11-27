@@ -1,0 +1,15 @@
+import { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Button } from './components/ui/dads/button';
+import { ServiceGuide } from './service-guide';
+import './style.css';
+
+function Application() {
+  const [saved, setSaved] = useState(false);
+  const params = new URLSearchParams(location.search);
+  const width = params.has('carousel') ? 'max-w-7xl' : 'max-w-xl';
+  return <main className={`mx-auto grid ${width} gap-6 p-8`}><p>申請窓口 / 下書き</p><h1 className="text-3xl font-bold">申請内容の確認</h1><ServiceGuide /><Button className={params.has('override') ? 'px-8' : undefined} onClick={() => setSaved(true)}>下書きを保存</Button><output aria-label="保存状態">{saved ? '保存しました' : '未保存'}</output></main>;
+}
+const root = document.getElementById('root');
+if (!root) throw Error('Missing application root');
+createRoot(root).render(<Application />);

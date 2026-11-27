@@ -1,0 +1,250 @@
+{
+  "upstreams": {
+    "react": {
+      "repo": "https://github.com/digital-go-jp/design-system-example-components-react",
+      "revision": "e637c6820a8ceb5b1c28719e3260afdab89c2b57"
+    },
+    "html": {
+      "repo": "https://github.com/digital-go-jp/design-system-example-components-html",
+      "revision": "bd70c65891c50cdea00897baebb7f269d3635cb6"
+    },
+    "tokens": {
+      "repo": "https://github.com/digital-go-jp/design-tokens",
+      "revision": "a96c66793fef07af96b16f5e87f688a263b66df0"
+    }
+  },
+  "examples": {
+    "accordion": {
+      "react": "src/components/Accordion/Accordion.tsx",
+      "html": "src/components/accordion/component.json"
+    },
+    "image-slider": {
+      "react": "src/components/Carousel/Carousel.tsx",
+      "html": "src/components/carousel/component.json"
+    },
+    "input-text": {
+      "react": "src/components/Input/Input.tsx",
+      "html": "src/components/input-text/component.json"
+    },
+    "blockquote": {
+      "react": "src/components/Blockquote/Blockquote.tsx",
+      "html": "src/components/blockquote/component.json"
+    },
+    "card": {
+      "react": "src/components/Card/Card.stories.tsx",
+      "html": "src/components/card/component.json"
+    },
+    "list": {
+      "react": "src/components/List/List.tsx",
+      "html": "src/components/list/component.json"
+    },
+    "image": {
+      "react": "src/components/Image/Image.tsx",
+      "html": "src/components/image/component.json"
+    },
+    "carousel": {
+      "react": "src/components/Carousel/Carousel.tsx",
+      "html": "src/components/carousel/component.json",
+      "variants": {
+        "Four-direction numbered navigation": { "react": "src/components/Carousel/Carousel.tsx", "html": "src/components/carousel/carousel.js" }
+      }
+    },
+    "emergency-banner": {
+      "react": "src/components/EmergencyBanner/EmergencyBanner.tsx",
+      "html": "src/components/emergency-banner/component.json"
+    },
+    "search-box": {
+      "react": "src/components/SearchBox/SearchBox.tsx",
+      "html": "src/components/search-box/component.json"
+    },
+    "combobox": {
+      "react": null,
+      "html": null
+    },
+    "switch": {
+      "react": "src/components/Switch/Switch.tsx",
+      "html": "src/components/switch/component.json"
+    },
+    "horizontal-menu": {
+      "react": "src/components/HorizontalMenu/HorizontalMenu.tsx",
+      "html": "src/components/horizontal-menu/component.json"
+    },
+    "scroll-top-button": {
+      "react": "src/components/deprecated/ScrollToTopButton/ScrollToTopButton.tsx",
+      "html": null
+    },
+    "step-navigation": {
+      "react": "src/components/StepNavigation/StepNavigation.tsx",
+      "html": "src/components/step-navigation/component.json"
+    },
+    "description-list": {
+      "react": "src/components/Dl/Dl.tsx",
+      "html": "src/components/description-list/component.json"
+    },
+    "select": {
+      "react": "src/components/Select/Select.tsx",
+      "html": "src/components/select/component.json"
+    },
+    "tab": {
+      "react": "src/components/Tab/Tab.tsx",
+      "html": "src/components/tab/component.json",
+      "variants": {
+        "Service links and focused panel headings": { "react": "src/components/Tab/useTab.ts", "html": "src/components/tab/basic.html" },
+        "Application tablist": { "react": "src/components/Tab/useTabAria.ts", "html": "src/components/tab/basic-aria.html" },
+        "Links between pages": { "react": "src/components/Tab/Tab.stories.tsx", "html": "src/components/tab/basic-static.html" }
+      }
+    },
+    "checkbox": {
+      "react": "src/components/Checkbox/Checkbox.tsx",
+      "html": "src/components/checkbox/component.json"
+    },
+    "chip-tag": {
+      "react": null,
+      "html": null
+    },
+    "chip-label": {
+      "react": "src/components/ChipLabel/ChipLabel.tsx",
+      "html": "src/components/chip-label/component.json"
+    },
+    "notice-block": {
+      "react": null,
+      "html": "src/components/notice-block/component.json"
+    },
+    "disclosure": {
+      "react": "src/components/Disclosure/Disclosure.tsx",
+      "html": "src/components/disclosure/component.json"
+    },
+    "divider": {
+      "react": "src/components/Divider/Divider.tsx",
+      "html": "src/components/divider/component.json"
+    },
+    "table-control": {
+      "react": null,
+      "html": null
+    },
+    "table": {
+      "react": "src/components/Table/Table.stories.tsx",
+      "html": "src/components/table/component.json"
+    },
+    "textarea": {
+      "react": "src/components/Textarea/Textarea.tsx",
+      "html": "src/components/textarea/component.json"
+    },
+    "drawer": {
+      "react": "src/components/Drawer/Drawer.stories.tsx",
+      "html": "src/components/drawer/component.json"
+    },
+    "notification-banner": {
+      "react": "src/components/NotificationBanner/NotificationBanner.tsx",
+      "html": "src/components/notification-banner/component.json"
+    },
+    "breadcrumb": {
+      "react": "src/components/Breadcrumbs/Breadcrumbs.tsx",
+      "html": "src/components/breadcrumb/component.json"
+    },
+    "hamburger-menu-button": {
+      "react": "src/components/HamburgerMenuButton/HamburgerMenuButton.tsx",
+      "html": "src/components/hamburger-menu-button/component.json"
+    },
+    "date-picker": {
+      "react": "src/components/DatePicker/DatePicker.tsx",
+      "html": "src/components/date-picker/component.json",
+      "variants": {
+        "Consolidated with popup": {
+          "react": "src/components/DatePicker/DatePicker.stories.tsx",
+          "html": "src/components/date-picker/playground-consolidated-with-calendar.html"
+        },
+        "Separated with popup": {
+          "react": "src/components/SeparatedDatePicker/SeparatedDatePicker.stories.tsx",
+          "html": "src/components/date-picker/playground-separated-with-calendar.html"
+        },
+        "Input only (consolidated)": {
+          "react": "src/components/DatePicker/DatePicker.tsx",
+          "html": "src/components/date-picker/playground-consolidated.html"
+        },
+        "Input only (separated)": {
+          "react": "src/components/SeparatedDatePicker/SeparatedDatePicker.tsx",
+          "html": "src/components/date-picker/playground-separated.html"
+        },
+        "Calendar": {
+          "react": "src/components/Calendar/Calendar.stories.tsx",
+          "html": "src/components/calendar/playground.html"
+        }
+      }
+    },
+    "file-upload": {
+      "react": "src/components/FileUpload/FileUpload.tsx",
+      "html": "src/components/file-upload/component.json"
+    },
+    "progress-indicator": {
+      "react": "src/components/ProgressIndicator/ProgressIndicator.tsx",
+      "html": "src/components/progress-indicator/component.json",
+      "variants": {
+        "Determinate and indeterminate values": { "react": "src/components/ProgressIndicator/ProgressIndicator.tsx", "html": "src/components/progress-indicator/progress-indicator.js" }
+      }
+    },
+    "page-navigation": {
+      "react": "src/components/PageNavigation/PageNavigation.tsx",
+      "html": "src/components/page-navigation/component.json"
+    },
+    "header-container": {
+      "react": null,
+      "html": null
+    },
+    "button": {
+      "react": "src/components/Button/Button.tsx",
+      "html": "src/components/button/component.json"
+    },
+    "bottom-navigation": {
+      "react": null,
+      "html": null
+    },
+    "heading": {
+      "react": "src/components/Heading/Heading.tsx",
+      "html": "src/components/heading/component.json"
+    },
+    "mega-menu": {
+      "react": null,
+      "html": null
+    },
+    "menu-list": {
+      "react": "src/components/MenuList/MenuList.tsx",
+      "html": "src/components/menu-list/component.json"
+    },
+    "menu-list-box": {
+      "react": "src/components/MenuListBox/MenuListBox.tsx",
+      "html": "src/components/menu-list-box/component.json",
+      "variants": {
+        "Pointer to keyboard entry": { "react": "src/components/MenuListBox/useMenuListBox.ts", "html": "src/components/menu-list-box/menu-list-box.js" }
+      }
+    },
+    "modal-dialog": {
+      "react": "src/components/ModalDialog/ModalDialog.tsx",
+      "html": "src/components/modal-dialog/component.json"
+    },
+    "toc": {
+      "react": null,
+      "html": "src/components/toc/component.json"
+    },
+    "mobile-menu": {
+      "react": null,
+      "html": null
+    },
+    "utility-link": {
+      "react": "src/components/UtilityLink/UtilityLink.tsx",
+      "html": "src/components/utility-link/component.json"
+    },
+    "radio": {
+      "react": "src/components/Radio/Radio.tsx",
+      "html": "src/components/radio/component.json"
+    },
+    "language-selector": {
+      "react": "src/components/LanguageSelector/LanguageSelector.tsx",
+      "html": "src/components/language-selector/component.json"
+    },
+    "resource-list": {
+      "react": "src/components/ResourceList/ResourceList.tsx",
+      "html": "src/components/resource-list/component.json"
+    }
+  }
+}

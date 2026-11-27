@@ -1,0 +1,49 @@
+{
+  "name": "digital-agency-ui-registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "typecheck": "tsrs --fast --noEmit -p tsconfig.json",
+    "lint": "TSRS_FAST=1 oxlint --type-aware --deny-warnings",
+    "build:registry": "node scripts/build-registry.mjs",
+    "serve:registry": "node scripts/serve-registry.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs && vitest run",
+    "test:node": "node --test tests/*.test.mjs",
+    "test:browser": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/react": "0.1.0-beta.17",
+    "cn": "0.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.29.15",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "axe-core": "4.14.1",
+    "oxlint": "1.95.0",
+    "playwright": "1.65.1",
+    "postcss": "8.5.33",
+    "shadcn": "4.23.1",
+    "tailwindcss": "4.3.5",
+    "tsrs": "7.1.0-beta.tsrs5",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2",
+    "vitest-browser-react": "2.3.0"
+  }
+}
