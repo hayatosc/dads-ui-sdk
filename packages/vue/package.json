@@ -39,6 +39,7 @@
     "./step-navigation": "./src/step-navigation.vue",
     "./table": "./src/table.vue",
     "./table-control": "./src/table-control.vue",
+    "./textarea": "./src/textarea.vue",
     "./toc": "./src/toc.vue",
     "./utility-link": "./src/utility-link.vue"
   },

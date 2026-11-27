@@ -237,6 +237,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
     table: ['table.styles.ts'],
     'table-control': ['table-control.styles.ts'],
+    textarea: ['textarea.styles.ts', 'textarea.model.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
     'menu-list': ['menu-list.styles.ts'],
@@ -453,6 +454,24 @@ await test('the Vue language selector installs its Vue source, focus model and p
     `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(languageSelector.registryDependencies, ['@dads-vue/dads-theme']);
+});
+
+await test('the Vue textarea installs its counter and shared field helper without an SDK dependency', () => {
+  const textarea = vue.items.find((i) => i.name === 'textarea');
+  const field = vue.items.find((i) => i.name === 'field-parts');
+  assert.ok(textarea && field);
+  assert.ok(field.files.some(({ path }) => path === 'field-parts.reset.ts'));
+  assert.deepEqual(textarea.files.map((file) => file.path).sort(), [
+    'textarea.counter.vue',
+    'textarea.model.ts',
+    'textarea.styles.ts',
+    'textarea.vue',
+  ]);
+  assert.deepEqual(textarea.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(textarea.registryDependencies, [
+    '@dads-vue/dads-theme',
+    '@dads-vue/field-parts',
+  ]);
 });
 
 await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {

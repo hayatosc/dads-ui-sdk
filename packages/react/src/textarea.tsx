@@ -3,6 +3,7 @@
 import { cn } from 'cn';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
+import { textareaCounterAnnouncement, textareaLengthError } from '@dads-ui/core/textarea.model';
 import { Field } from './field-parts';
 import type { FieldText } from './field-parts';
 import { styles, parts } from '@dads-ui/styles/textarea';
@@ -30,13 +31,10 @@ function CharacterCounter({
   const remaining = limit - count;
   useEffect(() => {
     if (composing || count === previous.current) return;
-    const delay = remaining < 0 ? 0 : Math.max(1, Math.log10(Math.max(1, remaining))) * 1000;
+    const { exceeded, text, delay } = textareaCounterAnnouncement(remaining);
     const timer = window.setTimeout(() => {
       previous.current = count;
-      setAnnouncement({
-        exceeded: remaining < 0,
-        text: remaining < 0 ? `${-remaining}文字超過` : `残り${remaining}文字`,
-      });
+      setAnnouncement({ exceeded, text });
     }, delay);
     return () => window.clearTimeout(timer);
   }, [count, remaining, composing]);
@@ -66,8 +64,8 @@ export function Textarea({
   const [compositionStartCount, setCompositionStartCount] = useState<number | null>(null);
   const count =
     compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);
-  const exceeded = characterLimit !== undefined && count > characterLimit;
-  const lengthError = exceeded ? `${count - characterLimit}文字超過しています。` : undefined;
+  const lengthError =
+    characterLimit === undefined ? undefined : textareaLengthError(characterLimit - count);
   return (
     <Field
       label={label}
