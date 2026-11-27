@@ -187,6 +187,9 @@ importers:
       '@ui-sdk/vue':
         specifier: 0.1.0-beta.17
         version: 0.1.0-beta.17(@ui-sdk/core@0.1.0-beta.17)(vue@3.5.46(typescript@7.0.2))
+      '@vue/shared':
+        specifier: 3.5.46
+        version: 3.5.46
       cn:
         specifier: 0.5.2
         version: 0.5.2
@@ -319,6 +322,9 @@ importers:
       '@ui-sdk/vue':
         specifier: 0.1.0-beta.17
         version: 0.1.0-beta.17(@ui-sdk/core@0.1.0-beta.17)(vue@3.5.46(typescript@6.0.3))
+      '@vue/shared':
+        specifier: 3.5.46
+        version: 3.5.46
       cn:
         specifier: 0.5.2
         version: 0.5.2

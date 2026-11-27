@@ -4,6 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } fr
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { test } from 'node:test';
+import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
 import sources from '../../packages/core/sources.json';
 import tokens from '../../packages/tokens/tokens.json';
@@ -165,6 +166,26 @@ await test('InputText installs a private shared field-parts helper in both regis
       index.name === 'dads-vue' ? text('packages/vue/src/field-parts.text-edit.ts') : undefined,
     );
   }
+});
+
+await test('only Vue Checkbox ships Vue equality and uses the shared form reset helper', () => {
+  const dependedOnVueShared = [...react.items, ...vue.items].filter(({ dependencies }) =>
+    dependencies.some((dependency) => dependency.startsWith('@vue/shared@')),
+  );
+  const checkbox = vue.items.find(({ name }) => name === 'checkbox');
+  const field = vue.items.find(({ name }) => name === 'field-parts');
+  assert.ok(checkbox && field);
+  assert.deepEqual(dependedOnVueShared, [checkbox]);
+  assert.deepEqual(checkbox.dependencies, [
+    `@vue/shared@${manifest.dependencies.vue}`,
+    `cn@${manifest.dependencies.cn}`,
+  ]);
+  assert.equal(vuePackage.dependencies['@vue/shared'], manifest.dependencies.vue);
+  assert.deepEqual(checkbox.registryDependencies, [
+    '@dads-vue/dads-theme',
+    '@dads-vue/field-parts',
+  ]);
+  assert.ok(field.files.some(({ path }) => path === 'field-parts.reset.ts'));
 });
 
 await test('Vue Select installs its native adapter with private field chevron and reset helpers', () => {
