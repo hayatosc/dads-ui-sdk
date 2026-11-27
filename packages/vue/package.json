@@ -27,6 +27,7 @@
     "./notice-block": "./src/notice-block.vue",
     "./notification-banner": "./src/notification-banner.vue",
     "./progress-indicator": "./src/progress-indicator.vue",
+    "./resource-list": "./src/resource-list.vue",
     "./scroll-top-button": "./src/scroll-top-button.vue",
     "./select": "./src/select.vue",
     "./table": "./src/table.vue",
