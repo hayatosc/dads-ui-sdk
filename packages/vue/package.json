@@ -6,6 +6,7 @@
   "exports": {
     "./blockquote": "./src/blockquote.vue",
     "./button": "./src/button.vue",
+    "./card": "./src/card.vue",
     "./chip-label": "./src/chip-label.vue",
     "./combobox": "./src/combobox.vue",
     "./divider": "./src/divider.vue",
