@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./blockquote": "./src/blockquote.vue",
     "./button": "./src/button.vue",
     "./chip-label": "./src/chip-label.vue",
     "./combobox": "./src/combobox.vue",

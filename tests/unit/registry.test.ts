@@ -136,6 +136,7 @@ await test('both registries install complete, acyclic graphs with the theme and 
 
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
+    blockquote: ['blockquote.styles.ts'],
     button: ['button.styles.ts'],
     'chip-label': ['chip-label.styles.ts'],
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
