@@ -31,6 +31,7 @@ test('Image keeps the example alt, caption, responsive dimensions and native key
 
   expect(link.element().tagName).toBe('A');
   await expect.element(link).toHaveAttribute('href', '#park-directions');
+  await caption.hover();
   await userEvent.tab();
   await expect.element(link).toHaveFocus();
   await expect
