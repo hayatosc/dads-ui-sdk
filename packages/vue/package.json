@@ -10,6 +10,7 @@
     "./chip-label": "./src/chip-label.vue",
     "./combobox": "./src/combobox.vue",
     "./description-list": "./src/description-list.vue",
+    "./disclosure": "./src/disclosure.vue",
     "./divider": "./src/divider.vue",
     "./emergency-banner": "./src/emergency-banner.vue",
     "./hamburger-menu-button": "./src/hamburger-menu-button.vue",
