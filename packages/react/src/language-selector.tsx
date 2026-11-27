@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import { languageLinkFocusIndex } from '@dads-ui/core/language-selector.model';
 import { styles } from '@dads-ui/styles/language-selector';
 import '@dads-ui/styles/theme.css';
 
@@ -14,35 +15,10 @@ export interface LanguageSelectorProps {
 }
 
 function navigateLinks(event: KeyboardEvent<HTMLDivElement>) {
-  if (
-    !(event.target instanceof HTMLAnchorElement) ||
-    event.defaultPrevented ||
-    event.altKey ||
-    event.ctrlKey ||
-    event.metaKey ||
-    event.shiftKey
-  )
-    return;
+  if (!(event.target instanceof HTMLAnchorElement)) return;
   const links = Array.from(event.currentTarget.querySelectorAll('a'));
-  const index = links.indexOf(event.target);
-  if (index < 0) return;
-  let next: number;
-  switch (event.key) {
-    case 'ArrowDown':
-      next = (index + 1) % links.length;
-      break;
-    case 'ArrowUp':
-      next = (index + links.length - 1) % links.length;
-      break;
-    case 'Home':
-      next = 0;
-      break;
-    case 'End':
-      next = links.length - 1;
-      break;
-    default:
-      return;
-  }
+  const next = languageLinkFocusIndex(event, links.indexOf(event.target), links.length);
+  if (next === null) return;
   event.preventDefault();
   links[next]?.focus();
 }
@@ -62,18 +38,11 @@ export function LanguageSelector({
           lang="en"
           aria-haspopup="false"
           onKeyDown={(event) => {
-            if (
-              !open ||
-              event.defaultPrevented ||
-              event.altKey ||
-              event.ctrlKey ||
-              event.metaKey ||
-              event.shiftKey
-            )
-              return;
-            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+            if (!open) return;
             const links = list.current?.querySelectorAll<HTMLAnchorElement>('a[href]');
-            const link = links?.[event.key === 'ArrowDown' ? 0 : links.length - 1];
+            if (!links) return;
+            const next = languageLinkFocusIndex(event, null, links.length);
+            const link = next === null ? undefined : links[next];
             if (!link) return;
             event.preventDefault();
             link.focus();

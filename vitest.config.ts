@@ -21,6 +21,7 @@ export default defineConfig({
       '@ui-sdk/vue/combobox',
       '@ui-sdk/vue/navigation-menu',
       '@ui-sdk/vue/menu',
+      '@ui-sdk/vue/popover',
       '@ui-sdk/vue/pagination',
       '@ui-sdk/vue/progress',
       '@ui-sdk/vue/tabs',

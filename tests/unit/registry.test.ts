@@ -226,6 +226,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'input-text': ['input-text.styles.ts'],
     'horizontal-menu': ['horizontal-menu.styles.ts'],
     image: ['image.styles.ts'],
+    'language-selector': ['language-selector.styles.ts', 'language-selector.model.ts'],
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
     'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
@@ -416,6 +417,22 @@ await test('the Vue menu-list-box installs its item part, menu list, and pinned 
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
     `cn@${vuePackage.dependencies.cn}`,
   ]);
+});
+
+await test('the Vue language selector installs its Vue source, focus model and pinned SDK dependencies', () => {
+  const languageSelector = vue.items.find((i) => i.name === 'language-selector');
+  assert.ok(languageSelector);
+  assert.deepEqual(languageSelector.files.map((file) => file.path).sort(), [
+    'language-selector.model.ts',
+    'language-selector.styles.ts',
+    'language-selector.vue',
+  ]);
+  assert.deepEqual(languageSelector.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+  assert.deepEqual(languageSelector.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {
