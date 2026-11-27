@@ -26,6 +26,7 @@
     "./modal-dialog": "./src/modal-dialog.vue",
     "./notice-block": "./src/notice-block.vue",
     "./progress-indicator": "./src/progress-indicator.vue",
+    "./select": "./src/select.vue",
     "./table": "./src/table.vue",
     "./toc": "./src/toc.vue",
     "./utility-link": "./src/utility-link.vue"

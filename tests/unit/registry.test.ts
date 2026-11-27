@@ -167,6 +167,43 @@ await test('InputText installs a private shared field-parts helper in both regis
   }
 });
 
+await test('Vue Select installs its native adapter with private field chevron and reset helpers', () => {
+  const select = vue.items.find(({ name }) => name === 'select');
+  const input = vue.items.find(({ name }) => name === 'input-text');
+  const field = vue.items.find(({ name }) => name === 'field-parts');
+  assert.ok(select && input && field);
+  assert.deepEqual(select.files.map(({ path }) => path).sort(), ['select.styles.ts', 'select.vue']);
+  assert.deepEqual(select.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/field-parts']);
+  assert.deepEqual(select.dependencies, ['cn@0.5.2']);
+  assert.equal(field.type, 'registry:lib');
+  const fieldSources = readdirSync('packages/vue/src', { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.startsWith('field-parts.'))
+    .map((entry) => entry.name);
+  assert.ok(fieldSources.includes('field-parts.chevron.vue'));
+  assert.ok(fieldSources.includes('field-parts.reset.ts'));
+  assert.deepEqual(
+    field.files.map(({ path }) => path).sort(),
+    [...fieldSources, 'field-parts.model.ts', 'field-parts.styles.ts'].sort(),
+  );
+  const helper = field.files.find(({ path }) => path === 'field-parts.reset.ts');
+  assert.equal(helper?.content, text('packages/vue/src/field-parts.reset.ts'));
+  for (const item of [select, input]) {
+    const adapter = item.files.find(({ path }) => path === `${item.name}.vue`);
+    assert.ok(adapter);
+    assert.ok(
+      sourceImports(adapter.path, adapter.content).some(
+        ({ name }) => name === './field-parts.reset',
+      ),
+    );
+  }
+  assert.ok(
+    react.items.every(({ files }) =>
+      files.every(({ path }) => !path.endsWith('field-parts.reset.ts')),
+    ),
+  );
+  assert.ok(!Object.hasOwn(vuePackage.exports, './field-parts.reset'));
+});
+
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     blockquote: ['blockquote.styles.ts'],
@@ -190,6 +227,7 @@ await test('the adapters install identical editable recipes and models', () => {
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
     'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
+    select: ['select.styles.ts'],
     table: ['table.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],

@@ -11,6 +11,7 @@ import {
 } from 'vue';
 import { styles } from '@dads-ui/styles/input-text';
 import FieldParts from './field-parts.vue';
+import { observeFormReset } from './field-parts.reset';
 import { useNativeTextEdit } from './field-parts.text-edit';
 
 // Type native attrs for callers but leave them as fallthrough attrs at runtime.
@@ -89,19 +90,7 @@ watch(
   [input, hasModelConsumer],
   ([element, bound], _previous, onCleanup) => {
     if (!element || !bound) return;
-    // Reset does not cross a shadow boundary; a detached host may later join the document.
-    const roots = new Set([element.getRootNode(), element.ownerDocument]);
-
-    const onReset = (event: Event) => {
-      const form = element.form;
-      if (
-        !form ||
-        event.target !== form ||
-        !event.isTrusted ||
-        event.currentTarget !== form.getRootNode()
-      ) {
-        return;
-      }
+    const stop = observeFormReset(element, (event) => {
       capturePendingReset?.();
       let revision = valueRevision;
       const wasDirty = hasDirtyValue(element);
@@ -145,15 +134,14 @@ watch(
           element.value = current;
         }
       }, 0);
-    };
+    });
 
-    for (const target of roots) target.addEventListener('reset', onReset, true);
     element.addEventListener('input', noteEdit, true);
     element.addEventListener('compositionstart', noteEdit, true);
     onCleanup(() => {
       noteEdit();
       capturePendingReset = undefined;
-      for (const target of roots) target.removeEventListener('reset', onReset, true);
+      stop();
       element.removeEventListener('input', noteEdit, true);
       element.removeEventListener('compositionstart', noteEdit, true);
     });
