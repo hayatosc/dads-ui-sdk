@@ -151,6 +151,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'notice-block': ['notice-block.styles.ts'],
     table: ['table.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
+    'modal-dialog': ['modal-dialog.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(

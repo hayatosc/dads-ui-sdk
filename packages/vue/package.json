@@ -16,6 +16,7 @@
     "./heading": "./src/heading.vue",
     "./image": "./src/image.vue",
     "./list": "./src/list.vue",
+    "./modal-dialog": "./src/modal-dialog.vue",
     "./notice-block": "./src/notice-block.vue",
     "./table": "./src/table.vue",
     "./utility-link": "./src/utility-link.vue"
