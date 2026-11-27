@@ -33,6 +33,7 @@
     "./scroll-top-button": "./src/scroll-top-button.vue",
     "./select": "./src/select.vue",
     "./table": "./src/table.vue",
+    "./table-control": "./src/table-control.vue",
     "./toc": "./src/toc.vue",
     "./utility-link": "./src/utility-link.vue"
   },

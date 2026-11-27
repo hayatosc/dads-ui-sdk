@@ -233,6 +233,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'notification-banner': ['notification-banner.styles.ts'],
     'page-navigation': ['page-navigation.styles.ts'],
     table: ['table.styles.ts'],
+    'table-control': ['table-control.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
     'menu-list': ['menu-list.styles.ts'],
@@ -344,6 +345,24 @@ await test('Vue progress-indicator installs its graphic and uses the existing th
     ),
   );
   assert.deepEqual(item.registryDependencies, [`@${vue.index.name}/dads-theme`]);
+});
+
+await test('the Vue table-control installs all parts and its pinned pagination dependencies', () => {
+  const control = vue.items.find((i) => i.name === 'table-control');
+  assert.ok(control);
+  assert.deepEqual(control.files.map((file) => file.path).sort(), [
+    'table-control.page-size.vue',
+    'table-control.pagination.vue',
+    'table-control.search.vue',
+    'table-control.styles.ts',
+    'table-control.vue',
+  ]);
+  assert.deepEqual(control.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+  assert.deepEqual(control.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {
