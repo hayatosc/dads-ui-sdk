@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./blockquote": "./src/blockquote.vue",
+    "./bottom-navigation": "./src/bottom-navigation.vue",
     "./breadcrumb": "./src/breadcrumb.vue",
     "./button": "./src/button.vue",
     "./card": "./src/card.vue",

@@ -29,3 +29,17 @@ test('the catalogue links to the deprecated example without mounting the control
   await expect(page.locator('a[href="?component=bottom-navigation"]')).toBeVisible();
   await expect(page.locator('.dads-bottom-navigation')).toHaveCount(0);
 });
+
+test('the Vue catalogue labels the deprecated example without mounting the control', async ({
+  page,
+}) => {
+  await page.goto('/vue/');
+  const nav = page.getByRole('navigation', { name: '部品見本' });
+  const link = nav.getByRole('link', { name: /^ボトムナビゲーション/ });
+  const label = /^ボトムナビゲーション\s*（非推奨）$/;
+  await expect(link).toHaveAccessibleName(label);
+  await expect(link).toHaveText(label, { useInnerText: true });
+  await expect(link).toHaveAttribute('href', '?component=bottom-navigation');
+  await expect(nav.getByRole('link', { name: '見出し', exact: true })).toBeVisible();
+  await expect(page.locator('.dads-bottom-navigation')).toHaveCount(0);
+});

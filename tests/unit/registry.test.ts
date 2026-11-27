@@ -171,6 +171,7 @@ await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     blockquote: ['blockquote.styles.ts'],
     breadcrumb: ['breadcrumb.styles.ts'],
+    'bottom-navigation': ['bottom-navigation.styles.ts'],
     button: ['button.styles.ts'],
     'chip-label': ['chip-label.styles.ts'],
     'chip-tag': ['chip-tag.styles.ts'],
@@ -222,6 +223,18 @@ await test('the Vue Drawer installs its close part, native modal, and hamburger 
     '@dads-vue/modal-dialog',
   ]);
   assert.deepEqual(drawer.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+});
+
+await test('the Vue bottom navigation installs only its source, recipe and theme dependencies', () => {
+  const nav = vue.items.find((i) => i.name === 'bottom-navigation');
+  assert.ok(nav);
+  assert.deepEqual(nav.files.map((file) => file.path).sort(), [
+    'bottom-navigation.styles.ts',
+    'bottom-navigation.vue',
+  ]);
+  assert.deepEqual(nav.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(nav.registryDependencies, ['@dads-vue/dads-theme']);
+  assert.match(nav.description, /^Legacy only:/);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {
