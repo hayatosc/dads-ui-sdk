@@ -231,6 +231,7 @@ await test('the adapters install identical editable recipes and models', () => {
     select: ['select.styles.ts'],
     'scroll-top-button': ['scroll-top-button.styles.ts'],
     'notification-banner': ['notification-banner.styles.ts'],
+    'page-navigation': ['page-navigation.styles.ts'],
     table: ['table.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
