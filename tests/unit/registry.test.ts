@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import catalog from '../../packages/core/catalog.json';
 import sources from '../../packages/core/sources.json';
 import tokens from '../../packages/tokens/tokens.json';
+import vuePackage from '../../packages/vue/package.json';
 import { buildRegistry, sourceImports } from '../../registry';
 import { tailwindCss, tokenVariables, variablesCss } from '../../tokens';
 
@@ -30,10 +31,6 @@ await test('each DADS guide has an installable React component, example and brow
     react.items.filter((i) => i.type === 'registry:ui').map((i) => i.name),
     ids,
   );
-  assert.deepEqual(
-    vue.items.filter((i) => i.type === 'registry:ui').map((i) => i.name),
-    ['button', 'combobox'],
-  );
   for (const { id, behavior, verify } of catalog.components) {
     assert.ok(behavior.length > 20 && verify.length > 1, id);
     assert.ok(text(`examples/${id}.tsx`).includes(`@dads-ui/react/${id}`));
@@ -42,6 +39,42 @@ await test('each DADS guide has an installable React component, example and brow
       id,
     );
   }
+});
+
+await test('Vue UI registry entries match the explicit exports and catalogue examples', () => {
+  const exportedIds = Object.entries(vuePackage.exports)
+    .map(([key, path]) => {
+      const id = key.slice(2);
+      assert.equal(key, `./${id}`);
+      assert.equal(path, `./src/${id}.vue`);
+      assert.ok(ids.includes(id), id);
+      assert.ok(existsSync(`packages/vue/${path}`), path);
+      return id;
+    })
+    .sort();
+  const formIds = ['button', 'combobox'];
+  const form = sourceImports('vue/Catalogue.vue', text('vue/Catalogue.vue'));
+  for (const id of formIds)
+    assert.ok(
+      form.some((dep) => dep.name === `@dads-ui/vue/${id}`),
+      id,
+    );
+  const examples = readdirSync('vue/examples')
+    .filter((name) => name.endsWith('.vue'))
+    .map((name) => {
+      const id = basename(name, '.vue');
+      const path = `vue/examples/${name}`;
+      assert.ok(
+        sourceImports(path, text(path)).some((dep) => dep.name === `@dads-ui/vue/${id}`),
+        id,
+      );
+      return id;
+    });
+  assert.deepEqual(exportedIds, [...new Set([...formIds, ...examples])].sort());
+  assert.deepEqual(
+    vue.items.filter((i) => i.type === 'registry:ui').map((i) => i.name),
+    exportedIds,
+  );
 });
 
 await test('rewrites only static module specifiers, including type-only imports and re-exports, at their original offsets', () => {
@@ -105,6 +138,7 @@ await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     button: ['button.styles.ts'],
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
+    heading: ['heading.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(

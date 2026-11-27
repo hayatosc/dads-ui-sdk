@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./button": "./src/button.vue",
-    "./combobox": "./src/combobox.vue"
+    "./combobox": "./src/combobox.vue",
+    "./heading": "./src/heading.vue"
   },
   "dependencies": {
     "@dads-ui/styles": "workspace:*",

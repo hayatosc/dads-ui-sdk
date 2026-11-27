@@ -1,6 +1,6 @@
 # DADS UI registry
 
-Source-owned Tailwind CSS 4 components for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/). React 19 supports [all 49 guide entries](packages/core/catalog.json) through `shadcn`; the Vue 3.5 pilot supports **Button and Combobox** through `shadcn-vue`. Both copy the relevant component, Tailwind recipe and any shared model into your application. You edit those files directly; the workspace packages are not runtime dependencies of your app.
+Source-owned Tailwind CSS 4 components for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/). React 19 supports [all 49 guide entries](packages/core/catalog.json) through `shadcn`; Vue 3.5 support through `shadcn-vue` follows the [Vue package exports](packages/vue/package.json). Both copy the relevant component, Tailwind recipe and any shared model into your application. You edit those files directly; the workspace packages are not runtime dependencies of your app.
 
 This is an **unofficial** implementation of DADS β 2.18.3, not a Digital Agency product or an accessibility certification. The [four-layer workspace](docs/architecture.md) keeps tokens, styles and DADS behavior independent of React and Vue. Coordinated interactions use [Vercel UI SDK](https://ui-sdk.dev/docs); native controls retain their browser behavior.
 
@@ -13,7 +13,7 @@ ni --frozen-lockfile
 nr dev
 ```
 
-Open the [React catalogue](http://127.0.0.1:4321/) to search all 49 components, or the [Vue catalogue](http://127.0.0.1:4321/vue/) to try the Button and Combobox in a working form. They are separate HTML entries in the same [Vite project](vite.config.ts), using the official React (Fast Refresh) and Vue (SFC and hot reload) plugins.
+Open the [React catalogue](http://127.0.0.1:4321/) to search all 49 components, or the [Vue catalogue](http://127.0.0.1:4321/vue/) to try the Button and Combobox in a working form and browse the [Vue component examples](vue/examples/). They are separate HTML entries in the same [Vite project](vite.config.ts), using the official React (Fast Refresh) and Vue (SFC and hot reload) plugins.
 
 The same server provides `/r/registry.json` for React and `/r/vue/registry.json` for Vue. Keep it running while installing components. `nr build` writes both pages and registries to `dist/` for static hosting. Nothing is published automatically.
 
