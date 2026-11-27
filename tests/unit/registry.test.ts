@@ -421,6 +421,20 @@ await test('the Vue tab installs both panel modes, the shared model and its pinn
   assert.deepEqual(tab.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
+await test('the Vue image slider installs its wrapper and depends on Vue Carousel without copying it', () => {
+  const slider = vue.items.find((i) => i.name === 'image-slider');
+  assert.ok(slider);
+  assert.deepEqual(
+    slider.files.map((file) => file.path),
+    ['image-slider.vue'],
+  );
+  assert.deepEqual(slider.dependencies, []);
+  assert.deepEqual(slider.registryDependencies, ['@dads-vue/carousel', '@dads-vue/dads-theme']);
+  const [wrapper] = slider.files;
+  assert.ok(wrapper);
+  assert.match(wrapper.content, /import Carousel from ['"]\.\/carousel\.vue['"]/);
+});
+
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {
   const table = vue.items.find((i) => i.name === 'table');
   assert.ok(table);

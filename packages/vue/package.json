@@ -23,6 +23,7 @@
     "./heading": "./src/heading.vue",
     "./horizontal-menu": "./src/horizontal-menu.vue",
     "./image": "./src/image.vue",
+    "./image-slider": "./src/image-slider.vue",
     "./input-text": "./src/input-text.vue",
     "./language-selector": "./src/language-selector.vue",
     "./list": "./src/list.vue",
