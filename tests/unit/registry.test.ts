@@ -232,6 +232,25 @@ await test('Vue Select installs its native adapter with private field chevron an
   }
 });
 
+await test('Vue Radio installs its native adapter and re-exports the private field group', () => {
+  const radio = vue.items.find(({ name }) => name === 'radio');
+  const field = vue.items.find(({ name }) => name === 'field-parts');
+  assert.ok(radio && field);
+  assert.deepEqual(radio.files.map(({ path }) => path).sort(), ['radio.styles.ts', 'radio.vue']);
+  assert.deepEqual(radio.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/field-parts']);
+  assert.deepEqual(radio.dependencies, ['cn@0.5.2']);
+  const source = radio.files.find(({ path }) => path === 'radio.vue');
+  assert.ok(source);
+  const imports = sourceImports(source.path, source.content).map(({ name }) => name);
+  for (const part of ['field-parts.group.vue', 'field-parts.choice.vue', 'field-parts.context']) {
+    assert.ok(imports.includes(`./${part}`), part);
+    assert.ok(
+      field.files.some(({ path }) => path === part || path === `${part}.ts`),
+      part,
+    );
+  }
+});
+
 await test('Vue Accordion and Disclosure install the private details-state helper transitively', () => {
   const state = vue.items.find(({ name }) => name === 'details-state');
   assert.ok(state);
@@ -354,6 +373,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'notice-block': ['notice-block.styles.ts'],
     'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
     'search-box': ['search-box.styles.ts'],
+    radio: ['radio.styles.ts'],
     select: ['select.styles.ts'],
     'scroll-top-button': ['scroll-top-button.styles.ts'],
     'notification-banner': ['notification-banner.styles.ts'],

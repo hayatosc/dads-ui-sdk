@@ -38,6 +38,7 @@
     "./notification-banner": "./src/notification-banner.vue",
     "./page-navigation": "./src/page-navigation.vue",
     "./progress-indicator": "./src/progress-indicator.vue",
+    "./radio": "./src/radio.vue",
     "./resource-list": "./src/resource-list.vue",
     "./scroll-top-button": "./src/scroll-top-button.vue",
     "./search-box": "./src/search-box.vue",
