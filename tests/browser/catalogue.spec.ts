@@ -10,6 +10,7 @@ for (const { id, href } of [
   { id: 'index', href: '/' },
   { id: 'vue', href: '/vue/' },
   { id: 'vue-heading', href: '/vue/?component=heading' },
+  { id: 'vue-table', href: '/vue/?component=table' },
   ...catalog.components.map(({ id }) => ({ id, href: `/?component=${id}` })),
   { id: 'agent-bridge', href: '/?component=agent-bridge' },
 ]) {
@@ -32,6 +33,8 @@ for (const { id, href } of [
         await expect(page.getByRole('button', { name: '窓口を保存' })).toBeVisible();
       } else if (id === 'vue-heading') {
         await expect(page.getByRole('region', { name: '市民講座のご案内' })).toBeVisible();
+      } else if (id === 'vue-table') {
+        await expect(page.getByRole('table', { name: /相談窓口の受付件数/ })).toBeVisible();
       } else {
         await expect(page.locator('.example-loading')).toHaveCount(0);
         await expect(page.getByText('この部品の使用例はありません。')).toHaveCount(0);

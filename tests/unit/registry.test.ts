@@ -146,6 +146,7 @@ await test('the adapters install identical editable recipes and models', () => {
     image: ['image.styles.ts'],
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
+    table: ['table.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
   })) {
     for (const name of siblings) {
@@ -159,6 +160,22 @@ await test('the adapters install identical editable recipes and models', () => {
         );
     }
   }
+});
+
+await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {
+  const table = vue.items.find((i) => i.name === 'table');
+  assert.ok(table);
+  assert.deepEqual(table.files.map((file) => file.path).sort(), [
+    'table.scroll.vue',
+    'table.styles.ts',
+    'table.vue',
+  ]);
+  assert.deepEqual(table.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+  assert.deepEqual(table.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {
