@@ -38,6 +38,7 @@
     "./progress-indicator": "./src/progress-indicator.vue",
     "./resource-list": "./src/resource-list.vue",
     "./scroll-top-button": "./src/scroll-top-button.vue",
+    "./search-box": "./src/search-box.vue",
     "./select": "./src/select.vue",
     "./step-navigation": "./src/step-navigation.vue",
     "./tab": "./src/tab.vue",

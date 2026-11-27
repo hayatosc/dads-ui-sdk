@@ -1,18 +1,10 @@
 <script setup lang="ts">
 import { cn } from 'cn';
-import {
-  computed,
-  nextTick,
-  normalizeClass,
-  onBeforeUpdate,
-  useTemplateRef,
-  watch,
-  type InputHTMLAttributes,
-} from 'vue';
+import { computed, normalizeClass, useTemplateRef, type InputHTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/input-text';
 import FieldParts from './field-parts.vue';
-import { observeFormReset } from './field-parts.reset';
 import { useNativeTextEdit } from './field-parts.text-edit';
+import { useTextFieldReset } from './field-parts.text-reset';
 
 // Type native attrs for callers but leave them as fallthrough attrs at runtime.
 interface InputTextProps
@@ -43,24 +35,23 @@ const props = withDefaults(defineProps<InputTextProps>(), { blockSize: 'lg', typ
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 defineSlots<{ label?: () => unknown }>();
 
-let capturePendingReset: (() => void) | undefined;
-let valueRevision = 0;
-const noteEdit = () => {
-  valueRevision++;
-};
-const updateModel = (value: string) => emit('update:modelValue', value);
+const input = useTemplateRef<HTMLInputElement>('input');
+defineExpose({ input });
+
 const hasModelConsumer = (): boolean =>
   controlled.value || props['onUpdate:modelValue'] !== undefined;
 const { controlled, vNativeTextEdit } = useNativeTextEdit({
   value: () => props.modelValue,
   trim: () => props.modelModifiers?.trim,
-  update(value) {
-    // A composition can commit via compositionend or change without another native input event.
-    noteEdit();
-    updateModel(value);
-  },
-  beforeReconcile: () => capturePendingReset?.(),
+  update: (value) => updateModel(value),
+  beforeReconcile: () => captureReset(),
   needsCompositionFallback: hasModelConsumer,
+});
+const { captureReset, updateModel } = useTextFieldReset(input, {
+  bound: hasModelConsumer,
+  controlled: () => controlled.value,
+  read: () => props.modelValue,
+  write: (value) => emit('update:modelValue', value),
 });
 const inputProps = computed(() => ({
   class: cn(styles.input, normalizeClass(props.class)),
@@ -72,82 +63,6 @@ const inputProps = computed(() => ({
   // Omit the key when controlled so hydration leaves the server's reset default intact.
   ...(controlled.value ? {} : { '^value': props.defaultValue }),
 }));
-
-const input = useTemplateRef<HTMLInputElement>('input');
-defineExpose({ input });
-
-// A reset clears the dirty value flag. Cloning preserves it, so the probe never edits the field.
-function hasDirtyValue(element: HTMLInputElement) {
-  const probe = element.cloneNode();
-  if (!(probe instanceof HTMLInputElement)) return true;
-  probe.defaultValue = element.value === '' ? 'x' : '';
-  return probe.value !== probe.defaultValue;
-}
-
-onBeforeUpdate(() => capturePendingReset?.());
-
-watch(
-  [input, hasModelConsumer],
-  ([element, bound], _previous, onCleanup) => {
-    if (!element || !bound) return;
-    const stop = observeFormReset(element, (event) => {
-      capturePendingReset?.();
-      let revision = valueRevision;
-      const wasDirty = hasDirtyValue(element);
-      const previousModel = props.modelValue;
-      const stillCurrent = () => input.value === element && valueRevision === revision;
-      let resetValue: string | undefined;
-      const captureReset = () => {
-        if (capturePendingReset !== captureReset || event.eventPhase !== Event.NONE) return;
-        capturePendingReset = undefined;
-        if (!stillCurrent() || hasDirtyValue(element)) return;
-        // A late preventDefault cannot undo the browser clearing the dirty flag.
-        if (!event.defaultPrevented || wasDirty) {
-          resetValue = element.value;
-          revision = ++valueRevision;
-        }
-      };
-      capturePendingReset = captureReset;
-
-      // Capture before Vue writes back the old model. For a trusted click, this microtask
-      // may be during dispatch; the task can then read after the default action.
-      queueMicrotask(captureReset);
-      setTimeout(async () => {
-        captureReset();
-        if (resetValue === undefined || !stillCurrent()) return;
-        if (
-          props['onUpdate:modelValue'] !== undefined &&
-          props.modelValue === previousModel &&
-          resetValue !== props.modelValue
-        ) {
-          updateModel(resetValue);
-          await nextTick();
-        }
-        // Honor the parent's accepted, transformed, or unchanged value after Vue flushes.
-        const current = props.modelValue ?? '';
-        if (
-          controlled.value &&
-          stillCurrent() &&
-          element.value === resetValue &&
-          resetValue !== current
-        ) {
-          element.value = current;
-        }
-      }, 0);
-    });
-
-    element.addEventListener('input', noteEdit, true);
-    element.addEventListener('compositionstart', noteEdit, true);
-    onCleanup(() => {
-      noteEdit();
-      capturePendingReset = undefined;
-      stop();
-      element.removeEventListener('input', noteEdit, true);
-      element.removeEventListener('compositionstart', noteEdit, true);
-    });
-  },
-  { flush: 'post' },
-);
 </script>
 
 <template>

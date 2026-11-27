@@ -893,6 +893,21 @@ test('InputText synchronizes v-model and FormData after programmatic reset of it
   expect(new FormData(form).get('email')).toBe('');
 });
 
+test('InputText does not resurrect an input dispatched in the same task as native reset', async () => {
+  const updates: string[] = [];
+  const { input, form, model } = await renderExternalForm((value) => updates.push(value));
+  const settled = afterNativeReset(form);
+  input.value = 'queued@example.jp';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  form.reset();
+  expect(input.value).toBe('');
+  await settled;
+  expect(updates).toEqual(['queued@example.jp', '']);
+  expect(model.element().textContent?.trim()).toBe('Model:');
+  expect(input.value).toBe('');
+  expect(new FormData(form).get('email')).toBe('');
+});
+
 test('InputText retains the native reset when the form reset handler only clears errorText', async () => {
   const updates: string[] = [];
   const { field, input, form, model } = await renderExternalForm(

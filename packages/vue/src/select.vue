@@ -29,7 +29,7 @@ import {
 import { selectStyles } from '@dads-ui/styles/select';
 import FieldParts from './field-parts.vue';
 import FieldChevron from './field-parts.chevron.vue';
-import { observeResetFromRoots } from './field-parts.reset';
+import { observeResetFromRoots, setSelectDefaultValue } from './field-parts.reset';
 
 // Type native attrs for callers but leave them as fallthrough attrs at runtime.
 interface SelectProps
@@ -369,7 +369,7 @@ const vSelectModel: typeof vModelSelect = {
       const previousOption = field.selectedOptions[0];
       vModelSelect.mounted?.(...args);
       rememberModelSelection(field, previousOption);
-    } else setDefaultValue(field);
+    } else if (props.defaultValue !== undefined) setSelectDefaultValue(field, props.defaultValue);
   },
   beforeUpdate(...args) {
     capturePendingResets();
@@ -622,19 +622,6 @@ watch(
   },
   { flush: 'post' },
 );
-
-function setDefaultValue(field: HTMLSelectElement) {
-  const { defaultValue } = props;
-  if (defaultValue === undefined) return;
-  const value = String(defaultValue);
-  const options = Array.from(field.options);
-  const initial = options.find((option) => option.value === value);
-  if (!initial) return;
-
-  // The selected attribute belongs to the option and is what native reset restores.
-  for (const option of options) option.defaultSelected = option === initial;
-  initial.selected = true;
-}
 </script>
 
 <template>

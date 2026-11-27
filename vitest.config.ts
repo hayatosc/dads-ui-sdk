@@ -34,6 +34,27 @@ export default defineConfig({
     browser: {
       enabled: true,
       headless: true,
+      commands: {
+        async renderSearchBox(
+          { project },
+          modelValue: string | null,
+          defaultValue: string | null,
+          scope?: unknown,
+        ) {
+          const fixture = await project.import<unknown>('/tests/vue/search-box.ssr.ts');
+          if (
+            !fixture ||
+            typeof fixture !== 'object' ||
+            !('renderSearchBox' in fixture) ||
+            typeof fixture.renderSearchBox !== 'function'
+          ) {
+            throw new Error('Expected the SearchBox SSR fixture');
+          }
+          const html: unknown = await fixture.renderSearchBox(modelValue, defaultValue, scope);
+          if (typeof html !== 'string') throw new Error('Expected SearchBox SSR markup');
+          return html;
+        },
+      },
       provider: playwright({
         launchOptions: { executablePath: process.env.CHROME_PATH ?? chromium.executablePath() },
       }),

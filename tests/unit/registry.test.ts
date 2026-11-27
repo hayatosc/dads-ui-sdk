@@ -208,21 +208,28 @@ await test('Vue Select installs its native adapter with private field chevron an
   );
   const helper = field.files.find(({ path }) => path === 'field-parts.reset.ts');
   assert.equal(helper?.content, text('packages/vue/src/field-parts.reset.ts'));
-  for (const item of [select, input]) {
+  const textReset = field.files.find(({ path }) => path === 'field-parts.text-reset.ts');
+  assert.ok(textReset);
+  assert.equal(textReset.content, text('packages/vue/src/field-parts.text-reset.ts'));
+  const search = vue.items.find(({ name }) => name === 'search-box');
+  assert.ok(search);
+  for (const [item, helper] of [
+    [select, './field-parts.reset'],
+    [input, './field-parts.text-reset'],
+    [search, './field-parts.text-reset'],
+  ] as const) {
     const adapter = item.files.find(({ path }) => path === `${item.name}.vue`);
     assert.ok(adapter);
+    assert.ok(sourceImports(adapter.path, adapter.content).some(({ name }) => name === helper));
+  }
+  for (const privateModule of ['./field-parts.reset', './field-parts.text-reset']) {
     assert.ok(
-      sourceImports(adapter.path, adapter.content).some(
-        ({ name }) => name === './field-parts.reset',
+      react.items.every(({ files }) =>
+        files.every(({ path }) => !path.endsWith(`${privateModule.slice(2)}.ts`)),
       ),
     );
+    assert.ok(!Object.hasOwn(vuePackage.exports, privateModule));
   }
-  assert.ok(
-    react.items.every(({ files }) =>
-      files.every(({ path }) => !path.endsWith('field-parts.reset.ts')),
-    ),
-  );
-  assert.ok(!Object.hasOwn(vuePackage.exports, './field-parts.reset'));
 });
 
 await test('Vue Accordion and Disclosure install the private details-state helper transitively', () => {
@@ -255,6 +262,34 @@ await test('Vue Accordion and Disclosure install the private details-state helpe
   }
 });
 
+await test('Vue SearchBox installs its native scope and icon with the shared field and button', () => {
+  const searchBox = vue.items.find(({ name }) => name === 'search-box');
+  assert.ok(searchBox);
+  assert.deepEqual(searchBox.files.map(({ path }) => path).sort(), [
+    'search-box.icon.vue',
+    'search-box.scope.vue',
+    'search-box.styles.ts',
+    'search-box.vue',
+  ]);
+  assert.deepEqual(searchBox.registryDependencies, [
+    '@dads-vue/button',
+    '@dads-vue/dads-theme',
+    '@dads-vue/field-parts',
+  ]);
+  assert.deepEqual(searchBox.dependencies, ['cn@0.5.2']);
+
+  const adapter = searchBox.files.find(({ path }) => path === 'search-box.vue');
+  const field = vue.items.find(({ name }) => name === 'field-parts');
+  assert.ok(adapter && field);
+  assert.ok(
+    sourceImports(adapter.path, adapter.content).some(
+      ({ name }) => name === './field-parts.text-edit',
+    ),
+  );
+  const helper = field.files.find(({ path }) => path === 'field-parts.text-edit.ts');
+  assert.equal(helper?.content, text('packages/vue/src/field-parts.text-edit.ts'));
+});
+
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     accordion: ['accordion.styles.ts'],
@@ -282,6 +317,7 @@ await test('the adapters install identical editable recipes and models', () => {
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
     'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
+    'search-box': ['search-box.styles.ts'],
     select: ['select.styles.ts'],
     'scroll-top-button': ['scroll-top-button.styles.ts'],
     'notification-banner': ['notification-banner.styles.ts'],

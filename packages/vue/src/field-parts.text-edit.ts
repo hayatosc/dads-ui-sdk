@@ -31,6 +31,7 @@ export function useNativeTextEdit({
   needsCompositionFallback,
   trimUncontrolledOnChange = false,
   restoreUncontrolledValue = false,
+  shouldSyncUncontrolledValueOnChange,
 }: {
   value: () => string | undefined;
   trim: () => boolean | undefined;
@@ -39,6 +40,7 @@ export function useNativeTextEdit({
   needsCompositionFallback?: () => boolean;
   trimUncontrolledOnChange?: boolean;
   restoreUncontrolledValue?: boolean;
+  shouldSyncUncontrolledValueOnChange?: () => boolean;
 }) {
   const instance = getCurrentInstance();
   // Declared props normalize omission and explicit undefined to the same value.
@@ -77,12 +79,11 @@ export function useNativeTextEdit({
     element.value = text;
   }
 
-  function syncValue(
+  function syncLiveValue(
     element: HTMLInputElement,
     owner: string | undefined,
     preserveFocusedTrim = true,
   ) {
-    if (!controlled.value || edits.get(element)?.composing) return;
     const current = owner ?? '';
     const root = element.getRootNode();
     if (
@@ -98,6 +99,15 @@ export function useNativeTextEdit({
     ) {
       writeValue(element, current);
     }
+  }
+
+  function syncValue(
+    element: HTMLInputElement,
+    owner: string | undefined,
+    preserveFocusedTrim?: boolean,
+  ) {
+    if (!controlled.value || edits.get(element)?.composing) return;
+    syncLiveValue(element, owner, preserveFocusedTrim);
   }
 
   const vNativeTextEdit: ObjectDirective<HTMLInputElement, string | undefined> = {
@@ -238,11 +248,15 @@ export function useNativeTextEdit({
     updated(element, binding) {
       const edit = edits.get(element);
       if (!edit) return;
-      const becameUncontrolled = edit.wasControlled && !controlled.value;
+      const released = edit.wasControlled && !controlled.value && restoreUncontrolledValue;
       edit.wasControlled = controlled.value;
-      if (becameUncontrolled && restoreUncontrolledValue && !edit.composing) {
-        const localValue = value() ?? '';
-        if (element.value !== localValue) writeValue(element, localValue);
+      const uncontrolledValueChanged =
+        !controlled.value &&
+        binding.value !== binding.oldValue &&
+        shouldSyncUncontrolledValueOnChange?.();
+      if (!edit.composing && (released || uncontrolledValueChanged)) {
+        // The value attribute updates the reset baseline, but a dirty input no longer reflects it.
+        syncLiveValue(element, value() ?? '');
       } else if (
         element.defaultValue !== edit.defaultBeforePatch &&
         element.value !== edit.valueBeforePatch
