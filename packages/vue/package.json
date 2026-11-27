@@ -21,6 +21,7 @@
     "./menu-list": "./src/menu-list.vue",
     "./modal-dialog": "./src/modal-dialog.vue",
     "./notice-block": "./src/notice-block.vue",
+    "./progress-indicator": "./src/progress-indicator.vue",
     "./table": "./src/table.vue",
     "./utility-link": "./src/utility-link.vue"
   },

@@ -4,18 +4,18 @@ import { cn } from 'cn';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Progress, ProgressLabel, ProgressValue } from '@ui-sdk/react/progress';
+import {
+  formatPercent,
+  normalizeProgress,
+  progressAnnouncementTiming,
+  progressMessages,
+  roundVisiblePercent,
+  type ProgressMessages,
+} from '@dads-ui/core/progress-indicator.model';
 import { styles } from '@dads-ui/styles/progress-indicator';
 import '@dads-ui/styles/theme.css';
 
 type IndicatorKind = 'spinner' | 'linear' | 'static';
-type ProgressMessages = { start: string; end: string; ongoing: (value: number | null) => string };
-// The SDK defaults to whole percentages; only the visible DADS label should round.
-const formatPercent = (value: number) => `${value}%`;
-const defaultMessages: ProgressMessages = {
-  start: '読み込みを開始しました。',
-  end: '読み込みが完了しました。',
-  ongoing: (value) => (value === null ? '読み込み中です。' : `${value}% 読み込みました。`),
-};
 
 export type ProgressIndicatorProps = {
   label: string;
@@ -121,11 +121,10 @@ export function ProgressIndicator({
   value,
   intent = 'passive',
   active = true,
-  messages = defaultMessages,
+  messages = progressMessages,
   className = '',
 }: ProgressIndicatorProps) {
-  const percent =
-    typeof value === 'number' && Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
+  const percent = normalizeProgress(value);
   const latest = useRef({ percent, messages });
   const wasActive = useRef(false);
   const [announcement, setAnnouncement] = useState('');
@@ -144,14 +143,14 @@ export function ProgressIndicator({
     function announce(message: () => string) {
       show = setTimeout(() => {
         setAnnouncement(message());
-        clear = setTimeout(() => setAnnouncement(''), 1000);
-      }, 100);
+        clear = setTimeout(() => setAnnouncement(''), progressAnnouncementTiming.clear);
+      }, progressAnnouncementTiming.show);
     }
     announce(() => (active ? latest.current.messages.start : latest.current.messages.end));
     const interval = active
       ? setInterval(
           () => announce(() => latest.current.messages.ongoing(latest.current.percent)),
-          5000,
+          progressAnnouncementTiming.ongoing,
         )
       : undefined;
     return () => {
@@ -180,7 +179,7 @@ export function ProgressIndicator({
               <>
                 {' '}
                 <ProgressValue className={styles.percentage}>
-                  (<span>{Math.round(percent)}</span>%)
+                  (<span>{roundVisiblePercent(percent)}</span>%)
                 </ProgressValue>
               </>
             )}

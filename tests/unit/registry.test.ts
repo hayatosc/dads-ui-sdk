@@ -178,6 +178,7 @@ await test('the adapters install identical editable recipes and models', () => {
     image: ['image.styles.ts'],
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
+    'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
     table: ['table.styles.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
@@ -210,6 +211,25 @@ await test('the Vue table installs the scroll part and its pinned SDK dependenci
     `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(table.registryDependencies, ['@dads-vue/dads-theme']);
+});
+
+await test('Vue progress-indicator installs its graphic and uses the existing theme and notices', () => {
+  const item = vue.items.find((item) => item.name === 'progress-indicator');
+  assert.ok(item);
+  assert.deepEqual(item.files.map((file) => basename(file.path)).sort(), [
+    'progress-indicator.graphic.vue',
+    'progress-indicator.model.ts',
+    'progress-indicator.styles.ts',
+    'progress-indicator.vue',
+  ]);
+  assert.equal(
+    item.files.find((file) => basename(file.path) === 'progress-indicator.graphic.vue')?.content,
+    text('packages/vue/src/progress-indicator.graphic.vue').replace(
+      '@dads-ui/styles/progress-indicator',
+      './progress-indicator.styles',
+    ),
+  );
+  assert.deepEqual(item.registryDependencies, [`@${vue.index.name}/dads-theme`]);
 });
 
 await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {

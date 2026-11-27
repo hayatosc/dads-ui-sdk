@@ -38,7 +38,9 @@ test('selection filters without committing, restores trigger focus and submits o
   await expect.element(view.getByText('Model: Tokyo')).toBeVisible();
   await expect.element(trigger).toHaveFocus();
   await view.getByRole('button', { name: 'Save' }).click();
-  await expect.element(view.getByRole('status')).toHaveTextContent('[["city","Tokyo"]]');
+  await expect
+    .element(view.container.querySelector('output'))
+    .toHaveTextContent('[["city","Tokyo"]]');
   await view.getByRole('button', { name: 'Set Osaka' }).click();
   await expect.element(trigger).toHaveAccessibleName('City Osaka');
   await trigger.click();
@@ -55,5 +57,7 @@ test('suggestion submits the in-progress free text without requiring selection',
   await expect.element(input).toHaveAccessibleDescription('Choose a destination');
   await input.fill('Kyoto');
   await view.getByRole('button', { name: 'Save' }).click();
-  await expect.element(view.getByRole('status')).toHaveTextContent('[["city","Kyoto"]]');
+  await expect
+    .element(view.container.querySelector('output'))
+    .toHaveTextContent('[["city","Kyoto"]]');
 });

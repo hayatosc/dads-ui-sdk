@@ -33,7 +33,12 @@ test('Image keeps the example alt, caption, responsive dimensions and native key
   await expect.element(link).toHaveAttribute('href', '#park-directions');
   await userEvent.tab();
   await expect.element(link).toHaveFocus();
-  await expect.element(link).toHaveStyle({ outlineWidth: '4px', outlineOffset: '2px' });
+  await expect
+    .poll(() => {
+      const { outlineWidth, outlineOffset } = getComputedStyle(link.element());
+      return [outlineWidth, outlineOffset];
+    })
+    .toEqual(['4px', '2px']);
   const originalUrl = location.href;
   try {
     await userEvent.keyboard('{Enter}');
