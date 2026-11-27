@@ -11,6 +11,7 @@
     "./combobox": "./src/combobox.vue",
     "./divider": "./src/divider.vue",
     "./heading": "./src/heading.vue",
+    "./image": "./src/image.vue",
     "./list": "./src/list.vue"
   },
   "dependencies": {
