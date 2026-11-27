@@ -171,6 +171,7 @@ await test('the adapters install identical editable recipes and models', () => {
     disclosure: ['disclosure.styles.ts'],
     divider: ['divider.styles.ts'],
     'description-list': ['description-list.styles.ts'],
+    drawer: ['drawer.styles.ts'],
     'emergency-banner': ['emergency-banner.styles.ts'],
     'hamburger-menu-button': ['hamburger-menu-button.styles.ts', 'hamburger-menu-button.model.ts'],
     'field-parts': ['field-parts.styles.ts', 'field-parts.model.ts'],
@@ -196,6 +197,22 @@ await test('the adapters install identical editable recipes and models', () => {
         );
     }
   }
+});
+
+await test('the Vue Drawer installs its close part, native modal, and hamburger control', () => {
+  const drawer = vue.items.find((i) => i.name === 'drawer');
+  assert.ok(drawer);
+  assert.deepEqual(drawer.files.map((file) => file.path).sort(), [
+    'drawer.close.vue',
+    'drawer.styles.ts',
+    'drawer.vue',
+  ]);
+  assert.deepEqual(drawer.registryDependencies, [
+    '@dads-vue/dads-theme',
+    '@dads-vue/hamburger-menu-button',
+    '@dads-vue/modal-dialog',
+  ]);
+  assert.deepEqual(drawer.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {

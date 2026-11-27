@@ -13,6 +13,7 @@
     "./description-list": "./src/description-list.vue",
     "./disclosure": "./src/disclosure.vue",
     "./divider": "./src/divider.vue",
+    "./drawer": "./src/drawer.vue",
     "./emergency-banner": "./src/emergency-banner.vue",
     "./hamburger-menu-button": "./src/hamburger-menu-button.vue",
     "./heading": "./src/heading.vue",
