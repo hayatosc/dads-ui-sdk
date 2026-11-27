@@ -22,6 +22,7 @@
     "./drawer": "./src/drawer.vue",
     "./emergency-banner": "./src/emergency-banner.vue",
     "./hamburger-menu-button": "./src/hamburger-menu-button.vue",
+    "./header-container": "./src/header-container.vue",
     "./heading": "./src/heading.vue",
     "./horizontal-menu": "./src/horizontal-menu.vue",
     "./image": "./src/image.vue",

@@ -344,6 +344,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'emergency-banner': ['emergency-banner.styles.ts'],
     'hamburger-menu-button': ['hamburger-menu-button.styles.ts', 'hamburger-menu-button.model.ts'],
     'field-parts': ['field-parts.styles.ts', 'field-parts.model.ts'],
+    'header-container': ['header-container.styles.ts'],
     heading: ['heading.styles.ts'],
     'input-text': ['input-text.styles.ts'],
     'horizontal-menu': ['horizontal-menu.styles.ts'],
