@@ -13,7 +13,8 @@
     "./heading": "./src/heading.vue",
     "./image": "./src/image.vue",
     "./list": "./src/list.vue",
-    "./notice-block": "./src/notice-block.vue"
+    "./notice-block": "./src/notice-block.vue",
+    "./utility-link": "./src/utility-link.vue"
   },
   "dependencies": {
     "@dads-ui/styles": "workspace:*",

@@ -146,6 +146,7 @@ await test('the adapters install identical editable recipes and models', () => {
     image: ['image.styles.ts'],
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
+    'utility-link': ['utility-link.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(
