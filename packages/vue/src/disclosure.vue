@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  nextTick,
-  normalizeClass,
-  ref,
-  useId,
-  useTemplateRef,
-  type DetailsHTMLAttributes,
-} from 'vue';
+import { normalizeClass, useId, useTemplateRef, type DetailsHTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { parts, styles } from '@dads-ui/styles/disclosure';
+import { useDetailsState } from './details-state';
 
 interface DisclosureProps extends /* @vue-ignore */ Omit<DetailsHTMLAttributes, 'open'> {
   open?: boolean | undefined;
@@ -27,37 +21,12 @@ defineSlots<{
 
 const summaryId = useId();
 const details = useTemplateRef<HTMLDetailsElement>('details');
-const uncontrolledOpen = ref(props.defaultOpen ?? false);
-
-function hasOpenGroupMember(element: HTMLDetailsElement) {
-  const name = element.getAttribute('name');
-  if (!name) return false;
-
-  const root = element.getRootNode() as Document | DocumentFragment | Element;
-  const selector = 'details[name][open]';
-  const matchesGroup = (member: Element) =>
-    member.namespaceURI === element.namespaceURI && member.getAttribute('name') === name;
-  return (
-    ('matches' in root && root.matches(selector) && matchesGroup(root)) ||
-    Array.from(root.querySelectorAll(selector)).some(matchesGroup)
-  );
-}
-
-async function syncOpen() {
-  const current = details.value?.open;
-  if (current === undefined || current === (props.open ?? uncontrolledOpen.value)) return;
-  if (props.open === undefined) uncontrolledOpen.value = current;
-  emit('update:open', current);
-
-  // If the parent declines the change, Vue has no prop update to patch the native state.
-  await nextTick();
-  const element = details.value;
-  const open = props.open;
-  if (!element || open === undefined || element.open === open) return;
-  // Conflicting open props must not trigger repeated closes in a native name group.
-  if (open && hasOpenGroupMember(element)) return;
-  element.open = open;
-}
+const { open, syncOpen } = useDetailsState(
+  details,
+  () => props.open,
+  (open) => emit('update:open', open),
+  props.defaultOpen,
+);
 </script>
 
 <template>
@@ -65,7 +34,7 @@ async function syncOpen() {
     ref="details"
     @toggle="syncOpen"
     v-bind="$attrs"
-    :open="open ?? uncontrolledOpen"
+    :open="open"
     :class="cn(parts.root, normalizeClass(props.class))"
   >
     <summary :id="summaryId" :class="styles.summary">

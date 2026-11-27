@@ -204,8 +204,39 @@ await test('Vue Select installs its native adapter with private field chevron an
   assert.ok(!Object.hasOwn(vuePackage.exports, './field-parts.reset'));
 });
 
+await test('Vue Accordion and Disclosure install the private details-state helper transitively', () => {
+  const state = vue.items.find(({ name }) => name === 'details-state');
+  assert.ok(state);
+  assert.equal(state.type, 'registry:lib');
+  assert.deepEqual(state.dependencies, []);
+  assert.deepEqual(
+    state.files.map(({ path }) => path),
+    ['details-state.ts'],
+  );
+  assert.equal(state.files[0]?.content, text('packages/vue/src/details-state.ts'));
+  assert.equal(
+    react.items.some(({ name }) => name === 'details-state'),
+    false,
+  );
+
+  for (const name of ['accordion', 'disclosure']) {
+    const component = vue.items.find((item) => item.name === name);
+    assert.ok(component, name);
+    assert.deepEqual(component.registryDependencies, [
+      '@dads-vue/dads-theme',
+      '@dads-vue/details-state',
+    ]);
+    const source = component.files.find(({ path }) => path === `${name}.vue`);
+    assert.ok(
+      source &&
+        sourceImports(source.path, source.content).some(({ name }) => name === './details-state'),
+    );
+  }
+});
+
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
+    accordion: ['accordion.styles.ts'],
     blockquote: ['blockquote.styles.ts'],
     breadcrumb: ['breadcrumb.styles.ts'],
     'bottom-navigation': ['bottom-navigation.styles.ts'],

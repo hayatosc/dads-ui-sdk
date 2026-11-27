@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./accordion": "./src/accordion.vue",
     "./blockquote": "./src/blockquote.vue",
     "./bottom-navigation": "./src/bottom-navigation.vue",
     "./breadcrumb": "./src/breadcrumb.vue",
