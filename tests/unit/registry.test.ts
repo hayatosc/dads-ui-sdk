@@ -266,6 +266,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'notification-banner': ['notification-banner.styles.ts'],
     'page-navigation': ['page-navigation.styles.ts'],
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
+    tab: ['tab.styles.ts', 'tab.model.ts'],
     table: ['table.styles.ts'],
     'table-control': ['table-control.styles.ts'],
     textarea: ['textarea.styles.ts', 'textarea.model.ts'],
@@ -400,6 +401,24 @@ await test('the Vue MobileMenu installs both navigation parts and composes the D
     '@dads-vue/menu-list',
   ]);
   assert.deepEqual(menu.dependencies, []);
+});
+
+await test('the Vue tab installs both panel modes, the shared model and its pinned SDK dependencies', () => {
+  const tab = vue.items.find((i) => i.name === 'tab');
+  assert.ok(tab);
+  assert.deepEqual(tab.files.map((file) => file.path).sort(), [
+    'tab.application.vue',
+    'tab.model.ts',
+    'tab.service.vue',
+    'tab.styles.ts',
+    'tab.vue',
+  ]);
+  assert.deepEqual(tab.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+  assert.deepEqual(tab.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {

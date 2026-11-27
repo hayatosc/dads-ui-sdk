@@ -131,3 +131,23 @@ test('page links navigate to different documents and expose only the current pag
   await page.goBack();
   await expect(overview).toHaveAttribute('aria-current', 'page');
 });
+
+test('Vue tab example follows page links with Enter and restores the current page on Back', async ({
+  page,
+}) => {
+  await page.goto('/vue/?component=tab');
+  const list = page.getByRole('list', { name: '案内ページ' });
+  const overview = list.getByRole('link', { name: '申請の概要' });
+  const documents = list.getByRole('link', { name: '必要書類' });
+  await expect(overview).toHaveAttribute('aria-current', 'page');
+  await overview.press('Tab');
+  await expect(documents).toBeFocused();
+  await documents.press('Enter');
+  await expect(page).toHaveURL('/vue/?component=tab&section=documents');
+  await expect(documents).toHaveAttribute('aria-current', 'page');
+  await expect(overview).not.toHaveAttribute('aria-current');
+  await expect(page.getByText('本人確認書類を用意してください。')).toBeVisible();
+  await expect(page.locator('.dads-tab[data-mode="links"] .dads-tab__panel')).toHaveCount(0);
+  await page.goBack();
+  await expect(overview).toHaveAttribute('aria-current', 'page');
+});

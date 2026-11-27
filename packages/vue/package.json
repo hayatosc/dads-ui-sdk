@@ -38,6 +38,7 @@
     "./scroll-top-button": "./src/scroll-top-button.vue",
     "./select": "./src/select.vue",
     "./step-navigation": "./src/step-navigation.vue",
+    "./tab": "./src/tab.vue",
     "./table": "./src/table.vue",
     "./table-control": "./src/table-control.vue",
     "./textarea": "./src/textarea.vue",

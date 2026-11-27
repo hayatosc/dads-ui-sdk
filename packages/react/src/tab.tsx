@@ -6,6 +6,7 @@ import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sd
 import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
+import { alternateTabIndex, alternateTabStep } from '@dads-ui/core/tab.model';
 import { styles } from '@dads-ui/styles/tab';
 import '@dads-ui/styles/theme.css';
 
@@ -164,15 +165,15 @@ function ApplicationTab({
       event.shiftKey
     )
       return;
-    let step: number;
-    if (vertical && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
-      step = (event.key === 'ArrowLeft') === isRTL(event.currentTarget) ? 1 : -1;
-    } else if (!vertical && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
-      step = event.key === 'ArrowDown' ? 1 : -1;
-    } else return;
+    const rtl =
+      vertical &&
+      (event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+      isRTL(event.currentTarget);
+    const step = alternateTabStep(event.key, vertical, rtl);
+    if (step === undefined) return;
 
     event.preventDefault();
-    const next = loop ? (index + step + items.length) % items.length : index + step;
+    const next = alternateTabIndex(index, step, items.length, loop);
     const item = items[next];
     const button = event.currentTarget.parentElement?.children.item(next);
     if (!item || next === index || !(button instanceof HTMLButtonElement)) return;
