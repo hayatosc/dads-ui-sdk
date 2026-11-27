@@ -138,6 +138,7 @@ await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     button: ['button.styles.ts'],
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
+    divider: ['divider.styles.ts'],
     heading: ['heading.styles.ts'],
   })) {
     for (const name of siblings) {

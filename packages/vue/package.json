@@ -6,6 +6,7 @@
   "exports": {
     "./button": "./src/button.vue",
     "./combobox": "./src/combobox.vue",
+    "./divider": "./src/divider.vue",
     "./heading": "./src/heading.vue"
   },
   "dependencies": {
