@@ -20,6 +20,7 @@ export default defineConfig({
       '@ui-sdk/react/scroll-area',
       '@ui-sdk/vue/combobox',
       '@ui-sdk/vue/progress',
+      '@ui-sdk/vue/tabs',
     ],
   },
   test: {

@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from 'cn';
+import { carouselView, wrapCarouselIndex, type CarouselSlide } from '@dads-ui/core/carousel.model';
 import { isComposing } from '@ui-sdk/core';
 import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { useId, useState } from 'react';
@@ -9,15 +10,7 @@ import { Disclosure } from './disclosure';
 import { styles, parts } from '@dads-ui/styles/carousel';
 import '@dads-ui/styles/theme.css';
 
-export type CarouselSlide = {
-  id: string;
-  src: string;
-  srcSet?: string;
-  alt: string;
-  width: number;
-  height: number;
-  href?: string;
-};
+export type { CarouselSlide } from '@dads-ui/core/carousel.model';
 
 export type CarouselProps = {
   slides: readonly CarouselSlide[];
@@ -133,22 +126,11 @@ export function Carousel({
   const headingId = useId();
   const [controller] = useState(() => createTabsController<string>());
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const index = Math.max(
-    0,
-    slides.findIndex((slide) => slide.id === selectedId),
+  const { index, slide, next, previous, others } = carouselView(
+    slides,
+    selectedId,
+    heading !== undefined,
   );
-  const slide = slides[index];
-  const next = slides[(index + 1) % slides.length];
-  const previous = slides[(index - 1 + slides.length) % slides.length];
-  if (
-    !slide ||
-    !next ||
-    !previous ||
-    slides.length > 6 ||
-    (slides.length === 1 && heading !== undefined)
-  ) {
-    throw new RangeError('Provide 2–6 carousel slides, or one key visual with a region label.');
-  }
   if (slides.length === 1) {
     return (
       <section className={cn(styles.single, className)} aria-label={label}>
@@ -157,7 +139,6 @@ export function Carousel({
     );
   }
   const responsive = layout === 'responsive';
-  const others = slides.slice(index + 1).concat(slides.slice(0, index));
 
   // SDK tabs handle the horizontal axis; DADS also accepts Up/Down on its numbered markers.
   function moveVertically(event: KeyboardEvent<HTMLButtonElement>, from: number) {
@@ -172,7 +153,7 @@ export function Carousel({
       event.shiftKey
     )
       return;
-    const to = (from + (event.key === 'ArrowDown' ? 1 : -1) + slides.length) % slides.length;
+    const to = wrapCarouselIndex(from + (event.key === 'ArrowDown' ? 1 : -1), slides.length);
     const destination = slides[to];
     const marker = event.currentTarget
       .closest('[role="tablist"]')
@@ -244,7 +225,10 @@ export function Carousel({
           <ul>
             {others.map((item, offset) => (
               <li key={item.id} className={styles.panelSet}>
-                <SlidePanel slide={item} index={(index + offset + 1) % slides.length} />
+                <SlidePanel
+                  slide={item}
+                  index={wrapCarouselIndex(index + offset + 1, slides.length)}
+                />
               </li>
             ))}
           </ul>

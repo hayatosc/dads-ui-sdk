@@ -213,6 +213,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'chip-label': ['chip-label.styles.ts'],
     'chip-tag': ['chip-tag.styles.ts'],
     card: ['card.styles.ts'],
+    carousel: ['carousel.styles.ts', 'carousel.model.ts'],
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
     disclosure: ['disclosure.styles.ts'],
     divider: ['divider.styles.ts'],
@@ -287,6 +288,26 @@ await test('the Vue notification banner installs the status part and shared styl
   ]);
   assert.deepEqual(banner.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
   assert.deepEqual(banner.registryDependencies, ['@dads-vue/dads-theme']);
+});
+
+await test('the Vue carousel installs its sibling parts and Vue Disclosure with pinned tabs dependencies', () => {
+  const carousel = vue.items.find((i) => i.name === 'carousel');
+  assert.ok(carousel);
+  assert.deepEqual(carousel.files.map((file) => file.path).sort(), [
+    'carousel.model.ts',
+    'carousel.page-button.vue',
+    'carousel.slide-content.vue',
+    'carousel.slide-image.vue',
+    'carousel.slide-panel.vue',
+    'carousel.styles.ts',
+    'carousel.vue',
+  ]);
+  assert.deepEqual(carousel.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+  assert.deepEqual(carousel.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/disclosure']);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {

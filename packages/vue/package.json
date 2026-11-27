@@ -9,6 +9,7 @@
     "./breadcrumb": "./src/breadcrumb.vue",
     "./button": "./src/button.vue",
     "./card": "./src/card.vue",
+    "./carousel": "./src/carousel.vue",
     "./chip-label": "./src/chip-label.vue",
     "./chip-tag": "./src/chip-tag.vue",
     "./combobox": "./src/combobox.vue",

@@ -27,7 +27,11 @@ const savedOffice = shallowRef<string | null>(null);
       <a class="text-dads-key-900 underline underline-offset-4" href="/">React の部品一覧へ</a>
     </div>
   </header>
-  <main class="mx-auto max-w-4xl px-6 py-10 text-dads-gray-900 sm:py-16">
+  <!-- The carousel needs 64rem of content width after the 3rem of horizontal padding. -->
+  <main
+    class="mx-auto px-6 py-10 text-dads-gray-900 sm:py-16"
+    :class="selected?.id === 'carousel' ? 'max-w-[67rem]' : 'max-w-4xl'"
+  >
     <p class="font-mono text-xs font-bold tracking-widest text-dads-key-900">
       COMPONENT FIELD GUIDE / VUE
     </p>
