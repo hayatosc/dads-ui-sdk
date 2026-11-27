@@ -370,6 +370,7 @@ await test('the adapters install identical editable recipes and models', () => {
     image: ['image.styles.ts'],
     'language-selector': ['language-selector.styles.ts', 'language-selector.model.ts'],
     list: ['list.styles.ts'],
+    'mega-menu': ['mega-menu.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
     'progress-indicator': ['progress-indicator.styles.ts', 'progress-indicator.model.ts'],
     'search-box': ['search-box.styles.ts'],
@@ -401,6 +402,24 @@ await test('the adapters install identical editable recipes and models', () => {
         );
     }
   }
+});
+
+await test('Vue MegaMenu installs its public parts with the SDK bindings and the theme', () => {
+  const menu = vue.items.find(({ name }) => name === 'mega-menu');
+  assert.ok(menu);
+  assert.deepEqual(menu.files.map(({ path }) => path).sort(), [
+    'mega-menu.direct-link.vue',
+    'mega-menu.link.vue',
+    'mega-menu.section.vue',
+    'mega-menu.styles.ts',
+    'mega-menu.vue',
+  ]);
+  assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme']);
+  assert.deepEqual(menu.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
 });
 
 await test('the Vue Drawer installs its close part, native modal, and hamburger control', () => {

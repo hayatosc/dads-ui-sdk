@@ -30,6 +30,7 @@
     "./input-text": "./src/input-text.vue",
     "./language-selector": "./src/language-selector.vue",
     "./list": "./src/list.vue",
+    "./mega-menu": "./src/mega-menu.vue",
     "./menu-list": "./src/menu-list.vue",
     "./menu-list-box": "./src/menu-list-box.vue",
     "./mobile-menu": "./src/mobile-menu.vue",
