@@ -8,7 +8,8 @@
     "./chip-label": "./src/chip-label.vue",
     "./combobox": "./src/combobox.vue",
     "./divider": "./src/divider.vue",
-    "./heading": "./src/heading.vue"
+    "./heading": "./src/heading.vue",
+    "./list": "./src/list.vue"
   },
   "dependencies": {
     "@dads-ui/styles": "workspace:*",

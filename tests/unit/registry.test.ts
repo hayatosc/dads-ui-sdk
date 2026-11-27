@@ -141,6 +141,7 @@ await test('the adapters install identical editable recipes and models', () => {
     combobox: ['combobox.styles.ts', 'combobox.model.ts'],
     divider: ['divider.styles.ts'],
     heading: ['heading.styles.ts'],
+    list: ['list.styles.ts'],
   })) {
     for (const name of siblings) {
       const expected = text(
