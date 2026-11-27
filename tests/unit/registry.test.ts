@@ -163,6 +163,7 @@ await test('InputText installs a private shared field-parts helper in both regis
 await test('the adapters install identical editable recipes and models', () => {
   for (const [id, siblings] of Object.entries({
     blockquote: ['blockquote.styles.ts'],
+    breadcrumb: ['breadcrumb.styles.ts'],
     button: ['button.styles.ts'],
     'chip-label': ['chip-label.styles.ts'],
     'chip-tag': ['chip-tag.styles.ts'],
