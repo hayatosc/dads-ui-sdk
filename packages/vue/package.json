@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./button": "./src/button.vue",
+    "./chip-label": "./src/chip-label.vue",
     "./combobox": "./src/combobox.vue",
     "./divider": "./src/divider.vue",
     "./heading": "./src/heading.vue"
