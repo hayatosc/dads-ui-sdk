@@ -224,6 +224,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'field-parts': ['field-parts.styles.ts', 'field-parts.model.ts'],
     heading: ['heading.styles.ts'],
     'input-text': ['input-text.styles.ts'],
+    'horizontal-menu': ['horizontal-menu.styles.ts'],
     image: ['image.styles.ts'],
     list: ['list.styles.ts'],
     'notice-block': ['notice-block.styles.ts'],
@@ -324,6 +325,27 @@ await test('Vue step navigation installs its badge without interactive SDK depen
   ]);
   assert.deepEqual(item.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
   assert.deepEqual(item.registryDependencies, ['@dads-vue/dads-theme']);
+});
+
+await test('the Vue horizontal menu installs its local recipe and pinned SDK dependencies', () => {
+  const menu = vue.items.find((i) => i.name === 'horizontal-menu');
+  assert.ok(menu);
+  assert.deepEqual(menu.files.map((file) => file.path).sort(), [
+    'horizontal-menu.styles.ts',
+    'horizontal-menu.vue',
+  ]);
+  const component = menu.files.find((file) => file.path === 'horizontal-menu.vue');
+  assert.ok(component);
+  assert.ok(
+    sourceImports(component.path, component.content).some(
+      (dep) => dep.name === './horizontal-menu.styles',
+    ),
+  );
+  assert.deepEqual(menu.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+  ]);
+  assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme']);
 });
 
 await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {

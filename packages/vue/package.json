@@ -20,6 +20,7 @@
     "./emergency-banner": "./src/emergency-banner.vue",
     "./hamburger-menu-button": "./src/hamburger-menu-button.vue",
     "./heading": "./src/heading.vue",
+    "./horizontal-menu": "./src/horizontal-menu.vue",
     "./image": "./src/image.vue",
     "./input-text": "./src/input-text.vue",
     "./list": "./src/list.vue",
