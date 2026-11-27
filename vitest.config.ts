@@ -27,6 +27,7 @@ export default defineConfig({
       '@ui-sdk/vue/popover',
       '@ui-sdk/vue/pagination',
       '@ui-sdk/vue/progress',
+      '@ui-sdk/vue/switch',
       '@ui-sdk/vue/tabs',
     ],
   },

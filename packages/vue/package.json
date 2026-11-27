@@ -46,6 +46,7 @@
     "./search-box": "./src/search-box.vue",
     "./select": "./src/select.vue",
     "./step-navigation": "./src/step-navigation.vue",
+    "./switch": "./src/switch.vue",
     "./tab": "./src/tab.vue",
     "./table": "./src/table.vue",
     "./table-control": "./src/table-control.vue",

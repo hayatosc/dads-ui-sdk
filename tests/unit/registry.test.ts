@@ -53,6 +53,7 @@ await test('Vue UI registry entries match the explicit exports and catalogue exa
       return id;
     })
     .sort();
+  assert.deepEqual(exportedIds, ids);
   const formIds = ['button', 'combobox'];
   const form = sourceImports('vue/Catalogue.vue', text('vue/Catalogue.vue'));
   for (const id of formIds)
@@ -380,6 +381,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'notification-banner': ['notification-banner.styles.ts'],
     'page-navigation': ['page-navigation.styles.ts'],
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
+    switch: ['switch.styles.ts'],
     tab: ['tab.styles.ts', 'tab.model.ts'],
     table: ['table.styles.ts'],
     'table-control': ['table-control.styles.ts'],
@@ -416,6 +418,23 @@ await test('Vue MegaMenu installs its public parts with the SDK bindings and the
   ]);
   assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme']);
   assert.deepEqual(menu.dependencies, [
+    `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
+    `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
+  ]);
+});
+
+await test('Vue Switch installs its binary and mode sources with the shared field parts', () => {
+  const item = vue.items.find(({ name }) => name === 'switch');
+  assert.ok(item);
+  assert.deepEqual(item.files.map(({ path }) => path).sort(), [
+    'switch.mode-buttons.vue',
+    'switch.mode.vue',
+    'switch.styles.ts',
+    'switch.vue',
+  ]);
+  assert.deepEqual(item.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/field-parts']);
+  assert.deepEqual(item.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
     `cn@${vuePackage.dependencies.cn}`,
