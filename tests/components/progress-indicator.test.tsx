@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { ProgressIndicator } from '../../registry/react/progress-indicator';
+import { ProgressIndicator } from '@dads-ui/react/progress-indicator';
 
 test('rounds only the visible percentage across determinate and indeterminate readings', async () => {
   const indicator = (value: number | null) => <ProgressIndicator label="資料の準備中" value={value} />;

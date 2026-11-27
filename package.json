@@ -3,47 +3,52 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
-  "engines": {
-    "node": ">=24.12"
-  },
+  "packageManager": "bun@1.4.5",
+  "engines": { "bun": ">=1.4.5" },
+  "workspaces": ["packages/*"],
   "scripts": {
-    "typecheck": "tsrs --fast --noEmit -p tsconfig.json",
-    "lint": "TSRS_FAST=1 oxlint --type-aware --deny-warnings",
-    "build:registry": "node scripts/build-registry.mjs",
-    "serve:registry": "node scripts/serve-registry.mjs",
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite",
     "build": "vite build",
-    "test": "node --test tests/*.test.mjs && vitest run",
-    "test:node": "node --test tests/*.test.mjs",
-    "test:browser": "vitest run",
+    "tokens": "style-dictionary build --config packages/tokens/config.json",
+    "check": "tsrs --fast --noEmit && bun run --cwd packages/vue typecheck && TSRS_FAST=1 oxlint --type-aware --deny-warnings",
+    "test": "bun test && vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@dads-ui/core": "workspace:*",
+    "@dads-ui/react": "workspace:*",
+    "@dads-ui/styles": "workspace:*",
+    "@dads-ui/vue": "workspace:*",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/react": "0.1.0-beta.17",
+    "@ui-sdk/vue": "0.1.0-beta.17",
     "cn": "0.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "vue": "3.5.46"
   },
   "devDependencies": {
     "@babel/parser": "7.29.15",
     "@playwright/test": "1.65.1",
+    "@shadcn/registry": "0.2.2",
     "@tailwindcss/vite": "4.3.5",
-    "@types/node": "^24.0.0",
+    "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-vue": "6.0.11",
     "@vitest/browser-playwright": "5.1.2",
+    "@vue/compiler-sfc": "3.5.46",
     "axe-core": "4.14.1",
     "oxlint": "1.95.0",
     "playwright": "1.65.1",
     "postcss": "8.5.33",
-    "shadcn": "4.23.1",
+    "style-dictionary": "5.8.0",
     "tailwindcss": "4.3.5",
     "tsrs": "7.1.0-beta.tsrs5",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.2",
-    "vitest-browser-react": "2.3.0"
+    "vitest-browser-react": "2.3.0",
+    "vitest-browser-vue": "3.1.0"
   }
 }

@@ -1,4 +1,4 @@
-import { Breadcrumb } from '../registry/react/breadcrumb';
+import { Breadcrumb } from '@dads-ui/react/breadcrumb';
 
 const home = { href: '?component=breadcrumb&section=home', label: '案内トップ' };
 const forms = { href: '?component=breadcrumb&section=forms', label: '手続き一覧' };

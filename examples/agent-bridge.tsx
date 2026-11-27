@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { createTabsController } from '@ui-sdk/core/tabs';
 import { Input } from '@ui-sdk/react/input';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
-import { createAgentBridge } from '../registry/react/agent-bridge';
+import { createAgentBridge } from '@dads-ui/react/agent-bridge';
 
 const id = 'public-guide';
 const values = ['overview', 'hours'] as const;

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { CSSProperties } from 'react';
 import { render } from 'vitest-browser-react';
-import { Accordion } from '../../registry/react/accordion';
+import { Accordion } from '@dads-ui/react/accordion';
 
 test('each chevron follows its own native disclosure, including when nested', async () => {
   const view = await render(

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { SearchBox } from '../registry/react/search-box';
+import { SearchBox } from '@dads-ui/react/search-box';
 
 const documents = [
   { title: '申請の手引き', scope: 'guide', current: true },

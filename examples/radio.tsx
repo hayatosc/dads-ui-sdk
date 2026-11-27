@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Radio, RadioGroup } from '../registry/react/radio';
+import { Radio, RadioGroup } from '@dads-ui/react/radio';
 
 export default function RadioExample() {
   const [attempted, setAttempted] = useState(false);

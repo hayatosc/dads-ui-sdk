@@ -1,4 +1,4 @@
-import { UtilityLink } from '../registry/react/utility-link';
+import { UtilityLink } from '@dads-ui/react/utility-link';
 
 export default function UtilityLinkExample() {
   return <>

@@ -1,0 +1,8 @@
+{
+  "name": "@dads-ui/styles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./theme.css": "./dads-theme.css", "./tailwind.css": "./tailwind.css", "./*": "./src/*.styles.ts" },
+  "dependencies": { "@dads-ui/tokens": "workspace:*", "cn": "0.5.2" }
+}

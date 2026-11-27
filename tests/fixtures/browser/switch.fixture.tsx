@@ -1,4 +1,4 @@
-import { Switch } from '../../../registry/react/switch';
+import { Switch } from '@dads-ui/react/switch';
 
 export default function SwitchFixture() {
   return <form>

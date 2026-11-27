@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, DatePicker } from '../../../registry/react/date-picker';
+import { Calendar, DatePicker } from '@dads-ui/react/date-picker';
 
 export default function DatePickerFixture() {
   const [min, setMin] = useState('2026-10-01');

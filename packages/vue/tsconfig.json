@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "jsx": "preserve", "jsxImportSource": "vue" },
+  "vueCompilerOptions": { "target": 3.5, "strictTemplates": true },
+  "include": ["src/**/*.vue", "../../tests/vue/**/*.ts", "../../tests/vue/**/*.vue"],
+  "exclude": []
+}

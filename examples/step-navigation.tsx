@@ -1,4 +1,4 @@
-import { StepNavigation } from '../registry/react/step-navigation';
+import { StepNavigation } from '@dads-ui/react/step-navigation';
 
 const pages = [
   { id: 'documents', title: '書類の準備', description: '本人確認書類を用意してください。' },

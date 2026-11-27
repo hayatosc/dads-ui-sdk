@@ -1,10 +1,10 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { ModalDialog } from '../registry/react/modal-dialog';
-import { Drawer } from '../registry/react/drawer';
-import { HamburgerMenuButton } from '../registry/react/hamburger-menu-button';
-import { MenuList, MenuListLink } from '../registry/react/menu-list';
+import { ModalDialog } from '@dads-ui/react/modal-dialog';
+import { Drawer } from '@dads-ui/react/drawer';
+import { HamburgerMenuButton } from '@dads-ui/react/hamburger-menu-button';
+import { MenuList, MenuListLink } from '@dads-ui/react/menu-list';
 
 export default function DrawerExample() {
   const [open, setOpen] = useState(false);

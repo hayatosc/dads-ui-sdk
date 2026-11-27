@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MenuListBox, MenuListBoxItem } from '../registry/react/menu-list-box';
+import { MenuListBox, MenuListBoxItem } from '@dads-ui/react/menu-list-box';
 
 export default function MenuListBoxExample() {
   const [large, setLarge] = useState(false);

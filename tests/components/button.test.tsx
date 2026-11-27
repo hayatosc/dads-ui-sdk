@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { Button, ButtonLink } from '../../registry/react/button';
+import { Button, ButtonLink } from '@dads-ui/react/button';
 
 test('defaults to a non-submit button with the DADS medium appearance', async () => {
   const screen = await render(<Button>下書きを保存</Button>);

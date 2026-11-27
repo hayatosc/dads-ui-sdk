@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { Heading } from '../../registry/react/heading';
+import { Heading } from '@dads-ui/react/heading';
 
 test('keeps the shoulder out of the heading name and separates visual scale from heading level', async () => {
   const screen = await render(<>

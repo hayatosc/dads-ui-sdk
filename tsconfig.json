@@ -15,5 +15,6 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["registry", "examples", "app", "core", "tests", "*.config.ts"]
+  "include": ["packages/react/src", "packages/styles/src", "packages/core/src", "examples", "app", "tests", "registry.ts", "*.config.ts"],
+  "exclude": ["tests/vue"]
 }

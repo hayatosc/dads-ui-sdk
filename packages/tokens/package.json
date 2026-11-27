@@ -1,0 +1,7 @@
+{
+  "name": "@dads-ui/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./css": "./variables.css", "./json": "./tokens.json" }
+}

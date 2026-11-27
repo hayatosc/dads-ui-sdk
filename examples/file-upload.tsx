@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FileUpload } from '../registry/react/file-upload';
+import { FileUpload } from '@dads-ui/react/file-upload';
 
 export default function FileUploadExample() {
   const [preview, setPreview] = useState('');

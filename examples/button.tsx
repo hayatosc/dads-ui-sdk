@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, ButtonLink } from '../registry/react/button';
+import { Button, ButtonLink } from '@dads-ui/react/button';
 
 export default function ButtonExample() {
   const [saved, setSaved] = useState(0);

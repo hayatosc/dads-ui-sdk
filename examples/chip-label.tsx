@@ -1,4 +1,4 @@
-import { ChipLabel } from '../registry/react/chip-label';
+import { ChipLabel } from '@dads-ui/react/chip-label';
 
 export default function ChipLabelExample() {
   return <section aria-label="申請の状況"><h2>申請の状況</h2>

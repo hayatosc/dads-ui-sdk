@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Switch, SwitchMode } from '../registry/react/switch';
+import { Switch, SwitchMode } from '@dads-ui/react/switch';
 
 export default function SwitchExample() {
   const [furigana, setFurigana] = useState(false);

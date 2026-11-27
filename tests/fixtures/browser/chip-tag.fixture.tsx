@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChipTag } from '../../../registry/react/chip-tag';
+import { ChipTag } from '@dads-ui/react/chip-tag';
 
 export default function ChipTagFixture() {
   const conditions = ['オンライン対応', '予約不要'];

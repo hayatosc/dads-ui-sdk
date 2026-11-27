@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ProgressIndicator } from '../registry/react/progress-indicator';
+import { ProgressIndicator } from '@dads-ui/react/progress-indicator';
 
 const readings = [null, 10, 20, 30, 40, 50, 99.6, 99.8, 99.9, 100];
 

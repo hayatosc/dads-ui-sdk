@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { Textarea } from '../../registry/react/textarea';
+import { Textarea } from '@dads-ui/react/textarea';
 
 function Note({ label = 'メモ', limit = 100, submit }: { label?: string; limit?: number; submit?: () => void }) {
   const [note, setNote] = useState('');

@@ -1,0 +1,37 @@
+export const styles = {
+  root: 'dads-language-selector w-fit',
+  trigger: [
+    'dads-language-selector__trigger',
+    'flex items-center box-border text-dads-gray-900',
+    'font-dads text-base font-normal leading-[1.2] cursor-pointer gap-1',
+    'min-h-9 p-1 border-0 rounded-lg bg-transparent tracking-[.02em]',
+    'focus-visible:bg-dads-yellow-300',
+    'hover:bg-dads-gray-50 hover:underline hover:underline-offset-3',
+  ].join(' '),
+  item: [
+    'dads-language-selector__item',
+    'flex items-center box-border text-dads-gray-800',
+    'font-dads text-base font-normal leading-[1.3] cursor-pointer gap-2',
+    'min-h-11 no-underline tracking-normal py-2.5 px-4',
+    '[&[aria-current]]:bg-dads-key-100 [&[aria-current]]:text-dads-key-1000',
+    '[&[aria-current]]:font-bold',
+    'hover:bg-dads-gray-50 hover:underline hover:underline-offset-3',
+    'focus-visible:bg-dads-yellow-300 focus-visible:[outline:4px_solid_var(--color-neutral-black)]',
+    'focus-visible:-outline-offset-4',
+    'focus-visible:[box-shadow:inset_0_0_0_6px_var(--color-primitive-yellow-300)]',
+    '[&[aria-current]]:focus-visible:bg-dads-key-100',
+  ].join(' '),
+  chevron: [
+    'dads-language-selector__chevron',
+    'flex-none mt-1',
+    String.raw`[.dads-language-selector\_\_trigger[aria-expanded='true']_&]:[transform:rotate(180deg)]`,
+  ].join(' '),
+  menu: [
+    'dads-language-selector__menu',
+    'z-1 w-max max-w-(--available-width) max-h-[min(18.875rem,var(--available-height))] overflow-auto',
+    'bg-dads-white border border-solid border-dads-gray-420',
+    'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] py-4 [box-shadow:var(--elevation-1)]',
+  ].join(' '),
+  list: 'dads-language-selector__list m-0 p-0 list-none',
+  check: String.raw`dads-language-selector__check invisible flex-none [.dads-language-selector\_\_item[aria-current]_&]:visible`,
+};

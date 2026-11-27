@@ -1,4 +1,4 @@
-import { Divider } from '../registry/react/divider';
+import { Divider } from '@dads-ui/react/divider';
 
 export default function DividerExample() {
   return (

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Combobox } from '../registry/react/combobox';
+import { Combobox } from '@dads-ui/react/combobox';
 
 export default function ComboboxExample() {
   const [result, setResult] = useState('');

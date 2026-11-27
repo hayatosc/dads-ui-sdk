@@ -1,4 +1,4 @@
-import { Tab } from '../registry/react/tab';
+import { Tab } from '@dads-ui/react/tab';
 
 const pages = [
   { value: 'overview', label: '申請の概要', href: '?component=tab&section=overview', description: '申請できる手続きを案内します。' },

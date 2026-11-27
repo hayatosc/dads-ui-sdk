@@ -1,4 +1,4 @@
-import { Heading } from '../registry/react/heading';
+import { Heading } from '@dads-ui/react/heading';
 
 export default function HeadingExample() {
   return (

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { TableControl, TableControlPageSize, TableControlPagination, TableControlSearch } from '../registry/react/table-control';
+import { TableControl, TableControlPageSize, TableControlPagination, TableControlSearch } from '@dads-ui/react/table-control';
 
 const services = [
   { name: '住民票の写し', desk: '市民窓口' },

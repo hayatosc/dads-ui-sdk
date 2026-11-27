@@ -1,4 +1,4 @@
-import { FileUpload } from '../../../registry/react/file-upload';
+import { FileUpload } from '@dads-ui/react/file-upload';
 
 export default function FileUploadFixture() {
   return <>

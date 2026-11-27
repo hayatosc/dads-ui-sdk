@@ -1,4 +1,4 @@
-import { ImageSlider } from '../../../registry/react/image-slider';
+import { ImageSlider } from '@dads-ui/react/image-slider';
 
 const images = ([['赤', 'red'], ['青', 'blue'], ['黄', 'yellow'], ['緑', 'green'], ['紫', 'purple'], ['橙', 'orange']] as const).map(([label, color]) => ({
   id: color, alt: `色見本：${label}`, width: 64, height: 32,

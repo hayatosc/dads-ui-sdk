@@ -1,5 +1,5 @@
-import { MegaMenu, MegaMenuDirectLink, MegaMenuLink, MegaMenuSection } from '../registry/react/mega-menu';
-import { HeaderContainer } from '../registry/react/header-container';
+import { MegaMenu, MegaMenuDirectLink, MegaMenuLink, MegaMenuSection } from '@dads-ui/react/mega-menu';
+import { HeaderContainer } from '@dads-ui/react/header-container';
 
 const sections = [
   { id: 'visiting', label: '窓口案内', description: '来庁前に場所と受付時間をご確認ください。', pages: [

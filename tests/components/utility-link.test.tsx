@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { UtilityLink } from '../../registry/react/utility-link';
+import { UtilityLink } from '@dads-ui/react/utility-link';
 
 test('keyboard focus has a visible outline on either side of a decorative separator', async () => {
   const screen = await render(<nav aria-label="関連情報"><UtilityLink href="/location">現在位置</UtilityLink>

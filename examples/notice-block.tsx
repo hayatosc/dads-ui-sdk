@@ -1,5 +1,5 @@
-import { ChipLabel } from '../registry/react/chip-label';
-import { NoticeBlock } from '../registry/react/notice-block';
+import { ChipLabel } from '@dads-ui/react/chip-label';
+import { NoticeBlock } from '@dads-ui/react/notice-block';
 
 export default function NoticeBlockExample() {
   return <section><h2>連絡先の記入</h2>

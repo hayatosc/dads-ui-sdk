@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Combobox } from '../../../registry/react/combobox';
+import { Combobox } from '@dads-ui/react/combobox';
 
 const params = new URLSearchParams(location.search);
 const initial = params.get('default');

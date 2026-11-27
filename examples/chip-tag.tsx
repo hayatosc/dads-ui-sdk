@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ChipTag } from '../registry/react/chip-tag';
+import { ChipTag } from '@dads-ui/react/chip-tag';
 
 export default function ChipTagExample() {
   const [selected, setSelected] = useState(true);

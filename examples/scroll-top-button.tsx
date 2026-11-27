@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { ScrollTopButton } from '../registry/react/scroll-top-button';
+import { ScrollTopButton } from '@dads-ui/react/scroll-top-button';
 
 export default function ScrollTopButtonExample() {
   const heading = useRef<HTMLHeadingElement>(null);

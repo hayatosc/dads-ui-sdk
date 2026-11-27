@@ -1,4 +1,4 @@
-import { MenuList, MenuListDisclosure, MenuListLink } from '../registry/react/menu-list';
+import { MenuList, MenuListDisclosure, MenuListLink } from '@dads-ui/react/menu-list';
 
 export default function MenuListExample() {
   return (

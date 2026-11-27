@@ -1,4 +1,4 @@
-import { Table } from '../registry/react/table';
+import { Table } from '@dads-ui/react/table';
 
 export default function TableExample() {
   return (

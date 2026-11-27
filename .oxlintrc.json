@@ -9,5 +9,5 @@
     "typescript/consistent-type-imports": ["error", {"prefer":"type-imports","fixStyle":"separate-type-imports","disallowTypeAnnotations":true}],
     "typescript/switch-exhaustiveness-check": ["error", {"allowDefaultCaseForExhaustiveSwitch":true,"considerDefaultExhaustiveForUnions":false,"requireDefaultForNonUnion":false}]
   },
-  "ignorePatterns": ["**/node_modules/**", "dist/**", "public/r/**", ".pi/**", ".artifacts/**", "test-results/**", "playwright-report/**"]
+  "ignorePatterns": ["**/node_modules/**", "dist/**", ".pi/**", ".artifacts/**", "test-results/**", "playwright-report/**"]
 }

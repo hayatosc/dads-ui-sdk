@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { HamburgerMenuButton } from '../registry/react/hamburger-menu-button';
+import { HamburgerMenuButton } from '@dads-ui/react/hamburger-menu-button';
 
 export default function HamburgerMenuButtonExample() {
   const [expanded, setExpanded] = useState(false);

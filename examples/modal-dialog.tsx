@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { ModalDialog } from '../registry/react/modal-dialog';
+import { ModalDialog } from '@dads-ui/react/modal-dialog';
 
 const secondary = 'min-h-11 rounded-[var(--dads-radius-md)] border border-current px-4 font-bold text-[var(--color-key-800)]';
 

@@ -1,4 +1,4 @@
-import { HorizontalMenu } from '../registry/react/horizontal-menu';
+import { HorizontalMenu } from '@dads-ui/react/horizontal-menu';
 
 const home = { label: '利用案内', href: '?component=horizontal-menu' };
 const forms = { label: '申請書の一覧', href: '?component=horizontal-menu&section=forms' };

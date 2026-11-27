@@ -1,8 +1,8 @@
 import { lazy, Suspense, useState } from 'react';
 import type { ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
-import catalog from '../core/catalog.json';
-import { Button, ButtonLink } from '../registry/react/button';
+import catalog from '@dads-ui/core/catalog.json';
+import { Button, ButtonLink } from '@dads-ui/react/button';
 import './style.css';
 
 const styles = {

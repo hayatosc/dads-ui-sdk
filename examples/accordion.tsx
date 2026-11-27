@@ -1,4 +1,4 @@
-import { Accordion } from '../registry/react/accordion';
+import { Accordion } from '@dads-ui/react/accordion';
 
 export default function Example() {
   return (

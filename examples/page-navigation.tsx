@@ -1,4 +1,4 @@
-import { PageNavigation } from '../registry/react/page-navigation';
+import { PageNavigation } from '@dads-ui/react/page-navigation';
 
 const topics = ['必要書類について', '受付時間について', '会場について'];
 

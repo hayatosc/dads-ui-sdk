@@ -1,4 +1,4 @@
-import { Toc } from '../registry/react/toc';
+import { Toc } from '@dads-ui/react/toc';
 
 const sections = [
   { targetId: 'application', label: '申し込み方法', items: [{ targetId: 'documents', label: '必要書類' }] },

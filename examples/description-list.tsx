@@ -1,4 +1,4 @@
-import { DescriptionList, DescriptionListItem } from '../registry/react/description-list';
+import { DescriptionList, DescriptionListItem } from '@dads-ui/react/description-list';
 
 export default function DescriptionListExample() {
   return (

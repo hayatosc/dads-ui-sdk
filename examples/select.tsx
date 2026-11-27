@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Select } from '../registry/react/select';
+import { Select } from '@dads-ui/react/select';
 
 export default function SelectExample() {
   const [region, setRegion] = useState('');

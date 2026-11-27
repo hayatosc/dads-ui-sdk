@@ -1,4 +1,4 @@
-import { Disclosure } from '../registry/react/disclosure';
+import { Disclosure } from '@dads-ui/react/disclosure';
 
 export default function Example() {
   return (

@@ -1,4 +1,4 @@
-import { LanguageSelector } from '../registry/react/language-selector';
+import { LanguageSelector } from '@dads-ui/react/language-selector';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '?component=language-selector&lang=ja', heading: '窓口のご案内' },

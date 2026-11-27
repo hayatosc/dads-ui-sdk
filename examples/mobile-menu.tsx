@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { MobileMenu } from '../registry/react/mobile-menu';
+import { MobileMenu } from '@dads-ui/react/mobile-menu';
 
 function subscribeToHashChange(notify: () => void) {
   window.addEventListener('hashchange', notify);

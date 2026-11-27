@@ -1,4 +1,4 @@
-import { List } from '../registry/react/list';
+import { List } from '@dads-ui/react/list';
 
 export default function ListExample() {
   return (

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { NotificationBanner } from '../../registry/react/notification-banner';
+import { NotificationBanner } from '@dads-ui/react/notification-banner';
 
 for (const [type, icon, title, message] of [
   ['success', '成功', '申請を受け付けました', '控えを保管してください。'],

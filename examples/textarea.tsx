@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Textarea } from '../registry/react/textarea';
+import { Textarea } from '@dads-ui/react/textarea';
 
 export default function TextareaExample() {
   const [note, setNote] = useState('');

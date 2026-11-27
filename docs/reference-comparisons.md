@@ -1,6 +1,6 @@
 # Official HTML vs. the built React catalogue
 
-In Chromium 159.0.8154.6 at 1200 × 900 (1400 × 900 for the wide carousel), light, device scale 1, **328 of 336 sampled values matched across 25 patterns**. These are computed CSS values and four measured border-box heights, not a pixel comparison. The pinned [HTML examples](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components) and catalogue use different copy, container widths and page styles. In particular, the comparison samples the textarea and counter, not their labels or row count; table cells, not the caption; and the emergency banner's shell, heading and action styling, not its link destination or external-link icon.
+In the recorded DADS β 2.18.3 comparison, using Chromium 159.0.8154.6 at 1200 × 900 (1400 × 900 for the wide carousel), light, device scale 1, **328 of 336 sampled values matched across 25 patterns**. These are computed CSS values and four measured border-box heights, not a pixel comparison. The pinned [HTML examples](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components) and catalogue use different copy, container widths and page styles. In particular, the comparison samples the textarea and counter, not their labels or row count; table cells, not the caption; and the emergency banner's shell, heading and action styling, not its link destination or external-link icon.
 
 The same 328 readings match before and after replacing component-local style variables with Tailwind utilities. The eight differences are listed below.
 
@@ -41,15 +41,15 @@ The same 328 readings match before and after replacing component-local style var
 
 ### Command menu: click, then keyboard
 
-The [pinned HTML command menu](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/menu-list-box/playground.html), [catalogue example](../examples/menu-list-box.tsx) and both `shadcn add` installations passed [the same sequence](../scripts/witness-menu-entry.mjs). Click placed focus on the first item, the only item with `tabindex="0"`. Enter invoked that command, closed the menu and restored focus to the opener. Click again, then Down once, moved focus to the second item; Enter invoked the second command and again restored the opener. The HTML emitted `menuitemselect` indices `[0, 1]`; the catalogue sample changed from 16px to 24px and back, and the installed app displayed the result of each selected filter. Before the correction, clicking instead focused the menu container and left every item at `tabindex="-1"`. The [keyboard regressions](../tests/browser/menu-list-box.spec.ts) also exercise arrow-key entry, disabled actions and a native link.
+The [pinned HTML command menu](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/menu-list-box/playground.html), [catalogue example](../examples/menu-list-box.tsx) and both `shadcn add` installations passed the same keyboard sequence. Click placed focus on the first item, the only item with `tabindex="0"`. Enter invoked that command, closed the menu and restored focus to the opener. Click again, then Down once, moved focus to the second item; Enter invoked the second command and again restored the opener. The HTML emitted `menuitemselect` indices `[0, 1]`; the catalogue sample changed from 16px to 24px and back, and the installed app displayed the result of each selected filter. Before the correction, clicking instead focused the menu container and left every item at `tabindex="-1"`. The [keyboard regressions](../tests/browser/menu-list-box.spec.ts) also exercise arrow-key entry, disabled actions and a native link.
 
 ### Numbered carousel navigation
 
-At 1400px, the [fixed official container](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/carousel/container.html), the [registry example](../examples/carousel.tsx) and both installed themes ran the same [real keyboard sequence](../scripts/witness-carousel-keys.mjs). Starting on 1, **↓ ↑ ↑ ↓ ← → → ←** selected **2, 1, last, 1, last, 1, 2, 1**. The official and installed fixtures had four slides; the catalogue example had three. At each step the new number held focus, was the sole selected marker and the only marker in the tab sequence. Its number named the sole visible panel and the displayed image changed with it. The [regression](../tests/browser/carousel.spec.ts) also checks individual image names and that pressing Down elsewhere does not change slides. The old distributed code reproduced the failure on the first Down before this fix.
+At 1400px, the [fixed official container](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/carousel/container.html), the [registry example](../examples/carousel.tsx) and both installed themes ran the same keyboard sequence. Starting on 1, **↓ ↑ ↑ ↓ ← → → ←** selected **2, 1, last, 1, last, 1, 2, 1**. The official and installed fixtures had four slides; the catalogue example had three. At each step the new number held focus, was the sole selected marker and the only marker in the tab sequence. Its number named the sole visible panel and the displayed image changed with it. The [regression](../tests/browser/carousel.spec.ts) also checks individual image names and that pressing Down elsewhere does not change slides. The old distributed code reproduced the failure on the first Down before this fix.
 
 ### Three tab patterns
 
-The [same keyboard witness](../scripts/witness-tab-modes.mjs) ran on three [pinned HTML examples](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/tab) and the [registry example](../examples/tab.tsx):
+The keyboard comparison ran on three [pinned HTML examples](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/tab) and the [registry example](../examples/tab.tsx):
 
 | Mode | What happened |
 |---|---|
@@ -63,13 +63,13 @@ The [same keyboard witness](../scripts/witness-tab-modes.mjs) ran on three [pinn
 
 ### Fractional progress
 
-The [progress witness](../scripts/progress-witness.mjs) ran the [pinned spinner and explicit progress demo](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/progress-indicator) and the [adapter](../examples/progress-indicator.tsx). The eight inputs were `0`, `0.4`, `99.6`, `100`, `123`, `-7`, unknown, then `99.6` again. Numeric ARIA values, visual text and the 100-unit stroke agreed. At `99.6` both displayed `(100%)` but exposed `aria-valuenow="99.6"` and left `calc(0.4px)` of stroke unfilled. Unknown removed the value and percentage; returning to `99.6` restored them. The SDK also exposed `aria-valuetext="99.6%"` and `data-progressing`, not `data-complete`.
+The comparison exercised the [pinned spinner and explicit progress demo](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/progress-indicator) and the [adapter](../examples/progress-indicator.tsx). The eight inputs were `0`, `0.4`, `99.6`, `100`, `123`, `-7`, unknown, then `99.6` again. Numeric ARIA values, visual text and the 100-unit stroke agreed. At `99.6` both displayed `(100%)` but exposed `aria-valuenow="99.6"` and left `calc(0.4px)` of stroke unfilled. Unknown removed the value and percentage; returning to `99.6` restored them. The SDK also exposed `aria-valuetext="99.6%"` and `data-progressing`, not `data-complete`.
 
-Four explicit phases were checked: start, ongoing, full but still active, and end. The **ongoing** text deliberately says `99.6% 読み込みました。` in the adapter rather than rounding to `100% 読み込みました。` as in the HTML. On both pages the **end** message was reserved for stopping the operation, not merely displaying 100%. The raw measurements for both implementations are in `.artifacts/progress-witness/report.json`.
+Four explicit phases were checked: start, ongoing, full but still active, and end. The **ongoing** text deliberately says `99.6% 読み込みました。` in the adapter rather than rounding to `100% 読み込みました。` as in the HTML. On both pages the **end** message was reserved for stopping the operation, not merely displaying 100%. See the [progress regressions](../tests/browser/progress-indicator.spec.ts).
 
 ### Language selector: keyboard and focus
 
-The [pinned HTML playground](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/language-selector/playground.html) and the [registry example](../examples/language-selector.tsx) passed the same [19 key and focus observations](../scripts/witness-language-keys.mjs). These are links to pages in other languages, not application-menu commands. In particular, this opener behaves differently from a `MenuListBox` opener.
+The [pinned HTML playground](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/language-selector/playground.html) and the [registry example](../examples/language-selector.tsx) passed the same 19 key and focus observations. These are links to pages in other languages, not application-menu commands. In particular, this opener behaves differently from a `MenuListBox` opener.
 
 | Keys, starting on the closed opener | On both pages |
 |---|---|
@@ -80,11 +80,11 @@ The [pinned HTML playground](https://github.com/digital-go-jp/design-system-exam
 | Space, Up, Escape | Space opened without moving focus; Up on the open opener entered at the last link. |
 | Enter, Space; Space, Tab, Escape | Native button activation toggled the list; Tab reached the first link and Escape restored the opener. |
 
-The observed sequences from both pages are stored under `language-selector.keyboardWitness` (the case's `keyboardWitness` in `.artifacts/comparison/results.json`). The [browser regressions](../tests/browser/language-selector.spec.ts) also test outside dismissal, Tab past the last link and actual navigation to the English page. The installed application repeated the 19 steps on its standard and local themes.
+The [browser regressions](../tests/browser/language-selector.spec.ts) also test outside dismissal, Tab past the last link and actual navigation to the English page. The installed application repeated the 19 steps on its standard and local themes.
 
 ### Standalone Calendar, not the date picker popup
 
-The [official standalone HTML](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/calendar/playground.html) and the exported [`Calendar`](../registry/react/date-picker.tsx) in the [catalogue example](../examples/date-picker.tsx) were both exercised in Chromium. With the clock set to `2026-11-11T17:30:00Z` in Asia/Tokyo, Enter on Previous displayed October. Enter on **今日** displayed November and selected the local day **12**, not the UTC day 11. Shift+Tab and Space on **削除** cleared the selection on both pages. The official output became empty; the adapter's example renders its `null` value as `未選択`. The [browser regression](../tests/browser/date-picker.spec.ts) additionally asserts focus stays on the action and Clear preserves the displayed month. The paired images are captured after clearing and tabbing back to Today.
+The [official standalone HTML](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/calendar/playground.html) and the exported [`Calendar`](../packages/react/src/date-picker.tsx) in the [catalogue example](../examples/date-picker.tsx) were both exercised in Chromium. With the clock set to `2026-11-11T17:30:00Z` in Asia/Tokyo, Enter on Previous displayed October. Enter on **今日** displayed November and selected the local day **12**, not the UTC day 11. Shift+Tab and Space on **削除** cleared the selection on both pages. The official output became empty; the adapter's example renders its `null` value as `未選択`. The [browser regression](../tests/browser/date-picker.spec.ts) additionally asserts focus stays on the action and Clear preserves the displayed month. The paired images are captured after clearing and tabbing back to Today.
 
 | Official HTML | Registry adapter |
 |---|---|
@@ -92,7 +92,7 @@ The [official standalone HTML](https://github.com/digital-go-jp/design-system-ex
 
 ### Date picker: popup and input-only layouts
 
-The [popup and direct-input comparison](../scripts/date-picker-witness.mjs) exercises three [official playgrounds](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/date-picker) and the [built registry example](../examples/date-picker.tsx), separately from the standalone Calendar above. The clock is `2026-11-11T17:30:00Z`, **November 12** in Tokyo. Both popups offer exactly `2025年(令和7年)`, `2026年(令和8年)` and `2027年(令和9年)`.
+The popup and direct-input comparison exercised three [official playgrounds](https://github.com/digital-go-jp/design-system-example-components-html/tree/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/date-picker) and the [built registry example](../examples/date-picker.tsx), separately from the standalone Calendar above. The clock is `2026-11-11T17:30:00Z`, **November 12** in Tokyo. Both popups offer exactly `2025年(令和7年)`, `2026年(令和8年)` and `2027年(令和9年)`.
 
 | Attempted day, no explicit min/max | Official and registry result after a real pointer press |
 |---|---|
@@ -107,7 +107,7 @@ On both sides only available days show their numbers. The [keyboard regression](
 |---|---|
 | [![Official November grid with the last available day on the 11th](images/date-popup-official.png)](images/date-popup-official.png) | [![Registry grid showing the same last available day](images/date-popup-adapter.png)](images/date-popup-adapter.png) |
 
-With no popup, both the consolidated and the separated layouts accepted `2024-02-29`, with zero trigger buttons. Right at the year field's end moved to the month in the consolidated layout only. The official fixtures have **no form**, so no official submission is claimed. Each registry layout produced one native form value, `manual=2024-02-29`, and displayed that same result after Enter. Machine observations and 64 screenshots, including the draft scenarios below, are regenerated in `.artifacts/date-picker-witness/`.
+With no popup, both the consolidated and the separated layouts accepted `2024-02-29`, with zero trigger buttons. Right at the year field's end moved to the month in the consolidated layout only. The official fixtures have **no form**, so no official submission is claimed. Each registry layout produced one native form value, `manual=2024-02-29`, and displayed that same result after Enter.
 
 #### Opening the popup before a day has been entered
 
@@ -129,7 +129,7 @@ The regression also reads native `FormData` **before** choosing: the partial dat
 
 ### File upload: counts, recovery and window drops
 
-A separate [behavioral comparison](../scripts/file-upload-witness.mjs) drives the [pinned HTML playground](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/file-upload/playground.html) and [registry example](../examples/file-upload.tsx) in real Chromium. All 12 normalized states match; these are behavioral checks, not additional CSS samples in the table above.
+A separate behavioral comparison exercised the [pinned HTML playground](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/file-upload/playground.html) and [registry example](../examples/file-upload.tsx) in real Chromium. All 12 normalized states match; these are behavioral checks, not additional CSS samples in the table above.
 
 - Enter on the chooser selects **five** native files. Dropping a sixth reports the count overflow; removing it restores exactly the first five. Two **5 MiB** files pass. Adding **one byte** trips the total-size limit independently of count; removing it clears the error.
 - With `keep.pdf`, `wrong.txt` and an oversized `big.pdf` in a single drop, all three rows remain. The latter two report their own format and size errors respectively. Activating their named remove buttons keeps `keep.pdf` (**23 bytes**, `application/pdf`). The adapter's form submits that same native file, not a filename string.
@@ -141,17 +141,6 @@ A separate [behavioral comparison](../scripts/file-upload-witness.mjs) drives th
 
 The [browser regression](../tests/browser/file-upload.spec.ts) also checks blocked invalid form submission, removal focus, two independent pickers competing for window drops, non-file content, an inactive ancestor fieldset, and restoring a persisted ID after a single-file form reset.
 
-## Reproduce
+## Repeat a comparison
 
-Install repository dependencies and the matching Playwright Chromium first. Obtain a clone of `upstreams.html.repo` at `upstreams.html.revision` from [core/sources.json](../core/sources.json), then run from the repository root:
-
-```sh
-DADS_HTML_DIR=/path/to/design-system-example-components-html node scripts/compare-upstream.mjs
-DADS_HTML_DIR=/path/to/design-system-example-components-html node scripts/file-upload-witness.mjs
-DADS_HTML_DIR=/path/to/design-system-example-components-html node scripts/date-picker-witness.mjs
-DADS_HTML_DIR=/path/to/design-system-example-components-html node scripts/progress-witness.mjs
-```
-
-The script checks `HEAD`, serves unmodified HTML/CSS/JS blobs from that commit via Playwright routing, blocks external traffic (including Google Fonts), and builds the catalogue into `.artifacts/comparison/site` for a loopback-only preview. No CSS is injected and no source checkout is modified. The OS's available fallback fonts can affect the screenshots and text metrics.
-
-Inspect **`.artifacts/comparison/results.json`** for every upstream filepath, route, selector, property and both measured values. Each case names two adjacent `{id}-{official,adapter}.png` specimen screenshots. Differences are reported, not treated as execution errors; missing resources, missing specimens, empty probes and revision mismatches fail the run. The upload witness stores its raw feedback, accessible button snapshots, native file metadata and screenshots in `.artifacts/file-upload-witness/`. A match establishes only the listed probes for that state, not unconditional visual or accessibility conformance.
+Use the HTML revision and specimen paths in [the source manifest](../packages/core/sources.json). Serve the unmodified upstream specimen locally alongside `nr dev`; use the same viewport, scale, clock, fonts and input sequence for both pages. Compare computed styles and physical bounding boxes separately. The results above describe the recorded states, not general visual or accessibility conformance. `nr test:e2e` runs the adapter regressions; it does not rerun the historical upstream measurements.

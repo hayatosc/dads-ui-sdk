@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Calendar, DatePicker } from '../registry/react/date-picker';
-import { Select } from '../registry/react/select';
+import { Calendar, DatePicker } from '@dads-ui/react/date-picker';
+import { Select } from '@dads-ui/react/select';
 
 export default function DatePickerExample() {
   const [unspecified, setUnspecified] = useState(false);

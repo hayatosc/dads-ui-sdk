@@ -1,0 +1,111 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, dirname } from 'node:path';
+import { parse } from '@babel/parser';
+import { registryItemSchema, registrySchema } from '@shadcn/registry/schema';
+import { parse as parseSfc } from '@vue/compiler-sfc';
+import { parse as parseCss } from 'postcss';
+import manifest from './package.json';
+import catalog from './packages/core/catalog.json';
+
+const read = (path: string) => readFileSync(path, 'utf8');
+const stem = (path: string) => basename(path).replace(/\..*$/, '');
+const versions = new Map(Object.entries(manifest.dependencies));
+const guides = new Map(catalog.components.map(component => [component.id, component]));
+
+export function sourceImports(path: string, content: string) {
+  let blocks = [{ content, offset: 0 }];
+  if (path.endsWith('.vue')) {
+    const { descriptor, errors } = parseSfc(content, { filename: path });
+    if (errors.length) throw Error(`${path}: ${errors.join('; ')}`);
+    blocks = [descriptor.script, descriptor.scriptSetup].flatMap(block => block ? [{ content: block.content, offset: block.loc.start.offset }] : []);
+  }
+  return blocks.flatMap(block => parse(block.content, { sourceType: 'module', plugins: ['typescript', 'jsx'] }).program.body.flatMap(node => {
+    if (!('source' in node) || !node.source) return [];
+    const { value, start, end } = node.source;
+    if (start == null || end == null) throw Error(`Missing import location in ${path}`);
+    return [{ name: value, start: block.offset + start, end: block.offset + end }];
+  }));
+}
+
+export function buildRegistry(framework: 'react' | 'vue') {
+  const react = framework === 'react';
+  const namespace = react ? 'dads' : 'dads-vue';
+  const dir = `packages/${framework}/src`;
+  const files = readdirSync(dir).sort();
+  const file = (path: string, content: string) => react
+    ? { path, content, type: 'registry:file', target: `@ui/dads/${basename(path)}` }
+    : { path: basename(path), content, type: 'registry:ui' };
+  function item(name: string, description: string, payload: ReturnType<typeof file>[], deps: Iterable<string> = [], packages: Iterable<string> = [], theme?: Record<string, string>) {
+    const guide = guides.get(name);
+    const result = { $schema: 'https://ui.shadcn.com/schema/registry-item.json', name, type: guide ? 'registry:ui' : 'registry:lib',
+      title: guide?.label ?? name, description, files: payload,
+      registryDependencies: [...deps].sort().map(id => `@${namespace}/${id}`), dependencies: [...packages].sort(), ...(theme && { cssVars: { theme } }) };
+    registryItemSchema.parse(result);
+    return result;
+  }
+  const licenses = readdirSync('licenses').sort().map(name => file(`licenses/${name}`, read(`licenses/${name}`)));
+  if (licenses.some(({ content }) => content.includes('*/'))) throw Error('License text cannot be embedded in a CSS comment');
+  const notices = react ? licenses : [file('dads-notices.css', licenses.map(({ path, content }) => `/*! ${path}\n${content}*/\n`).join('\n'))];
+  const bindings = parseCss(read('packages/styles/tailwind.css'));
+  const theme: Record<string, string> = {};
+  bindings.walkAtRules('theme', rule => {
+    if (rule.params !== 'inline') throw rule.error('DADS variables must resolve at their point of use');
+    rule.walkDecls(/^--/, ({ prop, value }) => { theme[prop.slice(2)] = value; });
+  });
+  const themePath = 'packages/styles/dads-theme.css';
+  const sheet = parseCss(read(themePath));
+  sheet.walkAtRules('import', rule => {
+    if (rule.params !== "'@dads-ui/tokens/css' layer(base)") throw rule.error('Unknown theme import');
+    rule.replaceWith({ name: 'layer', params: 'base', nodes: parseCss(read('packages/tokens/variables.css')).nodes });
+  });
+  const css = react ? sheet.toString() : `@import './dads-notices.css';\n${bindings.toString()}\n${sheet.toString()}`;
+  const items = [
+    item('notices', 'Third-party notices and permissions. Keep these with redistributed source.', notices),
+    item('dads-theme', 'Locally editable DADS design tokens and Tailwind utilities.', [file(themePath, css)], ['notices'], [], react ? theme : undefined),
+  ];
+  for (const id of new Set(files.map(stem))) {
+    const sources = new Set(files.filter(path => stem(path) === id).map(path => `${dir}/${path}`));
+    const links = new Set([react ? 'notices' : 'dads-theme']);
+    const packages = new Set<string>();
+    const payload = [];
+    for (const path of sources) {
+      let content = read(path);
+      for (const { name, start, end } of sourceImports(path, content).reverse()) {
+        let local: string | undefined;
+        if (name === '@dads-ui/styles/theme.css') {
+          links.add('dads-theme');
+          local = './dads-theme.css';
+        } else if (name.startsWith('@dads-ui/')) {
+          const [, layer, key] = name.split('/');
+          if ((layer !== 'styles' && layer !== 'core') || !key || !/^[a-z][a-z0-9.-]*$/.test(key) || name !== `@dads-ui/${layer}/${key}`) throw Error(`${path}: unsupported workspace import ${name}`);
+          const sibling = layer === 'styles' ? `${key}.styles` : key;
+          sources.add(`packages/${layer}/src/${sibling}.ts`);
+          local = `./${sibling}`;
+        } else if (name.startsWith('./')) {
+          const target = name.slice(2);
+          if (dirname(path) !== dir) sources.add(`${dirname(path)}/${target}.ts`);
+          else {
+            if (![target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].some(path => files.includes(path))) throw Error(`${path}: unresolved ${name}`);
+            if (stem(target) !== id) links.add(stem(target));
+          }
+        } else {
+          const pkg = name.split('/').slice(0, name.startsWith('@') ? 2 : 1).join('/');
+          if (pkg === 'react' || pkg === 'react-dom' || pkg === 'vue') continue;
+          const version = versions.get(pkg);
+          if (!version) throw Error(`${path}: unpinned dependency ${pkg}`);
+          packages.add(`${pkg}@${version}`);
+          if (pkg === `@ui-sdk/${framework}`) packages.add(`@ui-sdk/core@${manifest.dependencies['@ui-sdk/core']}`);
+        }
+        if (local) content = `${content.slice(0, start)}'${local}'${content.slice(end)}`;
+      }
+      payload.push(file(path, content));
+    }
+    if (links.has('dads-theme')) links.delete('notices');
+    items.push(item(id, guides.get(id)?.behavior ?? `Shared ${id} support for the ${framework} adapter.`, payload, links, packages));
+  }
+  items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const index = { $schema: 'https://ui.shadcn.com/schema/registry.json', name: namespace, homepage: 'http://127.0.0.1:4321',
+    items: items.map(({ files, ...rest }) => ({ ...rest, files: files.map(({ content: _content, ...file }) => file) })) };
+  registrySchema.parse(index);
+  return { items, index };
+}

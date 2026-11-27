@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { InputText } from '../registry/react/input-text';
+import { InputText } from '@dads-ui/react/input-text';
 
 export default function InputTextExample() {
   const [email, setEmail] = useState('');

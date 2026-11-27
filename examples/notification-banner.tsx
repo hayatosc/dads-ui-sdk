@@ -2,7 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
-import { NotificationBanner, NotificationBannerStatus } from '../registry/react/notification-banner';
+import { NotificationBanner, NotificationBannerStatus } from '@dads-ui/react/notification-banner';
 
 const noticeKey = 'dads-example:counter-hours:2026-09';
 const noticeChanged = 'dads-example:counter-hours-changed';

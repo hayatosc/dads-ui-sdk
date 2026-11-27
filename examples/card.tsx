@@ -1,4 +1,4 @@
-import { Card, CardContent, CardFooter, CardImage, CardLink, CardTitle } from '../registry/react/card';
+import { Card, CardContent, CardFooter, CardImage, CardLink, CardTitle } from '@dads-ui/react/card';
 
 const landscape = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="398" height="160" viewBox="0 0 398 160"><path fill="#dcf0ff" d="M0 0h398v160H0z"/><circle cx="294" cy="38" r="22" fill="#ffd43d"/><path fill="#51b883" d="m0 130 95-82 91 67 82-50 130 81v14H0z"/></svg>')}`;
 

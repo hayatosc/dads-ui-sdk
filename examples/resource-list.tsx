@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ResourceList, ResourceListItem } from '../registry/react/resource-list';
+import { ResourceList, ResourceListItem } from '@dads-ui/react/resource-list';
 
 export default function ResourceListExample() {
   const [chosen, setChosen] = useState(false);

@@ -1,4 +1,4 @@
-import { ImageSlider } from '../registry/react/image-slider';
+import { ImageSlider } from '@dads-ui/react/image-slider';
 
 const flowers = [
   { id: 'pink', alt: '公園の花壇に咲く桃色の花', color: '#d67c94' },

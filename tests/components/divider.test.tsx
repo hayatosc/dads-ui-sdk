@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { Divider } from '../../registry/react/divider';
+import { Divider } from '@dads-ui/react/divider';
 
 test('only the thematic break has separator semantics and neither divider takes focus', async () => {
   const screen = await render(<><button>前へ</button><Divider /><Divider decorative width={2} lineStyle="dashed" /><a href="#after">次へ</a></>);

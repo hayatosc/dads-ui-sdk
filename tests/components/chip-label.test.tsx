@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { ChipLabel } from '../../registry/react/chip-label';
+import { ChipLabel } from '@dads-ui/react/chip-label';
 
 test('uses noninteractive text and a decorative icon for application status', async () => {
   const screen = await render(<><ChipLabel variant="filled-1" color="green" icon={<svg />}>受付済み</ChipLabel><ChipLabel>未提出</ChipLabel></>);

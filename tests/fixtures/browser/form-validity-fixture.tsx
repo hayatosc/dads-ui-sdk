@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { FileUpload } from '../../../registry/react/file-upload';
-import { Switch } from '../../../registry/react/switch';
+import { FileUpload } from '@dads-ui/react/file-upload';
+import { Switch } from '@dads-ui/react/switch';
 
 export default function FormValidityFixture() {
   const [fileChanges, setFileChanges] = useState(0);

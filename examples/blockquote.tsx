@@ -1,4 +1,4 @@
-import { Blockquote } from '../registry/react/blockquote';
+import { Blockquote } from '@dads-ui/react/blockquote';
 
 const source = 'https://laws.e-gov.go.jp/law/321CONSTITUTION';
 

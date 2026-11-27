@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Checkbox, CheckboxGroup } from '../registry/react/checkbox';
+import { Checkbox, CheckboxGroup } from '@dads-ui/react/checkbox';
 
 const topics = ['広報', '防災'];
 export default function CheckboxExample() {

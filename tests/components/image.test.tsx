@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { Image, ImageArea } from '../../registry/react/image';
+import { Image, ImageArea } from '@dads-ui/react/image';
 
 test('keeps a decorative image visible without exposing an image name or role', async () => {
   const screen = await render(<Image><ImageArea><img alt="" width={32} height={4}

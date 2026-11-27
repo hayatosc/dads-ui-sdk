@@ -1,5 +1,5 @@
-import { Carousel } from '../registry/react/carousel';
-import type { CarouselSlide } from '../registry/react/carousel';
+import { Carousel } from '@dads-ui/react/carousel';
+import type { CarouselSlide } from '@dads-ui/react/carousel';
 
 const views = [
   { id: 'harbor', alt: '港に浮かぶヨット', sky: '#cceeff', shape: '<path fill="#fff" d="m348 40-78 112h78z"/><path fill="#345268" d="M253 159h154l-25 24H275z"/>' },

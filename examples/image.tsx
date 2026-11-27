@@ -1,4 +1,4 @@
-import { Image, ImageAreaLink, ImageCaption } from '../registry/react/image';
+import { Image, ImageAreaLink, ImageCaption } from '@dads-ui/react/image';
 
 const map = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180"><path fill="#dcf0ff" d="M0 0h420v180H0z"/><path fill="#a8f0cd" d="M45 25h330v118H45z"/><path fill="#fff" d="M195 72h30v108h-30z"/><rect x="175" y="48" width="70" height="45" fill="#197a4b"/></svg>')}`;
 

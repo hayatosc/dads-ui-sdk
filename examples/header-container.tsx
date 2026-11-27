@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { MobileMenu } from '../registry/react/mobile-menu';
-import { HeaderContainer } from '../registry/react/header-container';
+import { MobileMenu } from '@dads-ui/react/mobile-menu';
+import { HeaderContainer } from '@dads-ui/react/header-container';
 
 const navigationLink = 'inline-flex min-h-11 items-center px-3 font-bold text-[var(--color-neutral-solid-gray-900)] no-underline hover:bg-[var(--color-neutral-solid-gray-50)] hover:underline md:min-h-16 md:px-5';
 

@@ -1,4 +1,4 @@
-import { BottomNavigation } from '../registry/react/bottom-navigation';
+import { BottomNavigation } from '@dads-ui/react/bottom-navigation';
 
 const pages = [
   { label: 'お知らせ', href: '?component=bottom-navigation', description: '窓口からのお知らせを掲載します。' },

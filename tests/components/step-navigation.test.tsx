@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { StepNavigation } from '../../registry/react/step-navigation';
+import { StepNavigation } from '@dads-ui/react/step-navigation';
 
 test('an error step has a visible text label and a link name distinct from the current step', async () => {
   const screen = await render(<StepNavigation currentId="review" steps={[
