@@ -1,3 +1,8 @@
+<script lang="ts">
+export { default as TableSortHeader } from './table.sort-header.vue';
+export type { TableSortDirection } from './table.sort-header.vue';
+</script>
+
 <script setup lang="ts">
 import { normalizeClass, useId, type TableHTMLAttributes } from 'vue';
 import { styles, tableClasses } from '@dads-ui/styles/table';

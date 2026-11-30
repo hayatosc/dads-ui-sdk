@@ -608,11 +608,12 @@ await test('the Vue image slider installs its wrapper and depends on Vue Carouse
   assert.match(wrapper.content, /import Carousel from ['"]\.\/carousel\.vue['"]/);
 });
 
-await test('the Vue table installs the scroll part and its pinned SDK dependencies', () => {
+await test('the Vue table installs its scroll and sort parts with pinned dependencies', () => {
   const table = vue.items.find((i) => i.name === 'table');
   assert.ok(table);
   assert.deepEqual(table.files.map((file) => file.path).sort(), [
     'table.scroll.vue',
+    'table.sort-header.vue',
     'table.styles.ts',
     'table.vue',
   ]);
@@ -621,7 +622,7 @@ await test('the Vue table installs the scroll part and its pinned SDK dependenci
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
     `cn@${vuePackage.dependencies.cn}`,
   ]);
-  assert.deepEqual(table.registryDependencies, ['@dads-vue/dads-theme']);
+  assert.deepEqual(table.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/typed-attrs']);
 });
 
 await test('FileUpload installs portable models and adapter-local native helpers', () => {

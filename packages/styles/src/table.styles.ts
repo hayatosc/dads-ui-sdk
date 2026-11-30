@@ -18,6 +18,14 @@ export function tableClasses(
   );
 }
 
+export const sortIcons = {
+  none: 'M17 18.11L21.27 14L22 14.7L16.5 20L11 14.7L11.73 14L16 18.12V4H17V18.12ZM8 5.88L12.27 10L13 9.3L7.5 4L2 9.3L2.73 10L7 5.88V20H8V5.88Z',
+  ascending:
+    'M17 18.12L21.27 14L22 14.7L16.5 20L11 14.7L11.73 14L16 18.12V4H17V18.12ZM14 8.92L11.73 11L9 8.52V20H6V8.52L3.27 11L1 8.93L7.5 3L14 8.93Z',
+  descending:
+    'M7 5.88L2.73 10L2 9.3L7.5 4L13 9.3L12.27 10L8 5.88V20H7V5.88ZM10 15.08L12.27 13L15 15.48V4H18V15.48L20.73 13L23 15.07L16.5 21L10 15.07Z',
+};
+
 export const styles = {
   root: 'dads-table m-0 flex flex-col items-start gap-y-4 font-dads text-dads-gray-800 text-base/[1.7] tracking-[0.02em] data-[size=dense]:leading-[1.3] [&_[data-width=full]]:w-full [&_[data-layout=fixed]]:table-fixed',
   caption: 'dads-table__caption font-bold text-[1.0625rem]',
@@ -34,6 +42,15 @@ export const styles = {
     '[&[data-cell-border~=right]_:where(td,th)]:border-r [&_[data-cell-border~=right]_:where(td,th)]:border-r',
     '[&[data-cell-border~=left]_:where(td,th)]:border-l [&_[data-cell-border~=left]_:where(td,th)]:border-l',
   ].join(' '),
+  sortHeader: 'dads-table__sort-header [[data-size=dense]_&[data-sort-header]]:py-0',
+  sortInner: 'flex items-start justify-between gap-x-1',
+  sortLabel: 'min-w-0 py-2 [[data-size=dense]_&]:py-[0.6875rem]',
+  sortButton: [
+    'inline-flex max-w-full cursor-pointer items-start gap-x-1 text-left underline underline-offset-3 hover:decoration-3',
+    'focus-visible:rounded-sm focus-visible:bg-dads-yellow-300',
+  ].join(' '),
+  sortIcon: 'block size-6 shrink-0 self-start mt-0.5 [[data-size=dense]_&]:-mt-0.5',
+  headerAction: '-mr-4 shrink-0',
   scroll: [
     'dads-table__scroll',
     'relative w-full min-w-0',

@@ -74,4 +74,73 @@ for (const [framework, route] of [
     await expect(checkbox).not.toBeChecked();
     await expect(rowHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
   });
+
+  test(`${framework}: mixed selection, sortable headers and column actions work by keyboard`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(`${route}?component=table`);
+    const table = page.getByRole('table', { name: /確認する受付窓口/ });
+    const all = table.getByRole('checkbox', { name: 'すべての行を選択' });
+    const center = table.getByRole('checkbox', { name: '市民センター' });
+    const hall = table.getByRole('checkbox', { name: '地域会館' });
+    await expect(all).not.toBeChecked();
+    await center.press('Space');
+    await expect(all).toBeChecked({ indeterminate: true });
+    await all.press('Space');
+    await expect(all).toBeChecked();
+    await expect(center).toBeChecked();
+    await expect(hall).toBeChecked();
+    await all.press('Space');
+    await expect(center).not.toBeChecked();
+    await expect(hall).not.toBeChecked();
+    await hall.press('Space');
+
+    const morning = table.getByRole('button', { name: '午前', exact: true });
+    const total = table.getByRole('button', { name: '合計', exact: true });
+    const morningHeader = morning.locator('xpath=ancestor::th');
+    const totalHeader = total.locator('xpath=ancestor::th');
+    const names = table.getByRole('rowheader');
+    const initialOrder = ['市民センター', '地域会館'];
+    await expect(table.locator('[aria-sort]')).toHaveCount(0);
+    await expect(names).toHaveText(initialOrder);
+    await expect(morningHeader).toHaveCSS('padding-top', '20px');
+    await expect(morning).toHaveCSS('text-decoration-line', 'underline');
+    await morning.press('Enter');
+    await expect(morning).toBeFocused();
+    await expect(morningHeader).toHaveAttribute('aria-sort', 'ascending');
+    await expect(names).toHaveText([...initialOrder].reverse());
+    await expect(page.getByRole('status')).toHaveText('午前を昇順で表示');
+    await morning.press('Space');
+    await expect(morningHeader).toHaveAttribute('aria-sort', 'descending');
+    await expect(names).toHaveText(initialOrder);
+    await total.press('Enter');
+    await expect(table.locator('[aria-sort]')).toHaveCount(1);
+    await expect(totalHeader).toHaveAttribute('aria-sort', 'ascending');
+    await expect(total).toBeFocused();
+    await expect(hall).toBeChecked();
+    await expect(all).toBeChecked({ indeterminate: true });
+
+    await page.keyboard.press('Tab');
+    const opener = table.getByRole('button', { name: '合計列のメニュー' });
+    await expect(opener).toBeFocused();
+    await expect(opener).toHaveCSS('width', '44px');
+    await page.keyboard.press('Enter');
+    const menu = page.getByRole('menu', { name: '合計列のメニュー' });
+    const reset = menu.getByRole('menuitem', { name: '元の表示順に戻す' });
+    await expect(reset).toBeFocused();
+    await expect(reset).toBeInViewport({ ratio: 0.99 });
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(opener).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(reset).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(table.locator('[aria-sort]')).toHaveCount(0);
+    await expect(names).toHaveText(initialOrder);
+    await expect(hall).toBeChecked();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
 }

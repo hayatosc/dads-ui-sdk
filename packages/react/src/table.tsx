@@ -1,9 +1,10 @@
 'use client';
 
+import { cn } from 'cn';
 import { useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { ScrollArea, ScrollAreaContent, ScrollAreaViewport } from '@ui-sdk/react/scroll-area';
-import { styles, tableClasses } from '@dads-ui/styles/table';
+import { sortIcons, styles, tableClasses } from '@dads-ui/styles/table';
 import '@dads-ui/styles/theme.css';
 
 export type TableProps = ComponentProps<'table'> & {
@@ -13,6 +14,54 @@ export type TableProps = ComponentProps<'table'> & {
   selectable?: boolean;
   cellBorder?: 'all' | 'bottom';
 } & ({ scrollable: true; caption: string } | { scrollable?: false; caption?: ReactNode });
+
+export type TableSortDirection = 'ascending' | 'descending';
+
+export type TableSortHeaderProps = Omit<
+  ComponentProps<'th'>,
+  'children' | 'scope' | 'aria-sort'
+> & {
+  label: string;
+  direction?: TableSortDirection | undefined;
+  onSort: () => void;
+  actions?: ReactNode;
+};
+
+export function TableSortHeader({
+  label,
+  direction,
+  onSort,
+  actions,
+  className,
+  ...props
+}: TableSortHeaderProps) {
+  return (
+    <th
+      {...props}
+      data-sort-header=""
+      scope="col"
+      aria-sort={direction}
+      className={cn(styles.sortHeader, className)}
+    >
+      <div className={styles.sortInner}>
+        <div className={styles.sortLabel}>
+          <button type="button" className={styles.sortButton} onClick={onSort}>
+            {label}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className={styles.sortIcon}
+            >
+              <path d={sortIcons[direction ?? 'none']} />
+            </svg>
+          </button>
+        </div>
+        {actions && <div className={styles.headerAction}>{actions}</div>}
+      </div>
+    </th>
+  );
+}
 
 export function Table({
   caption,

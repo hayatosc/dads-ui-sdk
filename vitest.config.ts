@@ -17,6 +17,7 @@ export default defineConfig({
       'vue/server-renderer',
       'vitest-browser-react',
       'vitest-browser-vue',
+      '@ui-sdk/react/menu',
       '@ui-sdk/react/progress',
       '@ui-sdk/react/scroll-area',
       '@ui-sdk/vue/calendar',

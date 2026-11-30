@@ -273,7 +273,9 @@
         "The table has an accessible name or caption",
         "Headers remain associated with data cells",
         "Wide content can be reached on a narrow viewport",
-        "The first-cell checkbox highlights its row when selection is enabled"
+        "The first-cell checkbox highlights its row when selection is enabled",
+        "A select-all checkbox reports mixed state and can select all visible rows",
+        "Sortable column headers expose the active direction and keep keyboard focus"
       ]
     },
     {

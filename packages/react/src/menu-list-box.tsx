@@ -10,6 +10,7 @@ import '@dads-ui/styles/theme.css';
 export type MenuListBoxProps = {
   label: string;
   icon?: ReactNode;
+  iconOnly?: boolean;
   children: ReactNode;
   className?: string;
   size?: 'sm' | 'md';
@@ -22,6 +23,7 @@ export type MenuListBoxProps = {
 export function MenuListBox({
   label,
   icon,
+  iconOnly = false,
   children,
   className = '',
   size = 'md',
@@ -30,12 +32,14 @@ export function MenuListBox({
   align = 'start',
   disabled = false,
 }: MenuListBoxProps) {
+  const showIconOnly = iconOnly && !!icon;
   return (
     <div className={cn(styles.root, className)}>
       <Menu modal={false}>
         <MenuTrigger
           disabled={disabled}
-          className={styles.opener}
+          className={showIconOnly ? styles.iconOpener : styles.opener}
+          aria-label={showIconOnly ? label : undefined}
           data-size={size}
           data-style={appearance}
           data-text-weight={fontWeight}
@@ -45,19 +49,23 @@ export function MenuListBox({
           }}
         >
           {icon && (
-            <span aria-hidden="true" className={styles.openerIcon}>
+            <span aria-hidden="true" className={showIconOnly ? styles.soleIcon : styles.openerIcon}>
               {icon}
             </span>
           )}
-          {label}
-          <svg
-            aria-hidden="true"
-            className={styles.openerArrow}
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="m20.5 6.6-8 8-8-8L3.1 8l9.4 9.4L21.9 8l-1.4-1.4Z" />
-          </svg>
+          {!showIconOnly && (
+            <>
+              {label}
+              <svg
+                aria-hidden="true"
+                className={styles.openerArrow}
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="m20.5 6.6-8 8-8-8L3.1 8l9.4 9.4L21.9 8l-1.4-1.4Z" />
+              </svg>
+            </>
+          )}
         </MenuTrigger>
         <MenuContent aria-label={label} align={align} sideOffset={0} className={styles.popup}>
           <div className={menuListStyles.root}>{children}</div>

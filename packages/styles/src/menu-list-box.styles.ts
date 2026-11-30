@@ -23,7 +23,12 @@ export const styles = {
     'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
     'data-[style=filled]:focus-visible:bg-dads-gray-50',
   ].join(' '),
+  iconOpener: [
+    'dads-menu-list-box__opener flex size-11 cursor-pointer items-center justify-center rounded-sm bg-transparent text-dads-gray-900',
+    'focus-visible:bg-dads-yellow-300',
+  ].join(' '),
   openerIcon: 'dads-menu-list-box__opener-icon shrink-0 size-5',
+  soleIcon: 'size-6 shrink-0',
   openerArrow: [
     'dads-menu-list-box__opener-arrow',
     'mt-1 shrink-0 size-4',

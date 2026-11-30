@@ -60,7 +60,9 @@ For [`@dads/progress-indicator`](examples/progress-indicator.tsx), pass `null` f
 
 For [fixed-keyword search shortcuts](examples/search-box.tsx), pass `shortcuts={{ keywords: ['申請書', '手引き'], onSelect: search }}`. In [Vue](vue/examples/search-box.vue), pass `:shortcuts="{ keywords: ['申請書', '手引き'] }"` and listen with `@select-shortcut="search"`. Each action passes the selected keyword to your search handler without submitting the form or changing its current draft. Omit `shortcuts` when you do not offer preset searches.
 
-To highlight selected [table rows](examples/table.tsx), set `selectable` on `Table` and put a labelled native checkbox or DADS `Checkbox` in the first cell of each selectable body row. The table styles the checked rows without managing selection state. Use application state if you need a select-all checkbox or a bulk action.
+The [React](examples/table.tsx) and [Vue](vue/examples/table.vue) data table examples show row selection, select-all, sorting, and a column menu. Set `selectable` on `Table` to highlight rows with a checked checkbox in the first cell. Keep selection state in your application and use `Checkbox`'s `indeterminate` state when only some rows in the current scope are selected.
+
+Import `TableSortHeader` from the table item. Pass `direction` only for the active column and update your data order from `onSort` (React) or `@sort` (Vue). For a column menu, install the `menu-list-box` item and place its `iconOnly` trigger with an icon and a column-specific `label` in `actions` (React) or `#actions` (Vue). The table does not install the menu or manage its commands for you.
 
 For attachments, `nlx shadcn@4.23.1 add @dads/file-upload` installs the native chooser and editable validation/drop behavior. The [working example](examples/file-upload.tsx) allows five files, at most 5 MiB per file and 10 MiB in total. Good and invalid rows stay together so a user can correct one without reselecting the rest. Window-wide drops require a separate checkbox; set `dropArea="local"` or `dropArea="none"` to omit that option. Validate uploads independently on the server.
 

@@ -39,9 +39,19 @@ The same 328 readings match before and after replacing component-local style var
 
 3. The calendar's navigation row has a computed CSS height of `40px` → `72px`; its measured outer height is **72px on both sides**, including the vertical padding.
 
-### Selectable table rows and breadcrumb placement
+### Selectable table rows
 
 The [official table guidance](https://design.digital.go.jp/dads/components/table/usage/) calls for a highlight when the checkbox in the first cell selects its row. The [pinned HTML recipe](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/table/table.css) uses `key-100` for selected cells and `gray-500` for borders. The [React and Vue browser regressions](../tests/browser/table.spec.ts) check both tokens and verify that Space selects and clears the row, including its row header, without changing the neighboring row. Select-all and bulk actions remain application behavior.
+
+### Data table: select all, sorting and column actions
+
+The [official table guide](https://design.digital.go.jp/dads/components/table/usage/) and pinned [selectable](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/table/selectable-table.html) and [sortable](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/table/sortable-header.html) HTML specimens were compared with both catalogue adapters. In Chromium light mode, at 1200 × 900, both matched **34 of 34 sampled CSS values** for normal and dense sortable headers, focused sort buttons, and idle column triggers. This includes the normal header's computed 20px block padding (the specimen's generic cell selector overrides its nominal 12px rule), the focus outline, underline offset, and the 44px trigger with a 24px icon. The inactive, ascending and descending sort icons matched all three SVG paths.
+
+In the official selectable example and both adapters, Space on a mixed select-all checkbox selected every row; another Space cleared them. In all three sortable examples, keyboard activation exposed ascending then descending on the header and left focus on its button. The pinned HTML specimen changes the indicator on identical sample rows; the [adapter regressions](../tests/browser/table.spec.ts) additionally verify DOM row order, persistence of selection by ID, and the menu command. The pinned HTML column trigger is illustrative and does not open a popup. The adapters use the existing UI SDK-backed menu, which opens and returns focus on Escape or command execution at 320px.
+
+At 320px and 1280px, axe reported no violations in either catalogue with one row selected and the column menu open; neither page overflowed horizontally. This is not a pixel comparison or a screen-reader audit. The catalogue keeps the regular table-cell layout around the select-all and row checkboxes instead of reproducing the upstream specimen's compact checkbox column and white insets on selected cells. Column widths, sample content, and the populated menu also differ. The checks cover these table patterns, not every table variant.
+
+### Breadcrumb placement
 
 The [official breadcrumb guidance](https://design.digital.go.jp/dads/components/breadcrumb/) places the trail outside `main`. The [React and Vue catalogue regressions](../tests/browser/breadcrumb.spec.ts) check that the named navigation precedes `main` and that following an ancestor still updates the current page. The installed breadcrumb markup is unchanged.
 
