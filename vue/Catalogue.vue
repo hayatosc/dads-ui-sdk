@@ -12,6 +12,7 @@ const examples = catalog.components.flatMap(({ id, label, deprecated }) => {
 const id = new URLSearchParams(location.search).get('component');
 const selected = examples.find((example) => example.id === id);
 const Example = selected && defineAsyncComponent(selected.load);
+const BreadcrumbExample = defineAsyncComponent(() => import('./examples/breadcrumb.vue'));
 
 const offices = ['札幌', '東京', '大阪', '福岡'];
 const office = shallowRef<string | null>(null);
@@ -27,6 +28,9 @@ const savedOffice = shallowRef<string | null>(null);
       <a class="text-dads-key-900 underline underline-offset-4" href="/">React の部品一覧へ</a>
     </div>
   </header>
+  <div v-if="selected?.id === 'breadcrumb'" class="mx-auto max-w-4xl px-6 pt-6">
+    <BreadcrumbExample trail-only />
+  </div>
   <!-- The carousel needs 64rem of content width after the 3rem of horizontal padding. -->
   <main
     class="mx-auto px-6 py-10 text-dads-gray-900 sm:py-16"

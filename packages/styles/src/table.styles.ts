@@ -26,6 +26,8 @@ export const styles = {
     '[&_th[scope]]:bg-dads-gray-100 [&_th[scope]]:text-dads-gray-900 [&_th[scope]]:border-dads-gray-500',
     '[&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b [&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b-dads-black',
     '[&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-r [&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-r-dads-black',
+    '[&[data-selectable]>:is(thead,tbody,tfoot)>tr>:where(td,th)]:border-dads-gray-500',
+    '[&[data-selectable]>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:bg-dads-key-100',
     "[&:is([data-cell-border=''])_:where(td,th)]:border [&_[data-cell-border='']_:where(td,th)]:border",
     '[&[data-cell-border~=bottom]_:where(td,th)]:border-b [&_[data-cell-border~=bottom]_:where(td,th)]:border-b',
     '[&[data-cell-border~=top]_:where(td,th)]:border-t [&_[data-cell-border~=top]_:where(td,th)]:border-t',

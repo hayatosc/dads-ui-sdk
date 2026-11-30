@@ -116,6 +116,9 @@ const current = catalog.components.find((c) => c.id === id);
 const load =
   id && (routes[`../examples/${id}.tsx`] ?? fixtures[`../tests/fixtures/browser/${id}.tsx`]);
 const Example = load ? lazy(load) : null;
+const BreadcrumbTrail = lazy(() =>
+  import('../examples/breadcrumb').then(({ BreadcrumbTrail }) => ({ default: BreadcrumbTrail })),
+);
 const groups = [
   ['display', '表示・情報'],
   ['forms', '入力・選択'],
@@ -242,6 +245,13 @@ function Detail() {
     current?.label ?? (id === 'agent-bridge' ? '許可制の AI 連携' : '部品が見つかりません');
   return (
     <>
+      {id === 'breadcrumb' && (
+        <div className="px-6 pt-6">
+          <Suspense>
+            <BreadcrumbTrail />
+          </Suspense>
+        </div>
+      )}
       <main className={styles.exampleFrame}>
         <h1 className={styles.exampleTitle}>{label}の使用例</h1>
         {Example ? (

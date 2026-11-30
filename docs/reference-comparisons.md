@@ -39,6 +39,12 @@ The same 328 readings match before and after replacing component-local style var
 
 3. The calendar's navigation row has a computed CSS height of `40px` → `72px`; its measured outer height is **72px on both sides**, including the vertical padding.
 
+### Selectable table rows and breadcrumb placement
+
+The [official table guidance](https://design.digital.go.jp/dads/components/table/usage/) calls for a highlight when the checkbox in the first cell selects its row. The [pinned HTML recipe](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/table/table.css) uses `key-100` for selected cells and `gray-500` for borders. The [React and Vue browser regressions](../tests/browser/table.spec.ts) check both tokens and verify that Space selects and clears the row, including its row header, without changing the neighboring row. Select-all and bulk actions remain application behavior.
+
+The [official breadcrumb guidance](https://design.digital.go.jp/dads/components/breadcrumb/) places the trail outside `main`. The [React and Vue catalogue regressions](../tests/browser/breadcrumb.spec.ts) check that the named navigation precedes `main` and that following an ancestor still updates the current page. The installed breadcrumb markup is unchanged.
+
 ### Command menu: click, then keyboard
 
 The [pinned HTML command menu](https://github.com/digital-go-jp/design-system-example-components-html/blob/bd70c65891c50cdea00897baebb7f269d3635cb6/src/components/menu-list-box/playground.html), [catalogue example](../examples/menu-list-box.tsx) and both `shadcn add` installations passed the same keyboard sequence. Click placed focus on the first item, the only item with `tabindex="0"`. Enter invoked that command, closed the menu and restored focus to the opener. Click again, then Down once, moved focus to the second item; Enter invoked the second command and again restored the opener. The HTML emitted `menuitemselect` indices `[0, 1]`; the catalogue sample changed from 16px to 24px and back, and the installed app displayed the result of each selected filter. Before the correction, clicking instead focused the menu container and left every item at `tabindex="-1"`. The [keyboard regressions](../tests/browser/menu-list-box.spec.ts) also exercise arrow-key entry, disabled actions and a native link.

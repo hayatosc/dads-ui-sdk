@@ -9,8 +9,8 @@ const home = { href: '#trail-home', label: '案内トップ' };
 const forms = { href: '#trail-forms', label: '手続き一覧' };
 const current = '転居の届出';
 
-test('BreadcrumbExample shows a named, ordered hierarchy with an unlinked current page', async () => {
-  const view = await render(BreadcrumbExample);
+test('BreadcrumbExample trail shows a named, ordered hierarchy with an unlinked current page', async () => {
+  const view = await render(BreadcrumbExample, { props: { trailOnly: true } });
   const nav = view.getByRole('navigation', { name: '現在位置' });
   const list = nav.getByRole('list');
   expect(nav.element().tagName).toBe('NAV');

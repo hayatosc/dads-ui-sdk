@@ -4,15 +4,21 @@ const home = { href: '?component=breadcrumb&section=home', label: '案内トッ�
 const forms = { href: '?component=breadcrumb&section=forms', label: '手続き一覧' };
 const address = { href: '?component=breadcrumb', label: '転居の届出' };
 
+const section = new URLSearchParams(globalThis.location?.search).get('section');
+const current = section === 'home' ? home : section === 'forms' ? forms : address;
+
+export function BreadcrumbTrail() {
+  return (
+    <Breadcrumb
+      ancestors={current === home ? [] : current === forms ? [home] : [home, forms]}
+      current={current.label}
+    />
+  );
+}
+
 export default function BreadcrumbExample() {
-  const section = new URLSearchParams(globalThis.location?.search).get('section');
-  const current = section === 'home' ? home : section === 'forms' ? forms : address;
   return (
     <>
-      <Breadcrumb
-        ancestors={current === home ? [] : current === forms ? [home] : [home, forms]}
-        current={current.label}
-      />
       <h2>{current.label}</h2>
       {current === address ? (
         <p>新しい住所を登録する際に必要な書類を確認できます。</p>

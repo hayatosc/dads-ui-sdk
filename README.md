@@ -58,6 +58,10 @@ For [`@dads/progress-indicator`](examples/progress-indicator.tsx), pass `null` f
 
 [`@dads/date-picker`](examples/date-picker.tsx) defaults to direct input with no calendar trigger. Set `layout="separated"` for separate boxes or pass `withCalendar` to either layout for a popup. Without explicit limits the grid starts on today's local anniversary one year ago and ends **the day before** the anniversary one year ahead. With year and month typed but day blank, opening the popup shows that month (or the nearest available month). Opening does not choose a day. This default range is not a restriction on typed dates: use explicit `min` and `max` (both inclusive) if the form should enforce a range.
 
+For [fixed-keyword search shortcuts](examples/search-box.tsx), pass `shortcuts={{ keywords: ['申請書', '手引き'], onSelect: search }}`. In [Vue](vue/examples/search-box.vue), pass `:shortcuts="{ keywords: ['申請書', '手引き'] }"` and listen with `@select-shortcut="search"`. Each action passes the selected keyword to your search handler without submitting the form or changing its current draft. Omit `shortcuts` when you do not offer preset searches.
+
+To highlight selected [table rows](examples/table.tsx), set `selectable` on `Table` and put a labelled native checkbox or DADS `Checkbox` in the first cell of each selectable body row. The table styles the checked rows without managing selection state. Use application state if you need a select-all checkbox or a bulk action.
+
 For attachments, `nlx shadcn@4.23.1 add @dads/file-upload` installs the native chooser and editable validation/drop behavior. The [working example](examples/file-upload.tsx) allows five files, at most 5 MiB per file and 10 MiB in total. Good and invalid rows stay together so a user can correct one without reselecting the rest. Window-wide drops require a separate checkbox; set `dropArea="local"` or `dropArea="none"` to omit that option. Validate uploads independently on the server.
 
 See [`examples/`](examples/) for an actual React use of every item. In code copied from this checkout, replace `@dads-ui/react/…` with the application's UI alias.

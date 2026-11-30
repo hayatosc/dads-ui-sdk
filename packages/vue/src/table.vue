@@ -7,6 +7,7 @@ interface TableOptions {
   size?: 'normal' | 'dense';
   striped?: boolean;
   highlightRows?: boolean;
+  selectable?: boolean;
   cellBorder?: 'all' | 'bottom';
   class?: TableHTMLAttributes['class'];
 }
@@ -39,6 +40,7 @@ const captionId = useId();
       <table
         :aria-labelledby="caption != null || $slots.caption ? captionId : undefined"
         :data-cell-border="cellBorder === 'all' ? '' : cellBorder"
+        :data-selectable="selectable ? '' : undefined"
         v-bind="$attrs"
         :class="tableClasses(size === 'dense', striped, highlightRows, normalizeClass(props.class))"
       >

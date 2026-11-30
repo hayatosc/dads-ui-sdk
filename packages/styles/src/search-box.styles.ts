@@ -125,6 +125,13 @@ export const styles = {
     String.raw`[.dads-search-box\_\_detail_&]:mt-8 [.dads-search-box\_\_detail_&]:mb-0`,
     String.raw`[.dads-search-box\_\_detail_&]:mx-0 [.dads-search-box\_\_detail_&]:pl-0`,
   ].join(' '),
+  shortcuts: [
+    'dads-search-box__shortcuts mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2',
+    'font-dads text-base/relaxed tracking-[0.02em] text-dads-gray-900',
+  ].join(' '),
+  shortcutList: 'm-0 flex min-w-0 max-w-full list-none flex-wrap gap-x-2 gap-y-3 p-0',
+  shortcutItem: 'min-w-0 max-w-full',
+  shortcutButton: 'cursor-pointer [overflow-wrap:anywhere]',
   detailActions: [
     'dads-search-box__detail-actions',
     'mt-8 flex flex-col items-center gap-4',

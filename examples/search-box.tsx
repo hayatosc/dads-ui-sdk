@@ -12,6 +12,24 @@ const documents = [
 export default function SearchBoxExample() {
   const [results, setResults] = useState<string[]>();
   const [empty, setEmpty] = useState(false);
+
+  function search(keyword: string, data?: FormData) {
+    const scope = data?.get('scope');
+    setEmpty(!keyword);
+    setResults(
+      keyword
+        ? documents
+            .filter(
+              (doc) =>
+                doc.title.includes(keyword) &&
+                (!scope || doc.scope === scope) &&
+                (!data?.has('current') || doc.current),
+            )
+            .map((doc) => doc.title)
+        : undefined,
+    );
+  }
+
   return (
     <>
       <SearchBox
@@ -41,26 +59,17 @@ export default function SearchBoxExample() {
             </label>
           ),
         }}
+        shortcuts={{ keywords: ['申請書', '手引き'], onSelect: search }}
         onSubmit={(event) => {
           event.preventDefault();
           const data = new FormData(event.currentTarget);
           const query = data.get('q');
-          const term = typeof query === 'string' ? query.trim() : '';
-          setEmpty(!term);
-          setResults(
-            term
-              ? documents
-                  .filter(
-                    (doc) =>
-                      doc.title.includes(term) &&
-                      (!data.get('scope') || doc.scope === data.get('scope')) &&
-                      (!data.has('current') || doc.current),
-                  )
-                  .map((doc) => doc.title)
-              : undefined,
-          );
+          search(typeof query === 'string' ? query.trim() : '', data);
         }}
       />
+      <p role="status" className="sr-only">
+        {empty ? '検索語を入力してください。' : results && `検索結果：${results.length}件`}
+      </p>
       {results && (
         <section aria-label="検索結果" className="mt-6">
           <h2>検索結果：{results.length}件</h2>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cn } from 'cn';
-import { normalizeClass, shallowRef, useTemplateRef } from 'vue';
+import { normalizeClass, shallowRef, useId, useTemplateRef } from 'vue';
 import type { FormHTMLAttributes, InputHTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/search-box';
 import Button from './button.vue';
@@ -24,6 +24,7 @@ interface SearchBoxProps {
   query?: Omit<InputHTMLAttributes, 'type' | 'size' | 'value'>;
   scope?: SearchBoxScopeProps;
   detailLabel?: string;
+  shortcuts?: { keywords: readonly string[]; label?: string };
   submitLabel?: string;
   resetLabel?: string;
   class?: FormHTMLAttributes['class'];
@@ -37,7 +38,11 @@ const props = withDefaults(defineProps<SearchBoxProps>(), {
   submitLabel: '検索',
   resetLabel: '検索条件をクリア',
 });
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
+const emit = defineEmits<{
+  'update:modelValue': [value: string];
+  'select-shortcut': [keyword: string];
+}>();
+const shortcutsId = useId();
 defineSlots<{
   label?: () => unknown;
   scope?: (selection: SearchBoxScopeSlotProps) => unknown;
@@ -164,6 +169,22 @@ const vQueryModel: typeof vNativeTextEdit = {
           </div>
         </template>
       </FieldParts>
+      <div v-if="shortcuts && shortcuts.keywords.length > 0" :class="styles.shortcuts">
+        <p :id="shortcutsId">{{ shortcuts.label ?? 'よくある検索' }}</p>
+        <ul role="list" :aria-labelledby="shortcutsId" :class="styles.shortcutList">
+          <li v-for="keyword in shortcuts.keywords" :key="keyword" :class="styles.shortcutItem">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              :class="styles.shortcutButton"
+              @click="emit('select-shortcut', keyword)"
+            >
+              {{ keyword }}
+            </Button>
+          </li>
+        </ul>
+      </div>
     </form>
   </Attrs>
 </template>

@@ -10,6 +10,7 @@ export type TableProps = ComponentProps<'table'> & {
   size?: 'normal' | 'dense';
   striped?: boolean;
   highlightRows?: boolean;
+  selectable?: boolean;
   cellBorder?: 'all' | 'bottom';
 } & ({ scrollable: true; caption: string } | { scrollable?: false; caption?: ReactNode });
 
@@ -19,6 +20,7 @@ export function Table({
   size = 'normal',
   striped,
   highlightRows,
+  selectable,
   cellBorder,
   className = '',
   ...props
@@ -30,6 +32,7 @@ export function Table({
       className={tableClasses(size === 'dense', !!striped, !!highlightRows, className)}
       aria-labelledby={caption == null ? undefined : captionId}
       data-cell-border={cellBorder === 'all' ? '' : cellBorder}
+      data-selectable={selectable ? '' : undefined}
       {...props}
     />
   );

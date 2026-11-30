@@ -20,23 +20,26 @@ watch(query, () => {
   error.value = undefined;
 });
 
+function search(keyword: string, data?: FormData) {
+  const scope = data?.get('scope');
+  error.value = keyword ? undefined : '検索語を入力してください。';
+  results.value = keyword
+    ? documents
+        .filter(
+          (doc) =>
+            doc.title.includes(keyword) &&
+            (!scope || doc.scope === scope) &&
+            (!data?.has('current') || doc.current),
+        )
+        .map((doc) => doc.title)
+    : undefined;
+}
+
 function submit(event: SubmitEvent) {
   if (!(event.currentTarget instanceof HTMLFormElement)) return;
   const data = new FormData(event.currentTarget);
   const value = data.get('q');
-  const term = typeof value === 'string' ? value.trim() : '';
-  const scope = data.get('scope');
-  error.value = term ? undefined : '検索語を入力してください。';
-  results.value = term
-    ? documents
-        .filter(
-          (doc) =>
-            doc.title.includes(term) &&
-            (!scope || doc.scope === scope) &&
-            (!data.has('current') || doc.current),
-        )
-        .map((doc) => doc.title)
-    : undefined;
+  search(typeof value === 'string' ? value.trim() : '', data);
 }
 
 function reset() {
@@ -53,6 +56,8 @@ function reset() {
     support-text="資料名の一部を入力してください。"
     :error-text="error"
     :scope="{ label: '検索対象', name: 'scope', defaultValue: '' }"
+    :shortcuts="{ keywords: ['申請書', '手引き'] }"
+    @select-shortcut="search"
     @submit.prevent="submit"
     @reset="reset"
   >

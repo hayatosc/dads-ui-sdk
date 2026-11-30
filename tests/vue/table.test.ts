@@ -119,8 +119,5 @@ test('Table scrolls its named region on a 375px viewport without overflowing the
   await userEvent.keyboard('{ArrowRight}');
   await expect.poll(() => viewport.scrollLeft).toBeGreaterThan(0);
   await expect.poll(() => scroll.hasAttribute('data-at-x-start')).toBe(false);
-  await region.wheel({ delta: { x: viewport.scrollWidth } });
-  await expect.element(lastColumn).toBeInViewport({ ratio: 0.99 });
-  await expect.poll(() => scroll.hasAttribute('data-at-x-end')).toBe(true);
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 });

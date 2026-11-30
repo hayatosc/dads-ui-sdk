@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DadsCheckbox from '@dads-ui/vue/checkbox';
 import DadsTable from '@dads-ui/vue/table';
 
 const desks = [
@@ -41,5 +42,27 @@ const afternoonTotal = desks.reduce((total, desk) => total + desk.afternoon, 0);
         <td>{{ morningTotal + afternoonTotal }}件</td>
       </tr>
     </tfoot>
+  </DadsTable>
+  <DadsTable
+    caption="表2　確認する受付窓口"
+    selectable
+    highlight-rows
+    cell-border="all"
+    class="w-full"
+  >
+    <thead>
+      <tr>
+        <th scope="col">選択</th>
+        <th scope="col">受付窓口</th>
+        <th scope="col">合計</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="desk in desks" :key="desk.name">
+        <td><DadsCheckbox :label="desk.name" /></td>
+        <th scope="row">{{ desk.name }}</th>
+        <td>{{ desk.morning + desk.afternoon }}件</td>
+      </tr>
+    </tbody>
   </DadsTable>
 </template>

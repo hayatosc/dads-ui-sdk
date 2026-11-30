@@ -26,3 +26,52 @@ test('scrolls the labelled region with the keyboard without scrolling the page h
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     .toBe(true);
 });
+
+test('Vue table reaches its last column by horizontal wheel on a narrow page', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/vue/?component=table');
+  const region = page.getByRole('region', { name: /相談窓口の受付件数/ });
+  const scroll = region.locator('..');
+  const lastColumn = region.getByRole('columnheader', { name: '合計' });
+  await expect(scroll).toHaveAttribute('data-at-x-start', '');
+  await expect(lastColumn).not.toBeInViewport();
+  await region.hover();
+  await page.mouse.wheel(await region.evaluate((el) => el.scrollWidth), 0);
+  await expect(lastColumn).toBeInViewport({ ratio: 0.99 });
+  await expect(scroll).toHaveAttribute('data-at-x-end', '');
+});
+
+for (const [framework, route] of [
+  ['React', '/'],
+  ['Vue', '/vue/'],
+]) {
+  test(`${framework}: a checked selection highlights only its row`, async ({ page }) => {
+    await page.goto(`${route}?component=table`);
+    const table = page.getByRole('table', { name: /確認する受付窓口/ });
+    const checkbox = table.getByRole('checkbox', { name: '市民センター' });
+    const row = table.getByRole('row').filter({
+      has: page.getByRole('checkbox', { name: '市民センター' }),
+    });
+    const other = table.getByRole('row').filter({
+      has: page.getByRole('checkbox', { name: '地域会館' }),
+    });
+    const rowHeader = row.getByRole('rowheader');
+    const otherHeader = other.getByRole('rowheader');
+    await expect(rowHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
+    await checkbox.press('Space');
+    await expect(checkbox).toBeChecked();
+    for (const cell of await row.locator('td, th').all()) {
+      await expect(cell).toHaveCSS('background-color', 'rgb(217, 230, 255)');
+    }
+    await expect(row.getByRole('cell', { name: '27件' })).toHaveCSS(
+      'border-bottom-color',
+      'rgb(127, 127, 127)',
+    );
+    await expect(otherHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
+    await rowHeader.hover();
+    await expect(rowHeader).toHaveCSS('background-color', 'rgb(217, 230, 255)');
+    await checkbox.press('Space');
+    await expect(checkbox).not.toBeChecked();
+    await expect(rowHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
+  });
+}

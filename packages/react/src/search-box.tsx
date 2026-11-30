@@ -20,6 +20,11 @@ export type SearchBoxProps = Omit<ComponentProps<'form'>, 'children' | 'role'> &
     query?: Omit<ComponentProps<'input'>, 'type' | 'size' | 'children'>;
     scope?: SearchScope;
     detail?: { label: string; children: ReactNode; resetLabel?: string };
+    shortcuts?: {
+      keywords: readonly string[];
+      label?: string;
+      onSelect: (keyword: string) => void;
+    };
     submitLabel?: string;
   };
 
@@ -60,10 +65,12 @@ export function SearchBox({
   query = {},
   scope,
   detail,
+  shortcuts,
   submitLabel = '検索',
   className,
   ...form
 }: SearchBoxProps) {
+  const shortcutsId = useId();
   return (
     <form {...form} role="search" className={cn(styles.searchBoxForm, className)}>
       <Field
@@ -118,6 +125,26 @@ export function SearchBox({
           </div>
         )}
       </Field>
+      {shortcuts && shortcuts.keywords.length > 0 && (
+        <div className={styles.shortcuts}>
+          <p id={shortcutsId}>{shortcuts.label ?? 'よくある検索'}</p>
+          <ul role="list" aria-labelledby={shortcutsId} className={styles.shortcutList}>
+            {shortcuts.keywords.map((keyword) => (
+              <li key={keyword} className={styles.shortcutItem}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className={styles.shortcutButton}
+                  onClick={() => shortcuts.onSelect(keyword)}
+                >
+                  {keyword}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </form>
   );
 }

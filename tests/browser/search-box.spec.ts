@@ -66,6 +66,44 @@ for (const submitWith of ['Enter', 'button']) {
     if (submitWith === 'Enter') await page.keyboard.press('Enter');
     else await submit.click();
     await expect(form).toHaveAttribute('data-submitted-query', '手引き');
-    await expect(page.getByRole('listitem')).toHaveText(['申請の手引き']);
+    await expect(page.getByRole('region', { name: '検索結果' }).getByRole('listitem')).toHaveText([
+      '申請の手引き',
+    ]);
+  });
+}
+
+for (const [framework, route] of [
+  ['React', '/'],
+  ['Vue', '/vue/'],
+]) {
+  test(`${framework}: keyword shortcuts search without submitting or replacing the draft`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 750 });
+    await page.goto(`${route}?component=search-box`);
+    const form = page.getByRole('search', { name: '資料検索' });
+    const query = form.getByRole('searchbox', { name: '資料を検索' });
+    await query.fill('申請');
+    await form.getByRole('combobox', { name: '検索対象' }).selectOption('form');
+
+    const shortcuts = form.getByRole('list', { name: 'よくある検索' });
+    const forms = shortcuts.getByRole('button', { name: '申請書' });
+    const guides = shortcuts.getByRole('button', { name: '手引き' });
+    const results = page.getByRole('region', { name: '検索結果' }).getByRole('listitem');
+    await form.getByRole('button', { name: '検索', exact: true }).focus();
+    await page.keyboard.press('Tab');
+    await expect(forms).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(results).toHaveText(['申請書様式', '旧申請書様式']);
+    await page.keyboard.press('Tab');
+    await expect(guides).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(results).toHaveText(['申請の手引き']);
+    await expect(guides).toBeFocused();
+    await expect(query).toHaveValue('申請');
+    await expect(form.getByRole('combobox', { name: '検索対象' })).toHaveValue('form');
+
+    await query.press('Enter');
+    await expect(results).toHaveText(['申請書様式', '旧申請書様式']);
   });
 }

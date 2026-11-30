@@ -103,7 +103,8 @@
       "verify": [
         "Enter submits the same query as the search button",
         "The input has a persistent accessible name",
-        "Optional search controls do not intercept normal typing"
+        "Optional search controls do not intercept normal typing",
+        "Keyword shortcuts can trigger a fixed search without submitting the draft"
       ]
     },
     {
@@ -271,7 +272,8 @@
       "verify": [
         "The table has an accessible name or caption",
         "Headers remain associated with data cells",
-        "Wide content can be reached on a narrow viewport"
+        "Wide content can be reached on a narrow viewport",
+        "The first-cell checkbox highlights its row when selection is enabled"
       ]
     },
     {
