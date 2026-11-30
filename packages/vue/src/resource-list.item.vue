@@ -16,7 +16,7 @@ type Selection = {
   required?: boolean;
 } & ({ type: 'checkbox'; name?: string } | { type: 'radio'; name: string });
 
-interface ItemProps extends /* @vue-ignore */ HTMLAttributes {
+interface ItemProps {
   title: string;
   headingAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   variant?: 'list' | 'frame';
@@ -127,7 +127,9 @@ async function changeSelection(event: Event) {
 <template>
   <li
     :class="resourceClasses(variant, whole, normalizeClass(props.class))"
-    v-bind="{ ...$attrs, 'data-style': variant, 'data-interaction': interaction ?? 'inline' }"
+    v-bind="$attrs"
+    :data-style="variant"
+    :data-interaction="interaction ?? 'inline'"
   >
     <component
       :is="wholeLink ? 'a' : 'div'"

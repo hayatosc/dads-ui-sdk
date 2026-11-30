@@ -1,7 +1,12 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": { "jsx": "preserve", "jsxImportSource": "vue" },
-  "vueCompilerOptions": { "target": 3.5, "strictTemplates": true },
+  "vueCompilerOptions": {
+    "target": 3.5,
+    "strictTemplates": true,
+    "fallthroughAttributes": true,
+    "dataAttributes": ["data-*"]
+  },
   "include": [
     "src/**/*.vue",
     "../../vue/**/*.ts",

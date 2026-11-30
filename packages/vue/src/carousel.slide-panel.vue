@@ -6,7 +6,7 @@ import type { CarouselSlide } from '@dads-ui/core/carousel.model';
 import CarouselSlideContent from './carousel.slide-content.vue';
 import CarouselSlideImage from './carousel.slide-image.vue';
 
-interface CarouselSlidePanelProps extends /* @vue-ignore */ HTMLAttributes {
+interface CarouselSlidePanelProps {
   slide: CarouselSlide;
   index: number;
   current?: boolean;

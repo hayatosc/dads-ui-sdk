@@ -9,7 +9,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/image';
 
-interface ImageProps extends /* @vue-ignore */ HTMLAttributes {
+interface ImageProps {
   fullWidth?: boolean;
   class?: HTMLAttributes['class'];
 }
@@ -21,7 +21,8 @@ defineSlots<{ default?: () => unknown }>();
 
 <template>
   <figure
-    v-bind="{ 'data-full-width': fullWidth ? '' : undefined, ...$attrs }"
+    :data-full-width="fullWidth ? '' : undefined"
+    v-bind="$attrs"
     :class="cn(styles.root, normalizeClass(props.class))"
   >
     <slot />

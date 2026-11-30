@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue';
 
-interface DescriptionListItemProps extends /* @vue-ignore */ HTMLAttributes {}
+interface DescriptionListItemProps {}
 
 defineProps<DescriptionListItemProps>();
 defineSlots<{

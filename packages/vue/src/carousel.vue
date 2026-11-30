@@ -6,7 +6,7 @@ export type { CarouselSlide } from '@dads-ui/core/carousel.model';
 export { default as CarouselSlideContent } from './carousel.slide-content.vue';
 export { default as CarouselSlidePanel } from './carousel.slide-panel.vue';
 
-interface CarouselBaseProps extends /* @vue-ignore */ HTMLAttributes {
+interface CarouselBaseProps {
   slides: readonly CarouselSlide[];
   layout?: 'responsive' | 'narrow';
   headingAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
@@ -73,7 +73,8 @@ async function moveVertically(event: KeyboardEvent, from: number) {
 
 <template>
   <section
-    v-bind="{ ...$attrs, 'data-layout': single ? undefined : layout }"
+    v-bind="$attrs"
+    :data-layout="single ? undefined : layout"
     :class="cn(single ? styles.single : styles.root, normalizeClass(props.class))"
     :aria-label="label"
     :aria-labelledby="heading !== undefined ? headingId : undefined"

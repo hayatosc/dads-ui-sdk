@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import TableControl, {
+import DadsTableControl, {
   TableControlPageSize,
   TableControlPagination,
   TableControlSearch,
@@ -44,7 +44,7 @@ function selectSize(value: number) {
 </script>
 
 <template>
-  <TableControl>
+  <DadsTableControl>
     <template #search>
       <TableControlSearch
         label="手続名または担当窓口"
@@ -83,5 +83,5 @@ function selectSize(value: number) {
     <template #pageSize>
       <TableControlPageSize :options="sizeOptions" :size="size" @select="selectSize" />
     </template>
-  </TableControl>
+  </DadsTableControl>
 </template>

@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed, normalizeClass, type HTMLAttributes } from 'vue';
 import { chipClasses, type ChipVariant, type colors } from '@dads-ui/styles/chip-label';
+import { typedAttrs } from './typed-attrs';
 
-interface ChipLabelProps extends /* @vue-ignore */ HTMLAttributes {
+interface ChipLabelProps {
   variant?: ChipVariant;
   color?: keyof typeof colors;
   class?: HTMLAttributes['class'];
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs = typedAttrs<Omit<HTMLAttributes, keyof ChipLabelProps>>();
 const props = withDefaults(defineProps<ChipLabelProps>(), { variant: 'text', color: 'gray' });
 defineSlots<{
   default: () => unknown;
@@ -21,8 +23,10 @@ const classes = computed(() =>
 </script>
 
 <template>
-  <span v-bind="{ ...$attrs, 'data-style': variant, 'data-color': color }" :class="classes.root">
-    <span v-if="$slots.icon" :class="classes.icon" aria-hidden="true"><slot name="icon" /></span>
-    <span><slot /></span>
-  </span>
+  <Attrs v-slot="native" v-bind="$attrs">
+    <span v-bind="{ ...native, 'data-style': variant, 'data-color': color }" :class="classes.root">
+      <span v-if="$slots.icon" :class="classes.icon" aria-hidden="true"><slot name="icon" /></span>
+      <span><slot /></span>
+    </span>
+  </Attrs>
 </template>

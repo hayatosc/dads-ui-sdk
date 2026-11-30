@@ -28,7 +28,7 @@ export const variants = {
     'hover:bg-dads-key-50 hover:text-dads-key-1000 hover:decoration-3',
     'active:bg-dads-key-100 active:text-dads-key-1200 focus-visible:bg-dads-yellow-300',
     '[&:is(:disabled,[aria-disabled=true])]:bg-transparent [&:is(:disabled,[aria-disabled=true])]:text-dads-gray-300',
-    '[&:is(:disabled,[aria-disabled=true])]:[text-decoration-thickness:revert] forced-colors:[&:is(:disabled,[aria-disabled=true])]:text-[GrayText]',
+    '[&:is(:disabled,[aria-disabled=true])]:[text-decoration-thickness:revert] [&[aria-disabled=true]:focus-visible]:bg-dads-yellow-300 forced-colors:[&:is(:disabled,[aria-disabled=true])]:text-[GrayText]',
   ].join(' '),
 };
 

@@ -13,8 +13,7 @@ import {
 import { styles } from '@dads-ui/styles/progress-indicator';
 import ProgressGraphic from './progress-indicator.graphic.vue';
 
-// Type native attrs for callers but forward them only to the progressbar.
-interface BaseProps extends /* @vue-ignore */ HTMLAttributes {
+interface BaseProps {
   label: string;
   layout?: 'stacked' | 'inlined' | 'stacked-underlay';
   size?: 'sm' | 'lg';

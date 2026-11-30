@@ -6,6 +6,7 @@ import Select from '@dads-ui/vue/select';
 import Example from '../../vue/examples/select.vue';
 import SelectForm from './SelectForm.vue';
 import SelectResetForm from './SelectResetForm.vue';
+import { fieldName } from './field-name';
 
 function nativeSelect(element: Element) {
   if (!(element instanceof HTMLSelectElement)) throw new Error('Expected a native select');
@@ -30,7 +31,7 @@ function afterNativeReset(form: HTMLFormElement) {
 
 async function renderResetForm(props: InstanceType<typeof SelectResetForm>['$props'] = {}) {
   const view = await render(SelectResetForm, { props });
-  const field = view.getByRole('combobox', { name: '都道府県' });
+  const field = view.getByRole('combobox', { name: fieldName('都道府県') });
   const select = nativeSelect(field.element());
   const primary = view.getByRole('form', { name: 'Primary form' }).element();
   const alternate = view.getByRole('form', { name: 'Alternate form' }).element();
@@ -66,7 +67,7 @@ test('Select forwards native attrs and associates its label, error and support t
     },
     slots: { label: () => h('strong', 'Regional office'), default: options },
   });
-  const field = view.getByRole('combobox', { name: 'Regional office' });
+  const field = view.getByRole('combobox', { name: fieldName('Regional office') });
   const select = nativeSelect(field.element());
   const { id } = select;
   const label = select.labels?.[0];
@@ -216,7 +217,9 @@ test('Select displays and submits an initial missing model without adopting its 
         ),
       ]),
   });
-  const select = nativeSelect(view.getByRole('combobox', { name: '受付方法' }).element());
+  const select = nativeSelect(
+    view.getByRole('combobox', { name: fieldName('受付方法') }).element(),
+  );
   const form = select.form;
   const online = select.options[0];
   if (!form || !online) throw new Error('Expected form owner and fallback option');
@@ -271,7 +274,7 @@ test('Select keeps the enabled empty DADS prompt for an unmatched required model
         ),
       ]),
   });
-  const field = view.getByRole('combobox', { name: '受付方法' });
+  const field = view.getByRole('combobox', { name: fieldName('受付方法') });
   const select = nativeSelect(field.element());
   const form = select.form;
   const prompt = select.options[0];
@@ -343,7 +346,7 @@ test('Select falls back after option removal and restores a returning exact disa
         ),
       ]),
   });
-  const field = view.getByRole('combobox', { name: '受付方法' });
+  const field = view.getByRole('combobox', { name: fieldName('受付方法') });
   const select = nativeSelect(field.element());
   const form = select.form;
   if (!form) throw new Error('Expected form owner');
@@ -419,7 +422,7 @@ test.each(['without an edit', 'after a declined edit'] as const)(
           ),
         ]),
     });
-    const field = view.getByRole('combobox', { name: 'Office' });
+    const field = view.getByRole('combobox', { name: fieldName('Office') });
     const select = nativeSelect(field.element());
     const form = select.form;
     if (!form) throw new Error('Expected form owner');
@@ -453,7 +456,7 @@ test('Select treats a prop-only undefined modelValue as bound and clears without
       attrs: { form: form.id, name: 'reception' },
       slots: { default: options },
     });
-    const field = view.getByRole('combobox', { name: 'Reception' });
+    const field = view.getByRole('combobox', { name: fieldName('Reception') });
     const select = nativeSelect(field.element());
     expect(select.selectedIndex).toBe(-1);
     expect(new FormData(form).has('reception')).toBe(false);
@@ -501,7 +504,7 @@ test.each(['keyboard', 'programmatic', 'programmatic followed by synthetic input
           ),
         ]),
     });
-    const field = view.getByRole('combobox', { name: 'Office' });
+    const field = view.getByRole('combobox', { name: fieldName('Office') });
     const select = nativeSelect(field.element());
     const form = select.form;
     if (!form) throw new Error('Expected form owner');
@@ -577,7 +580,9 @@ test.each(['prop-only', 'observer', 'declining setter'] as const)(
           ]);
       },
     });
-    const select = nativeSelect(view.getByRole('combobox', { name: 'Office' }).element());
+    const select = nativeSelect(
+      view.getByRole('combobox', { name: fieldName('Office') }).element(),
+    );
     const form = select.form;
     if (!form) throw new Error('Expected form owner');
     const [placeholder, duplicate] = select.options;
@@ -632,7 +637,7 @@ test.each([
         },
       },
     });
-    const field = view.getByRole('combobox', { name: '都道府県' });
+    const field = view.getByRole('combobox', { name: fieldName('都道府県') });
     const select = nativeSelect(field.element());
     const form = select.form;
     if (!form) throw new Error('Expected form owner');
@@ -795,7 +800,9 @@ test('Select does not infer a reset update from an unchanged authored fallback w
         ),
       ]),
   });
-  const select = nativeSelect(view.getByRole('combobox', { name: 'Reception' }).element());
+  const select = nativeSelect(
+    view.getByRole('combobox', { name: fieldName('Reception') }).element(),
+  );
   const form = select.form;
   const fallback = select.options[0];
   if (!form || !fallback) throw new Error('Expected form owner and authored fallback');
@@ -1003,7 +1010,9 @@ test.each(['during', 'after'] as const)(
           ),
         ]),
     });
-    const select = nativeSelect(view.getByRole('combobox', { name: 'Reception' }).element());
+    const select = nativeSelect(
+      view.getByRole('combobox', { name: fieldName('Reception') }).element(),
+    );
     const primary = select.form;
     const alternate = view.getByRole('form', { name: 'Alternate form' }).element();
     const fallback = select.options[0];
@@ -1277,7 +1286,9 @@ test.each([
           ),
         ]),
     });
-    const select = nativeSelect(view.getByRole('combobox', { name: 'Office' }).element());
+    const select = nativeSelect(
+      view.getByRole('combobox', { name: fieldName('Office') }).element(),
+    );
     const form = select.form;
     if (!form) throw new Error('Expected form owner');
     const [placeholder, duplicate, defaultOption] = select.options;
@@ -1363,7 +1374,9 @@ test.each([
           ),
         ]),
     });
-    const select = nativeSelect(view.getByRole('combobox', { name: 'Office' }).element());
+    const select = nativeSelect(
+      view.getByRole('combobox', { name: fieldName('Office') }).element(),
+    );
     const form = select.form;
     const [committed, firstMatch, snapshot, defaultOption] = select.options;
     if (!form || !committed || !firstMatch || !snapshot || !defaultOption) {
@@ -1464,7 +1477,9 @@ test('Unbound Select leaves slotted selected options alone if there is no matchi
       default: () => [h('option', 'Online'), h('option', { selected: true }, 'Counter')],
     },
   });
-  await expect.element(view.getByRole('combobox', { name: 'Reception' })).toHaveValue('Counter');
+  await expect
+    .element(view.getByRole('combobox', { name: fieldName('Reception') }))
+    .toHaveValue('Counter');
 });
 
 test('Listener-only Select preserves the native default, submission, edits and reset', async () => {
@@ -1487,7 +1502,7 @@ test('Listener-only Select preserves the native default, submission, edits and r
       },
       slots: { default: options },
     });
-    const field = view.getByRole('combobox', { name: 'Reception' });
+    const field = view.getByRole('combobox', { name: fieldName('Reception') });
     const select = nativeSelect(field.element());
     expect(select.form).toBe(form);
     await expect.element(field).toHaveValue('Counter');
@@ -1515,9 +1530,9 @@ test('Listener-only Select preserves the native default, submission, edits and r
 
 test('Select example connects native validation, keyboard submission, disabled state and reset', async () => {
   const view = await render(Example);
-  const field = view.getByRole('combobox', { name: '都道府県' });
-  const reception = view.getByRole('combobox', { name: '受付方法' });
-  const disabled = view.getByRole('combobox', { name: '相談方法' });
+  const field = view.getByRole('combobox', { name: fieldName('都道府県') });
+  const reception = view.getByRole('combobox', { name: fieldName('受付方法') });
+  const disabled = view.getByRole('combobox', { name: fieldName('相談方法') });
   const select = nativeSelect(field.element());
   const form = select.form;
   const prompt = select.options[0];

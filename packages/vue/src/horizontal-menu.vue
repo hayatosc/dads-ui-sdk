@@ -25,8 +25,7 @@ import {
 } from '@ui-sdk/vue/navigation-menu';
 import { styles } from '@dads-ui/styles/horizontal-menu';
 
-// Type native attrs for callers but leave them as fallthrough attrs at runtime.
-interface HorizontalMenuProps extends /* @vue-ignore */ HTMLAttributes {
+interface HorizontalMenuProps {
   label: string;
   items: readonly (HorizontalMenuLink | HorizontalMenuGroup)[];
   currentHref?: string;

@@ -36,7 +36,7 @@ test('caller utilities replace conflicting defaults and preserve the rest of the
 test('disabled ButtonLink exposes no destination and cannot activate', async () => {
   const activate = vi.fn();
   const screen = await render(
-    <ButtonLink href="#preview" aria-disabled="true" tabIndex={-1} onClick={activate}>
+    <ButtonLink href="#preview" aria-disabled="true" onClick={activate}>
       保存してプレビュー
     </ButtonLink>,
   );

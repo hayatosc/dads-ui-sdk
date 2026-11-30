@@ -11,7 +11,7 @@ export const styles = {
     'bg-dads-white p-4 rounded-lg text-dads-gray-900',
     '[font-family:inherit] [font-size:inherit] [font-weight:inherit] leading-[inherit] [font-style:inherit]',
     'tracking-[normal] resize-y',
-    '[&:read-only:not(:disabled)]:border-dashed',
+    '[&:read-only:not(:disabled,[aria-disabled=true])]:border-dashed',
     'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
     'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
     '[@media(hover:hover)]:[&:not(:read-only):hover]:border-dads-black',

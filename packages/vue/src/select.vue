@@ -34,13 +34,9 @@ import { selectStyles } from '@dads-ui/styles/select';
 import FieldParts from './field-parts.vue';
 import FieldChevron from './field-parts.chevron.vue';
 import { observeResetFromRoots, setSelectDefaultValue } from './field-parts.reset';
+import { typedAttrs } from './typed-attrs';
 
-// Type native attrs for callers but leave them as fallthrough attrs at runtime.
-interface SelectProps
-  extends /* @vue-ignore */ Omit<
-    SelectHTMLAttributes,
-    'multiple' | 'size' | 'value' | 'aria-disabled'
-  > {
+interface SelectProps {
   label: string;
   supportText?: string | undefined;
   errorText?: string | undefined;
@@ -53,11 +49,14 @@ interface SelectProps
   class?: SelectHTMLAttributes['class'];
   disabled?: boolean | undefined;
   required?: boolean | undefined;
+  ariaDisabled?: SelectHTMLAttributes['aria-disabled'];
   ariaDescribedby?: SelectHTMLAttributes['aria-describedby'];
   ariaInvalid?: SelectHTMLAttributes['aria-invalid'];
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs =
+  typedAttrs<Omit<SelectHTMLAttributes, keyof SelectProps | 'multiple' | 'size' | 'value'>>();
 const props = withDefaults(defineProps<SelectProps>(), { blockSize: 'lg' });
 const emit = defineEmits<{ 'update:modelValue': [value: Value] }>();
 defineSlots<{ default?: () => unknown; label?: () => unknown }>();
@@ -412,12 +411,24 @@ function updateModelFromChange(value: Value | undefined) {
   emit('update:modelValue', value);
 }
 
+// DADS keeps an aria-disabled select focusable, so only cancel what would change or open it.
+const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+function preventSelection(event: Event) {
+  if (event instanceof KeyboardEvent && (event.key === 'Tab' || event.key === 'Escape')) return;
+  event.preventDefault();
+}
+
 const selectProps = computed(() => ({
   'onUpdate:modelValue': updateModelFromChange,
   class: cn(selectStyles.select, normalizeClass(props.class)),
   'data-size': props.blockSize,
   disabled: props.disabled,
   required: props.required,
+  'aria-disabled': props.ariaDisabled,
+  ...(inert.value && {
+    onKeydownCapture: preventSelection,
+    onMousedownCapture: preventSelection,
+  }),
 }));
 
 const select = useTemplateRef<HTMLSelectElement>('select');
@@ -634,7 +645,7 @@ watch(
     :label="label"
     :support-text="supportText"
     :error-text="errorText"
-    :disabled="disabled"
+    :disabled="disabled || inert"
     :required="required"
     :ariaDescribedby="ariaDescribedby"
     :ariaInvalid="ariaInvalid"
@@ -643,14 +654,16 @@ watch(
     <template #default="control">
       <span :class="selectStyles.root">
         <span :class="selectStyles.control">
-          <select
-            ref="select"
-            v-bind="{ ...$attrs, ...control, ...selectProps }"
-            v-select-model="modelValue ?? ''"
-          >
-            <slot v-if="server && initialValue() === undefined" />
-            <SelectOptions v-else :outlet="renderSlot(slots, 'default')" />
-          </select>
+          <Attrs v-slot="native" v-bind="$attrs">
+            <select
+              ref="select"
+              v-bind="{ ...native, ...control, ...selectProps }"
+              v-select-model="modelValue ?? ''"
+            >
+              <slot v-if="server && initialValue() === undefined" />
+              <SelectOptions v-else :outlet="renderSlot(slots, 'default')" />
+            </select>
+          </Attrs>
           <FieldChevron :class="selectStyles.chevron" />
         </span>
       </span>

@@ -3,7 +3,7 @@ import { normalizeClass, type ImgHTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/card';
 
-interface CardImageProps extends /* @vue-ignore */ ImgHTMLAttributes {
+interface CardImageProps {
   alt: string;
   class?: ImgHTMLAttributes['class'];
 }

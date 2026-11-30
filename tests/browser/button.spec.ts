@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('native save actions, a disabled submit and a keyboard link work together in the form', async ({
+test('native save actions, an aria-disabled submit and a keyboard link work together in the form', async ({
   page,
 }) => {
   await page.goto('/?component=button');
@@ -20,6 +20,12 @@ test('native save actions, a disabled submit and a keyboard link work together i
   await expect(save).toHaveCSS('outline-width', '4px');
   const submit = page.getByRole('button', { name: '申請を送信' });
   await expect(submit).toBeDisabled();
+  await expect(submit).toHaveAccessibleDescription('必要な項目をすべて入力すると送信できます。');
+  // DADS keeps the unavailable submit in the tab order and explains why it cannot be used.
+  await page.keyboard.press('Tab');
+  await expect(submit).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
   await page.keyboard.press('Tab');
   const link = page.getByRole('link', { name: '保存について' });
   await expect(link).toBeFocused();

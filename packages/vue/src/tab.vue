@@ -5,7 +5,7 @@ import { styles } from '@dads-ui/styles/tab';
 import ApplicationTab, { type ApplicationTabProps } from './tab.application.vue';
 import ServiceTab, { type ServiceTabProps } from './tab.service.vue';
 
-interface TabLayoutProps extends /* @vue-ignore */ HTMLAttributes {
+interface TabLayoutProps {
   label: string;
   position?: ApplicationTabProps['position'];
   class?: HTMLAttributes['class'];
@@ -64,7 +64,9 @@ const rootClass = computed(() => cn(styles.root, normalizeClass(props.class)));
   </ApplicationTab>
   <div
     v-else-if="props.mode === 'links'"
-    v-bind="{ ...$attrs, 'data-mode': 'links', 'data-position': props.position }"
+    v-bind="$attrs"
+    data-mode="links"
+    :data-position="props.position"
     :class="rootClass"
   >
     <ul :class="styles.list" :aria-label="props.label">

@@ -5,7 +5,7 @@ import MenuList from './menu-list.vue';
 import MenuListButton from './menu-list.button.vue';
 import type { MenuListSize, MenuListVariant } from './menu-list.types';
 
-interface MenuListDisclosureProps extends /* @vue-ignore */ LiHTMLAttributes {
+interface MenuListDisclosureProps {
   variant?: MenuListVariant;
   size?: MenuListSize;
   label?: string;

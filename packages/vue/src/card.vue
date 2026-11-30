@@ -11,8 +11,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/card';
 
-// Type native attrs for callers while leaving them as fallthrough attrs at runtime.
-interface CardProps extends /* @vue-ignore */ HTMLAttributes {
+interface CardProps {
   class?: HTMLAttributes['class'];
 }
 

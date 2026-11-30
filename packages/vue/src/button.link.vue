@@ -1,0 +1,49 @@
+<script setup lang="ts">
+import { computed, normalizeClass, useAttrs, type AnchorHTMLAttributes } from 'vue';
+import { buttonClasses, type Appearance } from './button.classes';
+import { typedAttrs } from './typed-attrs';
+
+interface ButtonLinkProps {
+  href: string;
+  variant?: NonNullable<Appearance['variant']>;
+  size?: NonNullable<Appearance['size']>;
+  ariaDisabled?: boolean | 'true' | 'false';
+  class?: AnchorHTMLAttributes['class'];
+}
+
+defineOptions({ inheritAttrs: false });
+const props = withDefaults(defineProps<ButtonLinkProps>(), { variant: 'solid-fill', size: 'md' });
+defineSlots<{ default?: () => unknown }>();
+
+const Attrs = typedAttrs<Omit<AnchorHTMLAttributes, keyof ButtonLinkProps>>();
+const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const attrs = useAttrs();
+// Without href the link would leave the tab order, which DADS asks to keep.
+function tabindex() {
+  const authored = attrs.tabindex;
+  return typeof authored === 'number' || typeof authored === 'string' ? authored : 0;
+}
+function preventActivation(event: MouseEvent) {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}
+</script>
+
+<template>
+  <Attrs v-slot="native" v-bind="$attrs">
+    <a
+      v-bind="{
+        ...native,
+        ...(inert && { role: 'link', tabindex: tabindex() }),
+        'data-type': variant,
+        'data-size': size,
+        ...(inert && { onClickCapture: preventActivation }),
+      }"
+      :href="inert ? undefined : href"
+      :aria-disabled="ariaDisabled"
+      :class="buttonClasses(variant, size, normalizeClass(props.class))"
+    >
+      <slot />
+    </a>
+  </Attrs>
+</template>

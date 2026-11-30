@@ -9,8 +9,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/table-control';
 
-// Type native attrs for callers while leaving them as fallthrough attrs at runtime.
-interface TableControlProps extends /* @vue-ignore */ HTMLAttributes {
+interface TableControlProps {
   class?: HTMLAttributes['class'];
 }
 

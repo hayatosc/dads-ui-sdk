@@ -4,6 +4,7 @@ import { h, nextTick, ref } from 'vue';
 import { render } from 'vitest-browser-vue';
 import Switch, { SwitchMode } from '@dads-ui/vue/switch';
 import Example from '../../vue/examples/switch.vue';
+import { fieldName } from './field-name';
 
 function nativeForm(element: Element) {
   if (!(element instanceof HTMLFormElement)) throw new Error('Expected a native form');
@@ -168,10 +169,10 @@ test('Switch uses native validation for required preferences but preserves read-
       ),
   });
   const form = nativeForm(view.getByRole('form', { name: 'Preferences' }).element());
-  const backups = view.getByRole('switch', { name: 'Backups' });
-  const alerts = view.getByRole('switch', { name: 'Alerts' });
-  const sync = view.getByRole('switch', { name: 'Sync' });
-  const updates = view.getByRole('switch', { name: 'Updates' });
+  const backups = view.getByRole('switch', { name: fieldName('Backups') });
+  const alerts = view.getByRole('switch', { name: fieldName('Alerts') });
+  const sync = view.getByRole('switch', { name: fieldName('Sync') });
+  const updates = view.getByRole('switch', { name: fieldName('Updates') });
   const save = view.getByRole('button', { name: 'Save' });
 
   expect(form.querySelector('label[for="backups"] strong')?.textContent).toBe('Backups');

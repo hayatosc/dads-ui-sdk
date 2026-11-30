@@ -54,7 +54,7 @@ const props = withDefaults(
     required?: boolean;
     disabled?: boolean;
     readonly?: boolean;
-    readOnly?: boolean;
+    ariaDisabled?: boolean | 'true' | 'false';
     layout?: 'consolidated' | 'separated';
     withCalendar?: boolean;
     size?: 'sm' | 'md' | 'lg';
@@ -86,9 +86,13 @@ const calendarValue = computed(() => {
   const { value } = validation.value;
   return value && value === clampDate(value, bounds.value.min, bounds.value.max) ? value : null;
 });
-const isReadOnly = computed(() => props.readonly || props.readOnly);
+const isReadOnly = computed(() => props.readonly);
+// DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
+const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
 const error = computed(() =>
-  !props.disabled && !isReadOnly.value && visited.value ? validation.value.problem : '',
+  !props.disabled && !isReadOnly.value && !inert.value && visited.value
+    ? validation.value.problem
+    : '',
 );
 const parts = computed(() => (props.layout === 'separated' ? separatedFields : consolidatedFields));
 const describedBy = computed(
@@ -120,7 +124,7 @@ watch(
 );
 watchPostEffect(() => inputs.year?.setCustomValidity(validation.value.problem));
 watch(
-  () => props.withCalendar && !props.disabled && !isReadOnly.value,
+  () => props.withCalendar && !props.disabled && !isReadOnly.value && !inert.value,
   (enabled) => {
     if (!enabled) open.value = false;
   },
@@ -153,7 +157,9 @@ watch(
 );
 
 function update(next: DateFields) {
-  if (isReadOnly.value || props.disabled || inputs.year?.matches(':disabled')) return;
+  if (isReadOnly.value || props.disabled || inert.value || inputs.year?.matches(':disabled')) {
+    return;
+  }
   const previous = validation.value.value;
   draft.value = next;
   const { value, problem } = validation.value;
@@ -208,6 +214,7 @@ function markVisited(event: FocusEvent) {
 }
 
 function toggleCalendar(next: boolean) {
+  if (next && inert.value) return;
   if (next) viewMonth.value = dateFieldsMonth(draft.value) ?? viewMonth.value;
   open.value = next;
 }
@@ -247,7 +254,7 @@ function clear() {
         :class="parts.inputs"
         v-bind="{
           'data-error': Boolean(error) || undefined,
-          'data-disabled': disabled || undefined,
+          'data-disabled': disabled || inert || undefined,
           'data-readonly': isReadOnly || undefined,
         }"
       >
@@ -263,7 +270,8 @@ function clear() {
             :value="draft[field]"
             :required="required"
             :disabled="disabled"
-            :readonly="isReadOnly"
+            :readonly="isReadOnly || inert"
+            :aria-disabled="ariaDisabled"
             :aria-invalid="error ? true : undefined"
             :aria-describedby="describedBy"
             @input="edit(field, $event)"
@@ -276,6 +284,7 @@ function clear() {
         <PopoverTrigger
           :class="styles.calendarButton"
           :disabled="disabled || isReadOnly"
+          :aria-disabled="ariaDisabled"
           :aria-label="`${label}をカレンダーから選択`"
         >
           <svg :class="styles.calendarIcon" viewBox="0 0 24 24" aria-hidden="true">
@@ -324,6 +333,6 @@ function clear() {
         </PopoverContent>
       </Popover>
     </div>
-    <p v-if="error" :id="`${id}-error`" :class="styles.errorText" aria-live="polite">{{ error }}</p>
+    <p v-if="error" :id="`${id}-error`" :class="styles.errorText">{{ error }}</p>
   </fieldset>
 </template>

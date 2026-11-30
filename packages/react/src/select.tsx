@@ -8,7 +8,7 @@ import { selectStyles } from '@dads-ui/styles/select';
 export { selectStyles } from '@dads-ui/styles/select';
 import '@dads-ui/styles/theme.css';
 
-export type SelectProps = Omit<ComponentProps<'select'>, 'multiple' | 'size' | 'aria-disabled'> &
+export type SelectProps = Omit<ComponentProps<'select'>, 'multiple' | 'size'> &
   FieldText & { blockSize?: FieldSize };
 
 export function Select({
@@ -20,6 +20,8 @@ export function Select({
   children,
   ...select
 }: SelectProps) {
+  // DADS keeps an aria-disabled select focusable, so only cancel what would change or open it.
+  const inert = select['aria-disabled'] === true || select['aria-disabled'] === 'true';
   return (
     <Field
       label={label}
@@ -27,7 +29,7 @@ export function Select({
       errorText={errorText}
       id={select.id}
       required={select.required}
-      disabled={select.disabled}
+      disabled={select.disabled || inert}
       aria-describedby={select['aria-describedby']}
       aria-invalid={select['aria-invalid']}
     >
@@ -39,6 +41,14 @@ export function Select({
               {...control}
               className={cn(selectStyles.select, className)}
               data-size={blockSize}
+              onKeyDown={(event) => {
+                if (inert && event.key !== 'Tab' && event.key !== 'Escape') event.preventDefault();
+                select.onKeyDown?.(event);
+              }}
+              onMouseDown={(event) => {
+                if (inert) event.preventDefault();
+                select.onMouseDown?.(event);
+              }}
             >
               {children}
             </select>

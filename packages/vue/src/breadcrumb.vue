@@ -8,7 +8,7 @@ interface BreadcrumbAncestor {
   label: string;
 }
 
-interface BreadcrumbProps extends /* @vue-ignore */ HTMLAttributes {
+interface BreadcrumbProps {
   // Ancestor hrefs must be distinct because they key the list items.
   ancestors: readonly BreadcrumbAncestor[];
   current: string;

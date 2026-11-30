@@ -3,7 +3,7 @@ import { normalizeClass, type BlockquoteHTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { parts } from '@dads-ui/styles/blockquote';
 
-interface BlockquoteProps extends /* @vue-ignore */ BlockquoteHTMLAttributes {
+interface BlockquoteProps {
   class?: BlockquoteHTMLAttributes['class'];
 }
 

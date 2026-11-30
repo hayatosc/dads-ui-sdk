@@ -14,7 +14,7 @@ import {
 } from '@ui-sdk/vue/navigation-menu';
 import { styles } from '@dads-ui/styles/mega-menu';
 
-interface MegaMenuProps extends /* @vue-ignore */ HTMLAttributes {
+interface MegaMenuProps {
   class?: HTMLAttributes['class'];
 }
 
@@ -28,7 +28,8 @@ const listAnchor = `[id=${JSON.stringify(listId)}]`;
 
 <template>
   <NavigationMenu
-    v-bind="{ 'aria-label': 'メインメニュー', ...$attrs }"
+    aria-label="メインメニュー"
+    v-bind="$attrs"
     :class="cn(styles.root, normalizeClass(props.class))"
     :open-on-hover="false"
   >

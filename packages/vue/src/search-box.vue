@@ -10,8 +10,9 @@ import { useTextFieldReset } from './field-parts.text-reset';
 import SearchBoxIcon from './search-box.icon.vue';
 import SearchBoxScope from './search-box.scope.vue';
 import type { SearchBoxScopeProps, SearchBoxScopeSlotProps } from './search-box.scope.vue';
+import { typedAttrs } from './typed-attrs';
 
-interface SearchBoxProps extends /* @vue-ignore */ Omit<FormHTMLAttributes, 'role'> {
+interface SearchBoxProps {
   label: string;
   supportText?: string | undefined;
   errorText?: string | undefined;
@@ -29,6 +30,7 @@ interface SearchBoxProps extends /* @vue-ignore */ Omit<FormHTMLAttributes, 'rol
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs = typedAttrs<Omit<FormHTMLAttributes, keyof SearchBoxProps | 'role'>>();
 const props = withDefaults(defineProps<SearchBoxProps>(), {
   blockSize: 'lg',
   detailLabel: '詳細検索',
@@ -98,68 +100,70 @@ const vQueryModel: typeof vNativeTextEdit = {
 </script>
 
 <template>
-  <form
-    v-bind="$attrs"
-    role="search"
-    :class="cn(styles.searchBoxForm, normalizeClass(props.class))"
-  >
-    <FieldParts
-      :id="query?.id"
-      :label="label"
-      :support-text="supportText"
-      :error-text="errorText"
-      :required="Boolean(query?.required)"
-      :disabled="Boolean(query?.disabled)"
-      :readonly="Boolean(query?.readonly)"
-      :ariaDescribedby="query?.['aria-describedby']"
-      :ariaInvalid="query?.['aria-invalid']"
+  <Attrs v-slot="native" v-bind="$attrs">
+    <form
+      v-bind="native"
+      role="search"
+      :class="cn(styles.searchBoxForm, normalizeClass(props.class))"
     >
-      <template v-if="$slots.label" #label><slot name="label" /></template>
-      <template #default="control">
-        <div :class="styles.root" v-bind="{ 'data-size': blockSize }">
-          <div :class="styles.fields">
-            <SearchBoxScope v-if="scope && $slots.scope" v-bind="scope" v-slot="selection">
-              <slot name="scope" v-bind="selection" />
-            </SearchBoxScope>
-            <div :class="styles.input">
-              <SearchBoxIcon />
-              <input
-                ref="input"
-                v-bind="{ ...query, ...control }"
-                :name="query?.name ?? 'q'"
-                type="search"
-                :value.attr="defaultValue"
-                v-query-model="getQueryValue()"
-              />
-            </div>
-          </div>
-          <details v-if="$slots.detail" :class="styles.detail">
-            <summary :class="styles.summary">
-              <svg
-                :class="styles.detailIcon"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="11" fill="currentColor" />
-                <circle cx="12" cy="12" r="8" fill="currentColor" />
-                <path d="M17 10H7L12 15L17 10Z" fill="Canvas" />
-              </svg>
-              {{ detailLabel }}
-            </summary>
-            <div :class="styles.detailContent"><slot name="detail" /></div>
-            <div :class="styles.detailActions">
-              <Button type="submit" :size="blockSize">
+      <FieldParts
+        :id="query?.id"
+        :label="label"
+        :support-text="supportText"
+        :error-text="errorText"
+        :required="Boolean(query?.required)"
+        :disabled="Boolean(query?.disabled)"
+        :readonly="Boolean(query?.readonly)"
+        :ariaDescribedby="query?.['aria-describedby']"
+        :ariaInvalid="query?.['aria-invalid']"
+      >
+        <template v-if="$slots.label" #label><slot name="label" /></template>
+        <template #default="control">
+          <div :class="styles.root" v-bind="{ 'data-size': blockSize }">
+            <div :class="styles.fields">
+              <SearchBoxScope v-if="scope && $slots.scope" v-bind="scope" v-slot="selection">
+                <slot name="scope" v-bind="selection" />
+              </SearchBoxScope>
+              <div :class="styles.input">
                 <SearchBoxIcon />
-                {{ submitLabel }}
-              </Button>
-              <Button type="reset" variant="text" size="sm">{{ resetLabel }}</Button>
+                <input
+                  ref="input"
+                  v-bind="{ ...query, ...control }"
+                  :name="query?.name ?? 'q'"
+                  type="search"
+                  :value.attr="defaultValue"
+                  v-query-model="getQueryValue()"
+                />
+              </div>
             </div>
-          </details>
-          <Button type="submit" :size="blockSize">{{ submitLabel }}</Button>
-        </div>
-      </template>
-    </FieldParts>
-  </form>
+            <details v-if="$slots.detail" :class="styles.detail">
+              <summary :class="styles.summary">
+                <svg
+                  :class="styles.detailIcon"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="11" fill="currentColor" />
+                  <circle cx="12" cy="12" r="8" fill="currentColor" />
+                  <path d="M17 10H7L12 15L17 10Z" fill="Canvas" />
+                </svg>
+                {{ detailLabel }}
+              </summary>
+              <div :class="styles.detailContent"><slot name="detail" /></div>
+              <div :class="styles.detailActions">
+                <Button type="submit" :size="blockSize">
+                  <SearchBoxIcon />
+                  {{ submitLabel }}
+                </Button>
+                <Button type="reset" variant="text" size="sm">{{ resetLabel }}</Button>
+              </div>
+            </details>
+            <Button type="submit" :size="blockSize">{{ submitLabel }}</Button>
+          </div>
+        </template>
+      </FieldParts>
+    </form>
+  </Attrs>
 </template>

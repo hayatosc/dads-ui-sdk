@@ -2,9 +2,10 @@
 import { normalizeClass, type AnchorHTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { NavigationMenuItem, NavigationMenuLink } from '@ui-sdk/vue/navigation-menu';
+import { typedAttrs } from './typed-attrs';
 import { styles } from '@dads-ui/styles/mega-menu';
 
-interface MegaMenuDirectLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
+interface MegaMenuDirectLinkProps {
   href: string;
   current?: boolean;
   closeOnSelect?: boolean | undefined;
@@ -14,17 +15,20 @@ interface MegaMenuDirectLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes
 const props = withDefaults(defineProps<MegaMenuDirectLinkProps>(), { closeOnSelect: undefined });
 defineOptions({ inheritAttrs: false });
 defineSlots<{ default: () => unknown }>();
+const Attrs = typedAttrs<Omit<AnchorHTMLAttributes, keyof MegaMenuDirectLinkProps>>();
 </script>
 
 <template>
   <NavigationMenuItem>
-    <NavigationMenuLink
-      v-bind="{ ...$attrs, ...(closeOnSelect === undefined ? {} : { closeOnSelect }) }"
-      :href="href"
-      :current="current"
-      :class="cn(styles.item, normalizeClass(props.class))"
-    >
-      <slot />
-    </NavigationMenuLink>
+    <Attrs v-slot="native" v-bind="$attrs">
+      <NavigationMenuLink
+        v-bind="{ ...native, ...(closeOnSelect === undefined ? {} : { closeOnSelect }) }"
+        :href="href"
+        :current="current"
+        :class="cn(styles.item, normalizeClass(props.class))"
+      >
+        <slot />
+      </NavigationMenuLink>
+    </Attrs>
   </NavigationMenuItem>
 </template>

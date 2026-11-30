@@ -7,6 +7,7 @@ import Example from '../../vue/examples/search-box.vue';
 import SearchBoxFormOwners from './SearchBoxFormOwners.vue';
 import SearchBoxScopeOptions from './SearchBoxScopeOptions.vue';
 import { createSearchBoxScopeApp, type SearchBoxSSRScope } from './search-box.ssr';
+import { fieldName } from './field-name';
 
 declare module 'vitest/browser' {
   interface BrowserCommands {
@@ -41,7 +42,7 @@ function afterNativeReset(form: HTMLFormElement) {
 
 async function renderFormOwners(props?: InstanceType<typeof SearchBoxFormOwners>['$props']) {
   const view = await render(SearchBoxFormOwners, props ? { props } : {});
-  const input = view.getByRole('searchbox', { name: 'Search' }).element();
+  const input = view.getByRole('searchbox', { name: fieldName('Search') }).element();
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
   const internal = nativeForm(view.getByRole('search').element());
   const external = nativeForm(view.getByRole('form', { name: 'External query' }).element());
@@ -324,7 +325,7 @@ test.each([
           }),
       ),
     );
-    const input = view.getByRole('searchbox', { name: 'Search' }).element();
+    const input = view.getByRole('searchbox', { name: fieldName('Search') }).element();
     const form = nativeForm(view.getByRole('search').element());
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
     const settled = afterNativeReset(form);
@@ -698,7 +699,7 @@ test('SearchBox labels a native search field and submits the same named value by
     slots: { label: () => h('strong', 'Document query') },
   });
   const form = view.getByRole('search', { name: 'Document search' });
-  const query = form.getByRole('searchbox', { name: 'Document query' });
+  const query = form.getByRole('searchbox', { name: fieldName('Document query') });
   const submit = form.getByRole('button', { name: 'Find' });
   const input = query.element();
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -722,7 +723,7 @@ test('SearchBox labels a native search field and submits the same named value by
   await submit.click();
   expect(submissions.map((data) => [...data])).toEqual([[['term', 'Guide']], [['term', 'Guide']]]);
   await expect.element(query).toHaveValue('Guide');
-  await expect.element(query).toHaveAccessibleName('Document query');
+  await expect.element(query).toHaveAccessibleName('Document query ※必須');
 });
 
 test.each([
@@ -749,7 +750,7 @@ test.each([
           }),
       ),
     );
-    const field = view.getByRole('searchbox', { name: 'Search' });
+    const field = view.getByRole('searchbox', { name: fieldName('Search') });
     const input = field.element();
     const form = nativeForm(view.getByRole('search').element());
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -786,7 +787,7 @@ test('SearchBox keeps an empty controlled query when the native reset default ch
     'onUpdate:modelValue': (value: string) => updates.push(value),
   };
   const view = await render(SearchBox, { props });
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -833,7 +834,7 @@ test('SearchBox lets a delegated native input listener accept the trusted draft'
         ),
     ),
   );
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const form = nativeForm(view.getByRole('search').element());
   await field.fill('guide');
 
@@ -854,7 +855,7 @@ test.each([false, true])(
       ...(observed ? { 'onUpdate:modelValue': (value: string) => updates.push(value) } : {}),
     };
     const view = await render(SearchBox, { props });
-    const field = view.getByRole('searchbox', { name: 'Search' });
+    const field = view.getByRole('searchbox', { name: fieldName('Search') });
     const input = field.element();
     const form = nativeForm(view.getByRole('search').element());
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -895,7 +896,7 @@ test('SearchBox keeps an unbound edit when its update observer clears an error',
         }),
     ),
   );
-  const query = view.getByRole('searchbox', { name: 'Search' });
+  const query = view.getByRole('searchbox', { name: fieldName('Search') });
   await expect.element(query).toHaveAttribute('aria-invalid', 'true');
   await query.click();
   await userEvent.keyboard('G');
@@ -926,7 +927,7 @@ test('SearchBox treats an explicitly undefined model as controlled without repla
         }),
     ),
   );
-  const query = view.getByRole('searchbox', { name: 'Search' });
+  const query = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = query.element();
   await expect.element(query).toHaveValue('Guide');
   await query.fill('Rejected');
@@ -966,7 +967,7 @@ test.each([
           }),
       ),
     );
-    const field = view.getByRole('searchbox', { name: 'Search' });
+    const field = view.getByRole('searchbox', { name: fieldName('Search') });
     const input = field.element();
     const form = nativeForm(view.getByRole('search').element());
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1011,7 +1012,7 @@ test.each([
         'onUpdate:modelValue': (value: string) => updates.push(value),
       },
     });
-    const field = view.getByRole('searchbox', { name: 'Search' });
+    const field = view.getByRole('searchbox', { name: fieldName('Search') });
     const form = nativeForm(view.getByRole('search').element());
     await field.fill('  ');
     await expect.element(field).toHaveValue(expected);
@@ -1033,7 +1034,7 @@ test('SearchBox restores a refused trimmed edit after a same-task native change'
       'onUpdate:modelValue': (value: string) => updates.push(value),
     },
   });
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1073,7 +1074,7 @@ test('SearchBox v-model.trim normalizes native submission after blur without a p
     ),
   );
   const form = view.getByRole('search');
-  const query = form.getByRole('searchbox', { name: 'Search' });
+  const query = form.getByRole('searchbox', { name: fieldName('Search') });
   const input = query.element();
   const submit = form.getByRole('button', { name: '検索' });
   await query.fill('Guide ');
@@ -1128,7 +1129,7 @@ test('SearchBox preserves a focused .trim draft accepted by a later query.onInpu
         }),
     ),
   );
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1188,7 +1189,7 @@ test.each([
           }),
       ),
     );
-    const field = view.getByRole('searchbox', { name: 'Search' });
+    const field = view.getByRole('searchbox', { name: fieldName('Search') });
     const input = field.element();
     const form = nativeForm(view.getByRole('search').element());
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1236,7 +1237,7 @@ test('SearchBox normalizes unbound native submission on change with .trim', asyn
       'onUpdate:modelValue': (value: string) => updates.push(value),
     },
   });
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1269,7 +1270,7 @@ test.each([{ trim: false }, { trim: true }])(
           }),
       ),
     );
-    const query = view.getByRole('searchbox', { name: 'Search' });
+    const query = view.getByRole('searchbox', { name: fieldName('Search') });
     const input = query.element();
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
     await query.click();
@@ -1323,7 +1324,7 @@ test('SearchBox lets query.onInput ignore composing text and accept the final ch
         }),
     ),
   );
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1374,7 +1375,7 @@ test.each([{ observeModel: true }, { observeModel: false }])(
         ...(observeModel ? { 'onUpdate:modelValue': (value: string) => updates.push(value) } : {}),
       },
     });
-    const field = view.getByRole('searchbox', { name: 'Search' });
+    const field = view.getByRole('searchbox', { name: fieldName('Search') });
     const input = field.element();
     const form = nativeForm(view.getByRole('search').element());
     if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1431,7 +1432,7 @@ test('SearchBox follows its fallback after owner release without overwriting an 
         }),
     ),
   );
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1487,7 +1488,7 @@ test('SearchBox keeps the composing draft when the owner releases a query with a
         }),
     ),
   );
-  const field = view.getByRole('searchbox', { name: 'Search' });
+  const field = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = field.element();
   const form = nativeForm(view.getByRole('search').element());
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
@@ -1544,8 +1545,8 @@ test('SearchBox omits a disabled query but submits a focusable readonly query', 
       }),
     ]),
   );
-  const disabled = view.getByRole('searchbox', { name: 'Disabled search' });
-  const readonly = view.getByRole('searchbox', { name: 'Readonly search' });
+  const disabled = view.getByRole('searchbox', { name: fieldName('Disabled search') });
+  const readonly = view.getByRole('searchbox', { name: fieldName('Readonly search') });
   await expect.element(disabled).toBeDisabled();
   await expect.element(readonly).toHaveAttribute('readonly');
   await view.getByRole('button', { name: 'Before search' }).click();
@@ -2048,7 +2049,7 @@ test('SearchBox synchronizes v-model with a native reset without overriding canc
         ),
     ),
   );
-  const query = view.getByRole('searchbox', { name: 'Search' });
+  const query = view.getByRole('searchbox', { name: fieldName('Search') });
   const input = query.element();
   if (!(input instanceof HTMLInputElement)) throw new Error('Expected a native search input');
   await expect.element(query).toHaveValue('Original');

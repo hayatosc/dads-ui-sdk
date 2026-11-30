@@ -5,7 +5,7 @@ import { normalizeClass, ref, useTemplateRef, type HTMLAttributes } from 'vue';
 import { languageLinkFocusIndex } from '@dads-ui/core/language-selector.model';
 import { styles } from '@dads-ui/styles/language-selector';
 
-interface LanguageSelectorProps extends /* @vue-ignore */ HTMLAttributes {
+interface LanguageSelectorProps {
   currentLocale: string;
   languages: readonly { locale: string; name: string; href: string }[];
   class?: HTMLAttributes['class'];

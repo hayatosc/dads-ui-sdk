@@ -205,6 +205,7 @@ export interface DatePickerProps extends Omit<CalendarProps, 'value'> {
   description?: string;
   required?: boolean;
   readOnly?: boolean;
+  'aria-disabled'?: boolean | 'true' | 'false';
   layout?: 'consolidated' | 'separated';
   withCalendar?: boolean;
   size?: 'sm' | 'md' | 'lg';
@@ -221,6 +222,7 @@ export function DatePicker({
   required = false,
   disabled = false,
   readOnly = false,
+  'aria-disabled': ariaDisabled,
   layout = 'consolidated',
   withCalendar = false,
   size = 'md',
@@ -234,9 +236,11 @@ export function DatePicker({
   const [open, setOpen] = useState(false);
   const [viewMonth, setViewMonth] = useState(() => todayDate().slice(0, 7));
   const bounds = calendarBounds(today, min, max);
-  if (open && (!withCalendar || disabled || readOnly)) setOpen(false);
+  // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
+  const inert = ariaDisabled === true || ariaDisabled === 'true';
+  if (open && (!withCalendar || disabled || readOnly || inert)) setOpen(false);
   const { value, problem } = validateDate(draft, required, min, max);
-  const error = !disabled && !readOnly && visited ? problem : '';
+  const error = !disabled && !readOnly && !inert && visited ? problem : '';
   const separated = layout === 'separated';
   const parts = separated ? separatedFields : consolidatedFields;
   const describedBy =
@@ -262,7 +266,7 @@ export function DatePicker({
   }, [defaultValue, required, min, max, onValueChange]);
 
   function update(next: DateFields) {
-    if (readOnly || disabled || inputs.current.year?.matches(':disabled')) return;
+    if (readOnly || disabled || inert || inputs.current.year?.matches(':disabled')) return;
     setDraft(next);
     const { value: nextValue } = validateDate(next, required, min, max);
     if (value !== nextValue) onValueChange?.(nextValue);
@@ -283,7 +287,7 @@ export function DatePicker({
         <div
           className={parts.inputs}
           data-error={!!error || undefined}
-          data-disabled={disabled || undefined}
+          data-disabled={disabled || inert || undefined}
           data-readonly={readOnly || undefined}
         >
           {order.map((key, index) => (
@@ -297,7 +301,8 @@ export function DatePicker({
                 value={draft[key]}
                 required={required}
                 disabled={disabled}
-                readOnly={readOnly}
+                readOnly={readOnly || inert}
+                aria-disabled={ariaDisabled}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={describedBy}
                 ref={(node) => {
@@ -336,6 +341,7 @@ export function DatePicker({
             modal
             open={open}
             onOpenChange={(next) => {
+              if (next && inert) return;
               if (next) {
                 const month = dateFieldsMonth(draft);
                 if (month) setViewMonth(month);
@@ -346,6 +352,7 @@ export function DatePicker({
             <PopoverTrigger
               className={styles.calendarButton}
               disabled={disabled || readOnly}
+              aria-disabled={ariaDisabled}
               aria-label={`${label}をカレンダーから選択`}
             >
               <svg className={styles.calendarIcon} viewBox="0 0 24 24" aria-hidden="true">
@@ -412,7 +419,7 @@ export function DatePicker({
         )}
       </div>
       {error && (
-        <p className={styles.errorText} id={`${id}-error`} aria-live="polite">
+        <p className={styles.errorText} id={`${id}-error`}>
           {error}
         </p>
       )}

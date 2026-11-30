@@ -291,7 +291,7 @@ test('DatePicker respects canceled native reset, current bounds and read-only su
           defaultValue: '2025-02-15',
           modelValue: selected.value,
           ...(min.value && { min: min.value }),
-          readOnly: readOnly.value,
+          readonly: readOnly.value,
           required: true,
           'onUpdate:modelValue': (next) => {
             selected.value = next;
@@ -480,7 +480,7 @@ test('DatePicker traps modal focus with Today unavailable and closes when made r
   await expect.element(first).toHaveFocus();
   await userEvent.tab({ shift: true });
   await expect.element(last).toHaveFocus();
-  await view.rerender({ readOnly: true });
+  await view.rerender({ readonly: true });
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.element(trigger).toBeDisabled();
   await expect.element(view.getByRole('textbox', { name: '月', exact: true })).toHaveValue('05');

@@ -1,8 +1,7 @@
 <script lang="ts">
 import type { SelectHTMLAttributes } from 'vue';
 
-export interface SearchBoxScopeProps
-  extends /* @vue-ignore */ Omit<SelectHTMLAttributes, 'multiple' | 'size' | 'value'> {
+interface SearchBoxScopeOwnProps {
   label: string;
   name: string;
   id?: string | undefined;
@@ -11,6 +10,9 @@ export interface SearchBoxScopeProps
   /** Initial selection and native reset baseline when value is not supplied. */
   defaultValue?: string | undefined;
 }
+
+export type SearchBoxScopeProps = SearchBoxScopeOwnProps &
+  Omit<SelectHTMLAttributes, 'multiple' | 'size' | 'value'>;
 
 export interface SearchBoxScopeSlotProps {
   /** Server-only selection hint. Bind `selected` only on the matching option; omit it otherwise. */
@@ -24,9 +26,14 @@ import type { ObjectDirective } from 'vue';
 import { styles } from '@dads-ui/styles/search-box';
 import FieldChevron from './field-parts.chevron.vue';
 import { setSelectDefaultValue } from './field-parts.reset';
+import { typedAttrs } from './typed-attrs';
 
 defineOptions({ inheritAttrs: false });
-const props = defineProps<SearchBoxScopeProps>();
+const Attrs =
+  typedAttrs<
+    Omit<SelectHTMLAttributes, keyof SearchBoxScopeOwnProps | 'multiple' | 'size' | 'value'>
+  >();
+const props = defineProps<SearchBoxScopeOwnProps>();
 defineSlots<{ default?: (selection: SearchBoxScopeSlotProps) => unknown }>();
 const generatedId = useId();
 const initialValue = props.value ?? props.defaultValue;
@@ -97,9 +104,11 @@ const vScopeSelection: ObjectDirective<HTMLSelectElement> = {
 <template>
   <label :class="styles.select" :for="id ?? generatedId">
     <span>{{ label }}</span>
-    <select v-scope-selection v-bind="$attrs" :id="id ?? generatedId" :name="name">
-      <slot :initial-value="serverInitialValue" />
-    </select>
+    <Attrs v-slot="native" v-bind="$attrs">
+      <select v-scope-selection v-bind="native" :id="id ?? generatedId" :name="name">
+        <slot :initial-value="serverInitialValue" />
+      </select>
+    </Attrs>
     <FieldChevron />
   </label>
 </template>

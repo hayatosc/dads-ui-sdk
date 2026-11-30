@@ -15,13 +15,9 @@ import { styles } from '@dads-ui/styles/textarea';
 import { observeFormReset } from './field-parts.reset';
 import FieldParts from './field-parts.vue';
 import TextareaCounter from './textarea.counter.vue';
+import { typedAttrs } from './typed-attrs';
 
-// Type native attrs for callers but leave them as fallthrough attrs at runtime.
-interface TextareaOptions
-  extends /* @vue-ignore */ Omit<
-    TextareaHTMLAttributes,
-    'placeholder' | 'value' | 'maxlength' | 'aria-disabled'
-  > {
+interface TextareaOptions {
   label: string;
   supportText?: string | undefined;
   errorText?: string | undefined;
@@ -32,6 +28,7 @@ interface TextareaOptions
   disabled?: boolean | undefined;
   readonly?: boolean | undefined;
   required?: boolean | undefined;
+  ariaDisabled?: TextareaHTMLAttributes['aria-disabled'];
   ariaDescribedby?: TextareaHTMLAttributes['aria-describedby'];
   ariaInvalid?: TextareaHTMLAttributes['aria-invalid'];
 }
@@ -43,6 +40,10 @@ type TextareaProps = TextareaOptions &
   );
 
 defineOptions({ inheritAttrs: false });
+const Attrs =
+  typedAttrs<
+    Omit<TextareaHTMLAttributes, keyof TextareaOptions | 'placeholder' | 'value' | 'maxlength'>
+  >();
 const props = defineProps<TextareaProps>();
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 defineSlots<{ label?: () => unknown }>();
@@ -54,11 +55,14 @@ function hasModelValue() {
   return rawProps != null && ('modelValue' in rawProps || 'model-value' in rawProps);
 }
 
+// DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
+const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
 const textareaProps = computed(() => ({
   class: cn(styles.textarea, normalizeClass(props.class)),
   disabled: props.disabled,
-  readonly: props.readonly,
+  readonly: props.readonly || inert.value,
   required: props.required,
+  'aria-disabled': props.ariaDisabled,
 }));
 
 const textarea = useTemplateRef<HTMLTextAreaElement>('textarea');
@@ -324,7 +328,7 @@ watch(
     :label="label"
     :support-text="supportText"
     :error-text="errorText || lengthError"
-    :disabled="disabled"
+    :disabled="disabled || inert"
     :readonly="readonly"
     :required="required"
     :ariaDescribedby="ariaDescribedby"
@@ -334,14 +338,16 @@ watch(
     <template #default="control">
       <span :class="styles.root">
         <!-- Text content sets the native reset default without controlling live edits. -->
-        <textarea
-          ref="textarea"
-          @input="onInput"
-          @compositionstart="startComposition"
-          @compositionend="finishComposition"
-          @change="onChange"
-          v-bind="{ ...$attrs, ...control, ...textareaProps }"
-          >{{ defaultValue }}</textarea>
+        <Attrs v-slot="native" v-bind="$attrs">
+          <textarea
+            ref="textarea"
+            @input="onInput"
+            @compositionstart="startComposition"
+            @compositionend="finishComposition"
+            @change="onChange"
+            v-bind="{ ...native, ...control, ...textareaProps }"
+            >{{ defaultValue }}</textarea>
+        </Attrs>
         <TextareaCounter
           v-if="characterLimit !== undefined"
           :count="count"

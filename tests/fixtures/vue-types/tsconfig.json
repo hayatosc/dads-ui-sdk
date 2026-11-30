@@ -1,0 +1,4 @@
+{
+  "extends": "../../../packages/vue/tsconfig.json",
+  "include": ["./*.vue"]
+}

@@ -3,7 +3,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/image';
 
-interface ImageAreaProps extends /* @vue-ignore */ HTMLAttributes {
+interface ImageAreaProps {
   bordered?: boolean;
   class?: HTMLAttributes['class'];
 }
@@ -15,7 +15,8 @@ defineSlots<{ default?: () => unknown }>();
 
 <template>
   <div
-    v-bind="{ 'data-bordered': bordered ? '' : undefined, ...$attrs }"
+    :data-bordered="bordered ? '' : undefined"
+    v-bind="$attrs"
     :class="cn(styles.imageArea, normalizeClass(props.class))"
   >
     <slot />

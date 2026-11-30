@@ -37,6 +37,7 @@ import {
   normalizeClass,
   onBeforeUpdate,
   toRaw,
+  useAttrs,
   useTemplateRef,
   watch,
   watchPostEffect,
@@ -47,6 +48,7 @@ import { checkboxClasses } from '@dads-ui/styles/checkbox';
 import FieldChoice from './field-parts.choice.vue';
 import { useFieldGroupAssociation } from './field-parts.context';
 import { observeFormReset } from './field-parts.reset';
+import { typedAttrs } from './typed-attrs';
 
 type WithDefault<T, Default> = T extends undefined ? Default : T;
 type ArrayItem<T> = T extends readonly (infer Item)[] ? Item : T;
@@ -57,11 +59,7 @@ type CheckboxModelUpdate<T> = T extends readonly (infer Item)[]
     ? Set<Item | WithDefault<Value, 'on'>>
     : WithDefault<TrueValue, true> | WithDefault<FalseValue, false>;
 
-interface CheckboxProps
-  extends /* @vue-ignore */ Omit<
-    InputHTMLAttributes,
-    'type' | 'size' | 'aria-disabled' | 'checked' | 'value'
-  > {
+interface CheckboxProps {
   label: string;
   size?: Parameters<typeof checkboxClasses>[0];
   defaultChecked?: boolean;
@@ -78,9 +76,19 @@ interface CheckboxProps
 }
 
 defineOptions({ inheritAttrs: false });
+// A native input's `value: any` would also erase the Value inferred from the value prop.
+const Attrs = typedAttrs<Omit<InputHTMLAttributes, keyof CheckboxProps | 'type'>>();
 const props = withDefaults(defineProps<CheckboxProps>(), { size: 'sm', checked: undefined });
 const emit = defineEmits<{ 'update:modelValue': [value: CheckboxModelUpdate<NoInfer<T>>] }>();
 defineSlots<{ label?: () => unknown }>();
+
+const attrs = useAttrs();
+const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+// DADS keeps an aria-disabled choice focusable, so cancel the toggle instead.
+function preventChoice(event: MouseEvent) {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}
 
 const association = useFieldGroupAssociation(() => ({
   'aria-describedby': props.ariaDescribedby,
@@ -267,31 +275,38 @@ defineExpose({ input });
 <template>
   <FieldChoice :label="label" :size="size" :classes="classes">
     <template v-if="$slots.label" #label><slot name="label" /></template>
-    <input
-      v-if="hasModel"
-      ref="input"
-      @change.capture="reconcileAfterChange"
-      v-bind="{ ...$attrs, ...association, ...modelValues, 'aria-disabled': undefined }"
-      :value="optionValue"
-      type="checkbox"
-      v-model="model"
-      :class="classes.input"
-      :indeterminate.prop="indeterminate"
-    />
-    <input
-      v-else
-      ref="input"
-      @change.capture="reconcileAfterChange"
-      v-bind="{
-        ...$attrs,
-        ...association,
-        ...(value !== undefined && { value }),
-        'aria-disabled': undefined,
-      }"
-      type="checkbox"
-      :class="classes.input"
-      :checked.attr="defaultChecked || undefined"
-      :indeterminate.prop="indeterminate"
-    />
+    <Attrs v-slot="native" v-bind="$attrs">
+      <input
+        v-if="hasModel"
+        ref="input"
+        @change.capture="reconcileAfterChange"
+        v-bind="{
+          ...native,
+          ...association,
+          ...modelValues,
+          ...(isInert() && { onClickCapture: preventChoice }),
+        }"
+        :value="optionValue"
+        type="checkbox"
+        v-model="model"
+        :class="classes.input"
+        :indeterminate.prop="indeterminate"
+      />
+      <input
+        v-else
+        ref="input"
+        @change.capture="reconcileAfterChange"
+        v-bind="{
+          ...native,
+          ...association,
+          ...(value !== undefined && { value }),
+          ...(isInert() && { onClickCapture: preventChoice }),
+        }"
+        type="checkbox"
+        :class="classes.input"
+        :checked.attr="defaultChecked || undefined"
+        :indeterminate.prop="indeterminate"
+      />
+    </Attrs>
   </FieldChoice>
 </template>

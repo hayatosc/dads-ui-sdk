@@ -13,7 +13,7 @@ export const styles = {
     'data-[size=sm]:h-10',
     'data-[size=md]:h-12',
     'data-[size=lg]:h-14',
-    '[&:read-only:not(:disabled)]:border-dashed',
+    '[&:read-only:not(:disabled,[aria-disabled=true])]:border-dashed',
     'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
     'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
     '[@media(hover:hover)]:[&:not(:read-only):hover]:border-dads-black',

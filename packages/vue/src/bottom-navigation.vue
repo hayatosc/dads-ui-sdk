@@ -9,7 +9,7 @@ interface BottomNavigationItem {
 }
 
 /** @deprecated Legacy use only. Prefer top navigation or a mobile menu. Keep this bar in document flow. */
-interface BottomNavigationProps extends /* @vue-ignore */ HTMLAttributes {
+interface BottomNavigationProps {
   label: string;
   /** Each destination must have a unique href. */
   items: readonly BottomNavigationItem[];

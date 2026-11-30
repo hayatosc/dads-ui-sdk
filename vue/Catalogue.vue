@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent, shallowRef, type Component } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
+import DadsButton, { ButtonLink as DadsButtonLink } from '@dads-ui/vue/button';
 import DadsCombobox from '@dads-ui/vue/combobox';
 import catalog from '../packages/core/catalog.json';
 
@@ -75,6 +75,10 @@ const savedOffice = shallowRef<string | null>(null);
           <output>{{
             savedOffice ? `保存した窓口：${savedOffice}` : '窓口はまだ保存されていません。'
           }}</output>
+          <DadsButtonLink href="#office-notes" variant="text" size="sm"
+            >保存について</DadsButtonLink
+          >
+          <p id="office-notes">選んだ窓口はこのページにだけ保存されます。</p>
         </form>
       </section>
     </template>

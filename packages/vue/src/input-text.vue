@@ -5,13 +5,9 @@ import { styles } from '@dads-ui/styles/input-text';
 import FieldParts from './field-parts.vue';
 import { useNativeTextEdit } from './field-parts.text-edit';
 import { useTextFieldReset } from './field-parts.text-reset';
+import { typedAttrs } from './typed-attrs';
 
-// Type native attrs for callers but leave them as fallthrough attrs at runtime.
-interface InputTextProps
-  extends /* @vue-ignore */ Omit<
-    InputHTMLAttributes,
-    'type' | 'placeholder' | 'value' | 'aria-disabled'
-  > {
+interface InputTextProps {
   label: string;
   supportText?: string | undefined;
   errorText?: string | undefined;
@@ -26,11 +22,16 @@ interface InputTextProps
   disabled?: boolean | undefined;
   readonly?: boolean | undefined;
   required?: boolean | undefined;
+  ariaDisabled?: InputHTMLAttributes['aria-disabled'];
   ariaDescribedby?: InputHTMLAttributes['aria-describedby'];
   ariaInvalid?: InputHTMLAttributes['aria-invalid'];
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs =
+  typedAttrs<
+    Omit<InputHTMLAttributes, keyof InputTextProps | 'placeholder' | 'value' | 'maxlength'>
+  >();
 const props = withDefaults(defineProps<InputTextProps>(), { blockSize: 'lg', type: 'text' });
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 defineSlots<{ label?: () => unknown }>();
@@ -53,13 +54,16 @@ const { captureReset, updateModel } = useTextFieldReset(input, {
   read: () => props.modelValue,
   write: (value) => emit('update:modelValue', value),
 });
+// DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
+const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
 const inputProps = computed(() => ({
   class: cn(styles.input, normalizeClass(props.class)),
   type: props.type,
   'data-size': props.blockSize,
   disabled: props.disabled,
-  readonly: props.readonly,
+  readonly: props.readonly || inert.value,
   required: props.required,
+  'aria-disabled': props.ariaDisabled,
   // Omit the key when controlled so hydration leaves the server's reset default intact.
   ...(controlled.value ? {} : { '^value': props.defaultValue }),
 }));
@@ -71,7 +75,7 @@ const inputProps = computed(() => ({
     :label="label"
     :support-text="supportText"
     :error-text="errorText"
-    :disabled="disabled"
+    :disabled="disabled || inert"
     :readonly="readonly"
     :required="required"
     :ariaDescribedby="ariaDescribedby"
@@ -80,11 +84,13 @@ const inputProps = computed(() => ({
     <template v-if="$slots.label" #label><slot name="label" /></template>
     <template #default="control">
       <span :class="styles.root">
-        <input
-          v-native-text-edit="modelValue"
-          ref="input"
-          v-bind="{ ...$attrs, ...control, ...inputProps }"
-        />
+        <Attrs v-slot="native" v-bind="$attrs">
+          <input
+            v-native-text-edit="modelValue"
+            ref="input"
+            v-bind="{ ...native, ...control, ...inputProps }"
+          />
+        </Attrs>
       </span>
     </template>
   </FieldParts>

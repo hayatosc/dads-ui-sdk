@@ -3,8 +3,7 @@ import { cn } from 'cn';
 import { computed, normalizeClass, type AnchorHTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/utility-link';
 
-// Type native anchor attrs for callers but leave them as fallthrough attrs at runtime.
-interface UtilityLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
+interface UtilityLinkProps {
   href: string;
   target?: AnchorHTMLAttributes['target'];
   newTabLabel?: string;

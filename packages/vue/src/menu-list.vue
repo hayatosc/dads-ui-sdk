@@ -9,7 +9,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { menuListStyles } from '@dads-ui/styles/menu-list';
 
-interface MenuListProps extends /* @vue-ignore */ HTMLAttributes {
+interface MenuListProps {
   indent?: number;
   class?: HTMLAttributes['class'];
   style?: HTMLAttributes['style'];

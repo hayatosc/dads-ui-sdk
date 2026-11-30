@@ -3,7 +3,7 @@ import { normalizeClass, type AnchorHTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/image';
 
-interface ImageAreaLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
+interface ImageAreaLinkProps {
   href: string;
   class?: AnchorHTMLAttributes['class'];
 }

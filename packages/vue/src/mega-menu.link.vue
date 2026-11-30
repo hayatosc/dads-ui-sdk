@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { AnchorHTMLAttributes } from 'vue';
 import { NavigationMenuLink } from '@ui-sdk/vue/navigation-menu';
+import { typedAttrs } from './typed-attrs';
 
-interface MegaMenuLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
+interface MegaMenuLinkProps {
   href: string;
   current?: boolean;
   closeOnSelect?: boolean | undefined;
@@ -11,16 +12,19 @@ interface MegaMenuLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
 withDefaults(defineProps<MegaMenuLinkProps>(), { closeOnSelect: undefined });
 defineOptions({ inheritAttrs: false });
 defineSlots<{ default: () => unknown }>();
+const Attrs = typedAttrs<Omit<AnchorHTMLAttributes, keyof MegaMenuLinkProps>>();
 </script>
 
 <template>
   <li>
-    <NavigationMenuLink
-      v-bind="{ ...$attrs, ...(closeOnSelect === undefined ? {} : { closeOnSelect }) }"
-      :href="href"
-      :current="current"
-    >
-      <slot />
-    </NavigationMenuLink>
+    <Attrs v-slot="native" v-bind="$attrs">
+      <NavigationMenuLink
+        v-bind="{ ...native, ...(closeOnSelect === undefined ? {} : { closeOnSelect }) }"
+        :href="href"
+        :current="current"
+      >
+        <slot />
+      </NavigationMenuLink>
+    </Attrs>
   </li>
 </template>

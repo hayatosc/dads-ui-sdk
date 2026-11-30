@@ -3,8 +3,9 @@ import { normalizeClass, useId, useTemplateRef, type DetailsHTMLAttributes } fro
 import { cn } from 'cn';
 import { parts, styles } from '@dads-ui/styles/disclosure';
 import { useDetailsState } from './details-state';
+import { typedAttrs } from './typed-attrs';
 
-interface DisclosureProps extends /* @vue-ignore */ Omit<DetailsHTMLAttributes, 'open'> {
+interface DisclosureProps {
   open?: boolean | undefined;
   defaultOpen?: boolean;
   backLinkLabel?: string;
@@ -12,6 +13,7 @@ interface DisclosureProps extends /* @vue-ignore */ Omit<DetailsHTMLAttributes, 
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs = typedAttrs<Omit<DetailsHTMLAttributes, keyof DisclosureProps>>();
 const props = withDefaults(defineProps<DisclosureProps>(), { open: undefined });
 const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 defineSlots<{
@@ -30,40 +32,42 @@ const { open, syncOpen } = useDetailsState(
 </script>
 
 <template>
-  <details
-    ref="details"
-    @toggle="syncOpen"
-    v-bind="$attrs"
-    :open="open"
-    :class="cn(parts.root, normalizeClass(props.class))"
-  >
-    <summary :id="summaryId" :class="styles.summary">
-      <svg :class="styles.icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="11" fill="currentColor" />
-        <circle :class="styles.iconCircle" cx="12" cy="12" r="8" fill="currentColor" />
-        <path :class="styles.iconTriangle" d="M17 10H7L12 15L17 10Z" fill="Canvas" />
-      </svg>
-      <slot name="summary" />
-    </summary>
-    <div :class="styles.content">
-      <slot />
-      <a v-if="backLinkLabel" :class="styles.backLink" :href="`#${summaryId}`">
-        <svg
-          :class="styles.backLinkIcon"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M6 7V14.5C6 16.8 8.2 19 10.5 19C12.8 19 15 16.8 15 14.5V6M10.709 9.7L15 5.414L19.291 9.7"
-            stroke="currentColor"
-            stroke-width="2"
-          />
+  <Attrs v-slot="native" v-bind="$attrs">
+    <details
+      ref="details"
+      @toggle="syncOpen"
+      v-bind="native"
+      :open="open"
+      :class="cn(parts.root, normalizeClass(props.class))"
+    >
+      <summary :id="summaryId" :class="styles.summary">
+        <svg :class="styles.icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" fill="currentColor" />
+          <circle :class="styles.iconCircle" cx="12" cy="12" r="8" fill="currentColor" />
+          <path :class="styles.iconTriangle" d="M17 10H7L12 15L17 10Z" fill="Canvas" />
         </svg>
-        {{ backLinkLabel }}
-      </a>
-    </div>
-  </details>
+        <slot name="summary" />
+      </summary>
+      <div :class="styles.content">
+        <slot />
+        <a v-if="backLinkLabel" :class="styles.backLink" :href="`#${summaryId}`">
+          <svg
+            :class="styles.backLinkIcon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 7V14.5C6 16.8 8.2 19 10.5 19C12.8 19 15 16.8 15 14.5V6M10.709 9.7L15 5.414L19.291 9.7"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          {{ backLinkLabel }}
+        </a>
+      </div>
+    </details>
+  </Attrs>
 </template>

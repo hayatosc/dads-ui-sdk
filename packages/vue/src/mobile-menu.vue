@@ -14,7 +14,7 @@ import Drawer from './drawer.vue';
 import HamburgerMenuButton from './hamburger-menu-button.vue';
 import MobileMenuNavigation from './mobile-menu.navigation.vue';
 
-interface MobileMenuProps extends /* @vue-ignore */ HTMLAttributes {
+interface MobileMenuProps {
   items: readonly MobileMenuItem[];
   mode?: MobileMenuMode;
   placement?: 'left' | 'right' | 'full';

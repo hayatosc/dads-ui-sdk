@@ -5,6 +5,7 @@ import { render } from 'vitest-browser-vue';
 import Textarea from '@dads-ui/vue/textarea';
 import Example from '../../vue/examples/textarea.vue';
 import TextareaForm from './TextareaForm.vue';
+import { fieldName } from './field-name';
 
 function nativeTextarea(element: Element) {
   if (!(element instanceof HTMLTextAreaElement)) throw new Error('Expected a native textarea');
@@ -44,7 +45,7 @@ test('Textarea associates the label slot, visible error and support with the nat
     },
     slots: { label: () => h('strong', 'Detailed note') },
   });
-  const field = view.getByRole('textbox', { name: 'Detailed note' });
+  const field = view.getByRole('textbox', { name: fieldName('Detailed note') });
   const node = nativeTextarea(field.element());
   const id = node.id;
   expect(id).not.toBe('');
@@ -94,7 +95,7 @@ test('Textarea keeps native multiline defaults, form ownership, constraints and 
       props: { label: 'Note', defaultValue: original, required: true, minlength: 3 },
       attrs: { form: form.id, name: 'note' },
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     expect(node.form).toBe(form);
     expect(node.minLength).toBe(3);
@@ -123,7 +124,7 @@ test('Textarea keeps native multiline defaults, form ownership, constraints and 
 
 test('Textarea v-model counts UTF-16 length across lines without truncating and blocks excess submission', async () => {
   const view = await render(TextareaForm);
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const model = view.getByRole('status', { name: 'Model' });
   const submitted = view.getByRole('status', { name: 'Submitted' });
@@ -188,7 +189,7 @@ test('Textarea preserves native defaults with only an update listener', async ()
       props: { label: 'Note', defaultValue: 'first\nline', 'onUpdate:modelValue': onUpdate },
       attrs: { form: form.id, name: 'note' },
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     expect(node.defaultValue).toBe('first\nline');
     await expect.element(field).toHaveValue('first\nline');
@@ -236,7 +237,7 @@ test.each([
         }),
       ]),
   });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const form = node.form;
   if (!form) throw new Error('Expected a textarea form');
@@ -290,7 +291,7 @@ test.each(['one-way prop', 'declined write'] as const)(
           h('button', { type: 'submit' }, 'Submit'),
         ]),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const form = node.form;
     if (!form) throw new Error('Expected a textarea form');
@@ -341,7 +342,7 @@ test.each(['accepts', 'transforms'] as const)(
           }),
         ]),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const form = node.form;
     if (!form) throw new Error('Expected a textarea form');
@@ -387,7 +388,7 @@ test.each(['declines', 'accepts'] as const)(
           }),
         ]),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const form = node.form;
     if (!form) throw new Error('Expected a textarea form');
@@ -438,7 +439,7 @@ test.each(['accepts', 'declines'] as const)(
           }),
         ]),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const form = node.form;
     if (!form) throw new Error('Expected a textarea form');
@@ -483,7 +484,7 @@ test.each(['accepts', 'declines', 'transforms'] as const)(
           },
         }),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     await field.fill(' changed ');
     const owner =
       binding === 'accepts' ? 'changed' : binding === 'declines' ? 'initial' : ' owner ';
@@ -506,7 +507,7 @@ test.each(['uncanceled', 'canceled too late'] as const)(
     document.body.append(primary, alternate);
     try {
       const view = await render(TextareaForm, { props: { onModelUpdate } });
-      const field = view.getByRole('textbox', { name: 'Note' });
+      const field = view.getByRole('textbox', { name: fieldName('Note') });
       const node = nativeTextarea(field.element());
       const model = view.getByRole('status', { name: 'Model' });
       node.setAttribute('form', primary.id);
@@ -599,7 +600,7 @@ test.each([
       const onModelUpdate = vi.fn<(value: string) => void>();
       const onNativeInput = vi.fn<() => void>();
       const view = await render(TextareaForm, { props: { trim, onModelUpdate, onNativeInput } });
-      const field = view.getByRole('textbox', { name: 'Note' });
+      const field = view.getByRole('textbox', { name: fieldName('Note') });
       const node = nativeTextarea(field.element());
       const model = view.getByRole('status', { name: 'Model' });
       const editPayload = trim ? edit.trim() : edit;
@@ -652,7 +653,7 @@ test.each(['cancellation', 'a newer parent write'] as const)(
   async (outcome) => {
     const onModelUpdate = vi.fn<(value: string) => void>();
     const view = await render(TextareaForm, { props: { onModelUpdate } });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const model = view.getByRole('status', { name: 'Model' });
     const form = document.createElement('form');
@@ -693,7 +694,7 @@ test.each(['cancellation', 'a newer parent write'] as const)(
 test('Textarea v-model.trim reads the trusted reset and preserves the native baseline', async () => {
   const onModelUpdate = vi.fn();
   const view = await render(TextareaForm, { props: { trim: true, onModelUpdate } });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const model = view.getByRole('status', { name: 'Model' });
   const form = document.createElement('form');
@@ -749,7 +750,7 @@ test.each(['one-way', 'declines', 'changes on reset', 'changes on update'] as co
           }),
         ]),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const form = node.form;
     if (!form) throw new Error('Expected a textarea form');
@@ -795,7 +796,7 @@ test.each(['reset during edit', 'edit after reset'] as const)(
           }),
         ]),
     });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const form = node.form;
     if (!form) throw new Error('Expected a textarea form');
@@ -830,7 +831,7 @@ test('Textarea gives subsequent input and composition priority over a pending na
   document.body.append(form);
   try {
     const view = await render(TextareaForm, { props: { onModelUpdate } });
-    const field = view.getByRole('textbox', { name: 'Note' });
+    const field = view.getByRole('textbox', { name: fieldName('Note') });
     const node = nativeTextarea(field.element());
     const model = view.getByRole('status', { name: 'Model' });
     node.setAttribute('form', form.id);
@@ -881,7 +882,7 @@ test('Textarea counts native multiline normalization without rewriting the paren
         h('button', { type: 'submit' }, 'Submit'),
       ]),
   });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   expect(node.validationMessage).toBe('1文字超過しています。');
   model.value = 'a\r\nb';
@@ -900,7 +901,7 @@ test('Textarea counter preserves consumer validity and gives explicit error text
   const view = await render(Textarea, {
     props: { label: 'Note', characterLimit: 3, modelValue: '123', errorText: 'Review your note.' },
   });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   node.setCustomValidity('Consumer error');
   await view.rerender({ modelValue: '1234' });
@@ -938,7 +939,7 @@ test('Textarea reconciles validity after a disabled fieldset without clearing a 
         h('button', { type: 'submit' }, 'Submit'),
       ]),
   });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const submit = view.getByRole('button', { name: 'Submit' });
   expect(node.validationMessage).toBe('1文字超過しています。');
@@ -970,7 +971,7 @@ test('Textarea replaces an announced excess when only the limit changes', async 
   const view = await render(Textarea, {
     props: { label: 'Note', characterLimit: 3, modelValue: 'abc' },
   });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const assertive = view.container.querySelector('[aria-live="assertive"]');
   const polite = view.container.querySelector('[aria-live="polite"]');
@@ -989,7 +990,7 @@ test.each([
   { binding: 'v-model.trim', trim: true },
 ])('Textarea $binding freezes the counter until compositionend or change', async ({ trim }) => {
   const view = await render(TextareaForm, { props: { startEmpty: true, trim } });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const model = view.getByRole('status', { name: 'Model' });
   const assertive = view.container.querySelector('[aria-live="assertive"]');
@@ -1018,7 +1019,7 @@ test.each([
 
 test('Textarea v-model.trim normalizes the DOM on change without losing inner line breaks', async () => {
   const view = await render(TextareaForm, { props: { trim: true } });
-  const field = view.getByRole('textbox', { name: 'Note' });
+  const field = view.getByRole('textbox', { name: fieldName('Note') });
   const node = nativeTextarea(field.element());
   const model = view.getByRole('status', { name: 'Model' });
   const submitted = view.getByRole('status', { name: 'Submitted' });
@@ -1041,7 +1042,7 @@ test('Textarea v-model.trim normalizes the DOM on change without losing inner li
 test('Textarea example submits multiline text and excludes the disabled native field', async () => {
   const view = await render(Example);
   const field = view.getByRole('textbox', { name: '問い合わせ内容（100文字以内）' });
-  const disabled = view.getByRole('textbox', { name: '追加の連絡事項' });
+  const disabled = view.getByRole('textbox', { name: fieldName('追加の連絡事項') });
   const note = nativeTextarea(field.element());
   const followup = nativeTextarea(disabled.element());
   const submit = view.getByRole('button', { name: '送信' });

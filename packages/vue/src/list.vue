@@ -2,7 +2,7 @@
 import { normalizeClass, type HTMLAttributes } from 'vue';
 import { listClasses, type spacingClasses } from '@dads-ui/styles/list';
 
-interface ListProps extends /* @vue-ignore */ HTMLAttributes {
+interface ListProps {
   spacing?: keyof typeof spacingClasses;
   // For fixed, copyable numbers, put the marker in the first span of each item (or its link).
   marker?: 'number' | undefined;
@@ -16,12 +16,10 @@ defineSlots<{ default?: () => unknown }>();
 
 <template>
   <ul
-    v-bind="{
-      'data-spacing': spacing,
-      'data-marker': marker,
-      role: marker === 'number' ? 'list' : undefined,
-      ...$attrs,
-    }"
+    :data-spacing="spacing"
+    :data-marker="marker"
+    :role="marker === 'number' ? 'list' : undefined"
+    v-bind="$attrs"
     :class="listClasses(spacing, marker === 'number', normalizeClass(props.class))"
   >
     <slot />

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ButtonHTMLAttributes } from 'vue';
 
-interface CarouselPageButtonProps extends /* @vue-ignore */ ButtonHTMLAttributes {
+interface CarouselPageButtonProps {
   direction: 'previous' | 'next';
 }
 

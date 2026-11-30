@@ -5,7 +5,7 @@ import { fieldAssociation, type FieldAssociation } from '@dads-ui/core/field-par
 import { styles } from '@dads-ui/styles/field-parts';
 import { fieldGroupAssociationKey } from './field-parts.context';
 
-interface FieldGroupProps extends /* @vue-ignore */ FieldsetHTMLAttributes {
+interface FieldGroupProps {
   label: string;
   id?: string | undefined;
   size?: 'sm' | 'md' | 'lg';
@@ -38,7 +38,10 @@ provide(fieldGroupAssociationKey, () => association.value.aria);
 
 <template>
   <fieldset
-    v-bind="{ ...$attrs, ...association.aria, 'data-size': size }"
+    v-bind="$attrs"
+    :aria-describedby="association.aria['aria-describedby']"
+    :aria-invalid="association.aria['aria-invalid']"
+    :data-size="size"
     :id="groupId"
     :class="cn(styles.root, normalizeClass(props.class))"
   >

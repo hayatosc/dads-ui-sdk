@@ -3,8 +3,9 @@ import { normalizeClass, useId, useTemplateRef, type DetailsHTMLAttributes } fro
 import { cn } from 'cn';
 import { parts } from '@dads-ui/styles/accordion';
 import { useDetailsState } from './details-state';
+import { typedAttrs } from './typed-attrs';
 
-interface AccordionProps extends /* @vue-ignore */ Omit<DetailsHTMLAttributes, 'open'> {
+interface AccordionProps {
   open?: boolean | undefined;
   headingAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   backLinkLabel?: string;
@@ -12,6 +13,7 @@ interface AccordionProps extends /* @vue-ignore */ Omit<DetailsHTMLAttributes, '
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs = typedAttrs<Omit<DetailsHTMLAttributes, keyof AccordionProps>>();
 const props = withDefaults(defineProps<AccordionProps>(), { open: undefined, headingAs: 'h2' });
 const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 defineSlots<{
@@ -29,42 +31,49 @@ const { open, syncOpen } = useDetailsState(
 </script>
 
 <template>
-  <details
-    ref="details"
-    @toggle="syncOpen"
-    v-bind="$attrs"
-    :open="open"
-    :class="cn(parts.root, normalizeClass(props.class))"
-  >
-    <summary :id="summaryId" :class="parts.summary">
-      <component :is="headingAs" :class="parts.Heading">
-        <span aria-hidden="true" :class="parts.icon">
-          <svg :class="parts.iconSvg" width="24" height="24" viewBox="0 0 24 24">
-            <path d="M3.3 7.3L12 16L20.7 7.3" fill="none" stroke="currentColor" stroke-width="2" />
+  <Attrs v-slot="native" v-bind="$attrs">
+    <details
+      ref="details"
+      @toggle="syncOpen"
+      v-bind="native"
+      :open="open"
+      :class="cn(parts.root, normalizeClass(props.class))"
+    >
+      <summary :id="summaryId" :class="parts.summary">
+        <component :is="headingAs" :class="parts.Heading">
+          <span aria-hidden="true" :class="parts.icon">
+            <svg :class="parts.iconSvg" width="24" height="24" viewBox="0 0 24 24">
+              <path
+                d="M3.3 7.3L12 16L20.7 7.3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </span>
+          <slot name="summary" />
+        </component>
+      </summary>
+      <div :class="parts.content">
+        <slot />
+        <a v-if="backLinkLabel" :class="parts.backLink" :href="`#${summaryId}`">
+          <svg
+            :class="parts.backLinkIcon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 7V14.5C6 16.8 8.2 19 10.5 19C12.8 19 15 16.8 15 14.5V6M10.709 9.7L15 5.414L19.291 9.7"
+              stroke="currentColor"
+              stroke-width="2"
+            />
           </svg>
-        </span>
-        <slot name="summary" />
-      </component>
-    </summary>
-    <div :class="parts.content">
-      <slot />
-      <a v-if="backLinkLabel" :class="parts.backLink" :href="`#${summaryId}`">
-        <svg
-          :class="parts.backLinkIcon"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M6 7V14.5C6 16.8 8.2 19 10.5 19C12.8 19 15 16.8 15 14.5V6M10.709 9.7L15 5.414L19.291 9.7"
-            stroke="currentColor"
-            stroke-width="2"
-          />
-        </svg>
-        {{ backLinkLabel }}
-      </a>
-    </div>
-  </details>
+          {{ backLinkLabel }}
+        </a>
+      </div>
+    </details>
+  </Attrs>
 </template>

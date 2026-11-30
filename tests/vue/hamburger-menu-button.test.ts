@@ -151,10 +151,12 @@ test.each([
     if (!(native instanceof HTMLButtonElement)) throw new Error('Expected a native button');
     await expect.element(button).toHaveAttribute('aria-disabled', 'true');
     native.focus();
+    // DADS keeps an aria-disabled control in the tab order.
+    await expect.element(button).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     native.click();
     expect(updates).toEqual([]);
-    expect(native.disabled).toBe(true);
+    expect(native.disabled).toBe(false);
 
     ariaDisabled.value = enabled;
     await expect.element(button).toHaveAttribute('aria-disabled', 'false');

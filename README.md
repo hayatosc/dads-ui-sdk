@@ -99,6 +99,8 @@ const city = ref<string | null>(null);
 </template>
 ```
 
+Components forward native attributes such as `autocomplete` or `aria-describedby` to their native element. The installed source type-checks with vue-tsc's default `vueCompilerOptions`. To have vue-tsc check those attributes, opt into `"fallthroughAttributes": true`; if you also enable `strictTemplates`, add `"dataAttributes": ["data-*"]`.
+
 `mode="selection"` accepts only listed values; `mode="suggestion"` allows free text. Use the default slot for button content and `#option="{ option }"` for custom option content. See the [working form](tests/vue/ModelForm.vue) for `v-model`, slots and native form submission without React.
 
 ## 3. Make a local design system

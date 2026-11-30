@@ -2,8 +2,9 @@
 import { computed, normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { colors, lines, parts, widths } from '@dads-ui/styles/divider';
+import { typedAttrs } from './typed-attrs';
 
-interface DividerProps extends /* @vue-ignore */ HTMLAttributes {
+interface DividerProps {
   decorative?: boolean;
   color?: keyof typeof colors;
   lineStyle?: keyof typeof lines;
@@ -19,6 +20,8 @@ const props = withDefaults(defineProps<DividerProps>(), {
   width: 1,
 });
 
+const Attrs = typedAttrs<Omit<HTMLAttributes, keyof DividerProps>>();
+
 const classes = computed(() =>
   cn(
     parts.root,
@@ -31,9 +34,14 @@ const classes = computed(() =>
 </script>
 
 <template>
-  <component
-    :is="decorative ? 'div' : 'hr'"
-    v-bind="{ ...$attrs, 'data-color': color, 'data-style': lineStyle, 'data-width': width }"
-    :class="classes"
-  />
+  <Attrs v-slot="native" v-bind="$attrs">
+    <component
+      :is="decorative ? 'div' : 'hr'"
+      v-bind="native"
+      :data-color="color"
+      :data-style="lineStyle"
+      :data-width="width"
+      :class="classes"
+    />
+  </Attrs>
 </template>

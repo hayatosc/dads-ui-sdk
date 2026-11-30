@@ -1,8 +1,13 @@
-<script setup lang="ts">
-import { normalizeClass, type ButtonHTMLAttributes } from 'vue';
-import { buttonClasses, type Appearance } from './button.classes';
+<script lang="ts">
+export { default as ButtonLink } from './button.link.vue';
+</script>
 
-interface ButtonProps extends /* @vue-ignore */ ButtonHTMLAttributes {
+<script setup lang="ts">
+import { computed, normalizeClass, type ButtonHTMLAttributes } from 'vue';
+import { buttonClasses, type Appearance } from './button.classes';
+import { typedAttrs } from './typed-attrs';
+
+interface ButtonProps {
   variant?: NonNullable<Appearance['variant']>;
   size?: NonNullable<Appearance['size']>;
   type?: 'button' | 'submit' | 'reset';
@@ -17,15 +22,31 @@ const props = withDefaults(defineProps<ButtonProps>(), {
   size: 'md',
   type: 'button',
 });
+
+const Attrs = typedAttrs<Omit<ButtonHTMLAttributes, keyof ButtonProps>>();
+const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+// DADS keeps an aria-disabled button in the tab order, so cancel its activation instead.
+function preventActivation(event: MouseEvent) {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}
 </script>
 
 <template>
-  <button
-    v-bind="{ ...$attrs, type, 'data-type': variant, 'data-size': size }"
-    :disabled="disabled || ariaDisabled === true || ariaDisabled === 'true'"
-    :aria-disabled="ariaDisabled"
-    :class="buttonClasses(variant, size, normalizeClass(props.class))"
-  >
-    <slot />
-  </button>
+  <Attrs v-slot="native" v-bind="$attrs">
+    <button
+      v-bind="{
+        ...native,
+        type,
+        'data-type': variant,
+        'data-size': size,
+        ...(inert && { onClickCapture: preventActivation }),
+      }"
+      :disabled="disabled"
+      :aria-disabled="ariaDisabled"
+      :class="buttonClasses(variant, size, normalizeClass(props.class))"
+    >
+      <slot />
+    </button>
+  </Attrs>
 </template>

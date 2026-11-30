@@ -14,7 +14,7 @@ const severityLabels = {
   'info-2': 'インフォメーション',
 } satisfies Record<Parameters<typeof bannerClasses>[0], string>;
 
-interface NotificationBannerProps extends /* @vue-ignore */ HTMLAttributes {
+interface NotificationBannerProps {
   type?: keyof typeof severityLabels;
   variant?: 'standard' | 'color-chip';
   heading: string;
@@ -47,7 +47,10 @@ const classes = computed(() =>
 
 <template>
   <section
-    v-bind="{ ...$attrs, 'aria-labelledby': headingId, 'data-type': type, 'data-style': variant }"
+    v-bind="$attrs"
+    :aria-labelledby="headingId"
+    :data-type="type"
+    :data-style="variant"
     :class="classes.root"
   >
     <component :is="headingAs" :id="headingId" :class="styles.heading">

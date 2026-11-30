@@ -3,7 +3,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/image';
 
-interface ImageCaptionProps extends /* @vue-ignore */ HTMLAttributes {
+interface ImageCaptionProps {
   captionStyle?: 'solid' | 'dashed' | 'none';
   class?: HTMLAttributes['class'];
 }
@@ -15,7 +15,8 @@ defineSlots<{ default?: () => unknown }>();
 
 <template>
   <figcaption
-    v-bind="{ 'data-style': captionStyle, ...$attrs }"
+    :data-style="captionStyle"
+    v-bind="$attrs"
     :class="cn(styles.caption, normalizeClass(props.class))"
   >
     <slot />

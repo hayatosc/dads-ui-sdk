@@ -2,8 +2,7 @@
 import type { ButtonHTMLAttributes } from 'vue';
 import HamburgerMenuButton from './hamburger-menu-button.vue';
 
-interface DrawerCloseProps
-  extends /* @vue-ignore */ Omit<ButtonHTMLAttributes, 'type' | 'aria-controls' | 'aria-expanded'> {
+interface DrawerCloseProps {
   controls: string;
   closeLabel?: string | undefined;
 }

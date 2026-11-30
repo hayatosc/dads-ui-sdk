@@ -12,8 +12,7 @@ import {
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/header-container';
 
-// Type native attrs for callers but leave them as fallthrough attrs at runtime.
-interface HeaderContainerProps extends /* @vue-ignore */ HTMLAttributes {
+interface HeaderContainerProps {
   layout?: 'full' | 'slim';
   menuLabel?: string;
   closeLabel?: string;
@@ -94,7 +93,8 @@ function dismissOnLink(event: MouseEvent) {
 
 <template>
   <header
-    v-bind="{ ...$attrs, 'data-layout': layout }"
+    v-bind="$attrs"
+    :data-layout="layout"
     :class="cn(styles.root, normalizeClass(props.class))"
     @keydown.esc="dismissOnEscape"
   >

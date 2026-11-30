@@ -13,12 +13,9 @@ import {
 import type { ChangeDetails } from '@ui-sdk/core';
 import { styles } from '@dads-ui/styles/switch';
 import Field from './field-parts.vue';
+import { typedAttrs } from './typed-attrs';
 
-interface SwitchProps
-  extends /* @vue-ignore */ Omit<
-    ButtonHTMLAttributes,
-    'type' | 'role' | 'aria-checked' | 'aria-required' | 'aria-readonly' | 'aria-disabled'
-  > {
+interface SwitchProps {
   label: string;
   id?: string | undefined;
   supportText?: string | undefined;
@@ -52,6 +49,20 @@ const emit = defineEmits<{
 defineSlots<{ label?: () => unknown }>();
 const editableRequired = computed(() => props.required && !props.readonly);
 const instance = getCurrentInstance();
+
+const Attrs =
+  typedAttrs<
+    Omit<
+      ButtonHTMLAttributes,
+      | keyof SwitchProps
+      | 'type'
+      | 'role'
+      | 'aria-checked'
+      | 'aria-required'
+      | 'aria-readonly'
+      | 'aria-disabled'
+    >
+  >();
 
 function sdkProps() {
   // Resolved props cannot distinguish an omitted binding from an explicitly bound undefined.
@@ -93,25 +104,27 @@ function activateOnEnter(event: KeyboardEvent) {
     <template v-if="$slots.label" #label><slot name="label" /></template>
     <template #default="control">
       <span :class="styles.switchOnOff">
-        <SdkSwitch
-          v-bind="{ ...$attrs, ...control, ...sdkProps(), 'aria-disabled': undefined }"
-          :class="cn(styles.switchOnOffButton, normalizeClass(props.class))"
-          :disabled="disabled"
-          :read-only="readonly"
-          :required="editableRequired"
-          @keydown.enter.capture="activateOnEnter"
-          @checked-change="(checked, details) => emit('checkedChange', checked, details)"
-          @update:model-value="emit('update:modelValue', $event)"
-          @update:checked="emit('update:checked', $event)"
-        >
-          <span :class="styles.switchOnOffTrack" aria-hidden="true">
-            <SwitchThumb :class="styles.switchOnOffThumb">
-              <svg :class="styles.switchOnOffIcon" width="24" height="24" viewBox="0 0 24 24">
-                <path d="m10.4 16.3-4.1-4.1 1.2-1.3 2.9 2.9 6-6.1 1.3 1.2z" fill="currentColor" />
-              </svg>
-            </SwitchThumb>
-          </span>
-        </SdkSwitch>
+        <Attrs v-slot="native" v-bind="$attrs">
+          <SdkSwitch
+            v-bind="{ ...native, ...control, ...sdkProps(), 'aria-disabled': undefined }"
+            :class="cn(styles.switchOnOffButton, normalizeClass(props.class))"
+            :disabled="disabled"
+            :read-only="readonly"
+            :required="editableRequired"
+            @keydown.enter.capture="activateOnEnter"
+            @checked-change="(checked, details) => emit('checkedChange', checked, details)"
+            @update:model-value="emit('update:modelValue', $event)"
+            @update:checked="emit('update:checked', $event)"
+          >
+            <span :class="styles.switchOnOffTrack" aria-hidden="true">
+              <SwitchThumb :class="styles.switchOnOffThumb">
+                <svg :class="styles.switchOnOffIcon" width="24" height="24" viewBox="0 0 24 24">
+                  <path d="m10.4 16.3-4.1-4.1 1.2-1.3 2.9 2.9 6-6.1 1.3 1.2z" fill="currentColor" />
+                </svg>
+              </SwitchThumb>
+            </span>
+          </SdkSwitch>
+        </Attrs>
       </span>
     </template>
   </Field>

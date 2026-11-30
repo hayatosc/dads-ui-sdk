@@ -7,15 +7,19 @@ import { normalizeClass, useId, useTemplateRef, type DialogHTMLAttributes } from
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/modal-dialog';
 import NativeModal from './modal-dialog.native.vue';
+import { typedAttrs } from './typed-attrs';
 
-interface ModalDialogProps
-  extends /* @vue-ignore */ Omit<DialogHTMLAttributes, 'open' | 'onCancel' | 'onClose'> {
+interface ModalDialogProps {
   scroll?: 'inner' | 'outer';
   closeLabel?: string;
   class?: DialogHTMLAttributes['class'];
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs =
+  typedAttrs<
+    Omit<DialogHTMLAttributes, keyof ModalDialogProps | 'open' | 'onCancel' | 'onClose'>
+  >();
 const props = withDefaults(defineProps<ModalDialogProps>(), {
   scroll: 'outer',
   closeLabel: '閉じる',
@@ -32,37 +36,39 @@ const heading = useTemplateRef<HTMLHeadingElement>('heading');
 </script>
 
 <template>
-  <NativeModal
-    v-bind="{ ...$attrs, 'data-scroll': scroll }"
-    v-model:open="open"
-    :initial-focus="heading"
-    :aria-labelledby="titleId"
-    :class="cn(styles.root, normalizeClass(props.class))"
-  >
-    <div :class="styles.dialog">
-      <div :class="styles.header">
-        <h2 :id="titleId" ref="heading" :class="styles.heading" tabindex="-1">
-          <slot name="title" />
-        </h2>
-        <button :class="styles.close" type="button" @click="open = false">
-          <svg
-            :class="styles.closeIcon"
-            viewBox="0 0 120 120"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M32 95L25 88L53 60L25 32L32 25L60 53L88 25L95 32L67 60L95 88L88 95L60 67L32 95Z"
-            />
-          </svg>
-          {{ closeLabel }}
-        </button>
+  <Attrs v-slot="native" v-bind="$attrs">
+    <NativeModal
+      v-bind="{ ...native, 'data-scroll': scroll }"
+      v-model:open="open"
+      :initial-focus="heading"
+      :aria-labelledby="titleId"
+      :class="cn(styles.root, normalizeClass(props.class))"
+    >
+      <div :class="styles.dialog">
+        <div :class="styles.header">
+          <h2 :id="titleId" ref="heading" :class="styles.heading" tabindex="-1">
+            <slot name="title" />
+          </h2>
+          <button :class="styles.close" type="button" @click="open = false">
+            <svg
+              :class="styles.closeIcon"
+              viewBox="0 0 120 120"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M32 95L25 88L53 60L25 32L32 25L60 53L88 25L95 32L67 60L95 88L88 95L60 67L32 95Z"
+              />
+            </svg>
+            {{ closeLabel }}
+          </button>
+        </div>
+        <div v-if="scroll === 'inner'" :class="styles.scrollArea">
+          <div :class="styles.body"><slot /></div>
+        </div>
+        <div v-else :class="styles.body"><slot /></div>
+        <div v-if="$slots.actions" :class="styles.actions"><slot name="actions" /></div>
       </div>
-      <div v-if="scroll === 'inner'" :class="styles.scrollArea">
-        <div :class="styles.body"><slot /></div>
-      </div>
-      <div v-else :class="styles.body"><slot /></div>
-      <div v-if="$slots.actions" :class="styles.actions"><slot name="actions" /></div>
-    </div>
-  </NativeModal>
+    </NativeModal>
+  </Attrs>
 </template>

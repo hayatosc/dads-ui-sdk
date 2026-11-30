@@ -10,13 +10,18 @@ import {
 import { cn } from 'cn';
 import { parts } from '@dads-ui/styles/modal-dialog';
 import '@dads-ui/styles/theme.css';
+import { typedAttrs } from './typed-attrs';
 
-interface NativeModalProps
-  extends /* @vue-ignore */ Omit<DialogHTMLAttributes, 'open' | 'onCancel' | 'onClose'> {
+interface NativeModalProps {
   initialFocus?: HTMLElement | null;
   class?: DialogHTMLAttributes['class'];
 }
 
+defineOptions({ inheritAttrs: false });
+const Attrs =
+  typedAttrs<
+    Omit<DialogHTMLAttributes, keyof NativeModalProps | 'open' | 'onCancel' | 'onClose'>
+  >();
 const props = defineProps<NativeModalProps>();
 const open = defineModel<boolean>('open', { required: true });
 defineSlots<{ default?: () => unknown }>();
@@ -55,12 +60,15 @@ function syncNativeClose() {
 </script>
 
 <template>
-  <dialog
-    ref="dialog"
-    :class="cn(parts.root, normalizeClass(props.class))"
-    @cancel.self.prevent="open = false"
-    @close.self="syncNativeClose"
-  >
-    <slot />
-  </dialog>
+  <Attrs v-slot="native" v-bind="$attrs">
+    <dialog
+      ref="dialog"
+      v-bind="native"
+      :class="cn(parts.root, normalizeClass(props.class))"
+      @cancel.self.prevent="open = false"
+      @close.self="syncNativeClose"
+    >
+      <slot />
+    </dialog>
+  </Attrs>
 </template>

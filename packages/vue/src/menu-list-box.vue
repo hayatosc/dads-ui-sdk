@@ -9,7 +9,7 @@ import { Menu, MenuContent, MenuTrigger } from '@ui-sdk/vue/menu';
 import { styles } from '@dads-ui/styles/menu-list-box';
 import MenuList from './menu-list.vue';
 
-interface MenuListBoxProps extends /* @vue-ignore */ HTMLAttributes {
+interface MenuListBoxProps {
   label: string;
   size?: 'sm' | 'md';
   appearance?: 'text' | 'outlined' | 'filled';

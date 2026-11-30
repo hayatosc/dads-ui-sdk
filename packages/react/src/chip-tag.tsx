@@ -11,8 +11,15 @@ export interface ChipTagProps {
   onRemove: () => void;
   removeLabel?: string;
   disabled?: boolean;
+  'aria-disabled'?: boolean | 'true' | 'false';
   className?: string;
   ref?: Ref<HTMLButtonElement>;
+}
+
+// DADS keeps an aria-disabled control in the tab order, so cancel its activation instead.
+function preventActivation(event: { preventDefault(): void; stopPropagation(): void }) {
+  event.preventDefault();
+  event.stopPropagation();
 }
 
 /** Use for a removable selection, not for deleting stored data. */
@@ -22,17 +29,21 @@ export function ChipTag({
   onRemove,
   removeLabel,
   disabled,
+  'aria-disabled': ariaDisabled,
   className = '',
   ref,
 }: ChipTagProps) {
+  const inert = ariaDisabled === true || ariaDisabled === 'true';
   return (
     <button
       ref={ref}
       type="button"
       className={cn(styles.root, className)}
       disabled={disabled}
+      aria-disabled={ariaDisabled}
       aria-label={removeLabel ?? `${children}を解除`}
-      onClick={onRemove}
+      onClick={inert ? undefined : onRemove}
+      onClickCapture={inert ? preventActivation : undefined}
     >
       {icon && <span aria-hidden="true">{icon}</span>}
       <span>{children}</span>

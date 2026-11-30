@@ -3,7 +3,7 @@ import { normalizeClass, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/card';
 
-interface CardFooterProps extends /* @vue-ignore */ HTMLAttributes {
+interface CardFooterProps {
   class?: HTMLAttributes['class'];
 }
 

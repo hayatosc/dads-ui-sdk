@@ -43,12 +43,22 @@ test.each(['{Enter}', ' '])(
 );
 
 test.each([
-  { state: 'boolean ARIA-disabled', attrs: { 'aria-disabled': true }, ariaDisabled: 'true' },
-  { state: 'string ARIA-disabled', attrs: { 'aria-disabled': 'true' }, ariaDisabled: 'true' },
-  { state: 'native disabled', attrs: { disabled: '' }, ariaDisabled: null },
+  {
+    state: 'boolean ARIA-disabled',
+    attrs: { 'aria-disabled': true },
+    ariaDisabled: 'true',
+    focusable: true,
+  },
+  {
+    state: 'string ARIA-disabled',
+    attrs: { 'aria-disabled': 'true' },
+    ariaDisabled: 'true',
+    focusable: true,
+  },
+  { state: 'native disabled', attrs: { disabled: '' }, ariaDisabled: null, focusable: false },
 ])(
-  'ScrollTopButton cannot be focused or activated with $state',
-  async ({ attrs, ariaDisabled }) => {
+  'ScrollTopButton cannot be activated with $state',
+  async ({ attrs, ariaDisabled, focusable }) => {
     const topTarget = document.createElement('h2');
     topTarget.tabIndex = -1;
     const spacer = document.createElement('div');
@@ -59,16 +69,19 @@ test.each([
       const button = view.getByRole('button', { name: defaultLabel, exact: true }).element();
       if (!(button instanceof HTMLButtonElement)) throw new Error('Expected a native button');
       window.scrollTo({ top: 300, behavior: 'instant' });
-      const scrollY = window.scrollY;
       const focused = document.activeElement;
-      expect(scrollY).toBeGreaterThan(100);
+      expect(window.scrollY).toBeGreaterThan(100);
 
       button.focus();
+      // DADS keeps an aria-disabled control in the tab order; native disabled does not.
+      expect(document.activeElement).toBe(focusable ? button : focused);
+      // Focusing may scroll the button into view; activation must not scroll further.
+      const scrollY = window.scrollY;
       await userEvent.keyboard('{Enter}');
       button.click();
-      expect(document.activeElement).toBe(focused);
+      expect(document.activeElement).toBe(focusable ? button : focused);
       expect(window.scrollY).toBe(scrollY);
-      expect(button).toHaveAttribute('disabled');
+      expect(button.hasAttribute('disabled')).toBe(!focusable);
       expect(button.getAttribute('aria-disabled')).toBe(ariaDisabled);
     } finally {
       topTarget.remove();

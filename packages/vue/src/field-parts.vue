@@ -37,15 +37,10 @@ const association = computed(() =>
   <div :class="styles.root" v-bind="{ 'data-size': 'md' }">
     <label :for="controlId" :class="styles.label">
       <slot name="label">{{ label }}</slot>
-      <span
-        v-if="required"
-        aria-hidden="true"
-        :class="styles.requirement"
-        v-bind="{ 'data-required': 'true' }"
-      >
+      <span v-if="required" :class="styles.requirement" v-bind="{ 'data-required': 'true' }">
         ※必須
       </span>
-      <span v-if="disabled || readonly" aria-hidden="true" :class="styles.status">{{
+      <span v-if="disabled || readonly" :class="styles.status">{{
         disabled ? '無効' : '編集不可'
       }}</span>
     </label>

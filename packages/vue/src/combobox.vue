@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { normalizeClass, useTemplateRef, type HTMLAttributes, type ObjectDirective } from 'vue';
+import {
+  getCurrentInstance,
+  normalizeClass,
+  useTemplateRef,
+  type HTMLAttributes,
+  type ObjectDirective,
+} from 'vue';
 import { cn } from 'cn';
 import {
   Combobox as ComboboxRoot,
@@ -13,7 +19,7 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from '@ui-sdk/vue/combobox';
-import { comboboxCopy, type ComboboxMode } from '@dads-ui/core/combobox.model';
+import { comboboxCopy, listedValue, type ComboboxMode } from '@dads-ui/core/combobox.model';
 import { useDadsCombobox } from './combobox.composable';
 import { styles } from '@dads-ui/styles/combobox';
 
@@ -27,9 +33,28 @@ const props = defineProps<{
   disabled?: boolean;
   description?: string;
   error?: string;
+  defaultValue?: string | null;
   class?: HTMLAttributes['class'];
 }>();
 const model = defineModel<string | null>({ default: null });
+const instance = getCurrentInstance();
+function hasModelValue() {
+  // Resolved props cannot distinguish an omitted model from an explicitly bound null.
+  const rawProps = instance?.vnode.props;
+  return rawProps != null && ('modelValue' in rawProps || 'model-value' in rawProps);
+}
+if (!hasModelValue() && props.defaultValue != null) {
+  model.value = listedValue(props.defaultValue, props.options);
+}
+// Like the React adapter, leave a bound value alone on form reset unless a default is supplied.
+function resetDefault(): { defaultValue?: string | null } {
+  if (props.mode !== 'selection') {
+    return props.defaultValue === undefined ? {} : { defaultValue: props.defaultValue };
+  }
+  return !hasModelValue() || props.defaultValue !== undefined
+    ? { defaultValue: listedValue(props.defaultValue, props.options) }
+    : {};
+}
 const root = useTemplateRef<HTMLDivElement>('root');
 const { view, query, anchor } = useDadsCombobox(props, root, model, (next) => (model.value = next));
 const vFocusFilter: ObjectDirective<HTMLInputElement> = { mounted: (input) => input.focus() };
@@ -43,7 +68,7 @@ const vFocusFilter: ObjectDirective<HTMLInputElement> = { mounted: (input) => in
     @focusin="view.focusInvalid($event.target)"
   >
     <ComboboxRoot
-      v-bind="view.root"
+      v-bind="{ ...view.root, ...resetDefault() }"
       :value="view.selected"
       :multiple="false"
       @update:query="query = $event"

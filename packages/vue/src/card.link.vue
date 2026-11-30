@@ -3,7 +3,7 @@ import { normalizeClass, type AnchorHTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/card';
 
-interface CardLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
+interface CardLinkProps {
   href: string;
   class?: AnchorHTMLAttributes['class'];
 }

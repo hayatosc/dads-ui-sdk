@@ -42,7 +42,7 @@ async function revealPanel(value: string) {
 
 <template>
   <component :is="`h${headingLevel}`" :id="`${id}-label`">{{ label }}</component>
-  <div v-bind="{ ...$attrs, 'data-mode': 'service', 'data-position': position }">
+  <div v-bind="$attrs" data-mode="service" :data-position="position">
     <template v-for="part in parts" :key="part">
       <ul v-if="part === 'list'" :class="styles.list" :aria-labelledby="`${id}-label`">
         <li v-for="({ value, label: tabLabel }, index) in items" :key="value">

@@ -15,7 +15,7 @@ import { cn } from 'cn';
 import { styles } from '@dads-ui/styles/toc';
 import TocList, { type TocItem } from './toc.list.vue';
 
-interface TocProps extends /* @vue-ignore */ HTMLAttributes {
+interface TocProps {
   items: readonly TocItem[];
   heading?: string;
   level?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
@@ -55,7 +55,9 @@ onUnmounted(() => window.removeEventListener('hashchange', updateCurrentTarget))
 
 <template>
   <nav
-    v-bind="{ ...$attrs, 'aria-labelledby': headingId, 'data-border': border }"
+    v-bind="$attrs"
+    :aria-labelledby="headingId"
+    :data-border="border"
     :class="cn(styles.root, normalizeClass(props.class))"
   >
     <component :is="level" :id="headingId" :class="styles.heading">{{ heading }}</component>

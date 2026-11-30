@@ -2,9 +2,9 @@
 import type { FieldsetHTMLAttributes } from 'vue';
 import FieldGroup from './field-parts.group.vue';
 import ModeButtons, { type SwitchModeOption } from './switch.mode-buttons.vue';
+import { typedAttrs } from './typed-attrs';
 
-interface SwitchModeProps
-  extends /* @vue-ignore */ Omit<FieldsetHTMLAttributes, 'name' | 'aria-disabled'> {
+interface SwitchModeProps {
   label: string;
   options: readonly [SwitchModeOption, SwitchModeOption];
   modelValue: string;
@@ -23,28 +23,32 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<SwitchModeProps>();
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 defineSlots<{ label?: () => unknown }>();
+const Attrs =
+  typedAttrs<Omit<FieldsetHTMLAttributes, keyof SwitchModeProps | 'name' | 'aria-disabled'>>();
 </script>
 
 <template>
-  <FieldGroup
-    v-bind="{ ...$attrs, 'aria-disabled': undefined }"
-    :id="id"
-    :label="label"
-    :support-text="supportText"
-    :error-text="errorText"
-    :aria-describedby="ariaDescribedby"
-    :aria-invalid="ariaInvalid"
-    :form="form"
-    :disabled="disabled"
-  >
-    <template v-if="$slots.label" #label><slot name="label" /></template>
-    <ModeButtons
-      :model-value="modelValue"
-      :options="options"
-      :name="name"
+  <Attrs v-slot="native" v-bind="$attrs">
+    <FieldGroup
+      v-bind="{ ...native, 'aria-disabled': undefined }"
+      :id="id"
+      :label="label"
+      :support-text="supportText"
+      :error-text="errorText"
+      :aria-describedby="ariaDescribedby"
+      :aria-invalid="ariaInvalid"
       :form="form"
-      :class="props.class"
-      @update:model-value="emit('update:modelValue', $event)"
-    />
-  </FieldGroup>
+      :disabled="disabled"
+    >
+      <template v-if="$slots.label" #label><slot name="label" /></template>
+      <ModeButtons
+        :model-value="modelValue"
+        :options="options"
+        :name="name"
+        :form="form"
+        :class="props.class"
+        @update:model-value="emit('update:modelValue', $event)"
+      />
+    </FieldGroup>
+  </Attrs>
 </template>

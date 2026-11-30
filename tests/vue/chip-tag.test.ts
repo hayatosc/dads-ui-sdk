@@ -89,8 +89,9 @@ test.each([
     await userEvent.keyboard(' {Enter}');
     expect(onRemove).not.toHaveBeenCalled();
     await expect.element(tag).toHaveAttribute('aria-disabled', 'true');
-    await expect.element(tag).toHaveAttribute('disabled');
-    await expect.element(tag).not.toHaveFocus();
+    // DADS keeps an aria-disabled control in the tab order.
+    await expect.element(tag).not.toHaveAttribute('disabled');
+    await expect.element(tag).toHaveFocus();
 
     await view.rerender({ 'aria-disabled': enabled });
     await expect.element(tag).toHaveAttribute('aria-disabled', 'false');

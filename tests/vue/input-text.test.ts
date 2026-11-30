@@ -7,6 +7,7 @@ import InputText from '@dads-ui/vue/input-text';
 import Example from '../../vue/examples/input-text.vue';
 import InputTextExternalForm from './InputTextExternalForm.vue';
 import InputTextForm from './InputTextForm.vue';
+import { fieldName } from './field-name';
 
 function nativeInput(element: Element) {
   if (!(element instanceof HTMLInputElement)) throw new Error('Expected a native input');
@@ -41,8 +42,8 @@ test('InputText forwards native attrs and labels the generated or caller-supplie
     },
     slots: { label: () => h('strong', 'Work email') },
   });
-  const field = view.getByRole('textbox', { name: 'Work email' });
-  await expect.element(field).toHaveAccessibleName('Work email');
+  const field = view.getByRole('textbox', { name: fieldName('Work email') });
+  await expect.element(field).toHaveAccessibleName('Work email ※必須');
   const input = nativeInput(field.element());
   const generatedId = input.id;
   expect(generatedId).not.toBe('');
@@ -268,7 +269,7 @@ test('InputText requires a textual label fallback and uses it as the accessible 
     props: { label: 'Location', required: true, readonly: true },
   });
   const field = view.getByRole('textbox');
-  await expect.element(field).toHaveAccessibleName('Location');
+  await expect.element(field).toHaveAccessibleName('Location ※必須 編集不可');
   await expect.element(view.getByText('※必須', { exact: true })).toBeVisible();
   await expect.element(view.getByText('編集不可', { exact: true })).toBeVisible();
   expect(nativeInput(field.element()).readOnly).toBe(true);
@@ -327,7 +328,7 @@ test.each([
         }),
       ]),
     );
-    const field = view.getByRole('textbox', { name: 'Code' });
+    const field = view.getByRole('textbox', { name: fieldName('Code') });
     const input = nativeInput(field.element());
     const form = input.form;
     if (!form) throw new Error('Expected a native form');

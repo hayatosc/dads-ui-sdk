@@ -11,21 +11,32 @@ export type HamburgerMenuButtonProps = Omit<ComponentProps<'button'>, 'children'
   compact?: boolean;
 };
 
+// DADS keeps an aria-disabled control in the tab order, so cancel its activation instead.
+function preventActivation(event: { preventDefault(): void; stopPropagation(): void }) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 export function HamburgerMenuButton({
   expanded,
   label,
   closeLabel,
   compact = false,
   className = '',
+  onClick,
+  onClickCapture,
   ...props
 }: HamburgerMenuButtonProps) {
   const { text, icon } = hamburgerMenuButtonView(expanded, compact, label, closeLabel);
+  const inert = props['aria-disabled'] === true || props['aria-disabled'] === 'true';
   return (
     <button
       type="button"
       aria-expanded={expanded}
       className={cn(compact ? styles.hamburgerMenuIconButton : styles.root, className)}
       {...props}
+      onClick={inert ? undefined : onClick}
+      onClickCapture={inert ? preventActivation : onClickCapture}
     >
       <svg
         aria-hidden="true"

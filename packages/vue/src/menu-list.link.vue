@@ -4,7 +4,7 @@ import { cn } from 'cn';
 import { menuListStyles } from '@dads-ui/styles/menu-list';
 import type { MenuListSize, MenuListVariant } from './menu-list.types';
 
-interface MenuListLinkProps extends /* @vue-ignore */ AnchorHTMLAttributes {
+interface MenuListLinkProps {
   variant?: MenuListVariant;
   size?: MenuListSize;
   href: string;
@@ -22,12 +22,10 @@ defineSlots<{ default?: () => unknown }>();
 
 <template>
   <a
-    v-bind="{
-      ...$attrs,
-      'data-type': variant,
-      'data-size': size,
-      'data-current': ariaCurrent && ariaCurrent !== 'false' ? '' : undefined,
-    }"
+    v-bind="$attrs"
+    :data-type="variant"
+    :data-size="size"
+    :data-current="ariaCurrent && ariaCurrent !== 'false' ? '' : undefined"
     :href="href"
     :aria-current="ariaCurrent"
     :class="cn(menuListStyles.item, normalizeClass(props.class))"

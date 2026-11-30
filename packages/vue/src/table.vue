@@ -3,8 +3,7 @@ import { normalizeClass, useId, type TableHTMLAttributes } from 'vue';
 import { styles, tableClasses } from '@dads-ui/styles/table';
 import TableScroll from './table.scroll.vue';
 
-// Type native attrs for callers but leave them as fallthrough attrs at runtime.
-interface TableOptions extends /* @vue-ignore */ TableHTMLAttributes {
+interface TableOptions {
   size?: 'normal' | 'dense';
   striped?: boolean;
   highlightRows?: boolean;
@@ -38,11 +37,9 @@ const captionId = useId();
     </figcaption>
     <TableScroll :scrollable="scrollable === true" :caption-id="captionId">
       <table
-        v-bind="{
-          'aria-labelledby': caption != null || $slots.caption ? captionId : undefined,
-          'data-cell-border': cellBorder === 'all' ? '' : cellBorder,
-          ...$attrs,
-        }"
+        :aria-labelledby="caption != null || $slots.caption ? captionId : undefined"
+        :data-cell-border="cellBorder === 'all' ? '' : cellBorder"
+        v-bind="$attrs"
         :class="tableClasses(size === 'dense', striped, highlightRows, normalizeClass(props.class))"
       >
         <slot />

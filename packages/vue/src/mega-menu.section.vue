@@ -9,7 +9,7 @@ import {
 } from '@ui-sdk/vue/navigation-menu';
 import { styles } from '@dads-ui/styles/mega-menu';
 
-interface MegaMenuSectionProps extends /* @vue-ignore */ HTMLAttributes {
+interface MegaMenuSectionProps {
   label: string;
   overviewHref: string;
   overviewLabel: string;

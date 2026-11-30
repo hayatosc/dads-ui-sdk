@@ -11,7 +11,7 @@ import '@dads-ui/styles/theme.css';
 
 type NativeTextareaProps = Omit<
   ComponentProps<'textarea'>,
-  'children' | 'placeholder' | 'maxLength' | 'aria-disabled'
+  'children' | 'placeholder' | 'maxLength'
 >;
 export type TextareaProps = NativeTextareaProps &
   FieldText &
@@ -61,6 +61,8 @@ export function Textarea({
   ...textarea
 }: TextareaProps) {
   const counterError = useRef<string | undefined>(undefined);
+  // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
+  const inert = textarea['aria-disabled'] === true || textarea['aria-disabled'] === 'true';
   const [compositionStartCount, setCompositionStartCount] = useState<number | null>(null);
   const count =
     compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);
@@ -73,7 +75,7 @@ export function Textarea({
       errorText={errorText || lengthError}
       id={textarea.id}
       required={textarea.required}
-      disabled={textarea.disabled}
+      disabled={textarea.disabled || inert}
       readOnly={textarea.readOnly}
       aria-describedby={textarea['aria-describedby']}
       aria-invalid={textarea['aria-invalid']}
@@ -84,6 +86,7 @@ export function Textarea({
             {...textarea}
             {...control}
             className={cn(styles.textarea, className)}
+            readOnly={inert || textarea.readOnly}
             ref={(node) => {
               if (node) {
                 // Native custom validity is shared with the consumer. Only replace our own error.

@@ -9,7 +9,7 @@ import '@dads-ui/styles/theme.css';
 
 export type InputTextProps = Omit<
   ComponentProps<'input'>,
-  'type' | 'placeholder' | 'children' | 'aria-disabled'
+  'type' | 'placeholder' | 'children' | 'maxLength'
 > &
   FieldText & {
     type?: 'text' | 'email' | 'tel' | 'url' | 'password';
@@ -25,6 +25,8 @@ export function InputText({
   type = 'text',
   ...input
 }: InputTextProps) {
+  // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
+  const inert = input['aria-disabled'] === true || input['aria-disabled'] === 'true';
   return (
     <Field
       label={label}
@@ -32,7 +34,7 @@ export function InputText({
       errorText={errorText}
       id={input.id}
       required={input.required}
-      disabled={input.disabled}
+      disabled={input.disabled || inert}
       readOnly={input.readOnly}
       aria-describedby={input['aria-describedby']}
       aria-invalid={input['aria-invalid']}
@@ -44,6 +46,7 @@ export function InputText({
             {...control}
             className={cn(styles.input, className)}
             type={type}
+            readOnly={inert || input.readOnly}
             data-size={blockSize}
           />
         </span>

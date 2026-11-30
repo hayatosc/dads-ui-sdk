@@ -3,7 +3,7 @@ import { cn } from 'cn';
 import { normalizeClass, useId, type HTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/emergency-banner';
 
-interface EmergencyBannerProps extends /* @vue-ignore */ HTMLAttributes {
+interface EmergencyBannerProps {
   heading: string;
   headingAs?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   timestamp?: { dateTime: string; label: string };

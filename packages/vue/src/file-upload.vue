@@ -14,6 +14,7 @@ import {
   useTemplateRef,
   watch,
   watchPostEffect,
+  type FieldsetHTMLAttributes,
   type HTMLAttributes,
 } from 'vue';
 import { cn } from 'cn';
@@ -42,8 +43,9 @@ import {
 } from '@dads-ui/core/file-upload.model';
 import Button from './button.vue';
 import Checkbox from './checkbox.vue';
+import { typedAttrs } from './typed-attrs';
 
-interface FileUploadProps extends /* @vue-ignore */ HTMLAttributes {
+interface FileUploadProps {
   label: string;
   description?: string;
   name?: string;
@@ -61,6 +63,7 @@ interface FileUploadProps extends /* @vue-ignore */ HTMLAttributes {
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs = typedAttrs<Omit<FieldsetHTMLAttributes, keyof FileUploadProps>>();
 const props = withDefaults(defineProps<FileUploadProps>(), {
   multiple: undefined,
   dropArea: 'expandable',
@@ -274,105 +277,111 @@ watch(
 </script>
 
 <template>
-  <fieldset
-    v-bind="{ ...$attrs, 'data-multiple': multiple, 'data-has-error': validity ? '' : undefined }"
-    :class="cn(styles.root, normalizeClass(props.class))"
-    :disabled="disabled"
-  >
-    <legend :id="`${id}-label`">
-      <slot name="label">{{ label }}</slot>{{ required ? '（必須）' : '' }}
-    </legend>
-    <p v-if="$slots.description || description" :id="`${id}-hint`">
-      <slot name="description">{{ description }}</slot>
-    </p>
-    <div
-      ref="area"
-      :class="dropArea === 'none' ? styles.picker : cn(styles.dropArea, parts.area)"
-      v-bind="{ 'data-dragover': dragging && !expanded ? '' : undefined }"
+  <Attrs v-slot="native" v-bind="$attrs">
+    <fieldset
+      v-bind="{
+        ...native,
+        'data-multiple': multiple,
+        'data-has-error': validity ? '' : undefined,
+      }"
+      :class="cn(styles.root, normalizeClass(props.class))"
+      :disabled="disabled"
     >
-      <div :class="styles.buttonArea">
-        <label
-          :for="`${id}-chooser`"
-          :class="buttonClasses('outline', 'md', styles.choose)"
-          v-bind="{ 'data-type': 'outline', 'data-size': 'md' }"
-        >
-          <span :id="`${id}-choose`">ファイルを選択</span>
-          <input
-            :id="`${id}-chooser`"
-            ref="chooser"
-            type="file"
-            :accept="accept || undefined"
-            :multiple="multiple"
-            :required="required && !rows.length"
-            :aria-invalid="validity ? true : undefined"
-            :aria-labelledby="`${id}-label ${id}-choose`"
-            :aria-describedby="`${id}-status ${id}-errors${$slots.description || description ? ` ${id}-hint` : ''}`"
-            @change="receiveSelection"
-          />
-        </label>
-        <p v-if="dropArea !== 'none'">または、このエリア内にドラッグ＆ドロップ</p>
-      </div>
-      <p :id="`${id}-status`" :class="styles.selectSummary" role="status">{{ summary }}</p>
-      <div :id="`${id}-errors`" role="alert">
-        <ul v-if="validation.errors.length" :class="styles.errorMessages">
-          <li v-for="error in validation.errors" :key="error">＊{{ error }}</li>
-        </ul>
-      </div>
-      <div v-if="dropArea === 'expandable'" :class="styles.expandDropArea">
-        <Checkbox
-          v-model="expanded"
-          size="md"
-          label="ドラッグ＆ドロップの範囲をこのブラウザウィンドウ全体に広げる"
-        />
-      </div>
-    </div>
-    <div aria-live="polite" :class="parts.div">{{ announcement }}</div>
-    <!-- The picker clears after every selection so the same file can be chosen again. -->
-    <input ref="payload" type="file" :name="name" :multiple="multiple" hidden />
-    <p v-if="!rows.length" :class="styles.emptyMessage">ファイルが選択されていません。</p>
-    <ul v-else ref="list" :class="styles.fileList" role="list">
-      <li
-        v-for="{ key, file, source, errors } in validation.entries"
-        :key="key"
-        :class="styles.fileItem"
-        v-bind="{ 'data-error': errors.length ? '' : undefined }"
+      <legend :id="`${id}-label`">
+        <slot name="label">{{ label }}</slot>{{ required ? '（必須）' : '' }}
+      </legend>
+      <p v-if="$slots.description || description" :id="`${id}-hint`">
+        <slot name="description">{{ description }}</slot>
+      </p>
+      <div
+        ref="area"
+        :class="dropArea === 'none' ? styles.picker : cn(styles.dropArea, parts.area)"
+        v-bind="{ 'data-dragover': dragging && !expanded ? '' : undefined }"
       >
-        <Button
-          variant="text"
-          size="xs"
-          :class="styles.removeButton"
-          :aria-label="`${file.name}を解除`"
-          :aria-describedby="errors.length ? `${id}-${key}-errors` : undefined"
-          @click="remove(key)"
-          >解除</Button
+        <div :class="styles.buttonArea">
+          <label
+            :for="`${id}-chooser`"
+            :class="buttonClasses('outline', 'md', styles.choose)"
+            v-bind="{ 'data-type': 'outline', 'data-size': 'md' }"
+          >
+            <span :id="`${id}-choose`">ファイルを選択</span>
+            <input
+              :id="`${id}-chooser`"
+              ref="chooser"
+              type="file"
+              :accept="accept || undefined"
+              :multiple="multiple"
+              :required="required && !rows.length"
+              :aria-invalid="validity ? true : undefined"
+              :aria-labelledby="`${id}-label ${id}-choose`"
+              :aria-describedby="`${id}-status ${id}-errors${$slots.description || description ? ` ${id}-hint` : ''}`"
+              @change="receiveSelection"
+            />
+          </label>
+          <p v-if="dropArea !== 'none'">または、このエリア内にドラッグ＆ドロップ</p>
+        </div>
+        <p :id="`${id}-status`" :class="styles.selectSummary" role="status">{{ summary }}</p>
+        <div :id="`${id}-errors`" role="alert">
+          <ul v-if="validation.errors.length" :class="styles.errorMessages">
+            <li v-for="error in validation.errors" :key="error">＊{{ error }}</li>
+          </ul>
+        </div>
+        <div v-if="dropArea === 'expandable'" :class="styles.expandDropArea">
+          <Checkbox
+            v-model="expanded"
+            size="md"
+            label="ドラッグ＆ドロップの範囲をこのブラウザウィンドウ全体に広げる"
+          />
+        </div>
+      </div>
+      <div aria-live="polite" :class="parts.div">{{ announcement }}</div>
+      <!-- The picker clears after every selection so the same file can be chosen again. -->
+      <input ref="payload" type="file" :name="name" :multiple="multiple" hidden />
+      <p v-if="!rows.length" :class="styles.emptyMessage">ファイルが選択されていません。</p>
+      <ul v-else ref="list" :class="styles.fileList" role="list">
+        <li
+          v-for="{ key, file, source, errors } in validation.entries"
+          :key="key"
+          :class="styles.fileItem"
+          v-bind="{ 'data-error': errors.length ? '' : undefined }"
         >
-        <span :class="styles.fileMarker" aria-hidden="true" />
-        <div :class="styles.fileInfo">
-          <p>
-            <strong :class="styles.fileName">{{ file.name }}</strong>
-            <span :class="styles.fileMeta">
-              {{ formatBytes(file.size) }}（{{ file.size.toLocaleString('ja-JP') }}バイト）
-            </span>
-          </p>
-          <div v-if="errors.length" :id="`${id}-${key}-errors`">
-            <p v-for="(error, index) in errors" :key="index">＊{{ error }}</p>
+          <Button
+            variant="text"
+            size="xs"
+            :class="styles.removeButton"
+            :aria-label="`${file.name}を解除`"
+            :aria-describedby="errors.length ? `${id}-${key}-errors` : undefined"
+            @click="remove(key)"
+            >解除</Button
+          >
+          <span :class="styles.fileMarker" aria-hidden="true" />
+          <div :class="styles.fileInfo">
+            <p>
+              <strong :class="styles.fileName">{{ file.name }}</strong>
+              <span :class="styles.fileMeta">
+                {{ formatBytes(file.size) }}（{{ file.size.toLocaleString('ja-JP') }}バイト）
+              </span>
+            </p>
+            <div v-if="errors.length" :id="`${id}-${key}-errors`">
+              <p v-for="(error, index) in errors" :key="index">＊{{ error }}</p>
+            </div>
+          </div>
+          <input
+            v-if="source === 'stored'"
+            type="hidden"
+            :name="existingName ?? name"
+            :value="file.id"
+          />
+        </li>
+      </ul>
+      <Teleport v-if="ownerDocument && dragging" :to="ownerDocument.body">
+        <div :class="styles.viewportOverlay" aria-hidden="true">
+          <div :class="styles.viewportOverlayMessage">
+            <span>このエリア内にファイルを</span>
+            <span>ドラッグ＆ドロップ</span>
           </div>
         </div>
-        <input
-          v-if="source === 'stored'"
-          type="hidden"
-          :name="existingName ?? name"
-          :value="file.id"
-        />
-      </li>
-    </ul>
-    <Teleport v-if="ownerDocument && dragging" :to="ownerDocument.body">
-      <div :class="styles.viewportOverlay" aria-hidden="true">
-        <div :class="styles.viewportOverlayMessage">
-          <span>このエリア内にファイルを</span>
-          <span>ドラッグ＆ドロップ</span>
-        </div>
-      </div>
-    </Teleport>
-  </fieldset>
+      </Teleport>
+    </fieldset>
+  </Attrs>
 </template>

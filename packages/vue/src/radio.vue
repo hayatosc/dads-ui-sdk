@@ -11,6 +11,7 @@ import {
   onBeforeUnmount,
   onMounted,
   onUpdated,
+  useAttrs,
   useId,
   useTemplateRef,
   type InputHTMLAttributes,
@@ -19,12 +20,9 @@ import {
 import { radioClasses } from '@dads-ui/styles/radio';
 import FieldChoice from './field-parts.choice.vue';
 import { useFieldGroupAssociation } from './field-parts.context';
+import { typedAttrs } from './typed-attrs';
 
-interface RadioProps
-  extends /* @vue-ignore */ Omit<
-    InputHTMLAttributes,
-    'type' | 'size' | 'aria-disabled' | 'checked' | 'name' | 'value'
-  > {
+interface RadioProps {
   label: string;
   name: string;
   value: string;
@@ -39,6 +37,7 @@ interface RadioProps
 }
 
 defineOptions({ inheritAttrs: false });
+const Attrs = typedAttrs<Omit<InputHTMLAttributes, keyof RadioProps | 'type'>>();
 const props = withDefaults(defineProps<RadioProps>(), {
   size: 'sm',
   checked: undefined,
@@ -148,6 +147,14 @@ onMounted(reconcileChecked);
 onUpdated(reconcileChecked);
 onBeforeUnmount(() => stopSync?.());
 
+const attrs = useAttrs();
+const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+// DADS keeps an aria-disabled choice focusable, so cancel the selection instead.
+function preventChoice(event: MouseEvent) {
+  event.preventDefault();
+  event.stopImmediatePropagation();
+}
+
 function changeSelection(event: Event) {
   const node = event.currentTarget;
   if (node instanceof HTMLInputElement && node.checked) emit('update:modelValue', node.value);
@@ -157,16 +164,18 @@ function changeSelection(event: Event) {
 <template>
   <FieldChoice :label="label" :size="size" :classes="classes" :for="inputId">
     <template v-if="$slots.label" #label><slot name="label" /></template>
-    <input
-      ref="input"
-      v-radio-checked
-      v-bind="{ ...$attrs, ...association, 'aria-disabled': undefined }"
-      type="radio"
-      :id="inputId"
-      :name="name"
-      :value="value"
-      :class="classes.input"
-      @change="changeSelection"
-    />
+    <Attrs v-slot="native" v-bind="$attrs">
+      <input
+        ref="input"
+        v-radio-checked
+        v-bind="{ ...native, ...association, ...(isInert() && { onClickCapture: preventChoice }) }"
+        type="radio"
+        :id="inputId"
+        :name="name"
+        :value="value"
+        :class="classes.input"
+        @change="changeSelection"
+      />
+    </Attrs>
   </FieldChoice>
 </template>

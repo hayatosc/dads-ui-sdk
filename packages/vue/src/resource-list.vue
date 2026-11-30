@@ -7,7 +7,7 @@ import { cn } from 'cn';
 import { normalizeClass, type HTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/resource-list';
 
-interface ResourceListProps extends /* @vue-ignore */ HTMLAttributes {
+interface ResourceListProps {
   class?: HTMLAttributes['class'];
 }
 
