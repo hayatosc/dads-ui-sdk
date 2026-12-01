@@ -29,7 +29,9 @@ import {
   calendarDateInBounds,
   calendarMonthInBounds,
   calendarYearLabel,
+  adjacentDateField,
   dateFieldLabels,
+  dateFieldMaxLength,
   dateFieldOrder,
 } from '@dads-ui/core/date-picker.model';
 import {
@@ -290,7 +292,7 @@ export function DatePicker({
               <input
                 type="text"
                 inputMode="numeric"
-                maxLength={key === 'year' ? 4 : 2}
+                maxLength={dateFieldMaxLength[key]}
                 className={parts.input}
                 value={draft[key]}
                 required={required}
@@ -305,22 +307,7 @@ export function DatePicker({
                 onInvalid={() => setVisited(true)}
                 onChange={(e) => update({ ...draft, [key]: e.target.value })}
                 onKeyDown={(e) => {
-                  const field = e.currentTarget;
-                  if (
-                    separated ||
-                    e.shiftKey ||
-                    e.ctrlKey ||
-                    e.altKey ||
-                    e.metaKey ||
-                    field.selectionStart !== field.selectionEnd
-                  )
-                    return;
-                  const target =
-                    e.key === 'ArrowLeft' && field.selectionStart === 0
-                      ? dateFieldOrder[index - 1]
-                      : e.key === 'ArrowRight' && field.selectionEnd === field.value.length
-                        ? dateFieldOrder[index + 1]
-                        : undefined;
+                  const target = adjacentDateField(index, separated, e, e.currentTarget);
                   if (target) {
                     e.preventDefault();
                     inputs.current[target]?.focus();

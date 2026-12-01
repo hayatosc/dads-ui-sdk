@@ -3,6 +3,31 @@ import { addDays, addYears, clampDate, formatDate, isISODate } from '@ui-sdk/cor
 export const dateFieldOrder = ['year', 'month', 'day'] as const;
 export const dateFieldLabels = { year: '年', month: '月', day: '日' } as const;
 export type DateFields = Record<(typeof dateFieldOrder)[number], string>;
+export const dateFieldMaxLength = { year: 4, month: 2, day: 2 } as const satisfies Record<
+  keyof DateFields,
+  number
+>;
+
+export function adjacentDateField(
+  index: number,
+  separated: boolean,
+  key: { key: string; shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean },
+  field: { selectionStart: number | null; selectionEnd: number | null; value: string },
+): keyof DateFields | undefined {
+  const { selectionStart, selectionEnd, value } = field;
+  if (
+    separated ||
+    key.shiftKey ||
+    key.ctrlKey ||
+    key.altKey ||
+    key.metaKey ||
+    selectionStart !== selectionEnd
+  )
+    return undefined;
+  if (key.key === 'ArrowLeft' && selectionStart === 0) return dateFieldOrder[index - 1];
+  if (key.key === 'ArrowRight' && selectionEnd === value.length) return dateFieldOrder[index + 1];
+  return undefined;
+}
 
 export function fromDate(date: string | null) {
   return {

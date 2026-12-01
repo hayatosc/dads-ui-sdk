@@ -27,7 +27,9 @@ import {
   calendarBounds,
   calendarDateInBounds,
   calendarMonthInBounds,
+  adjacentDateField,
   dateFieldLabels,
+  dateFieldMaxLength,
   dateFieldOrder,
   dateFieldsMonth,
   fromDate,
@@ -179,23 +181,8 @@ function edit(field: keyof DateFields, event: Event) {
 
 function navigate(index: number, event: KeyboardEvent) {
   const field = event.currentTarget;
-  if (
-    props.layout === 'separated' ||
-    event.isComposing ||
-    event.shiftKey ||
-    event.ctrlKey ||
-    event.altKey ||
-    event.metaKey ||
-    !(field instanceof HTMLInputElement) ||
-    field.selectionStart !== field.selectionEnd
-  )
-    return;
-  const target =
-    event.key === 'ArrowLeft' && field.selectionStart === 0
-      ? dateFieldOrder[index - 1]
-      : event.key === 'ArrowRight' && field.selectionEnd === field.value.length
-        ? dateFieldOrder[index + 1]
-        : undefined;
+  if (event.isComposing || !(field instanceof HTMLInputElement)) return;
+  const target = adjacentDateField(index, props.layout === 'separated', event, field);
   if (target) {
     event.preventDefault();
     inputs[target]?.focus();
@@ -263,7 +250,7 @@ function clear() {
             :ref="(el) => setInput(field, el)"
             type="text"
             inputmode="numeric"
-            :maxlength="field === 'year' ? 4 : 2"
+            :maxlength="dateFieldMaxLength[field]"
             :class="parts.input"
             :form="form"
             :value="draft[field]"

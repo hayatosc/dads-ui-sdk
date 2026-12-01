@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join } from 'node:path';
+import { basename, join, posix } from 'node:path';
 import { test } from 'node:test';
+import { transform } from 'lightningcss';
 import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
 import corePackage from '../../packages/core/package.json';
@@ -156,50 +157,82 @@ await test('both registries install complete, acyclic graphs with the theme and 
   ]);
 });
 
-await test('static imports in installed source resolve without file-level cycles', () => {
-  for (const { index, items } of [react, vue]) {
-    const named = new Map(items.map((item) => [`@${index.name}/${item.name}`, item]));
-    const reachable = (name: string, visited = new Set<string>()) => {
-      if (visited.has(name)) return visited;
-      visited.add(name);
-      const item = named.get(name);
-      assert.ok(item, name);
-      for (const dependency of item.registryDependencies) reachable(dependency, visited);
-      return visited;
-    };
-    const edges = new Map<string, string[]>();
-    for (const [name, item] of named) {
-      const available = new Set<string>();
-      for (const entry of reachable(name))
-        for (const file of named.get(entry)?.files ?? []) available.add(basename(file.path));
-      for (const { path, content } of item.files) {
-        const local = path.endsWith('.css')
-          ? [...content.matchAll(/^@import\s+['"](\.\/[^'"]+)['"]/gm)].map((match) => match[1])
-          : /\.(?:tsx?|vue)$/.test(path)
-            ? sourceImports(path, content).map(({ name }) => name)
-            : [];
-        const dependencies: string[] = [];
-        for (const specifier of local) {
-          if (!specifier?.startsWith('./')) continue;
-          const target = specifier.slice(2);
-          const resolved = [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].find(
-            (candidate) => available.has(candidate),
-          );
-          assert.ok(resolved, `${index.name}: ${path} -> ${specifier}`);
-          dependencies.push(resolved);
-        }
-        edges.set(basename(path), dependencies);
+function assertInstalledSourceGraph({ index, items }: ReturnType<typeof buildRegistry>) {
+  const named = new Map(items.map((item) => [`@${index.name}/${item.name}`, item]));
+  const reachable = (name: string, visited = new Set<string>()) => {
+    if (visited.has(name)) return visited;
+    visited.add(name);
+    const item = named.get(name);
+    assert.ok(item, name);
+    for (const dependency of item.registryDependencies) reachable(dependency, visited);
+    return visited;
+  };
+  const edges = new Map<string, string[]>();
+  for (const [name, item] of named) {
+    const available = new Set<string>();
+    for (const entry of reachable(name))
+      for (const file of named.get(entry)?.files ?? []) available.add(basename(file.path));
+    for (const { path, content } of item.files) {
+      const css = path.endsWith('.css');
+      const local = css
+        ? (
+            transform({ filename: path, code: Buffer.from(content), analyzeDependencies: true })
+              .dependencies ?? []
+          ).flatMap((dep) =>
+            dep.type === 'import' && !/^(?:[a-z][\w+.-]*:|\/|#)/i.test(dep.url) ? [dep.url] : [],
+          )
+        : /\.(?:tsx?|vue)$/.test(path)
+          ? sourceImports(path, content).flatMap(({ name }) =>
+              /^\.\.?\//.test(name) ? [name] : [],
+            )
+          : [];
+      const dependencies: string[] = [];
+      for (const specifier of local) {
+        const target = posix.normalize(specifier);
+        const candidates = css
+          ? [target]
+          : [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`];
+        const resolved = candidates.find((candidate) => available.has(candidate));
+        assert.ok(resolved, `${index.name}: ${path} -> ${specifier}`);
+        dependencies.push(resolved);
       }
+      edges.set(basename(path), dependencies);
     }
-    const checked = new Set<string>();
-    const visit = (file: string, active: string[]) => {
-      assert.ok(!active.includes(file), `${index.name}: ${[...active, file].join(' -> ')}`);
-      if (checked.has(file)) return;
-      for (const dependency of edges.get(file) ?? []) visit(dependency, [...active, file]);
-      checked.add(file);
-    };
-    for (const file of edges.keys()) visit(file, []);
   }
+  const checked = new Set<string>();
+  const visit = (file: string, active: string[]) => {
+    assert.ok(!active.includes(file), `${index.name}: ${[...active, file].join(' -> ')}`);
+    if (checked.has(file)) return;
+    for (const dependency of edges.get(file) ?? []) visit(dependency, [...active, file]);
+    checked.add(file);
+  };
+  for (const file of edges.keys()) visit(file, []);
+}
+
+await test('static imports in installed source resolve without file-level cycles', () => {
+  for (const registry of [react, vue]) assertInstalledSourceGraph(registry);
+});
+
+await test('installed CSS dependencies include URL imports and detect missing files and cycles', () => {
+  const withThemeImport = (specifier: string) => ({
+    ...vue,
+    items: vue.items.map((item) => ({
+      ...item,
+      files: item.files.map((file) =>
+        file.path === 'dads-theme.css'
+          ? { ...file, content: `@import url(${specifier}) layer(base); ${file.content}` }
+          : file,
+      ),
+    })),
+  });
+  assert.throws(
+    () => assertInstalledSourceGraph(withThemeImport('"./missing.css"')),
+    /dads-theme\.css -> \.\/missing\.css/,
+  );
+  assert.throws(
+    () => assertInstalledSourceGraph(withThemeImport('./dads-theme.css')),
+    /dads-theme\.css -> dads-theme\.css/,
+  );
 });
 
 await test('InputText installs a private shared field-parts helper in both registries', () => {

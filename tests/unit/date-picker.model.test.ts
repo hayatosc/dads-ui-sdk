@@ -1,12 +1,31 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  adjacentDateField,
+  dateFieldMaxLength,
   calendarBounds,
   calendarDateInBounds,
   calendarMonthInBounds,
   calendarYearLabel,
   validateDate,
 } from '../../packages/core/src/date-picker.model';
+
+await test('date segments preserve native editing except at an unmodified caret boundary', () => {
+  const left = { key: 'ArrowLeft', altKey: false, ctrlKey: false, metaKey: false, shiftKey: false };
+  const right = { ...left, key: 'ArrowRight' };
+  const start = { selectionStart: 0, selectionEnd: 0, value: '12' };
+  const end = { ...start, selectionStart: 2, selectionEnd: 2 };
+  assert.deepEqual(dateFieldMaxLength, { year: 4, month: 2, day: 2 });
+  assert.equal(adjacentDateField(1, false, left, start), 'year');
+  assert.equal(adjacentDateField(1, false, right, end), 'day');
+  assert.equal(adjacentDateField(0, false, left, start), undefined);
+  assert.equal(adjacentDateField(2, false, right, end), undefined);
+  assert.equal(adjacentDateField(1, true, left, start), undefined);
+  assert.equal(adjacentDateField(1, false, left, end), undefined);
+  assert.equal(adjacentDateField(1, false, left, { ...start, selectionEnd: 1 }), undefined);
+  for (const modifier of ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const)
+    assert.equal(adjacentDateField(1, false, { ...left, [modifier]: true }, start), undefined);
+});
 
 await test('calendar limits constrain navigation without replacing the committed value', () => {
   const bounds = { min: '2025-02-03', max: '2025-04-12' };
