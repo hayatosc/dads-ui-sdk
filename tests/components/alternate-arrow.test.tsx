@@ -10,7 +10,7 @@ test('React application Tab ignores handled, modified and IME alternate arrows',
   const view = await render(<Tab mode="application" label="Sections" items={items} />);
   const first = view.getByRole('tab', { name: 'First' });
   first.element().focus();
-  expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
+  await expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
 });
 
 test('React Carousel ignores handled, modified and IME alternate arrows', async () => {
@@ -25,5 +25,5 @@ test('React Carousel ignores handled, modified and IME alternate arrows', async 
   const view = await render(<Carousel heading="Gallery" slides={slides} />);
   const first = view.getByRole('tab', { name: 'スライド1', exact: true });
   first.element().focus();
-  expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
+  await expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
 });

@@ -1,6 +1,6 @@
 import { expect } from 'vitest';
 
-export function expectIgnoredAlternateArrow(tab: Element, key: string) {
+export async function expectIgnoredAlternateArrow(tab: Element, key: string) {
   for (const options of [
     {},
     { altKey: true },
@@ -19,8 +19,11 @@ export function expectIgnoredAlternateArrow(tab: Element, key: string) {
     const alreadyHandled = Object.keys(options).length === 0;
     if (alreadyHandled) event.preventDefault();
     tab.dispatchEvent(event);
-    expect(event.defaultPrevented, JSON.stringify(options)).toBe(alreadyHandled);
-    expect(document.activeElement, JSON.stringify(options)).toBe(tab);
-    expect(tab.getAttribute('aria-selected'), JSON.stringify(options)).toBe('true');
+    const scenario = alreadyHandled ? 'already handled' : JSON.stringify(options);
+    expect(event.defaultPrevented, scenario).toBe(alreadyHandled);
+    // Vue moves focus after its render, so a synchronous check can miss a regression.
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    expect(document.activeElement, scenario).toBe(tab);
+    expect(tab.getAttribute('aria-selected'), scenario).toBe('true');
   }
 }

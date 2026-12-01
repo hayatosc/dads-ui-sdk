@@ -53,7 +53,7 @@ test('Vue Carousel ignores handled, modified and IME alternate arrows', async ()
   });
   const first = view.getByRole('tab', { name: 'スライド1', exact: true });
   first.element().focus();
-  expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
+  await expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
 });
 
 test('Carousel synchronizes the wide preview, four arrows, focus and named panels', async () => {
