@@ -4,18 +4,14 @@ export { default as NotificationBannerStatus } from './notification-banner.statu
 
 <script setup lang="ts">
 import { computed, normalizeClass, useId, useTemplateRef, type HTMLAttributes } from 'vue';
+import {
+  notificationSeverityLabels,
+  type NotificationType,
+} from '@dads-ui/core/notification-banner.model';
 import { bannerClasses, styles } from '@dads-ui/styles/notification-banner';
 
-const severityLabels = {
-  success: '成功',
-  error: 'エラー',
-  warning: '警告',
-  'info-1': 'インフォメーション',
-  'info-2': 'インフォメーション',
-} satisfies Record<Parameters<typeof bannerClasses>[0], string>;
-
 interface NotificationBannerProps {
-  type?: keyof typeof severityLabels;
+  type?: NotificationType;
   variant?: 'standard' | 'color-chip';
   heading: string;
   headingAs?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
@@ -54,7 +50,12 @@ const classes = computed(() =>
     :class="classes.root"
   >
     <component :is="headingAs" :id="headingId" :class="styles.heading">
-      <svg :class="classes.icon" viewBox="0 0 24 24" role="img" :aria-label="severityLabels[type]">
+      <svg
+        :class="classes.icon"
+        viewBox="0 0 24 24"
+        role="img"
+        :aria-label="notificationSeverityLabels[type]"
+      >
         <template v-if="type === 'success'">
           <circle cx="12" cy="12" r="10" fill="currentColor" />
           <path d="m17.6 9.6-7 7-4.3-4.3L7.7 11l2.9 2.9 5.7-5.6 1.3 1.4Z" fill="Canvas" />

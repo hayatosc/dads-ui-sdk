@@ -480,7 +480,7 @@ await test('the adapters install identical editable recipes and models', () => {
     'search-box': ['search-box.styles.ts'],
     radio: ['radio.styles.ts'],
     select: ['select.styles.ts'],
-    'notification-banner': ['notification-banner.styles.ts'],
+    'notification-banner': ['notification-banner.styles.ts', 'notification-banner.model.ts'],
     'page-navigation': ['page-navigation.styles.ts'],
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
     switch: ['switch.styles.ts'],
@@ -568,6 +568,7 @@ await test('the Vue notification banner installs the status part and shared styl
   const banner = vue.items.find((i) => i.name === 'notification-banner');
   assert.ok(banner);
   assert.deepEqual(banner.files.map((file) => file.path).sort(), [
+    'notification-banner.model.ts',
     'notification-banner.status.vue',
     'notification-banner.styles.ts',
     'notification-banner.vue',
