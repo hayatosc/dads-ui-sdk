@@ -57,6 +57,16 @@ export function validateDate(
   return { value: iso, problem: '' };
 }
 
+export function visibleDateError(
+  problem: string,
+  visited: boolean,
+  disabled: boolean | undefined,
+  readOnly: boolean | undefined,
+  ariaDisabled: boolean,
+) {
+  return visited && !disabled && !readOnly && !ariaDisabled ? problem : '';
+}
+
 type DateBounds = { min?: string; max?: string };
 
 export const calendarLabels = {

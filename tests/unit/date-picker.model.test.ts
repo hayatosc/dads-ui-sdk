@@ -13,7 +13,18 @@ import {
   calendarMonthInBounds,
   calendarYearLabel,
   validateDate,
+  visibleDateError,
 } from '../../packages/core/src/date-picker.model';
+
+await test('only a visited, editable date field exposes its validation error', () => {
+  const problem = '実在する年月日を入力してください。';
+  assert.equal(visibleDateError(problem, true, undefined, undefined, false), problem);
+  assert.equal(visibleDateError(problem, false, false, false, false), '');
+  assert.equal(visibleDateError(problem, true, true, false, false), '');
+  assert.equal(visibleDateError(problem, true, false, true, false), '');
+  assert.equal(visibleDateError(problem, true, false, false, true), '');
+  assert.equal(visibleDateError('', true, false, false, false), '');
+});
 
 await test('date segments preserve native editing except at an unmodified caret boundary', () => {
   const left = { key: 'ArrowLeft', altKey: false, ctrlKey: false, metaKey: false, shiftKey: false };

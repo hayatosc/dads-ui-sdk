@@ -23,6 +23,7 @@ import { selectStyles } from './select';
 import {
   type DateFields,
   validateDate,
+  visibleDateError,
   fromDate,
   calendarBounds,
   dateFieldsMonth,
@@ -242,7 +243,7 @@ export function DatePicker({
   const inert = ariaDisabled === true || ariaDisabled === 'true';
   if (open && (!withCalendar || disabled || readOnly || inert)) setOpen(false);
   const { value, problem } = validateDate(draft, required, min, max);
-  const error = !disabled && !readOnly && !inert && visited ? problem : '';
+  const error = visibleDateError(problem, visited, disabled, readOnly, inert);
   const separated = layout === 'separated';
   const parts = separated ? separatedFields : consolidatedFields;
   const describedBy =

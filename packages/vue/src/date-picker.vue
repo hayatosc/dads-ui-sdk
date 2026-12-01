@@ -36,6 +36,7 @@ import {
   dateFieldsMonth,
   fromDate,
   validateDate,
+  visibleDateError,
   type DateFields,
 } from '@dads-ui/core/date-picker.model';
 import {
@@ -94,9 +95,13 @@ const isReadOnly = computed(() => props.readonly);
 // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
 const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
 const error = computed(() =>
-  !props.disabled && !isReadOnly.value && !inert.value && visited.value
-    ? validation.value.problem
-    : '',
+  visibleDateError(
+    validation.value.problem,
+    visited.value,
+    props.disabled,
+    isReadOnly.value,
+    inert.value,
+  ),
 );
 const parts = computed(() => (props.layout === 'separated' ? separatedFields : consolidatedFields));
 const describedBy = computed(
