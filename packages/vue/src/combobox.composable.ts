@@ -11,21 +11,31 @@ export function useDadsCombobox(
   const anchor = ref<HTMLButtonElement | null>(null);
   const query = ref('');
   const bind = createComboboxBehavior();
-  const view = computed(() =>
-    bind(props, {
+  const trigger = () => root.value?.querySelector('button');
+  const view = computed(() => {
+    const parts = bind(props, {
       id,
       value: model.value,
       query: query.value,
-      trigger: () => root.value?.querySelector('button'),
+      restoreTriggerFocus: () => trigger()?.focus(),
       setQuery: (next) => (query.value = next),
       commitValue,
-      prepareFilter(trigger) {
-        anchor.value = trigger ?? null;
+      prepareFilter() {
+        const button = trigger();
+        anchor.value = button ?? null;
         // Keep SDK pointer focus on the trigger until the popup input mounts.
-        trigger?.focus({ preventScroll: true });
+        button?.focus({ preventScroll: true });
       },
-    }),
-  );
+    });
+    return {
+      ...parts,
+      focusInvalid(target: EventTarget | null) {
+        if (!parts.selection || !(target instanceof Element) || !target.matches(':invalid')) return;
+        const button = trigger();
+        if (button?.getAttribute('aria-expanded') === 'false') button.focus();
+      },
+    };
+  });
   watch(
     [model, () => view.value.selected],
     ([value, selected]) => {

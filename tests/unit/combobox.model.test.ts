@@ -13,16 +13,18 @@ const city: ComboboxFieldProps = {
 function setup(value: string | null) {
   const commits: (string | null)[] = [];
   const queries: string[] = [];
+  const effects: string[] = [];
   const bind = createComboboxBehavior();
   const bindings = {
     id: 'city',
     value,
     query: 'Tok',
-    trigger: () => null,
+    prepareFilter: () => effects.push('prepare'),
+    restoreTriggerFocus: () => effects.push('restore'),
     setQuery: (next: string) => queries.push(next),
     commitValue: (next: string | null) => commits.push(next),
   };
-  return { bind: (props: ComboboxFieldProps) => bind(props, bindings), queries, commits };
+  return { bind: (props: ComboboxFieldProps) => bind(props, bindings), queries, commits, effects };
 }
 
 await test('selection filters without committing a draft and clears the query when opened', () => {
@@ -41,6 +43,25 @@ await test('selection filters without committing a draft and clears the query wh
   assert.equal(cancellations, 1);
   assert.deepEqual(commits, ['Tokyo', 'Other city']);
   assert.deepEqual(queries, ['']);
+});
+
+await test('only completed selection dismissal by item or Escape requests focus restoration', () => {
+  const { bind, effects } = setup(null);
+  const selection = bind(city).root;
+  selection.onOpenChange(true, { reason: 'trigger-press' });
+  selection.onOpenChangeComplete(true);
+  selection.onOpenChange(false, { reason: 'item-press' });
+  assert.deepEqual(effects, ['prepare']);
+  selection.onOpenChangeComplete(false);
+  selection.onOpenChangeComplete(false);
+  selection.onOpenChange(false, { reason: 'escape-key' });
+  selection.onOpenChangeComplete(false);
+  selection.onOpenChange(false, { reason: 'trigger-press' });
+  selection.onOpenChangeComplete(false);
+  const suggestion = bind({ ...city, mode: 'suggestion' }).root;
+  suggestion.onOpenChange(false, { reason: 'escape-key' });
+  suggestion.onOpenChangeComplete(false);
+  assert.deepEqual(effects, ['prepare', 'restore', 'restore']);
 });
 
 await test('both adapters receive the same SDK bindings for each mode', () => {

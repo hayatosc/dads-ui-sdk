@@ -23,7 +23,7 @@ export function useDadsCombobox(props: ComboboxProps) {
     id,
     value: value === undefined ? localValue : value,
     query,
-    trigger: () => anchor,
+    restoreTriggerFocus: () => anchor?.focus(),
     setQuery,
     commitValue(next) {
       if (props.mode === 'selection' && value === undefined) setLocalValue(next);
@@ -35,6 +35,16 @@ export function useDadsCombobox(props: ComboboxProps) {
 
   return {
     ...view,
+    focusInvalid(target: EventTarget | null) {
+      // The SDK can focus the invalid form control before the popup input is mounted.
+      if (
+        view.selection &&
+        anchor?.getAttribute('aria-expanded') === 'false' &&
+        target instanceof Element &&
+        target.matches(':invalid')
+      )
+        anchor.focus();
+    },
     root: {
       ...view.root,
       ...(view.selection

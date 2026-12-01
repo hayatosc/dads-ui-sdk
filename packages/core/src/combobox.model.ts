@@ -38,10 +38,10 @@ interface ComboboxBindings {
   id: string;
   value: string | null | undefined;
   query: string;
-  trigger: () => HTMLButtonElement | null | undefined;
   setQuery: (query: string) => void;
   commitValue: (value: string | null) => void;
-  prepareFilter?: (trigger: HTMLButtonElement | null | undefined) => void;
+  prepareFilter?: () => void;
+  restoreTriggerFocus: () => void;
 }
 
 export function createComboboxBehavior() {
@@ -49,7 +49,8 @@ export function createComboboxBehavior() {
 
   return function bind(props: ComboboxFieldProps, bindings: ComboboxBindings) {
     const { mode, label, options, name, description, error } = props;
-    const { id, value, query, trigger, setQuery, commitValue, prepareFilter } = bindings;
+    const { id, value, query, setQuery, commitValue, prepareFilter, restoreTriggerFocus } =
+      bindings;
     const selection = mode === 'selection';
     const labelId = `${id}-label`;
     const valueId = `${id}-value`;
@@ -86,14 +87,14 @@ export function createComboboxBehavior() {
         ) => {
           if (selection && open) {
             setQuery('');
-            prepareFilter?.(trigger());
+            prepareFilter?.();
           }
           returnFocus = selection && !open && (reason === 'item-press' || reason === 'escape-key');
         },
         onOpenChangeComplete: (open: boolean) => {
           if (open || !returnFocus) return;
           returnFocus = false;
-          trigger()?.focus();
+          restoreTriggerFocus();
         },
       },
       trigger: {
@@ -108,12 +109,6 @@ export function createComboboxBehavior() {
         ...fieldAria,
       },
       list: { 'aria-label': `${label}の候補` },
-      focusInvalid(target: EventTarget | null) {
-        // The SDK form control can receive focus while the popup input is unmounted.
-        if (!selection || !(target instanceof Element) || !target.matches(':invalid')) return;
-        const button = trigger();
-        if (button?.getAttribute('aria-expanded') === 'false') button.focus();
-      },
     };
   };
 }
