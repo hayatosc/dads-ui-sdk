@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from 'cn';
+import { isComposing } from '@ui-sdk/core';
 import {
   carouselMarkerTarget,
   carouselView,
@@ -147,7 +148,16 @@ export function Carousel({
   // SDK tabs handle the horizontal axis; DADS also accepts Up/Down on its numbered markers.
   function moveVertically(event: KeyboardEvent<HTMLButtonElement>, from: number) {
     if (event.target !== event.currentTarget) return;
-    const to = carouselMarkerTarget(from, slides.length, event);
+    if (
+      event.defaultPrevented ||
+      isComposing(event.nativeEvent) ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    const to = carouselMarkerTarget(from, slides.length, event.key);
     if (to === undefined) return;
     const destination = slides[to];
     const marker = event.currentTarget

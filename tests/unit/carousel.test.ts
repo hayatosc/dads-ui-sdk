@@ -6,22 +6,14 @@ import {
   type CarouselSlide,
 } from '../../packages/core/src/carousel.model';
 
-await test('only unmodified vertical marker keys move through the carousel', () => {
-  const event = {
-    key: 'ArrowDown',
-    defaultPrevented: false,
-    altKey: false,
-    ctrlKey: false,
-    metaKey: false,
-    shiftKey: false,
-  };
-  assert.equal(carouselMarkerTarget(2, 3, event), 0);
-  assert.equal(carouselMarkerTarget(0, 3, { ...event, key: 'ArrowUp' }), 2);
-  assert.equal(carouselMarkerTarget(0, 3, { ...event, key: 'ArrowRight' }), undefined);
-  assert.equal(carouselMarkerTarget(0, 3, { ...event, isComposing: true }), undefined);
-  assert.equal(carouselMarkerTarget(0, 3, { ...event, nativeEvent: { keyCode: 229 } }), undefined);
-  for (const key of ['defaultPrevented', 'altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const)
-    assert.equal(carouselMarkerTarget(0, 3, { ...event, [key]: true }), undefined);
+await test('vertical marker keys wrap through the carousel', () => {
+  const acceptsEvent: KeyboardEvent extends Parameters<typeof carouselMarkerTarget>[2]
+    ? true
+    : false = false;
+  assert.equal(acceptsEvent, false);
+  assert.equal(carouselMarkerTarget(2, 3, 'ArrowDown'), 0);
+  assert.equal(carouselMarkerTarget(0, 3, 'ArrowUp'), 2);
+  assert.equal(carouselMarkerTarget(0, 3, 'ArrowRight'), undefined);
 });
 
 const slide = (id: string): CarouselSlide => ({

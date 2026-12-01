@@ -12,13 +12,9 @@ export interface ApplicationTabProps {
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { isRTL } from '@ui-sdk/core';
+import { isComposing, isRTL } from '@ui-sdk/core';
 import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/vue/tabs';
-import {
-  alternateTabEventStep,
-  alternateTabIndex,
-  firstEnabledTabValue,
-} from '@dads-ui/core/tab.model';
+import { alternateTabStep, alternateTabIndex, firstEnabledTabValue } from '@dads-ui/core/tab.model';
 import { styles } from '@dads-ui/styles/tab';
 
 defineOptions({ inheritAttrs: false });
@@ -45,7 +41,18 @@ const initialValue = computed(() =>
 function moveOnAlternateAxis(event: KeyboardEvent, index: number) {
   const button = event.currentTarget;
   if (!(button instanceof HTMLButtonElement) || event.target !== button) return;
-  const step = alternateTabEventStep(event, vertical.value, () => isRTL(button));
+  if (
+    event.defaultPrevented ||
+    isComposing(event) ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  )
+    return;
+  const rtl =
+    vertical.value && (event.key === 'ArrowLeft' || event.key === 'ArrowRight') && isRTL(button);
+  const step = alternateTabStep(event.key, vertical.value, rtl);
   if (step === undefined) return;
 
   event.preventDefault();

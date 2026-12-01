@@ -1,5 +1,3 @@
-import { isComposing } from '@ui-sdk/core';
-
 export type CarouselSlide = {
   id: string;
   src: string;
@@ -14,32 +12,9 @@ export function wrapCarouselIndex(index: number, length: number) {
   return ((index % length) + length) % length;
 }
 
-export function carouselMarkerTarget(
-  index: number,
-  count: number,
-  event: {
-    key: string;
-    defaultPrevented: boolean;
-    altKey: boolean;
-    ctrlKey: boolean;
-    metaKey: boolean;
-    shiftKey: boolean;
-    isComposing?: boolean;
-    keyCode?: number;
-    nativeEvent?: { isComposing?: boolean; keyCode?: number };
-  },
-) {
-  if (
-    (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') ||
-    event.defaultPrevented ||
-    isComposing(event.nativeEvent ?? event) ||
-    event.altKey ||
-    event.ctrlKey ||
-    event.metaKey ||
-    event.shiftKey
-  )
-    return undefined;
-  return wrapCarouselIndex(index + (event.key === 'ArrowDown' ? 1 : -1), count);
+export function carouselMarkerTarget(index: number, count: number, key: string) {
+  if (key !== 'ArrowDown' && key !== 'ArrowUp') return undefined;
+  return wrapCarouselIndex(index + (key === 'ArrowDown' ? 1 : -1), count);
 }
 
 export function carouselView(

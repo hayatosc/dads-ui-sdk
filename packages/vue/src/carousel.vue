@@ -21,6 +21,7 @@ export type CarouselProps = CarouselBaseProps &
 <script setup lang="ts">
 import { computed, nextTick, normalizeClass, ref, useId } from 'vue';
 import { cn } from 'cn';
+import { isComposing } from '@ui-sdk/core';
 import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/vue/tabs';
 import {
   carouselMarkerTarget,
@@ -52,7 +53,16 @@ const single = computed(() => props.slides.length === 1);
 // The horizontal SDK list owns roving focus. Add only the DADS Up/Down shortcut.
 async function moveVertically(event: KeyboardEvent, from: number) {
   if (event.target !== event.currentTarget) return;
-  const to = carouselMarkerTarget(from, props.slides.length, event);
+  if (
+    event.defaultPrevented ||
+    isComposing(event) ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  )
+    return;
+  const to = carouselMarkerTarget(from, props.slides.length, event.key);
   if (to === undefined) return;
   const next = props.slides[to];
   if (!next) return;

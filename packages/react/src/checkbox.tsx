@@ -2,7 +2,7 @@
 
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import type { ComponentProps, ReactNode } from 'react';
-import { FieldChoice, FieldGroup, useFieldGroupAssociation } from './field-parts';
+import { FieldChoice, FieldGroup, isFieldInvalid, useFieldGroupAssociation } from './field-parts';
 import type { FieldSize } from './field-parts';
 import { checkboxClasses } from '@dads-ui/styles/checkbox';
 import '@dads-ui/styles/theme.css';
@@ -24,7 +24,7 @@ export function Checkbox({
   ...input
 }: CheckboxProps) {
   const association = useFieldGroupAssociation(input);
-  const invalid = String(association['aria-invalid']) === 'true';
+  const invalid = isFieldInvalid(association);
   const classes = checkboxClasses(size, invalid, className);
   return (
     <FieldChoice size={size} label={label} classes={classes}>

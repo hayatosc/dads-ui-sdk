@@ -1,13 +1,13 @@
 'use client';
 
 import { cn } from 'cn';
-import { isRTL } from '@ui-sdk/core';
+import { isComposing, isRTL } from '@ui-sdk/core';
 import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
 import {
-  alternateTabEventStep,
+  alternateTabStep,
   alternateTabIndex,
   firstEnabledTabValue,
   serviceTabValue,
@@ -159,7 +159,20 @@ function ApplicationTab({
   // The SDK owns the primary axis. Use its selection API for the additional DADS keys.
   function moveOnAlternateAxis(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (event.target !== event.currentTarget) return;
-    const step = alternateTabEventStep(event, vertical, () => isRTL(event.currentTarget));
+    if (
+      event.defaultPrevented ||
+      isComposing(event.nativeEvent) ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
+    const rtl =
+      vertical &&
+      (event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
+      isRTL(event.currentTarget);
+    const step = alternateTabStep(event.key, vertical, rtl);
     if (step === undefined) return;
 
     event.preventDefault();

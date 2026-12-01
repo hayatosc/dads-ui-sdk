@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  alternateTabEventStep,
+  alternateTabStep,
   alternateTabIndex,
   firstEnabledTabValue,
   serviceTabValue,
@@ -22,34 +22,14 @@ await test('a service tab falls back only when its selection is absent', () => {
   assert.equal(serviceTabValue([], 'a'), undefined);
 });
 
-await test('alternate-axis steps preserve direction, native IME and modifier handling', () => {
-  const event = {
-    key: 'ArrowDown',
-    defaultPrevented: false,
-    altKey: false,
-    ctrlKey: false,
-    metaKey: false,
-    shiftKey: false,
-  };
-  const unused = () => assert.fail('direction must not be read');
-  assert.equal(alternateTabEventStep(event, false, unused), 1);
-  assert.equal(alternateTabEventStep(event, true, unused), undefined);
-  const left = { ...event, key: 'ArrowLeft' };
-  assert.equal(
-    alternateTabEventStep(left, true, () => false),
-    -1,
-  );
-  assert.equal(
-    alternateTabEventStep(left, true, () => true),
-    1,
-  );
-  assert.equal(alternateTabEventStep({ ...left, isComposing: true }, true, unused), undefined);
-  assert.equal(
-    alternateTabEventStep({ ...left, nativeEvent: { keyCode: 229 } }, true, unused),
-    undefined,
-  );
-  for (const key of ['defaultPrevented', 'altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const)
-    assert.equal(alternateTabEventStep({ ...left, [key]: true }, true, unused), undefined);
+await test('alternate-axis steps use key, orientation and text direction', () => {
+  const acceptsEvent: KeyboardEvent extends Parameters<typeof alternateTabStep>[0] ? true : false =
+    false;
+  assert.equal(acceptsEvent, false);
+  assert.equal(alternateTabStep('ArrowDown', false, false), 1);
+  assert.equal(alternateTabStep('ArrowDown', true, false), undefined);
+  assert.equal(alternateTabStep('ArrowLeft', true, false), -1);
+  assert.equal(alternateTabStep('ArrowLeft', true, true), 1);
 });
 
 await test('without looping the alternate index can be out of bounds', () => {
