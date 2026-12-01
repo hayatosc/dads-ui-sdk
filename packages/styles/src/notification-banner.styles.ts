@@ -57,7 +57,8 @@ export function bannerClasses(
       palette.border,
       variant === 'color-chip'
         ? [
-            'border-2 ps-6 inset-shadow-[8px_0_0_0] md:ps-10 md:inset-shadow-[16px_0_0_0]',
+            // Inset-shadow offsets are physical; mirror them so the stripe stays on the start edge.
+            'border-2 ps-6 inset-shadow-[8px_0_0_0] md:ps-10 md:inset-shadow-[16px_0_0_0] rtl:inset-shadow-[-8px_0_0_0] md:rtl:inset-shadow-[-16px_0_0_0]',
             palette.stripe,
           ]
         : 'rounded-xl border-3',

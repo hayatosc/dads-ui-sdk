@@ -3,6 +3,7 @@ export { default as ButtonLink } from './button.link.vue';
 </script>
 
 <script setup lang="ts">
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { computed, normalizeClass, type ButtonHTMLAttributes } from 'vue';
 import { buttonClasses, type Appearance } from './button.classes';
 import { typedAttrs } from './typed-attrs';
@@ -24,7 +25,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 });
 
 const Attrs = typedAttrs<Omit<ButtonHTMLAttributes, keyof ButtonProps>>();
-const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const inert = computed(() => isAriaDisabled(props.ariaDisabled));
 // DADS keeps an aria-disabled button in the tab order, so cancel its activation instead.
 function preventActivation(event: MouseEvent) {
   event.preventDefault();

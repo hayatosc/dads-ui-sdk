@@ -34,9 +34,11 @@ import {
 } from '@dads-ui/core/file-upload.drop-model';
 import { syncFiles } from './file-upload.files';
 import {
-  formatBytes,
+  defaultUploadMultiple,
+  fileSizeLabel,
   selectFiles,
   storedRows,
+  uploadSelectionSummary,
   validateFiles,
   type ExistingUpload,
   type UploadRow,
@@ -79,9 +81,7 @@ const area = useTemplateRef<HTMLDivElement>('area');
 const list = useTemplateRef<HTMLUListElement>('list');
 let serial = 0;
 const rows = shallowRef(storedRows(props.defaultExistingFiles));
-const multiple = computed(
-  () => props.multiple ?? (props.maxFiles !== undefined && props.maxFiles > 1),
-);
+const multiple = computed(() => props.multiple ?? defaultUploadMultiple(props.maxFiles));
 const validation = computed(() => {
   const { accept, maxFiles, maxFileBytes, maxTotalBytes } = props;
   return validateFiles(rows.value, {
@@ -92,12 +92,7 @@ const validation = computed(() => {
   });
 });
 const validity = computed(() => validation.value.errors.join('\n'));
-const summary = computed(() => {
-  const { total } = validation.value;
-  return rows.value.length
-    ? `選択中：${rows.value.length}個、${formatBytes(total)}（${total.toLocaleString('ja-JP')}バイト）`
-    : '';
-});
+const summary = computed(() => uploadSelectionSummary(rows.value.length, validation.value.total));
 watchPostEffect(() => chooser.value?.setCustomValidity(validity.value));
 
 let pendingFiles: File[] | undefined;
@@ -359,7 +354,7 @@ watch(
             <p>
               <strong :class="styles.fileName">{{ file.name }}</strong>
               <span :class="styles.fileMeta">
-                {{ formatBytes(file.size) }}（{{ file.size.toLocaleString('ja-JP') }}バイト）
+                {{ fileSizeLabel(file.size) }}
               </span>
             </p>
             <div v-if="errors.length" :id="`${id}-${key}-errors`">

@@ -89,8 +89,9 @@ export const styles = {
     '[&[data-overflow-x]:not([data-at-x-end])::after]:inset-y-0',
     '[&[data-overflow-x]:not([data-at-x-end])::after]:w-6',
     '[&[data-overflow-x]:not([data-at-x-end])::after]:pointer-events-none',
-    'before:inset-s-0 before:[background:linear-gradient(to_inline-end,var(--color-neutral-opacity-gray-400),transparent)]',
-    'after:inset-e-0 after:[background:linear-gradient(to_inline-start,var(--color-neutral-opacity-gray-400),transparent)]',
+    // linear-gradient rejects logical directions, so RTL reverses the physical fade.
+    'before:inset-s-0 before:[background:linear-gradient(to_right,var(--color-neutral-opacity-gray-400),transparent)] rtl:before:[background:linear-gradient(to_left,var(--color-neutral-opacity-gray-400),transparent)]',
+    'after:inset-e-0 after:[background:linear-gradient(to_left,var(--color-neutral-opacity-gray-400),transparent)] rtl:after:[background:linear-gradient(to_right,var(--color-neutral-opacity-gray-400),transparent)]',
   ),
   viewport: cn(
     'dads-table__viewport',

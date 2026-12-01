@@ -11,9 +11,11 @@ import {
   type ExistingUpload,
   type FileLimits,
   type UploadRow,
-  formatBytes,
+  defaultUploadMultiple,
+  fileSizeLabel,
   selectFiles,
   storedRows,
+  uploadSelectionSummary,
   validateFiles,
 } from '@dads-ui/core/file-upload.model';
 import { styles, parts } from '@dads-ui/styles/file-upload';
@@ -41,7 +43,7 @@ export function FileUpload({
   name,
   accept = '',
   maxFiles,
-  multiple = maxFiles !== undefined && maxFiles > 1,
+  multiple = defaultUploadMultiple(maxFiles),
   required = false,
   disabled = false,
   dropArea = 'expandable',
@@ -115,9 +117,7 @@ export function FileUpload({
     const target = neighbor ? removers.current.get(neighbor.key) : null;
     (target ?? chooser.current).focus();
   }
-  const summary = rows.length
-    ? `選択中：${rows.length}個、${formatBytes(total)}（${total.toLocaleString('ja-JP')}バイト）`
-    : '';
+  const summary = uploadSelectionSummary(rows.length, total);
   return (
     <fieldset
       className={cn(styles.root, className)}
@@ -211,9 +211,7 @@ export function FileUpload({
               <div className={styles.fileInfo}>
                 <p>
                   <strong className={styles.fileName}>{file.name}</strong>
-                  <span className={styles.fileMeta}>
-                    {formatBytes(file.size)}（{file.size.toLocaleString('ja-JP')}バイト）
-                  </span>
+                  <span className={styles.fileMeta}>{fileSizeLabel(file.size)}</span>
                 </p>
                 {problems.length > 0 && (
                   <div id={`${id}-${key}-errors`}>

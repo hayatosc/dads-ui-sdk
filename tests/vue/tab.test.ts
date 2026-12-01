@@ -223,6 +223,15 @@ test('Tab application alternate arrows wrap in RTL and ignore modified or compos
     await expect.element(overview).toHaveFocus();
   }
   expect(keydowns.filter(({ key }) => key === 'ArrowRight')).toHaveLength(events.length);
+  const handledArrow = new KeyboardEvent('keydown', {
+    key: 'ArrowRight',
+    bubbles: true,
+    cancelable: true,
+  });
+  handledArrow.preventDefault();
+  overview.element().dispatchEvent(handledArrow);
+  await expect.element(overview).toHaveFocus();
+  await expect.element(overview).toHaveAttribute('aria-selected', 'true');
   const alternateArrow = new KeyboardEvent('keydown', {
     key: 'ArrowLeft',
     bubbles: true,

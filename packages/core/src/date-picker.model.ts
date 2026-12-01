@@ -1,6 +1,34 @@
-import { addDays, addYears, isISODate } from '@ui-sdk/core/date';
+import { addDays, addYears, clampDate, formatDate, isISODate } from '@ui-sdk/core/date';
+import { isAriaDisabled } from './aria-disabled';
 
-export type DateFields = { year: string; month: string; day: string };
+export const dateFieldOrder = ['year', 'month', 'day'] as const;
+export const dateFieldLabels = { year: '年', month: '月', day: '日' } as const;
+export type DateFields = Record<(typeof dateFieldOrder)[number], string>;
+export const dateFieldMaxLength = { year: 4, month: 2, day: 2 } as const satisfies Record<
+  keyof DateFields,
+  number
+>;
+
+export function adjacentDateField(
+  index: number,
+  separated: boolean,
+  key: { key: string; shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean },
+  caret: { selectionStart: number | null; selectionEnd: number | null; valueLength: number },
+): keyof DateFields | undefined {
+  const { selectionStart, selectionEnd, valueLength } = caret;
+  if (
+    separated ||
+    key.shiftKey ||
+    key.ctrlKey ||
+    key.altKey ||
+    key.metaKey ||
+    selectionStart !== selectionEnd
+  )
+    return undefined;
+  if (key.key === 'ArrowLeft' && selectionStart === 0) return dateFieldOrder[index - 1];
+  if (key.key === 'ArrowRight' && selectionEnd === valueLength) return dateFieldOrder[index + 1];
+  return undefined;
+}
 
 export function fromDate(date: string | null) {
   return {
@@ -30,7 +58,79 @@ export function validateDate(
   return { value: iso, problem: '' };
 }
 
-export function calendarBounds(today: string | null, min?: string, max?: string) {
+function canEditDate(disabled: boolean | undefined, readOnly: boolean | undefined, inert: boolean) {
+  return !disabled && !readOnly && !inert;
+}
+
+export function datePickerAvailability({
+  withCalendar,
+  disabled,
+  readOnly,
+  ariaDisabled,
+}: {
+  withCalendar: boolean | undefined;
+  disabled: boolean | undefined;
+  readOnly: boolean | undefined;
+  ariaDisabled: boolean | 'true' | 'false' | undefined;
+}) {
+  const inert = isAriaDisabled(ariaDisabled);
+  const editable = canEditDate(disabled, readOnly, inert);
+  return { inert, editable, calendarAvailable: Boolean(withCalendar) && editable };
+}
+
+export function visibleDateError(
+  problem: string,
+  visited: boolean,
+  disabled: boolean | undefined,
+  readOnly: boolean | undefined,
+  ariaDisabled: boolean,
+) {
+  return visited && canEditDate(disabled, readOnly, ariaDisabled) ? problem : '';
+}
+
+type DateBounds = { min?: string; max?: string };
+
+export const calendarLabels = {
+  previous: '前の月',
+  next: '次の月',
+  year: '表示する年',
+  clear: '削除',
+  today: '今日',
+} as const;
+
+export function datePickerCalendarLabels(label: string) {
+  return { trigger: `${label}をカレンダーから選択`, dialog: `${label}のカレンダー` };
+}
+
+export function calendarHeadingYear(month: string) {
+  return `${month.slice(0, 4)}年`;
+}
+
+export function calendarHeadingMonth(month: string) {
+  return `${Number(month.slice(5, 7))}月`;
+}
+
+export function calendarDayNumber(date: string) {
+  return Number(date.slice(8));
+}
+
+export function calendarYearLabel(year: number) {
+  const era = formatDate(`${String(year).padStart(4, '0')}-01-01`, 'ja-JP-u-ca-japanese', {
+    year: 'numeric',
+    era: 'long',
+  });
+  return `${year}年(${era})`;
+}
+
+export function calendarMonthInBounds(month: string, { min, max }: DateBounds) {
+  return clampDate(`${month}-01`, min, max).slice(0, 7);
+}
+
+export function calendarDateInBounds(date: string | null, { min, max }: DateBounds) {
+  return date && date === clampDate(date, min, max) ? date : null;
+}
+
+export function calendarBounds(today: string | null, min?: string, max?: string): DateBounds {
   if (!today) return { ...(min && { min }), ...(max && { max }) };
   // DADS rolls Feb 29 to Mar 1 in common years; its implicit upper anniversary is exclusive.
   const first = `${today.slice(0, 7)}-01`;

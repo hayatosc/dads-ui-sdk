@@ -3,6 +3,11 @@ export type FieldAssociation = {
   'aria-invalid'?: boolean | 'true' | 'false' | 'grammar' | 'spelling' | undefined;
 };
 
+export function isFieldInvalid(association: FieldAssociation): boolean {
+  const invalid = association['aria-invalid'];
+  return invalid === true || invalid === 'true';
+}
+
 function fieldDescriptionIds(...ids: (string | undefined)[]) {
   return ids.filter(Boolean).join(' ') || undefined;
 }

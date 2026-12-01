@@ -8,6 +8,7 @@ import Carousel, {
   type CarouselSlide,
 } from '@dads-ui/vue/carousel';
 import CarouselExample from '../../vue/examples/carousel.vue';
+import { expectIgnoredAlternateArrow } from '../alternate-arrow';
 
 const alts = ['港に浮かぶヨット', '川に架かる赤い橋', '水平線に並ぶ緑の島'];
 
@@ -43,6 +44,16 @@ test('Carousel example does not select a different slide or animate without user
   } finally {
     vi.useRealTimers();
   }
+});
+
+test('Vue Carousel ignores handled, modified and IME alternate arrows', async () => {
+  await page.viewport(1400, 900);
+  const view = await render(Carousel, {
+    props: { heading: 'Gallery', slides: ['One', 'Two'].map(testSlide) },
+  });
+  const first = view.getByRole('tab', { name: 'スライド1', exact: true });
+  first.element().focus();
+  await expectIgnoredAlternateArrow(first.element(), 'ArrowDown');
 });
 
 test('Carousel synchronizes the wide preview, four arrows, focus and named panels', async () => {

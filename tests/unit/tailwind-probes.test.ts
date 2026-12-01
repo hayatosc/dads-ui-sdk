@@ -20,7 +20,7 @@ await test('Tailwind probes fail in script and Vue templates', { timeout: 60_000
   writeFileSync(script, `export function Probe() {\n  return <div className="${slop}" />;\n}\n`);
   writeFileSync(
     template,
-    `<script setup lang="ts">\nconst probe = '${slop}';\n</script>\n<template>\n  <div class="${slop}" />\n</template>\n`,
+    `<script setup lang="ts">\nconst classes = '${slop}';\nconst iconClass = 'animate-spin';\nconst message = 'sign-in failed';\n</script>\n<template>\n  <div class="${slop}" :class="'backdrop-blur'" />\n  <div class="z-[9]"><span class="h-screen" /></div>\n  <div :class="['animate-bounce', { 'animate-ping': true }]" />\n</template>\n`,
   );
   try {
     const scriptLint = outputOf('./node_modules/.bin/oxlint', ['-c', '.oxlintrc.json', script]);
@@ -28,6 +28,17 @@ await test('Tailwind probes fail in script and Vue templates', { timeout: 60_000
     assert.notEqual(scriptLint.status, 0);
     assert.notEqual(templateLint.status, 0);
     assert.ok(templateLint.output.split('bg-indigo-500').length >= 3);
+    for (const token of [
+      'animate-spin',
+      'backdrop-blur',
+      'animate-bounce',
+      'animate-ping',
+      'z-[9]',
+      'h-screen',
+    ]) {
+      assert.ok(templateLint.output.includes(token), `${token} missing`);
+    }
+    assert.equal(templateLint.output.includes('sign-in'), false);
     for (const lint of [scriptLint, templateLint]) {
       for (const token of [
         'bg-indigo-500',

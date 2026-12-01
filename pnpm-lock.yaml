@@ -239,6 +239,9 @@ importers:
       eslint-plugin-better-tailwindcss:
         specifier: 4.11.0
         version: 4.11.0(oxlint@1.95.0)(tailwindcss@4.3.5)(typescript@7.0.2)
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
       oxfmt:
         specifier: 0.80.0
         version: 0.80.0

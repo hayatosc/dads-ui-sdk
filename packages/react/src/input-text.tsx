@@ -1,5 +1,6 @@
 'use client';
 
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from 'cn';
 import type { ComponentProps } from 'react';
 import { Field } from './field-parts';
@@ -26,7 +27,7 @@ export function InputText({
   ...input
 }: InputTextProps) {
   // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-  const inert = input['aria-disabled'] === true || input['aria-disabled'] === 'true';
+  const inert = isAriaDisabled(input['aria-disabled']);
   return (
     <Field
       label={label}

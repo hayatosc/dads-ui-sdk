@@ -1,3 +1,6 @@
+import type { ChangeDetails } from '@ui-sdk/core';
+import type { ComboboxValueChangeReason } from '@ui-sdk/core/combobox';
+import type { ComboboxProps as SdkComboboxProps } from '@ui-sdk/react/combobox';
 import { useId, useState } from 'react';
 import {
   createComboboxBehavior,
@@ -23,7 +26,7 @@ export function useDadsCombobox(props: ComboboxProps) {
     id,
     value: value === undefined ? localValue : value,
     query,
-    trigger: () => anchor,
+    restoreTriggerFocus: () => anchor?.focus(),
     setQuery,
     commitValue(next) {
       if (props.mode === 'selection' && value === undefined) setLocalValue(next);
@@ -33,10 +36,34 @@ export function useDadsCombobox(props: ComboboxProps) {
   if (view.selection && value === undefined && view.selected !== localValue)
     setLocalValue(view.selected);
 
+  const handlers = {
+    onValueChange(next: string | null, details: ChangeDetails<ComboboxValueChangeReason>) {
+      if (!view.proposeValue(next, details.reason === 'input-change' ? 'draft' : 'confirmed'))
+        details.cancel();
+    },
+    onOpenChange(open, { reason }) {
+      view.changeVisibility(open, reason === 'item-press' || reason === 'escape-key');
+    },
+    onOpenChangeComplete: view.completeVisibilityChange,
+  } satisfies Pick<
+    SdkComboboxProps<string, false>,
+    'onValueChange' | 'onOpenChange' | 'onOpenChangeComplete'
+  >;
   return {
     ...view,
+    focusInvalid(target: EventTarget | null) {
+      // The SDK can focus the invalid form control before the popup input is mounted.
+      if (
+        view.selection &&
+        anchor?.getAttribute('aria-expanded') === 'false' &&
+        target instanceof Element &&
+        target.matches(':invalid')
+      )
+        anchor.focus();
+    },
     root: {
       ...view.root,
+      ...handlers,
       ...(view.selection
         ? {
             value: view.selected,

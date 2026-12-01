@@ -10,6 +10,7 @@ import {
   watch,
   type TextareaHTMLAttributes,
 } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { textareaLengthError } from '@dads-ui/core/textarea.model';
 import { styles } from '@dads-ui/styles/textarea';
 import { observeFormReset } from './field-parts.reset';
@@ -56,7 +57,7 @@ function hasModelValue() {
 }
 
 // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const inert = computed(() => isAriaDisabled(props.ariaDisabled));
 const textareaProps = computed(() => ({
   class: cn(styles.textarea, normalizeClass(props.class)),
   disabled: props.disabled,

@@ -43,10 +43,11 @@ import {
   watchPostEffect,
   type InputHTMLAttributes,
 } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { isSet, looseEqual, looseIndexOf } from '@vue/shared';
 import { checkboxClasses } from '@dads-ui/styles/checkbox';
 import FieldChoice from './field-parts.choice.vue';
-import { useFieldGroupAssociation } from './field-parts.context';
+import { isFieldInvalid, useFieldGroupAssociation } from './field-parts.context';
 import { observeFormReset } from './field-parts.reset';
 import { typedAttrs } from './typed-attrs';
 
@@ -83,7 +84,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: CheckboxModelUpdate<NoIn
 defineSlots<{ label?: () => unknown }>();
 
 const attrs = useAttrs();
-const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+const isInert = () => isAriaDisabled(attrs['aria-disabled']);
 // DADS keeps an aria-disabled choice focusable, so cancel the toggle instead.
 function preventChoice(event: MouseEvent) {
   event.preventDefault();
@@ -95,11 +96,7 @@ const association = useFieldGroupAssociation(() => ({
   'aria-invalid': props.ariaInvalid,
 }));
 const classes = computed(() =>
-  checkboxClasses(
-    props.size,
-    String(association.value['aria-invalid']) === 'true',
-    normalizeClass(props.class),
-  ),
+  checkboxClasses(props.size, isFieldInvalid(association.value), normalizeClass(props.class)),
 );
 
 // An initially undefined v-model is still bound when the parent listens for updates.

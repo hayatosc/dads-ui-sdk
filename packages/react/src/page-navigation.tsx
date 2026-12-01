@@ -2,6 +2,7 @@
 
 import { cn } from 'cn';
 import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/react/pagination';
+import { formatPageNumber, pageNavigationLabels } from '@dads-ui/core/page-navigation.model';
 import { styles } from '@dads-ui/styles/page-navigation';
 import '@dads-ui/styles/theme.css';
 
@@ -23,8 +24,8 @@ export function PageNavigation({
   label,
   page,
   pageCount,
-  previousLabel = '前のページ',
-  nextLabel = '次のページ',
+  previousLabel = pageNavigationLabels.previous,
+  nextLabel = pageNavigationLabels.next,
   variant = 'text',
   className = '',
   ...action
@@ -75,7 +76,7 @@ export function PageNavigation({
     >
       {page > 1 && renderControl('prev')}
       <span className={styles.counter} aria-live="polite" aria-atomic="true">
-        {page.toLocaleString('ja-JP')} / {pageCount.toLocaleString('ja-JP')}
+        {formatPageNumber(page)} / {formatPageNumber(pageCount)}
       </span>
       {page < pageCount && renderControl('next')}
     </Pagination>

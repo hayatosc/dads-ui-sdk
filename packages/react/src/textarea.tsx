@@ -1,5 +1,6 @@
 'use client';
 
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from 'cn';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
@@ -62,7 +63,7 @@ export function Textarea({
 }: TextareaProps) {
   const counterError = useRef<string | undefined>(undefined);
   // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-  const inert = textarea['aria-disabled'] === true || textarea['aria-disabled'] === 'true';
+  const inert = isAriaDisabled(textarea['aria-disabled']);
   const [compositionStartCount, setCompositionStartCount] = useState<number | null>(null);
   const count =
     compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);

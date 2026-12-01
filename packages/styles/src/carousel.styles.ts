@@ -65,7 +65,7 @@ export const styles = {
     'focus-visible:overflow-hidden focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)]',
     'focus-visible:rounded-lg focus-visible:-outline-offset-2',
     'focus-after:absolute focus-after:inset-0.5',
-    'focus-after:[box-shadow:inset_0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
+    'focus-after:[box-shadow:inset_0_0_0_0.125rem_var(--color-primitive-yellow-300)] focus-after:content-empty',
     'focus-after:pointer-events-none focus-after:rounded-md',
   ),
   imageContainer: cn(

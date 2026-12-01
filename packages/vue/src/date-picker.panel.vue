@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { formatDate } from '@ui-sdk/core/date';
+import {
+  calendarDayNumber,
+  calendarHeadingMonth,
+  calendarHeadingYear,
+  calendarLabels,
+  calendarYearLabel,
+} from '@dads-ui/core/date-picker.model';
 import {
   CalendarDay,
   CalendarGrid,
@@ -16,14 +22,6 @@ import FieldChevron from './field-parts.chevron.vue';
 import { selectStyles } from './select.vue';
 
 defineSlots<{ footer: () => unknown }>();
-
-function yearLabel(year: number) {
-  const era = formatDate(`${String(year).padStart(4, '0')}-01-01`, 'ja-JP-u-ca-japanese', {
-    year: 'numeric',
-    era: 'long',
-  });
-  return `${year}年(${era})`;
-}
 </script>
 
 <template>
@@ -34,7 +32,7 @@ function yearLabel(year: number) {
           v-slot="{ state }"
           :class="selectStyles.select"
           data-size="sm"
-          aria-label="表示する年"
+          :aria-label="calendarLabels.year"
         >
           <option
             v-for="option in state.options"
@@ -43,14 +41,14 @@ function yearLabel(year: number) {
             :disabled="option.disabled"
             :selected="option.value === state.value"
           >
-            {{ yearLabel(option.value) }}
+            {{ calendarYearLabel(option.value) }}
           </option>
         </CalendarYearSelect>
         <FieldChevron :class="selectStyles.chevron" />
       </span>
     </span>
     <div :class="styles.calendarNavigation">
-      <CalendarPrevious aria-label="前の月">
+      <CalendarPrevious :aria-label="calendarLabels.previous">
         <template #render="{ props }">
           <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -63,10 +61,10 @@ function yearLabel(year: number) {
         </template>
       </CalendarPrevious>
       <CalendarHeading v-slot="{ state }">
-        <span :class="visuallyHidden">{{ state.month.slice(0, 4) }}年</span>
-        {{ Number(state.month.slice(5, 7)) }}月
+        <span :class="visuallyHidden">{{ calendarHeadingYear(state.month) }}</span>
+        {{ calendarHeadingMonth(state.month) }}
       </CalendarHeading>
-      <CalendarNext aria-label="次の月">
+      <CalendarNext :aria-label="calendarLabels.next">
         <template #render="{ props }">
           <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -84,7 +82,7 @@ function yearLabel(year: number) {
     <CalendarWeekdays />
     <CalendarWeeks v-slot="{ cell }">
       <CalendarDay :key="cell.date" :value="cell.date">
-        <span>{{ Number(cell.date.slice(8)) }}</span>
+        <span>{{ calendarDayNumber(cell.date) }}</span>
       </CalendarDay>
     </CalendarWeeks>
   </CalendarGrid>

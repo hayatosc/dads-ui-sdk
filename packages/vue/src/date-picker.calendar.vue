@@ -6,7 +6,11 @@ import {
   createCalendarController,
   type CalendarValue,
 } from '@ui-sdk/vue/calendar';
-import { calendarBounds } from '@dads-ui/core/date-picker.model';
+import {
+  calendarBounds,
+  calendarDateInBounds,
+  calendarLabels,
+} from '@dads-ui/core/date-picker.model';
 import { styles } from '@dads-ui/styles/date-picker';
 import Button from './button.vue';
 import CalendarPanel from './date-picker.panel.vue';
@@ -26,11 +30,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>();
 const controller = createCalendarController();
 const today = useDatePickerToday();
 const bounds = computed(() => calendarBounds(today.value, props.min, props.max));
-const allowedToday = computed(() => {
-  const date = today.value;
-  const { min, max } = bounds.value;
-  return date && (!min || date >= min) && (!max || date <= max) ? date : null;
-});
+const allowedToday = computed(() => calendarDateInBounds(today.value, bounds.value));
 
 function setValue(value: CalendarValue) {
   if (typeof value === 'string' || value === null) emit('update:modelValue', value);
@@ -71,7 +71,7 @@ function selectToday() {
     <CalendarPanel>
       <template #footer>
         <Button variant="text" size="sm" :disabled="disabled" v-bind="{ onClick: clear }">
-          削除
+          {{ calendarLabels.clear }}
         </Button>
         <Button
           variant="outline"
@@ -79,7 +79,7 @@ function selectToday() {
           :disabled="disabled || !allowedToday"
           v-bind="{ onClick: selectToday }"
         >
-          今日
+          {{ calendarLabels.today }}
         </Button>
       </template>
     </CalendarPanel>

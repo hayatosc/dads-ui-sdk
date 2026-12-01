@@ -40,7 +40,7 @@ export const styles = {
   expandDropArea: 'dads-file-upload__expand-drop-area mt-12 -mb-4 -ms-1 me-0',
   emptyMessage: cn(
     'dads-file-upload__empty-message',
-    'in-[.dads-file-upload]:mx-0 in-[.dads-file-upload]:mt-4 in-[.dads-file-upload]:mb-0',
+    String.raw`[&.dads-file-upload\_\_empty-message]:mx-0 [&.dads-file-upload\_\_empty-message]:mt-4 [&.dads-file-upload\_\_empty-message]:mb-0`,
   ),
   fileList:
     'dads-file-upload__file-list mt-4 mb-0 mx-0 p-0 list-none [counter-reset:dads-upload-file]',
