@@ -234,6 +234,22 @@ function assertInstalledSourceGraph({ index, items }: ReturnType<typeof buildReg
   for (const file of edges.keys()) visit(file, []);
 }
 
+await test('adapters and models do not interpret ARIA disabled literals locally', () => {
+  const aria = String.raw`(?:ariaDisabled|['"]aria-disabled['"]\s*\])`;
+  const literal = String.raw`(?:true|false|['"](?:true|false)['"])`;
+  const comparison = String.raw`[!=]==?`;
+  const localCheck = new RegExp(
+    `${aria}\\s*${comparison}\\s*${literal}|${literal}\\s*${comparison}\\s*[^\\n;]*?${aria}`,
+  );
+  for (const layer of ['core', 'react', 'vue']) {
+    const dir = `packages/${layer}/src`;
+    for (const filename of readdirSync(dir)) {
+      const path = `${dir}/${filename}`;
+      assert.doesNotMatch(text(path), localCheck, `${path}: use isAriaDisabled`);
+    }
+  }
+});
+
 await test('one dependency supplies the ARIA disabled rule to all affected items', () => {
   for (const value of [true, 'true']) assert.equal(isAriaDisabled(value), true);
   for (const value of [false, 'false', undefined, null, '', 'TRUE', 1])

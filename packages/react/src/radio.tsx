@@ -36,7 +36,7 @@ export function Radio({ label, size = 'sm', className, ...input }: RadioProps) {
         }}
         onChange={(event) => {
           // React derives change from the canceled click, so withhold it from the owner too.
-          if (input['aria-disabled'] !== true && input['aria-disabled'] !== 'true') {
+          if (!isAriaDisabled(input['aria-disabled'])) {
             input.onChange?.(event);
           }
         }}
