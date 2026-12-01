@@ -40,7 +40,7 @@ for (const { id, href } of [
       } else if (id === 'vue-table') {
         await expect(page.getByRole('table', { name: /相談窓口の受付件数/ })).toBeVisible();
       } else {
-        await expect(page.locator('.example-loading')).toHaveCount(0);
+        await expect(page.locator('[data-example-loading]')).toHaveCount(0);
         await expect(page.getByText('この部品の使用例はありません。')).toHaveCount(0);
       }
       await page.addScriptTag({ content: axeCore.source });

@@ -3,8 +3,13 @@ import { expect, test } from '@playwright/test';
 test('selected condition can be removed by keyboard and selected again', async ({ page }) => {
   await page.goto('/?component=chip-tag');
   const tag = page.getByRole('button', { name: 'オンライン対応を解除' });
-  await expect(tag).toHaveCSS('border-radius', '9999px');
+  await expect(tag).toHaveClass(/rounded-full/);
   await expect(tag).toHaveCSS('min-height', '32px');
+  expect(
+    Number.parseFloat(
+      await tag.evaluate((element) => getComputedStyle(element).borderTopLeftRadius),
+    ),
+  ).toBeGreaterThanOrEqual(16);
   await tag.focus();
   await page.keyboard.press('Space');
   const checkbox = page.getByRole('checkbox', { name: 'オンライン対応' });

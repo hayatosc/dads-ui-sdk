@@ -23,7 +23,7 @@ export default function HeaderContainerExample() {
       <HeaderContainer
         brand={
           <a
-            className="text-xl font-bold text-[var(--color-neutral-solid-gray-900)] no-underline hover:underline"
+            className="text-xl font-bold text-dads-gray-900 no-underline hover:underline"
             href="#city-services"
           >
             くらしの手続案内

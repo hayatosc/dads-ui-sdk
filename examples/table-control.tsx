@@ -65,9 +65,9 @@ export default function TableControlExample() {
         />
       }
     >
-      <table className="w-full border-collapse text-left [&_td]:border-b [&_td]:p-3 [&_th]:p-3">
-        <caption className="pb-2 text-left text-xl font-bold">手続別の担当窓口一覧</caption>
-        <thead className="bg-[var(--color-neutral-solid-gray-100)]">
+      <table className="w-full border-collapse text-start [&_td]:border-b [&_td]:p-3 [&_th]:p-3">
+        <caption className="pb-2 text-start text-xl font-bold">手続別の担当窓口一覧</caption>
+        <thead className="bg-(--color-neutral-solid-gray-100)">
           <tr>
             <th scope="col">手続名</th>
             <th scope="col">担当窓口</th>

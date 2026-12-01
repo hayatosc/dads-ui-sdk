@@ -189,4 +189,5 @@
   --color-key-1000: var(--color-primitive-blue-1000);
   --color-key-1100: var(--color-primitive-blue-1100);
   --color-key-1200: var(--color-primitive-blue-1200);
+  --color-forced-scrim: #000b;
 }

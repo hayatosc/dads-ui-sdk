@@ -83,12 +83,18 @@ export const rules = {
   2: 'border-b-2 pb-2',
 };
 
-export const chipStyle =
-  'relative pl-[0.833333em] before:absolute before:bottom-[calc(0.5lh-0.55em)] before:left-0 before:w-[calc(1em/3)] before:bg-dads-key-900 forced-colors:before:bg-[CanvasText]';
+export const chipStyle = cn(
+  'relative ps-[0.833333em]',
+  'before:absolute before:inset-s-0 before:bottom-[calc(0.5lh-0.55em)] before:w-[calc(1em/3)] before:bg-dads-key-900 forced-colors:before:bg-[CanvasText]',
+);
 
 export const parts = {
   root: 'dads-heading font-dads font-bold text-dads-gray-800',
-  icon: "dads-heading__icon mr-[0.15em] after:content-['_'] [&_svg]:inline-block [&_svg]:size-[1.25em] [&_svg]:align-[-0.25em]",
+  icon: cn(
+    'dads-heading__icon',
+    'me-[0.15em]',
+    "after:content-['_'] [&_svg]:inline-block [&_svg]:size-[1.25em] [&_svg]:align-[-0.25em]",
+  ),
   shoulder: 'dads-heading__shoulder m-0 font-bold',
   heading: 'dads-heading__heading m-0 [font:inherit]',
 };

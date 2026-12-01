@@ -16,7 +16,7 @@ export default function ModalDialogExample() {
       <label className="block">
         下書き
         <input
-          className="block rounded border p-2"
+          className="block rounded-sm border p-2"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
@@ -43,7 +43,7 @@ export default function ModalDialogExample() {
               </button>
               <button
                 type="button"
-                className="min-h-11 rounded-[var(--dads-radius-md)] bg-[var(--color-key-800)] px-4 font-bold text-white"
+                className="min-h-11 rounded-(--dads-radius-md) bg-(--color-key-800) px-4 font-bold text-dads-white"
                 onClick={() => {
                   setDraft('');
                   setOpen(false);

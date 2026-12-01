@@ -35,7 +35,7 @@ export default function MegaMenuExample() {
         layout="slim"
         brand={
           <a
-            className="text-xl font-bold text-[var(--color-neutral-solid-gray-900)] no-underline hover:underline"
+            className="text-xl font-bold text-dads-gray-900 no-underline hover:underline"
             href="#service-centre"
           >
             市民サービスセンター

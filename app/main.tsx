@@ -254,7 +254,7 @@ function Detail() {
         {Example ? (
           <Suspense
             fallback={
-              <p className="example-loading" aria-busy="true">
+              <p data-example-loading="" aria-busy="true">
                 読み込み中…
               </p>
             }

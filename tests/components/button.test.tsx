@@ -17,7 +17,7 @@ test('defaults to a non-submit button with the DADS medium appearance', async ()
 
 test('caller utilities replace conflicting defaults and preserve the rest of the button variant', async () => {
   const screen = await render(
-    <Button size="md" variant="outline" className="px-8 rounded-none">
+    <Button size="md" variant="outline" className="rounded-none px-8">
       登録
     </Button>,
   );

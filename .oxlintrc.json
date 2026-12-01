@@ -1,6 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "react", "react-hooks"],
+  "jsPlugins": ["eslint-plugin-better-tailwindcss"],
+  "settings": {
+    "better-tailwindcss": {
+      "entryPoint": "app/style.css"
+    }
+  },
   "categories": { "correctness": "error" },
   "rules": {
     "typescript/no-explicit-any": "error",
@@ -21,6 +27,41 @@
         "considerDefaultExhaustiveForUnions": false,
         "requireDefaultForNonUnion": false
       }
+    ],
+    "better-tailwindcss/no-unknown-classes": [
+      "error",
+      {
+        "ignore": ["^dads-"]
+      }
+    ],
+    "better-tailwindcss/no-duplicate-classes": "error",
+    "better-tailwindcss/no-conflicting-classes": "error",
+    "better-tailwindcss/no-deprecated-classes": "error",
+    "better-tailwindcss/no-unnecessary-whitespace": "error",
+    "better-tailwindcss/enforce-shorthand-classes": "error",
+    "better-tailwindcss/enforce-canonical-classes": "error",
+    "better-tailwindcss/no-restricted-classes": [
+      "error",
+      {
+        "restrict": [
+          { "pattern": "\\[\\d+(?:\\.\\d+)?px\\]" },
+          { "pattern": "\\[(?:#|(?:rgb|hsl|oklch)\\()" },
+          { "pattern": "^\\[--" },
+          { "pattern": "^dark:" },
+          { "pattern": "^transition-all$" },
+          { "pattern": "^animate-(?:bounce|ping|pulse|spin)$" },
+          { "pattern": "^z-\\[\\d+\\]$" },
+          { "pattern": "^(?:min-|max-)?h-screen$" },
+          { "pattern": "^backdrop-blur" },
+          { "pattern": "^(?:.*:)?-?(?:ml|mr|pl|pr)-" },
+          { "pattern": "^(?:.*:)?text-(?:left|right)$" },
+          { "pattern": "^(?:.*:)?border-[lr](?:-|$)" },
+          { "pattern": "^(?:.*:)?-?(?:left|right)-" },
+          { "pattern": "^(?:.*:)?rounded-[lr](?:-|$)" },
+          { "pattern": "^(?:.*:)?rounded-[tb][lr](?:-|$)" },
+          { "pattern": "^(?:.*:)?inset-\\[" }
+        ]
+      }
     ]
   },
   "ignorePatterns": [
@@ -29,6 +70,7 @@
     ".pi/**",
     ".artifacts/**",
     "test-results/**",
-    "playwright-report/**"
+    "playwright-report/**",
+    "tests/fixtures/tailwind-probes/**"
   ]
 }

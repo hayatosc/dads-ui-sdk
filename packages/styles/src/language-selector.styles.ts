@@ -1,37 +1,43 @@
+import { cn } from 'cn';
+
 export const styles = {
   root: 'dads-language-selector w-fit',
-  trigger: [
+  trigger: cn(
     'dads-language-selector__trigger',
-    'flex items-center box-border text-dads-gray-900',
-    'font-dads text-base font-normal leading-[1.2] cursor-pointer gap-1',
-    'min-h-9 p-1 border-0 rounded-lg bg-transparent tracking-[.02em]',
+    'box-border flex items-center text-dads-gray-900',
+    'cursor-pointer gap-1 font-dads text-base leading-[1.2] font-normal',
+    'min-h-9 rounded-lg border-0 bg-transparent p-1 tracking-[.02em]',
     'focus-visible:bg-dads-yellow-300',
     'hover:bg-dads-gray-50 hover:underline hover:underline-offset-3',
-  ].join(' '),
-  item: [
+  ),
+  item: cn(
     'dads-language-selector__item',
-    'flex items-center box-border text-dads-gray-800',
-    'font-dads text-base font-normal leading-[1.3] cursor-pointer gap-2',
-    'min-h-11 no-underline tracking-normal py-2.5 px-4',
-    '[&[aria-current]]:bg-dads-key-100 [&[aria-current]]:text-dads-key-1000',
-    '[&[aria-current]]:font-bold',
+    'box-border flex items-center text-dads-gray-800',
+    'cursor-pointer gap-2 font-dads text-base leading-[1.3] font-normal',
+    'min-h-11 px-4 py-2.5 tracking-normal no-underline',
+    'aria-[current]:bg-dads-key-100 aria-[current]:text-dads-key-1000',
+    'aria-[current]:font-bold',
     'hover:bg-dads-gray-50 hover:underline hover:underline-offset-3',
     'focus-visible:bg-dads-yellow-300 focus-visible:[outline:4px_solid_var(--color-neutral-black)]',
     'focus-visible:-outline-offset-4',
     'focus-visible:[box-shadow:inset_0_0_0_6px_var(--color-primitive-yellow-300)]',
-    '[&[aria-current]]:focus-visible:bg-dads-key-100',
-  ].join(' '),
-  chevron: [
+    'aria-[current]:focus-visible:bg-dads-key-100',
+  ),
+  chevron: cn(
     'dads-language-selector__chevron',
-    'flex-none mt-1',
-    String.raw`[.dads-language-selector\_\_trigger[aria-expanded='true']_&]:[transform:rotate(180deg)]`,
-  ].join(' '),
-  menu: [
+    'mt-1 flex-none',
+    String.raw`[.dads-language-selector\_\_trigger[aria-expanded='true']_&]:transform-[rotate(180deg)]`,
+  ),
+  menu: cn(
     'dads-language-selector__menu',
-    'z-1 w-max max-w-(--available-width) max-h-[min(18.875rem,var(--available-height))] overflow-auto',
-    'bg-dads-white border border-solid border-dads-gray-420',
+    'z-1 max-h-[min(18.875rem,var(--available-height))] w-max max-w-(--available-width) overflow-auto',
+    'border border-solid border-dads-gray-420 bg-dads-white',
     'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] py-4 [box-shadow:var(--elevation-1)]',
-  ].join(' '),
+  ),
   list: 'dads-language-selector__list m-0 p-0 list-none',
-  check: String.raw`dads-language-selector__check invisible flex-none [.dads-language-selector\_\_item[aria-current]_&]:visible`,
+  check: cn(
+    String.raw`dads-language-selector__check invisible`,
+    'flex-none',
+    String.raw`[.dads-language-selector\_\_item[aria-current]_&]:visible`,
+  ),
 };

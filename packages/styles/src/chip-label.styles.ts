@@ -15,8 +15,14 @@ export function chipClasses(variant: ChipVariant, color: keyof typeof colors, cl
   };
 }
 
-const base =
-  'dads-chip-label inline-grid grid-cols-[auto_auto] items-baseline content-center shrink-0 box-border min-h-8 rounded-lg py-0.75 px-1.75 font-normal text-base leading-none font-dads tracking-[0.02em] wrap-anywhere';
+const base = cn(
+  'dads-chip-label',
+  'box-border inline-grid min-h-8 shrink-0 grid-cols-[auto_auto] content-center items-baseline',
+  'rounded-lg',
+  'px-1.75 py-0.75',
+  'font-dads text-base leading-none font-normal tracking-[0.02em]',
+  'wrap-anywhere',
+);
 
 export const colors = {
   gray: {
@@ -99,5 +105,12 @@ export const colors = {
 };
 
 export const parts = {
-  icon: 'dads-chip-label__icon relative top-[calc((1.5rem-1cap)/2)] -mt-[calc((1.5rem-1cap)/2)] mr-1 mb-[calc((1.5rem-1cap)/2)] shrink-0 forced-colors:fill-[CanvasText] [&>svg]:block [&>svg]:size-6',
+  icon: cn(
+    'dads-chip-label__icon',
+    'relative top-[calc((1.5rem-1cap)/2)]',
+    '-mt-[calc((1.5rem-1cap)/2)]',
+    'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',
+    'forced-colors:fill-[CanvasText]',
+    '[&>svg]:block [&>svg]:size-6',
+  ),
 };

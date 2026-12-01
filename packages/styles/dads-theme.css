@@ -76,6 +76,324 @@
   }
 }
 
+/* Arbitrary descendant pseudos do not get Tailwind's automatic before/after content. */
+@utility content-empty {
+  content: '';
+}
+
+@custom-variant calendar-day-hover {
+  @media (hover: hover) {
+    & [role='gridcell']:not([aria-disabled='true'], [aria-selected='true']):hover span {
+      @slot;
+    }
+  }
+}
+
+@custom-variant tab-idle-hover {
+  @media (hover: hover) {
+    &:not([aria-selected='true'], [aria-current]):hover > span {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-link-after {
+  @media (hover: hover) {
+    &:any-link:hover:not(:focus-visible)::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-child-button {
+  @media (hover: hover) {
+    & > button:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-child-button-after {
+  @media (hover: hover) {
+    & > button:hover:not(:focus-visible)::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-option {
+  @media (hover: hover) {
+    & option:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant enabled-hover {
+  @media (hover: hover) {
+    &:enabled:not([aria-disabled='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-enabled {
+  @media (hover: hover) {
+    &:enabled:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-link {
+  @media (hover: hover) {
+    &:any-link:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-writable {
+  @media (hover: hover) {
+    &:not(:read-only):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-unselected {
+  @media (hover: hover) {
+    &:not([aria-selected='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-switch-mode {
+  @media (hover: hover) {
+    .dads-switch-mode:hover & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hover-invalid {
+  @media (hover: hover) {
+    &:is(:user-invalid, [aria-invalid='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant disabled-hover {
+  @media (hover: hover) {
+    &:is(:disabled, [aria-disabled='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant forced-disabled-hover {
+  @media (forced-colors: active) {
+    &[aria-disabled='true']:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant forced-disabled {
+  @media (forced-colors: active) {
+    &[aria-disabled='true'] {
+      @slot;
+    }
+  }
+}
+
+@custom-variant forced-switch-hover {
+  @media (forced-colors: active) {
+    .dads-switch-mode:hover & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant enabled-active {
+  &:enabled:active {
+    @slot;
+  }
+}
+
+@custom-variant current-hover {
+  @media (hover: hover) {
+    &[aria-current]:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant checked-enabled {
+  &:has(:is(:checked:enabled)) {
+    @slot;
+  }
+}
+
+@custom-variant any-link-focus {
+  &:any-link:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant child-button-focus {
+  & > button:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant child-anchor-focus {
+  & a:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant option-focus {
+  & option:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant child-input-focus {
+  & > input:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant child-select-focus {
+  & > select:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant focus-after {
+  &:focus-visible::after {
+    @slot;
+  }
+}
+
+@custom-variant checked-before {
+  &:checked::before {
+    @slot;
+  }
+}
+
+@custom-variant current-after {
+  &[aria-current]::after {
+    @slot;
+  }
+}
+
+@custom-variant hover-after {
+  @media (hover: hover) {
+    &:hover::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant forced-control-disabled {
+  @media (forced-colors: active) {
+    &:disabled {
+      @slot;
+    }
+  }
+}
+
+@custom-variant forced-data-disabled {
+  @media (forced-colors: active) {
+    &[data-disabled] {
+      @slot;
+    }
+  }
+}
+
+@custom-variant forced-after {
+  @media (forced-colors: active) {
+    &::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant enabled-not-disabled-hover {
+  @media (hover: hover) {
+    &:enabled:not([aria-disabled='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant standard-focus {
+  &[data-type='standard']:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant box-focus {
+  &[data-type='box']:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant base-select-picker {
+  @supports (appearance: base-select) {
+    & > select::picker(select) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant selectable-empty-checkbox {
+  &[data-selectable]
+    > :is(thead, tbody)
+    > tr
+    > :first-child
+    > .dads-checkbox:only-child:has(> .dads-checkbox__label:empty) {
+    @slot;
+  }
+}
+
+@custom-variant selectable-empty-cell {
+  &[data-selectable]
+    > :is(thead, tbody)
+    > tr
+    > :first-child:has(> .dads-checkbox:only-child > .dads-checkbox__label:empty) {
+    @slot;
+  }
+}
+
+@custom-variant forced-disabled-control {
+  @media (forced-colors: active) {
+    &:is(:disabled, [aria-disabled='true']) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant horizontal-field {
+  @media (width >= 48rem) {
+    &[data-direction='horizontal'] {
+      @slot;
+    }
+  }
+}
+
+@custom-variant carousel-wide-others-open {
+  @container dads-carousel-wide (width >= 64rem) {
+    .dads-carousel:has(.dads-carousel__others[open]) & {
+      @slot;
+    }
+  }
+}
+
 @keyframes dads-linear-rotate {
   0% {
     stroke-dashoffset: 100;

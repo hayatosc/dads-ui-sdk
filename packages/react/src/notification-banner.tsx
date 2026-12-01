@@ -1,8 +1,9 @@
 'use client';
 
 import { useId } from 'react';
-import type { ReactNode, Ref } from 'react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 import { bannerClasses, styles } from '@dads-ui/styles/notification-banner';
+import type { BannerClasses } from '@dads-ui/styles/notification-banner';
 import '@dads-ui/styles/theme.css';
 
 const typeNames = {
@@ -103,6 +104,9 @@ export function NotificationBanner({
 }: NotificationBannerProps) {
   const headingId = useId();
   const classes = bannerClasses(type, variant, className);
+  const actionStyle: CSSProperties & BannerClasses['actionStyle'] = {
+    ...classes.actionStyle,
+  };
   return (
     <section
       aria-labelledby={headingId}
@@ -136,7 +140,7 @@ export function NotificationBanner({
         </div>
       )}
       {(href || actions) && (
-        <div className={classes.actions}>
+        <div className={classes.actions} style={actionStyle}>
           {href ? (
             <a className={styles.link} href={href}>
               {linkLabel}

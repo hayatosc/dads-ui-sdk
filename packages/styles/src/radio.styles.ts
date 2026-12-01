@@ -9,8 +9,14 @@ export function radioClasses(size: keyof typeof sizes, invalid: boolean, classNa
     input: cn(
       parts.input,
       invalid
-        ? 'border-dads-error-1 text-dads-error-1 [&:enabled:not([aria-disabled=true])]:hover:border-dads-red-1000 [&:enabled:not([aria-disabled=true])]:hover:text-dads-red-1000'
-        : 'border-dads-gray-600 text-dads-key-900 [&:enabled:not([aria-disabled=true])]:hover:border-dads-black [&:enabled:not([aria-disabled=true])]:hover:text-dads-key-1100',
+        ? cn(
+            'border-dads-error-1 text-dads-error-1',
+            'enabled-hover:border-dads-red-1000 enabled-hover:text-dads-red-1000',
+          )
+        : cn(
+            'border-dads-gray-600 text-dads-key-900',
+            'enabled-hover:border-dads-black enabled-hover:text-dads-key-1100',
+          ),
       parts.state,
       parts.mark,
       parts.focus,
@@ -44,14 +50,20 @@ const sizes = {
 
 const parts = {
   root: 'dads-radio flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2',
-  radio:
-    'dads-radio__radio relative flex shrink-0 items-center justify-center rounded-full hover:has-[input:enabled:not(:focus):not([aria-disabled=true]):hover]:bg-dads-gray-420',
+  radio: cn(
+    'dads-radio__radio',
+    'relative flex shrink-0 items-center justify-center',
+    'rounded-full',
+    'hover:has-[input:enabled:not(:focus):not([aria-disabled=true]):hover]:bg-dads-gray-420',
+  ),
   label: 'dads-radio__label font-dads font-normal tracking-normal text-dads-gray-800',
   input: 'dads-radio__input relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
-  state:
-    'checked:border-current [&:enabled:not([aria-disabled=true])]:checked:hover:border-current [&:is(:disabled,[aria-disabled=true])]:border-dads-gray-300 [&:is(:disabled,[aria-disabled=true])]:bg-dads-gray-50 [&:is(:disabled,[aria-disabled=true])]:text-dads-gray-300',
-  mark: 'checked:before:absolute checked:before:inset-0 checked:before:m-auto checked:before:rounded-[51%] checked:before:bg-current',
+  state: cn(
+    'checked:border-current',
+    '[&:enabled:not([aria-disabled=true])]:checked:hover:border-current [:disabled,[aria-disabled=true]]:border-dads-gray-300 [:disabled,[aria-disabled=true]]:bg-dads-gray-50 [:disabled,[aria-disabled=true]]:text-dads-gray-300',
+  ),
+  mark: 'checked-before:absolute checked-before:inset-0 checked-before:m-auto checked-before:rounded-[51%] checked-before:bg-current',
   focus:
     'focus:outline-4 focus:outline-offset-2 focus:outline-dads-black focus:ring-2 focus:ring-dads-yellow-300',
-  forcedColors: 'forced-colors:appearance-auto forced-colors:checked:before:hidden',
+  forcedColors: 'forced-colors:appearance-auto forced-colors:checked-before:hidden',
 };

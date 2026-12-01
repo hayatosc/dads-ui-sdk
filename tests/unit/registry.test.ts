@@ -528,6 +528,7 @@ await test('the Vue horizontal menu installs its local recipe and pinned SDK dep
   assert.deepEqual(menu.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
+    `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme']);
 });
@@ -788,6 +789,17 @@ await test('both committed stylesheets reproduce the token definitions and keep 
   const css = text('packages/tokens/variables.css');
   assert.equal(variablesCss, css);
   assert.equal(tailwindCss, text('packages/styles/tailwind.css'));
+  assert.doesNotMatch(tailwindCss, /\*: initial/);
+  const installedTheme = [react, vue].flatMap(({ items }) =>
+    items.filter((item) => item.name === 'dads-theme'),
+  );
+  for (const item of installedTheme) {
+    assert.doesNotMatch(item.files.map((file) => file.content).join('\n'), /\*: initial/);
+    assert.equal(
+      Object.keys(item.cssVars?.theme ?? {}).some((key) => key.includes('*')),
+      false,
+    );
+  }
   assert.deepEqual(
     [...css.matchAll(/--[\w-]+:/g)].map((match) => match[0].slice(2, -1)).sort(),
     Object.keys(tokens).sort(),

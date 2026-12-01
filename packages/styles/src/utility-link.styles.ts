@@ -1,18 +1,20 @@
+import { cn } from 'cn';
+
 export const styles = {
-  root: [
+  root: cn(
     'dads-utility-link',
-    '[&:any-link]:block [&:any-link]:w-fit [&:any-link]:[min-block-size:1.5rem] [&:any-link]:font-normal',
-    '[&:any-link]:text-base [&:any-link]:leading-[1.3] [&:any-link]:font-dads',
-    '[&:any-link]:tracking-normal [&:any-link]:no-underline [&:any-link]:text-pretty',
+    '[&:any-link]:block [&:any-link]:w-fit [&:any-link]:font-normal [&:any-link]:min-block-6',
+    '[&:any-link]:font-dads [&:any-link]:text-base [&:any-link]:leading-[1.3]',
+    '[&:any-link]:tracking-normal [&:any-link]:text-pretty [&:any-link]:no-underline',
     'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
     'focus-visible:rounded-sm focus-visible:bg-dads-yellow-300',
     'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
-  ].join(' '),
-  leadIcon: [
+  ),
+  leadIcon: cn(
     'dads-utility-link__lead-icon',
-    'inline-block size-4 [vertical-align:-0.15em] text-dads-gray-900',
-  ].join(' '),
-  label: [
+    'inline-block size-4 align-[-0.15em] text-dads-gray-900',
+  ),
+  label: cn(
     'dads-utility-link__label',
     'text-dads-gray-800 underline decoration-1 underline-offset-3',
     '[.dads-utility-link:visited_&]:text-dads-gray-800',
@@ -20,9 +22,9 @@ export const styles = {
     '[@media(hover:hover)]:[.dads-utility-link:hover_&]:decoration-3',
     '[.dads-utility-link:active_&]:text-dads-gray-800',
     '[.dads-utility-link:active_&]:decoration-1',
-  ].join(' '),
-  tailIcon: [
+  ),
+  tailIcon: cn(
     'dads-utility-link__tail-icon',
-    'inline-block size-4 [vertical-align:-0.15em] text-dads-gray-900',
-  ].join(' '),
+    'inline-block size-4 align-[-0.15em] text-dads-gray-900',
+  ),
 };

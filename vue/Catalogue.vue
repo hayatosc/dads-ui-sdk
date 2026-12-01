@@ -20,7 +20,7 @@ const savedOffice = shallowRef<string | null>(null);
 </script>
 
 <template>
-  <header class="border-t-6 border-t-dads-key-900 border-b border-b-dads-gray-200">
+  <header class="border-t-6 border-b border-t-dads-key-900 border-b-dads-gray-200">
     <div
       class="mx-auto flex min-h-16 max-w-4xl flex-wrap items-center justify-between gap-x-5 px-6 py-3"
     >

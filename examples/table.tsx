@@ -46,7 +46,7 @@ export default function TableExample() {
         scrollable
         striped
         cellBorder="bottom"
-        className="w-full min-w-[40rem]"
+        className="w-full min-w-160"
       >
         <thead>
           <tr>

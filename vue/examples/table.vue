@@ -53,7 +53,7 @@ function selectAll(checked: boolean) {
     scrollable
     striped
     cell-border="bottom"
-    class="w-full min-w-[40rem]"
+    class="w-full min-w-160"
   >
     <thead>
       <tr>
