@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, useId, useModel, useTemplateRef, watch, type LiHTMLAttributes } from 'vue';
 import { menuListStyles } from '@dads-ui/styles/menu-list';
-import MenuList from './menu-list.vue';
+import MenuList from './menu-list.root.vue';
 import MenuListButton from './menu-list.button.vue';
 import type { MenuListSize, MenuListVariant } from './menu-list.types';
 

@@ -137,6 +137,52 @@ await test('both registries install complete, acyclic graphs with the theme and 
   ]);
 });
 
+await test('static imports in installed source resolve without file-level cycles', () => {
+  for (const { index, items } of [react, vue]) {
+    const named = new Map(items.map((item) => [`@${index.name}/${item.name}`, item]));
+    const reachable = (name: string, visited = new Set<string>()) => {
+      if (visited.has(name)) return visited;
+      visited.add(name);
+      const item = named.get(name);
+      assert.ok(item, name);
+      for (const dependency of item.registryDependencies) reachable(dependency, visited);
+      return visited;
+    };
+    const edges = new Map<string, string[]>();
+    for (const [name, item] of named) {
+      const available = new Set<string>();
+      for (const entry of reachable(name))
+        for (const file of named.get(entry)?.files ?? []) available.add(basename(file.path));
+      for (const { path, content } of item.files) {
+        const local = path.endsWith('.css')
+          ? [...content.matchAll(/^@import\s+['"](\.\/[^'"]+)['"]/gm)].map((match) => match[1])
+          : /\.(?:tsx?|vue)$/.test(path)
+            ? sourceImports(path, content).map(({ name }) => name)
+            : [];
+        const dependencies: string[] = [];
+        for (const specifier of local) {
+          if (!specifier?.startsWith('./')) continue;
+          const target = specifier.slice(2);
+          const resolved = [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].find(
+            (candidate) => available.has(candidate),
+          );
+          assert.ok(resolved, `${index.name}: ${path} -> ${specifier}`);
+          dependencies.push(resolved);
+        }
+        edges.set(basename(path), dependencies);
+      }
+    }
+    const checked = new Set<string>();
+    const visit = (file: string, active: string[]) => {
+      assert.ok(!active.includes(file), `${index.name}: ${[...active, file].join(' -> ')}`);
+      if (checked.has(file)) return;
+      for (const dependency of edges.get(file) ?? []) visit(dependency, [...active, file]);
+      checked.add(file);
+    };
+    for (const file of edges.keys()) visit(file, []);
+  }
+});
+
 await test('InputText installs a private shared field-parts helper in both registries', () => {
   for (const { index, items } of [react, vue]) {
     const input = items.find(({ name }) => name === 'input-text');

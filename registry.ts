@@ -36,11 +36,67 @@ export function sourceImports(path: string, content: string) {
     .sort((a, b) => a.start - b.start);
 }
 
+type RegistryImport =
+  | { kind: 'sibling'; path: string; specifier?: string }
+  | { kind: 'item'; id: string; specifier?: string }
+  | { kind: 'packages'; dependencies: readonly string[] };
+
+function resolveImport(
+  framework: 'react' | 'vue',
+  adapterDir: string,
+  adapterFiles: ReadonlySet<string>,
+  owner: string,
+  path: string,
+  name: string,
+): RegistryImport {
+  if (name === '@dads-ui/styles/theme.css')
+    return { kind: 'item', id: 'dads-theme', specifier: './dads-theme.css' };
+  if (name.startsWith('@dads-ui/')) {
+    const [, layer, key] = name.split('/');
+    if (
+      (layer !== 'styles' && layer !== 'core') ||
+      !key ||
+      !/^[a-z][a-z0-9.-]*$/.test(key) ||
+      name !== `@dads-ui/${layer}/${key}`
+    )
+      throw Error(`${path}: unsupported workspace import ${name}`);
+    const sibling = layer === 'styles' ? `${key}.styles` : key;
+    return {
+      kind: 'sibling',
+      path: `packages/${layer}/src/${sibling}.ts`,
+      specifier: `./${sibling}`,
+    };
+  }
+  if (name.startsWith('./')) {
+    const target = name.slice(2);
+    if (dirname(path) !== adapterDir)
+      return { kind: 'sibling', path: `${dirname(path)}/${target}.ts` };
+    const file = [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].find((candidate) =>
+      adapterFiles.has(candidate),
+    );
+    if (!file) throw Error(`${path}: unresolved ${name}`);
+    const id = stem(file);
+    return id === owner ? { kind: 'sibling', path: `${adapterDir}/${file}` } : { kind: 'item', id };
+  }
+  const pkg = name
+    .split('/')
+    .slice(0, name.startsWith('@') ? 2 : 1)
+    .join('/');
+  if (pkg === 'react' || pkg === 'react-dom' || pkg === 'vue')
+    return { kind: 'packages', dependencies: [] };
+  const version = versions.get(pkg);
+  if (!version) throw Error(`${path}: unpinned dependency ${pkg}`);
+  const dependencies = [`${pkg}@${version}`];
+  if (pkg === `@ui-sdk/${framework}`)
+    dependencies.push(`@ui-sdk/core@${manifest.dependencies['@ui-sdk/core']}`);
+  return { kind: 'packages', dependencies };
+}
+
 export function buildRegistry(framework: 'react' | 'vue') {
   const react = framework === 'react';
   const namespace = react ? 'dads' : 'dads-vue';
   const dir = `packages/${framework}/src`;
-  const files = readdirSync(dir).sort();
+  const files = new Set(readdirSync(dir).sort());
   const file = (path: string, content: string) =>
     react
       ? { path, content, type: 'registry:file', target: `@ui/dads/${basename(path)}` }
@@ -99,57 +155,35 @@ export function buildRegistry(framework: 'react' | 'vue') {
       react ? theme : undefined,
     ),
   ];
-  for (const id of new Set(files.map(stem))) {
-    const sources = new Set(
-      files.filter((path) => stem(path) === id).map((path) => `${dir}/${path}`),
-    );
+  const groups = new Map<string, string[]>();
+  for (const filename of files) {
+    const id = stem(filename);
+    const entries = groups.get(id);
+    if (entries) entries.push(filename);
+    else groups.set(id, [filename]);
+  }
+  for (const [id, entries] of groups) {
+    const sources = new Set(entries.map((path) => `${dir}/${path}`));
     const links = new Set([react ? 'notices' : 'dads-theme']);
     const packages = new Set<string>();
     const payload = [];
     for (const path of sources) {
       let content = read(path);
       for (const { name, start, end } of sourceImports(path, content).reverse()) {
-        let local: string | undefined;
-        if (name === '@dads-ui/styles/theme.css') {
-          links.add('dads-theme');
-          local = './dads-theme.css';
-        } else if (name.startsWith('@dads-ui/')) {
-          const [, layer, key] = name.split('/');
-          if (
-            (layer !== 'styles' && layer !== 'core') ||
-            !key ||
-            !/^[a-z][a-z0-9.-]*$/.test(key) ||
-            name !== `@dads-ui/${layer}/${key}`
-          )
-            throw Error(`${path}: unsupported workspace import ${name}`);
-          const sibling = layer === 'styles' ? `${key}.styles` : key;
-          sources.add(`packages/${layer}/src/${sibling}.ts`);
-          local = `./${sibling}`;
-        } else if (name.startsWith('./')) {
-          const target = name.slice(2);
-          if (dirname(path) !== dir) sources.add(`${dirname(path)}/${target}.ts`);
-          else {
-            if (
-              ![target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].some((path) =>
-                files.includes(path),
-              )
-            )
-              throw Error(`${path}: unresolved ${name}`);
-            if (stem(target) !== id) links.add(stem(target));
-          }
-        } else {
-          const pkg = name
-            .split('/')
-            .slice(0, name.startsWith('@') ? 2 : 1)
-            .join('/');
-          if (pkg === 'react' || pkg === 'react-dom' || pkg === 'vue') continue;
-          const version = versions.get(pkg);
-          if (!version) throw Error(`${path}: unpinned dependency ${pkg}`);
-          packages.add(`${pkg}@${version}`);
-          if (pkg === `@ui-sdk/${framework}`)
-            packages.add(`@ui-sdk/core@${manifest.dependencies['@ui-sdk/core']}`);
+        const dependency = resolveImport(framework, dir, files, id, path, name);
+        switch (dependency.kind) {
+          case 'sibling':
+            sources.add(dependency.path);
+            break;
+          case 'item':
+            links.add(dependency.id);
+            break;
+          case 'packages':
+            for (const pkg of dependency.dependencies) packages.add(pkg);
+            break;
         }
-        if (local) content = `${content.slice(0, start)}'${local}'${content.slice(end)}`;
+        if ('specifier' in dependency && dependency.specifier)
+          content = `${content.slice(0, start)}'${dependency.specifier}'${content.slice(end)}`;
       }
       payload.push(file(path, content));
     }
