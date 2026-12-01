@@ -57,6 +57,26 @@ export function validateDate(
   return { value: iso, problem: '' };
 }
 
+function canEditDate(disabled: boolean | undefined, readOnly: boolean | undefined, inert: boolean) {
+  return !disabled && !readOnly && !inert;
+}
+
+export function datePickerAvailability({
+  withCalendar,
+  disabled,
+  readOnly,
+  ariaDisabled,
+}: {
+  withCalendar: boolean | undefined;
+  disabled: boolean | undefined;
+  readOnly: boolean | undefined;
+  ariaDisabled: boolean | 'true' | 'false' | undefined;
+}) {
+  const inert = ariaDisabled === true || ariaDisabled === 'true';
+  const editable = canEditDate(disabled, readOnly, inert);
+  return { inert, editable, calendarAvailable: Boolean(withCalendar) && editable };
+}
+
 export function visibleDateError(
   problem: string,
   visited: boolean,
@@ -64,7 +84,7 @@ export function visibleDateError(
   readOnly: boolean | undefined,
   ariaDisabled: boolean,
 ) {
-  return visited && !disabled && !readOnly && !ariaDisabled ? problem : '';
+  return visited && canEditDate(disabled, readOnly, ariaDisabled) ? problem : '';
 }
 
 type DateBounds = { min?: string; max?: string };

@@ -27,6 +27,7 @@ import {
   calendarBounds,
   calendarDateInBounds,
   calendarLabels,
+  datePickerAvailability,
   datePickerCalendarLabels,
   calendarMonthInBounds,
   adjacentDateField,
@@ -93,7 +94,15 @@ const validation = computed(() => validateDate(draft.value, props.required, prop
 const calendarValue = computed(() => calendarDateInBounds(validation.value.value, bounds.value));
 const isReadOnly = computed(() => props.readonly);
 // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const availability = computed(() =>
+  datePickerAvailability({
+    withCalendar: props.withCalendar,
+    disabled: props.disabled,
+    readOnly: isReadOnly.value,
+    ariaDisabled: props.ariaDisabled,
+  }),
+);
+const inert = computed(() => availability.value.inert);
 const error = computed(() =>
   visibleDateError(
     validation.value.problem,
@@ -133,7 +142,7 @@ watch(
 );
 watchPostEffect(() => inputs.year?.setCustomValidity(validation.value.problem));
 watch(
-  () => props.withCalendar && !props.disabled && !isReadOnly.value && !inert.value,
+  () => availability.value.calendarAvailable,
   (enabled) => {
     if (!enabled) open.value = false;
   },
@@ -166,7 +175,7 @@ watch(
 );
 
 function update(next: DateFields) {
-  if (isReadOnly.value || props.disabled || inert.value || inputs.year?.matches(':disabled')) {
+  if (!availability.value.editable || inputs.year?.matches(':disabled')) {
     return;
   }
   const previous = validation.value.value;

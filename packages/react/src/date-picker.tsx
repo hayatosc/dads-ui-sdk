@@ -32,6 +32,7 @@ import {
   calendarHeadingMonth,
   calendarHeadingYear,
   calendarLabels,
+  datePickerAvailability,
   datePickerCalendarLabels,
   calendarMonthInBounds,
   calendarYearLabel,
@@ -240,8 +241,13 @@ export function DatePicker({
   const [viewMonth, setViewMonth] = useState(() => todayDate().slice(0, 7));
   const bounds = calendarBounds(today, min, max);
   // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-  const inert = ariaDisabled === true || ariaDisabled === 'true';
-  if (open && (!withCalendar || disabled || readOnly || inert)) setOpen(false);
+  const { inert, editable, calendarAvailable } = datePickerAvailability({
+    withCalendar,
+    disabled,
+    readOnly,
+    ariaDisabled,
+  });
+  if (open && !calendarAvailable) setOpen(false);
   const { value, problem } = validateDate(draft, required, min, max);
   const error = visibleDateError(problem, visited, disabled, readOnly, inert);
   const separated = layout === 'separated';
@@ -269,7 +275,7 @@ export function DatePicker({
   }, [defaultValue, required, min, max, onValueChange]);
 
   function update(next: DateFields) {
-    if (readOnly || disabled || inert || inputs.current.year?.matches(':disabled')) return;
+    if (!editable || inputs.current.year?.matches(':disabled')) return;
     setDraft(next);
     const { value: nextValue } = validateDate(next, required, min, max);
     if (value !== nextValue) onValueChange?.(nextValue);

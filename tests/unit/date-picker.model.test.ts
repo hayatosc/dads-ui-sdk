@@ -9,12 +9,46 @@ import {
   calendarHeadingMonth,
   calendarHeadingYear,
   calendarLabels,
+  datePickerAvailability,
   datePickerCalendarLabels,
   calendarMonthInBounds,
   calendarYearLabel,
   validateDate,
   visibleDateError,
 } from '../../packages/core/src/date-picker.model';
+
+await test('calendar availability requires an enabled calendar and an editable field', () => {
+  const editable = {
+    withCalendar: true,
+    disabled: undefined,
+    readOnly: undefined,
+    ariaDisabled: undefined,
+  };
+  assert.deepEqual(datePickerAvailability(editable), {
+    inert: false,
+    editable: true,
+    calendarAvailable: true,
+  });
+  assert.deepEqual(datePickerAvailability({ ...editable, withCalendar: false }), {
+    inert: false,
+    editable: true,
+    calendarAvailable: false,
+  });
+  for (const overrides of [
+    { disabled: true },
+    { readOnly: true },
+    { ariaDisabled: true },
+    { ariaDisabled: 'true' },
+  ] as const) {
+    const result = datePickerAvailability({ ...editable, ...overrides });
+    assert.equal(result.calendarAvailable, false);
+    assert.equal(result.editable, false);
+  }
+  assert.equal(
+    datePickerAvailability({ ...editable, ariaDisabled: 'false' }).calendarAvailable,
+    true,
+  );
+});
 
 await test('only a visited, editable date field exposes its validation error', () => {
   const problem = '実在する年月日を入力してください。';
