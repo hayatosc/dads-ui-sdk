@@ -1,8 +1,12 @@
 'use client';
 
 import { cn } from 'cn';
-import { carouselView, wrapCarouselIndex, type CarouselSlide } from '@dads-ui/core/carousel.model';
-import { isComposing } from '@ui-sdk/core';
+import {
+  carouselMarkerTarget,
+  carouselView,
+  wrapCarouselIndex,
+  type CarouselSlide,
+} from '@dads-ui/core/carousel.model';
 import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
@@ -142,18 +146,9 @@ export function Carousel({
 
   // SDK tabs handle the horizontal axis; DADS also accepts Up/Down on its numbered markers.
   function moveVertically(event: KeyboardEvent<HTMLButtonElement>, from: number) {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-    if (
-      event.target !== event.currentTarget ||
-      event.defaultPrevented ||
-      isComposing(event.nativeEvent) ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
-    )
-      return;
-    const to = wrapCarouselIndex(from + (event.key === 'ArrowDown' ? 1 : -1), slides.length);
+    if (event.target !== event.currentTarget) return;
+    const to = carouselMarkerTarget(from, slides.length, event);
+    if (to === undefined) return;
     const destination = slides[to];
     const marker = event.currentTarget
       .closest('[role="tablist"]')

@@ -9,6 +9,8 @@ interface MenuListProps {
   style?: HTMLAttributes['style'];
 }
 
+defineOptions({ name: 'menu-list' });
+
 const props = withDefaults(defineProps<MenuListProps>(), { indent: 0 });
 defineSlots<{ default?: () => unknown }>();
 </script>
