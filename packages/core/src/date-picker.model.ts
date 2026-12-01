@@ -1,6 +1,8 @@
-import { addDays, addYears, isISODate } from '@ui-sdk/core/date';
+import { addDays, addYears, clampDate, formatDate, isISODate } from '@ui-sdk/core/date';
 
-export type DateFields = { year: string; month: string; day: string };
+export const dateFieldOrder = ['year', 'month', 'day'] as const;
+export const dateFieldLabels = { year: '年', month: '月', day: '日' } as const;
+export type DateFields = Record<(typeof dateFieldOrder)[number], string>;
 
 export function fromDate(date: string | null) {
   return {
@@ -30,7 +32,25 @@ export function validateDate(
   return { value: iso, problem: '' };
 }
 
-export function calendarBounds(today: string | null, min?: string, max?: string) {
+type DateBounds = { min?: string; max?: string };
+
+export function calendarYearLabel(year: number) {
+  const era = formatDate(`${String(year).padStart(4, '0')}-01-01`, 'ja-JP-u-ca-japanese', {
+    year: 'numeric',
+    era: 'long',
+  });
+  return `${year}年(${era})`;
+}
+
+export function calendarMonthInBounds(month: string, { min, max }: DateBounds) {
+  return clampDate(`${month}-01`, min, max).slice(0, 7);
+}
+
+export function calendarDateInBounds(date: string | null, { min, max }: DateBounds) {
+  return date && date === clampDate(date, min, max) ? date : null;
+}
+
+export function calendarBounds(today: string | null, min?: string, max?: string): DateBounds {
   if (!today) return { ...(min && { min }), ...(max && { max }) };
   // DADS rolls Feb 29 to Mar 1 in common years; its implicit upper anniversary is exclusive.
   const first = `${today.slice(0, 7)}-01`;

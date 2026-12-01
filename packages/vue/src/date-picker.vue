@@ -16,7 +16,7 @@ import {
   type ComponentPublicInstance,
 } from 'vue';
 import { cn } from 'cn';
-import { clampDate, todayDate } from '@ui-sdk/core/date';
+import { todayDate } from '@ui-sdk/core/date';
 import {
   DatePicker as DatePickerRoot,
   DatePickerPreset,
@@ -25,6 +25,10 @@ import {
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@ui-sdk/vue/popover';
 import {
   calendarBounds,
+  calendarDateInBounds,
+  calendarMonthInBounds,
+  dateFieldLabels,
+  dateFieldOrder,
   dateFieldsMonth,
   fromDate,
   validateDate,
@@ -67,8 +71,6 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>();
 const id = useId();
 const hiddenInput = useTemplateRef<HTMLInputElement>('hiddenInput');
 const inputs: Partial<Record<keyof DateFields, HTMLInputElement>> = {};
-const order = ['year', 'month', 'day'] as const;
-const labels = { year: '年', month: '月', day: '日' };
 const draft = shallowRef(
   fromDate(props.modelValue === undefined ? props.defaultValue : props.modelValue),
 );
@@ -79,13 +81,10 @@ const today = useDatePickerToday(() => props.withCalendar);
 const bounds = computed(() => calendarBounds(today.value, props.min, props.max));
 const popupMonth = computed(() => {
   const month = viewMonth.value ?? (today.value ?? todayDate()).slice(0, 7);
-  return clampDate(`${month}-01`, bounds.value.min, bounds.value.max).slice(0, 7);
+  return calendarMonthInBounds(month, bounds.value);
 });
 const validation = computed(() => validateDate(draft.value, props.required, props.min, props.max));
-const calendarValue = computed(() => {
-  const { value } = validation.value;
-  return value && value === clampDate(value, bounds.value.min, bounds.value.max) ? value : null;
-});
+const calendarValue = computed(() => calendarDateInBounds(validation.value.value, bounds.value));
 const isReadOnly = computed(() => props.readonly);
 // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
 const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
@@ -193,9 +192,9 @@ function navigate(index: number, event: KeyboardEvent) {
     return;
   const target =
     event.key === 'ArrowLeft' && field.selectionStart === 0
-      ? order[index - 1]
+      ? dateFieldOrder[index - 1]
       : event.key === 'ArrowRight' && field.selectionEnd === field.value.length
-        ? order[index + 1]
+        ? dateFieldOrder[index + 1]
         : undefined;
   if (target) {
     event.preventDefault();
@@ -258,8 +257,8 @@ function clear() {
           'data-readonly': isReadOnly || undefined,
         }"
       >
-        <label v-for="(field, index) in order" :key="field" :class="parts[field]">
-          <span :class="parts.label">{{ labels[field] }}</span>
+        <label v-for="(field, index) in dateFieldOrder" :key="field" :class="parts[field]">
+          <span :class="parts.label">{{ dateFieldLabels[field] }}</span>
           <input
             :ref="(el) => setInput(field, el)"
             type="text"

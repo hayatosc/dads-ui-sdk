@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatDate } from '@ui-sdk/core/date';
+import { calendarYearLabel } from '@dads-ui/core/date-picker.model';
 import {
   CalendarDay,
   CalendarGrid,
@@ -16,14 +16,6 @@ import FieldChevron from './field-parts.chevron.vue';
 import { selectStyles } from './select.vue';
 
 defineSlots<{ footer: () => unknown }>();
-
-function yearLabel(year: number) {
-  const era = formatDate(`${String(year).padStart(4, '0')}-01-01`, 'ja-JP-u-ca-japanese', {
-    year: 'numeric',
-    era: 'long',
-  });
-  return `${year}年(${era})`;
-}
 </script>
 
 <template>
@@ -43,7 +35,7 @@ function yearLabel(year: number) {
             :disabled="option.disabled"
             :selected="option.value === state.value"
           >
-            {{ yearLabel(option.value) }}
+            {{ calendarYearLabel(option.value) }}
           </option>
         </CalendarYearSelect>
         <FieldChevron :class="selectStyles.chevron" />

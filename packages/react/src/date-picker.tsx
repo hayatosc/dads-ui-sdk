@@ -2,7 +2,7 @@
 
 import { cn } from 'cn';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { clampDate, formatDate, todayDate } from '@ui-sdk/core/date';
+import { todayDate } from '@ui-sdk/core/date';
 import { Calendar as CalendarRoot, createCalendarController } from '@ui-sdk/react/calendar';
 import {
   CalendarDay,
@@ -26,6 +26,11 @@ import {
   fromDate,
   calendarBounds,
   dateFieldsMonth,
+  calendarDateInBounds,
+  calendarMonthInBounds,
+  calendarYearLabel,
+  dateFieldLabels,
+  dateFieldOrder,
 } from '@dads-ui/core/date-picker.model';
 import {
   styles,
@@ -34,10 +39,6 @@ import {
   visuallyHidden,
 } from '@dads-ui/styles/date-picker';
 import '@dads-ui/styles/theme.css';
-
-const fields = { year: '年', month: '月', day: '日' };
-
-const order = ['year', 'month', 'day'] as const;
 
 function useLocalToday(enabled = true) {
   const [today, setToday] = useState<string | null>(null);
@@ -76,13 +77,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
               {(state) =>
                 state.options.map((option) => (
                   <option key={option.value} value={option.value} disabled={option.disabled}>
-                    {option.value}年(
-                    {formatDate(
-                      `${String(option.value).padStart(4, '0')}-01-01`,
-                      'ja-JP-u-ca-japanese',
-                      { year: 'numeric', era: 'long' },
-                    )}
-                    )
+                    {calendarYearLabel(option.value)}
                   </option>
                 ))
               }
@@ -155,8 +150,7 @@ export function Calendar({
   const [controller] = useState(() => createCalendarController());
   const today = useLocalToday();
   const bounds = calendarBounds(today, min, max);
-  const canSelectToday =
-    today !== null && (!bounds.min || today >= bounds.min) && (!bounds.max || today <= bounds.max);
+  const allowedToday = calendarDateInBounds(today, bounds);
   return (
     <CalendarRoot
       {...props}
@@ -186,11 +180,11 @@ export function Calendar({
         <Button
           variant="outline"
           size="sm"
-          disabled={disabled || !canSelectToday}
+          disabled={disabled || !allowedToday}
           onClick={() => {
-            if (!canSelectToday) return;
-            controller.setMonth(today.slice(0, 7));
-            controller.setValue(today);
+            if (!allowedToday) return;
+            controller.setMonth(allowedToday.slice(0, 7));
+            controller.setValue(allowedToday);
           }}
         >
           今日
@@ -290,9 +284,9 @@ export function DatePicker({
           data-disabled={disabled || inert || undefined}
           data-readonly={readOnly || undefined}
         >
-          {order.map((key, index) => (
+          {dateFieldOrder.map((key, index) => (
             <label key={key} className={parts[key]}>
-              <span className={parts.label}>{fields[key]}</span>
+              <span className={parts.label}>{dateFieldLabels[key]}</span>
               <input
                 type="text"
                 inputMode="numeric"
@@ -323,9 +317,9 @@ export function DatePicker({
                     return;
                   const target =
                     e.key === 'ArrowLeft' && field.selectionStart === 0
-                      ? order[index - 1]
+                      ? dateFieldOrder[index - 1]
                       : e.key === 'ArrowRight' && field.selectionEnd === field.value.length
-                        ? order[index + 1]
+                        ? dateFieldOrder[index + 1]
                         : undefined;
                   if (target) {
                     e.preventDefault();
@@ -380,8 +374,8 @@ export function DatePicker({
                 onOpenChange={setOpen}
                 disabled={disabled}
                 readOnly={readOnly}
-                value={value && value === clampDate(value, bounds.min, bounds.max) ? value : null}
-                month={clampDate(`${viewMonth}-01`, bounds.min, bounds.max).slice(0, 7)}
+                value={calendarDateInBounds(value, bounds)}
+                month={calendarMonthInBounds(viewMonth, bounds)}
                 onMonthChange={setViewMonth}
                 fixedWeeks={false}
                 showOutsideDays={false}
