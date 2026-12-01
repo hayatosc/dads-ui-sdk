@@ -216,10 +216,7 @@ function Index() {
                     {items.map((c) => (
                       <li key={c.id}>
                         <a href={`?component=${c.id}`}>
-                          <span>
-                            {c.label}
-                            {c.deprecated && <small>（非推奨）</small>}
-                          </span>
+                          <span>{c.label}</span>
                           <code>{c.id}</code>
                         </a>
                       </li>

@@ -6,7 +6,6 @@
   "exports": {
     "./accordion": "./src/accordion.vue",
     "./blockquote": "./src/blockquote.vue",
-    "./bottom-navigation": "./src/bottom-navigation.vue",
     "./breadcrumb": "./src/breadcrumb.vue",
     "./button": "./src/button.vue",
     "./card": "./src/card.vue",
@@ -42,7 +41,6 @@
     "./progress-indicator": "./src/progress-indicator.vue",
     "./radio": "./src/radio.vue",
     "./resource-list": "./src/resource-list.vue",
-    "./scroll-top-button": "./src/scroll-top-button.vue",
     "./search-box": "./src/search-box.vue",
     "./select": "./src/select.vue",
     "./step-navigation": "./src/step-navigation.vue",

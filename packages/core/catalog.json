@@ -140,18 +140,6 @@
       ]
     },
     {
-      "id": "scroll-top-button",
-      "label": "スクロールトップボタン",
-      "group": "interaction",
-      "deprecated": true,
-      "behavior": "Legacy only: restore the beginning of the page without obscuring content. Prefer browser navigation for new designs.",
-      "verify": [
-        "Identify the upward action without interpreting an icon",
-        "Activate with the keyboard",
-        "The standard application does not install this control by default"
-      ]
-    },
-    {
       "id": "step-navigation",
       "label": "ステップナビゲーション",
       "group": "interaction",
@@ -404,18 +392,6 @@
         "Activate with Enter or Space; normal actions do not submit an enclosing form",
         "A disabled action cannot run",
         "Check key color, focus outline and touch target in the default theme"
-      ]
-    },
-    {
-      "id": "bottom-navigation",
-      "label": "ボトムナビゲーション",
-      "group": "interaction",
-      "deprecated": true,
-      "behavior": "Legacy only: identify a small set of destinations and current location. Prefer top navigation or a mobile menu.",
-      "verify": [
-        "Expose named links in a navigation landmark",
-        "Indicate the current destination without color",
-        "Do not obscure content or include this pattern in the standard application"
       ]
     },
     {

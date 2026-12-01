@@ -1,6 +1,6 @@
 # DADS UI registry
 
-Source-owned Tailwind CSS 4 components for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/). Both React 19 (`shadcn`) and Vue 3.5 (`shadcn-vue`) provide [all 49 guide entries](packages/core/catalog.json), including the two deprecated entries. Both copy the relevant component, Tailwind recipe and any shared model into your application. You edit those files directly; the workspace packages are not runtime dependencies of your app.
+Source-owned Tailwind CSS 4 components for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/). Both React 19 (`shadcn`) and Vue 3.5 (`shadcn-vue`) provide [all 47 non-deprecated guide entries](packages/core/catalog.json). Both copy the relevant component, Tailwind recipe and any shared model into your application. You edit those files directly; the workspace packages are not runtime dependencies of your app.
 
 This is an **unofficial** implementation of DADS β 2.18.3, not a Digital Agency product or an accessibility certification. The [four-layer workspace](docs/architecture.md) keeps tokens, styles and DADS behavior independent of React and Vue. Coordinated interactions use [Vercel UI SDK](https://ui-sdk.dev/docs); native controls retain their browser behavior.
 
@@ -13,7 +13,7 @@ ni --frozen-lockfile
 nr dev
 ```
 
-Open the [React catalogue](http://127.0.0.1:4321/) to search all 49 components, or the [Vue catalogue](http://127.0.0.1:4321/vue/) to try the Button and Combobox in a working form and browse the [47 other Vue examples](vue/examples/). They are separate HTML entries in the same [Vite project](vite.config.ts), using the official React (Fast Refresh) and Vue (SFC and hot reload) plugins.
+Open the [React catalogue](http://127.0.0.1:4321/) to search all 47 components, or the [Vue catalogue](http://127.0.0.1:4321/vue/) to try the Button and Combobox in a working form and browse the [45 other Vue examples](vue/examples/). They are separate HTML entries in the same [Vite project](vite.config.ts), using the official React (Fast Refresh) and Vue (SFC and hot reload) plugins.
 
 The same server provides `/r/registry.json` for React and `/r/vue/registry.json` for Vue. Keep it running while installing components. `nr build` writes both pages and registries to `dist/` for static hosting. Nothing is published automatically.
 
@@ -35,7 +35,7 @@ In the **application** (not this checkout):
 nlx shadcn@4.23.1 add @dads/button
 ```
 
-The CLI copies `button.tsx`, its `button.styles.ts` recipe, the shared `dads-theme.css` and the notices into `dads/` under your configured UI directory. Edit the TSX for markup or the adjacent recipe for Tailwind utilities. For example, if the UI alias is `@/components/ui` and `@` maps to `src`, the destination is `src/components/ui/dads/`. A single button adds just [`cn`](https://github.com/shadcn-ui/cn) to an existing React app, not the UI SDK or other components. `nlx shadcn@4.23.1 add @dads/tab` also installs the matching UI SDK packages. Each item's `registryDependencies` resolves its shared files. The catalogue includes two explicitly deprecated items (`bottom-navigation`, `scroll-top-button`) so legacy apps can opt in; do not start new designs with them.
+The CLI copies `button.tsx`, its `button.styles.ts` recipe, the shared `dads-theme.css` and the notices into `dads/` under your configured UI directory. Edit the TSX for markup or the adjacent recipe for Tailwind utilities. For example, if the UI alias is `@/components/ui` and `@` maps to `src`, the destination is `src/components/ui/dads/`. A single button adds just [`cn`](https://github.com/shadcn-ui/cn) to an existing React app, not the UI SDK or other components. `nlx shadcn@4.23.1 add @dads/tab` also installs the matching UI SDK packages. Each item's `registryDependencies` resolves its shared files. The DADS-deprecated Bottom Navigation and Scroll Top Button are not distributed. If you installed them previously, the copied source in your application is not removed automatically.
 
 In the app's global stylesheet, establish the cascade order **before** importing Tailwind. The installed TSX imports the shared tokens. `shadcn add` adds the `@theme inline` bindings to the stylesheet configured in `components.json`, enabling utilities such as `bg-dads-key-900` and `font-dads`. Standard spacing and radius utilities such as `px-4` and `rounded-lg` follow the DADS tokens inside each component. Keep those bindings when editing the file. Import the global stylesheet once from the app entry and keep both the installed component and its `.styles.ts` file within Tailwind's source scan.
 

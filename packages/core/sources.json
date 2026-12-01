@@ -72,10 +72,6 @@
       "react": "src/components/HorizontalMenu/HorizontalMenu.tsx",
       "html": "src/components/horizontal-menu/component.json"
     },
-    "scroll-top-button": {
-      "react": "src/components/deprecated/ScrollToTopButton/ScrollToTopButton.tsx",
-      "html": null
-    },
     "step-navigation": {
       "react": "src/components/StepNavigation/StepNavigation.tsx",
       "html": "src/components/step-navigation/component.json"
@@ -209,10 +205,6 @@
     "button": {
       "react": "src/components/Button/Button.tsx",
       "html": "src/components/button/component.json"
-    },
-    "bottom-navigation": {
-      "react": null,
-      "html": null
     },
     "heading": {
       "react": "src/components/Heading/Heading.tsx",

@@ -5,9 +5,9 @@ import DadsCombobox from '@dads-ui/vue/combobox';
 import catalog from '../packages/core/catalog.json';
 
 const modules = import.meta.glob<{ default: Component }>('./examples/*.vue');
-const examples = catalog.components.flatMap(({ id, label, deprecated }) => {
+const examples = catalog.components.flatMap(({ id, label }) => {
   const load = modules[`./examples/${id}.vue`];
-  return load ? [{ id, label, deprecated, load }] : [];
+  return load ? [{ id, label, load }] : [];
 });
 const id = new URLSearchParams(location.search).get('component');
 const selected = examples.find((example) => example.id === id);
@@ -56,7 +56,7 @@ const savedOffice = shallowRef<string | null>(null);
             :href="`?component=${example.id}`"
             :aria-current="example.id === selected?.id ? 'page' : undefined"
           >
-            {{ example.label }}<small v-if="example.deprecated">（非推奨）</small>
+            {{ example.label }}
           </a>
         </li>
       </ul>

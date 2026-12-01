@@ -17,17 +17,10 @@ const ids = catalog.components.map((c) => c.id).sort();
 const react = buildRegistry('react');
 const vue = buildRegistry('vue');
 
-await test('each DADS guide has an installable React component, example and browser test', () => {
+await test('each supported DADS entry has an installable React component, example and browser test', () => {
   assert.equal(catalog.version, '2.18.3');
-  assert.equal(new Set(ids).size, 49);
+  assert.equal(new Set(ids).size, 47);
   assert.deepEqual(Object.keys(sources.examples).sort(), ids);
-  assert.deepEqual(
-    catalog.components
-      .filter((c) => c.deprecated)
-      .map((c) => c.id)
-      .sort(),
-    ['bottom-navigation', 'scroll-top-button'],
-  );
   assert.deepEqual(
     react.items.filter((i) => i.type === 'registry:ui').map((i) => i.name),
     ids,
@@ -362,7 +355,6 @@ await test('the adapters install identical editable recipes and models', () => {
     accordion: ['accordion.styles.ts'],
     blockquote: ['blockquote.styles.ts'],
     breadcrumb: ['breadcrumb.styles.ts'],
-    'bottom-navigation': ['bottom-navigation.styles.ts'],
     button: ['button.styles.ts'],
     'chip-label': ['chip-label.styles.ts'],
     'chip-tag': ['chip-tag.styles.ts'],
@@ -390,7 +382,6 @@ await test('the adapters install identical editable recipes and models', () => {
     'search-box': ['search-box.styles.ts'],
     radio: ['radio.styles.ts'],
     select: ['select.styles.ts'],
-    'scroll-top-button': ['scroll-top-button.styles.ts'],
     'notification-banner': ['notification-banner.styles.ts'],
     'page-navigation': ['page-navigation.styles.ts'],
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
@@ -473,18 +464,6 @@ await test('the Vue Drawer installs its close part, native modal, and hamburger 
     '@dads-vue/typed-attrs',
   ]);
   assert.deepEqual(drawer.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
-});
-
-await test('the Vue bottom navigation installs only its source, recipe and theme dependencies', () => {
-  const nav = vue.items.find((i) => i.name === 'bottom-navigation');
-  assert.ok(nav);
-  assert.deepEqual(nav.files.map((file) => file.path).sort(), [
-    'bottom-navigation.styles.ts',
-    'bottom-navigation.vue',
-  ]);
-  assert.deepEqual(nav.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
-  assert.deepEqual(nav.registryDependencies, ['@dads-vue/dads-theme']);
-  assert.match(nav.description, /^Legacy only:/);
 });
 
 await test('the Vue notification banner installs the status part and shared styles without an SDK binding', () => {
@@ -854,7 +833,7 @@ await test('an independent app can read the contracts, standalone CSS and select
       import assert from 'node:assert/strict';
       import catalog from './catalog.json';
       import { listedValue } from './combobox.model.ts';
-      assert.equal(catalog.components.length, 49);
+      assert.equal(catalog.components.length, 47);
       assert.equal(listedValue('other', ['Japan']), null);
       assert.doesNotMatch(await Bun.file('variables.css').text(), /@import/);
       for (const name of ['react', 'vue']) assert.throws(() => require.resolve(name));

@@ -30,6 +30,10 @@ for (const { id, href } of [
         await filter.fill('');
         await expect(page.locator('.shelf li a')).toHaveCount(catalog.components.length);
       } else if (id === 'vue') {
+        const examples = page.getByRole('navigation', { name: '部品見本' });
+        await expect(examples.locator('a[href^="?component="]')).toHaveCount(
+          catalog.components.length - 2,
+        );
         await expect(page.getByRole('button', { name: '窓口を保存' })).toBeVisible();
       } else if (id === 'vue-heading') {
         await expect(page.getByRole('region', { name: '市民講座のご案内' })).toBeVisible();
@@ -92,7 +96,7 @@ test('Vue catalogue links open the selected example and return to the original f
   await expect(page.getByRole('button', { name: '窓口を保存' })).toBeVisible();
 });
 
-test('production serves both JSON registries and returns 404 for unknown items', async ({
+test('production serves both JSON registries and rejects removed and unknown items', async ({
   request,
 }) => {
   for (const [dir, namespace] of [
@@ -107,6 +111,9 @@ test('production serves both JSON registries and returns 404 for unknown items',
       expect(response.ok()).toBe(true);
       expect(await response.json()).toMatchObject({ name });
     }
-    expect((await request.get(`${dir}/not-an-item.json`)).status()).toBe(404);
+    for (const name of ['bottom-navigation', 'scroll-top-button', 'not-an-item']) {
+      expect(registry.items.map((item) => item.name)).not.toContain(name);
+      expect((await request.get(`${dir}/${name}.json`)).status()).toBe(404);
+    }
   }
 });
