@@ -1,12 +1,17 @@
 'use client';
 
 import { cn } from 'cn';
-import { isComposing, isRTL } from '@ui-sdk/core';
+import { isRTL } from '@ui-sdk/core';
 import { createTabsController, Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { useId, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { ComponentProps, KeyboardEvent, ReactNode } from 'react';
-import { alternateTabIndex, alternateTabStep } from '@dads-ui/core/tab.model';
+import {
+  alternateTabEventStep,
+  alternateTabIndex,
+  firstEnabledTabValue,
+  serviceTabValue,
+} from '@dads-ui/core/tab.model';
 import { styles } from '@dads-ui/styles/tab';
 import '@dads-ui/styles/theme.css';
 
@@ -64,9 +69,7 @@ function ServiceTab({
 }: ServiceTabProps) {
   const id = useId();
   const [selectedValue, setSelectedValue] = useState(items[0]?.value);
-  const activeValue = items.some((item) => item.value === selectedValue)
-    ? selectedValue
-    : items[0]?.value;
+  const activeValue = serviceTabValue(items, selectedValue);
   const Heading = `h${headingLevel}` as const;
   const PanelHeading = headingTags[headingLevel];
   const list = (
@@ -147,7 +150,7 @@ function ApplicationTab({
   position = 'top',
   className = '',
   loop = false,
-  defaultValue = items.find((item) => !item.disabled)?.value ?? null,
+  defaultValue = firstEnabledTabValue(items),
   ...props
 }: ApplicationTabProps) {
   const [controller] = useState(() => createTabsController());
@@ -155,21 +158,8 @@ function ApplicationTab({
 
   // The SDK owns the primary axis. Use its selection API for the additional DADS keys.
   function moveOnAlternateAxis(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    if (
-      event.target !== event.currentTarget ||
-      event.defaultPrevented ||
-      isComposing(event.nativeEvent) ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey
-    )
-      return;
-    const rtl =
-      vertical &&
-      (event.key === 'ArrowLeft' || event.key === 'ArrowRight') &&
-      isRTL(event.currentTarget);
-    const step = alternateTabStep(event.key, vertical, rtl);
+    if (event.target !== event.currentTarget) return;
+    const step = alternateTabEventStep(event, vertical, () => isRTL(event.currentTarget));
     if (step === undefined) return;
 
     event.preventDefault();
