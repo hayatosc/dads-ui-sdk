@@ -19,32 +19,31 @@ test('scrolls the labelled region with the keyboard without scrolling the page h
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   await expect(scroll).not.toHaveAttribute('data-at-x-start', '');
-  await region.hover();
-  await page.mouse.wheel(await region.evaluate((el) => el.scrollWidth), 0);
-  await expect(lastColumn).toBeInViewport({ ratio: 0.99 });
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     .toBe(true);
-});
-
-test('Vue table reaches its last column by horizontal wheel on a narrow page', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 740 });
-  await page.goto('/vue/?component=table');
-  const region = page.getByRole('region', { name: /相談窓口の受付件数/ });
-  const scroll = region.locator('..');
-  const lastColumn = region.getByRole('columnheader', { name: '合計' });
-  await expect(scroll).toHaveAttribute('data-at-x-start', '');
-  await expect(lastColumn).not.toBeInViewport();
-  await region.hover();
-  await page.mouse.wheel(await region.evaluate((el) => el.scrollWidth), 0);
-  await expect(lastColumn).toBeInViewport({ ratio: 0.99 });
-  await expect(scroll).toHaveAttribute('data-at-x-end', '');
 });
 
 for (const [framework, route] of [
   ['React', '/'],
   ['Vue', '/vue/'],
 ]) {
+  test(`${framework}: horizontal wheel reaches the last column on a narrow page`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.goto(`${route}?component=table`);
+    const region = page.getByRole('region', { name: /相談窓口の受付件数/ });
+    const scroll = region.locator('..');
+    const lastColumn = region.getByRole('columnheader', { name: '合計' });
+    await expect(scroll).toHaveAttribute('data-at-x-start', '');
+    await expect(lastColumn).not.toBeInViewport();
+    await region.hover();
+    await page.mouse.wheel(await region.evaluate((el) => el.scrollWidth), 0);
+    await expect(lastColumn).toBeInViewport({ ratio: 0.99 });
+    await expect(scroll).toHaveAttribute('data-at-x-end', '');
+  });
+
   test(`${framework}: a checked selection highlights only its row`, async ({ page }) => {
     await page.goto(`${route}?component=table`);
     const table = page.getByRole('table', { name: /確認する受付窓口/ });
@@ -55,6 +54,9 @@ for (const [framework, route] of [
     const other = table.getByRole('row').filter({
       has: page.getByRole('checkbox', { name: '地域会館' }),
     });
+    const selectionCell = checkbox.locator('xpath=ancestor::td');
+    await expect(selectionCell).toHaveCSS('width', '40px');
+    await expect(selectionCell).toHaveCSS('padding', '0px');
     const rowHeader = row.getByRole('rowheader');
     const otherHeader = other.getByRole('rowheader');
     await expect(rowHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
@@ -62,6 +64,8 @@ for (const [framework, route] of [
     await expect(checkbox).toBeChecked();
     for (const cell of await row.locator('td, th').all()) {
       await expect(cell).toHaveCSS('background-color', 'rgb(217, 230, 255)');
+      await expect(cell).toHaveCSS('background-image', /linear-gradient\(rgb\(255, 255, 255\)/);
+      await expect(cell).toHaveCSS('background-size', '100% 1px, 1px 100%, auto');
     }
     await expect(row.getByRole('cell', { name: '27件' })).toHaveCSS(
       'border-bottom-color',
@@ -73,6 +77,7 @@ for (const [framework, route] of [
     await checkbox.press('Space');
     await expect(checkbox).not.toBeChecked();
     await expect(rowHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
+    await expect(rowHeader).toHaveCSS('background-image', 'none');
   });
 
   test(`${framework}: mixed selection, sortable headers and column actions work by keyboard`, async ({

@@ -92,13 +92,12 @@ function selectAll(checked: boolean) {
       <tr>
         <th scope="col">
           <DadsCheckbox
-            label="すべての行を選択"
+            label=""
+            aria-label="すべての行を選択"
             :model-value="all"
             :indeterminate="!all && selected.size > 0"
             @update:model-value="selectAll"
-          >
-            <template #label><span class="sr-only">すべての行を選択</span></template>
-          </DadsCheckbox>
+          />
         </th>
         <th scope="col">受付窓口</th>
         <TableSortHeader
@@ -132,12 +131,11 @@ function selectAll(checked: boolean) {
       <tr v-for="desk in rows" :key="desk.id">
         <td>
           <DadsCheckbox
-            :label="desk.name"
+            label=""
+            :aria-label="desk.name"
             :model-value="selected.has(desk.id)"
             @update:model-value="(checked) => updateSelection(desk.id, checked)"
-          >
-            <template #label><span class="sr-only">{{ desk.name }}</span></template>
-          </DadsCheckbox>
+          />
         </td>
         <th scope="row">{{ desk.name }}</th>
         <td>{{ desk.morning }}件</td>

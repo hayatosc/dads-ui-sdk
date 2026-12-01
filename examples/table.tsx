@@ -91,7 +91,8 @@ export default function TableExample() {
           <tr>
             <th scope="col">
               <Checkbox
-                label={<span className="sr-only">すべての行を選択</span>}
+                label=""
+                aria-label="すべての行を選択"
                 checked={all}
                 indeterminate={!all && selected.size > 0}
                 onChange={(event) =>
@@ -135,7 +136,8 @@ export default function TableExample() {
             <tr key={id}>
               <td>
                 <Checkbox
-                  label={<span className="sr-only">{name}</span>}
+                  label=""
+                  aria-label={name}
                   checked={selected.has(id)}
                   onChange={(event) => updateSelection(id, event.currentTarget.checked)}
                 />
