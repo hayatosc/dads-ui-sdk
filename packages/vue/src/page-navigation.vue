@@ -2,6 +2,7 @@
 import { cn } from 'cn';
 import { normalizeClass, type HTMLAttributes, type VNode } from 'vue';
 import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/vue/pagination';
+import { formatPageNumber, pageNavigationLabels } from '@dads-ui/core/page-navigation.model';
 import { styles } from '@dads-ui/styles/page-navigation';
 import { typedAttrs } from './typed-attrs';
 
@@ -17,8 +18,8 @@ interface PageNavigationProps {
 
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<PageNavigationProps>(), {
-  previousLabel: '前のページ',
-  nextLabel: '次のページ',
+  previousLabel: pageNavigationLabels.previous,
+  nextLabel: pageNavigationLabels.next,
   variant: 'text',
 });
 // One-based page number. In link mode the destination URL controls the page.
@@ -71,8 +72,8 @@ function restoreStepFocus({ el }: VNode) {
               aria-live="polite"
               aria-atomic="true"
             >
-              <span aria-current="page">{{ state.page.toLocaleString('ja-JP') }}</span
-              >{{ ' / ' + state.pageCount.toLocaleString('ja-JP') }}
+              <span aria-current="page">{{ formatPageNumber(state.page) }}</span
+              >{{ ' / ' + formatPageNumber(state.pageCount) }}
             </span>
             <component
               :is="getHref ? 'a' : part === 'prev' ? PaginationPrevious : PaginationNext"

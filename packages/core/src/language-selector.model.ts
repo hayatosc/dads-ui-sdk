@@ -1,7 +1,11 @@
-type LanguageNavigationKey = Pick<
-  KeyboardEvent,
-  'key' | 'defaultPrevented' | 'altKey' | 'ctrlKey' | 'metaKey' | 'shiftKey'
->;
+type LanguageNavigationKey = {
+  key: string;
+  defaultPrevented: boolean;
+  altKey: boolean;
+  ctrlKey: boolean;
+  metaKey: boolean;
+  shiftKey: boolean;
+};
 
 // A null current index is the opener of the already-open list.
 export function languageLinkFocusIndex(

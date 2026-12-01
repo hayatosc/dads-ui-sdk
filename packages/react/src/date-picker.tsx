@@ -2,7 +2,7 @@
 
 import { cn } from 'cn';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
-import { clampDate, formatDate, todayDate } from '@ui-sdk/core/date';
+import { todayDate } from '@ui-sdk/core/date';
 import { Calendar as CalendarRoot, createCalendarController } from '@ui-sdk/react/calendar';
 import {
   CalendarDay,
@@ -23,9 +23,23 @@ import { selectStyles } from './select';
 import {
   type DateFields,
   validateDate,
+  visibleDateError,
   fromDate,
   calendarBounds,
   dateFieldsMonth,
+  calendarDateInBounds,
+  calendarDayNumber,
+  calendarHeadingMonth,
+  calendarHeadingYear,
+  calendarLabels,
+  datePickerAvailability,
+  datePickerCalendarLabels,
+  calendarMonthInBounds,
+  calendarYearLabel,
+  adjacentDateField,
+  dateFieldLabels,
+  dateFieldMaxLength,
+  dateFieldOrder,
 } from '@dads-ui/core/date-picker.model';
 import {
   styles,
@@ -34,10 +48,6 @@ import {
   visuallyHidden,
 } from '@dads-ui/styles/date-picker';
 import '@dads-ui/styles/theme.css';
-
-const fields = { year: '年', month: '月', day: '日' };
-
-const order = ['year', 'month', 'day'] as const;
 
 function useLocalToday(enabled = true) {
   const [today, setToday] = useState<string | null>(null);
@@ -71,18 +81,12 @@ function CalendarPanel({ children }: { children: ReactNode }) {
             <CalendarYearSelect
               className={selectStyles.select}
               data-size="sm"
-              aria-label="表示する年"
+              aria-label={calendarLabels.year}
             >
               {(state) =>
                 state.options.map((option) => (
                   <option key={option.value} value={option.value} disabled={option.disabled}>
-                    {option.value}年(
-                    {formatDate(
-                      `${String(option.value).padStart(4, '0')}-01-01`,
-                      'ja-JP-u-ca-japanese',
-                      { year: 'numeric', era: 'long' },
-                    )}
-                    )
+                    {calendarYearLabel(option.value)}
                   </option>
                 ))
               }
@@ -91,7 +95,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
           </span>
         </span>
         <div className={styles.calendarNavigation}>
-          <CalendarPrevious render={step} aria-label="前の月">
+          <CalendarPrevious render={step} aria-label={calendarLabels.previous}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -102,12 +106,12 @@ function CalendarPanel({ children }: { children: ReactNode }) {
           <CalendarHeading>
             {(state) => (
               <>
-                <span className={visuallyHidden}>{state.month.slice(0, 4)}年</span>
-                {Number(state.month.slice(5, 7))}月
+                <span className={visuallyHidden}>{calendarHeadingYear(state.month)}</span>
+                {calendarHeadingMonth(state.month)}
               </>
             )}
           </CalendarHeading>
-          <CalendarNext render={step} aria-label="次の月">
+          <CalendarNext render={step} aria-label={calendarLabels.next}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -122,7 +126,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
         <CalendarWeeks>
           {(cell) => (
             <CalendarDay value={cell.date}>
-              <span>{Number(cell.date.slice(8))}</span>
+              <span>{calendarDayNumber(cell.date)}</span>
             </CalendarDay>
           )}
         </CalendarWeeks>
@@ -155,8 +159,7 @@ export function Calendar({
   const [controller] = useState(() => createCalendarController());
   const today = useLocalToday();
   const bounds = calendarBounds(today, min, max);
-  const canSelectToday =
-    today !== null && (!bounds.min || today >= bounds.min) && (!bounds.max || today <= bounds.max);
+  const allowedToday = calendarDateInBounds(today, bounds);
   return (
     <CalendarRoot
       {...props}
@@ -181,19 +184,19 @@ export function Calendar({
           disabled={disabled}
           onClick={() => controller.setValue(null)}
         >
-          削除
+          {calendarLabels.clear}
         </Button>
         <Button
           variant="outline"
           size="sm"
-          disabled={disabled || !canSelectToday}
+          disabled={disabled || !allowedToday}
           onClick={() => {
-            if (!canSelectToday) return;
-            controller.setMonth(today.slice(0, 7));
-            controller.setValue(today);
+            if (!allowedToday) return;
+            controller.setMonth(allowedToday.slice(0, 7));
+            controller.setValue(allowedToday);
           }}
         >
-          今日
+          {calendarLabels.today}
         </Button>
       </CalendarPanel>
     </CalendarRoot>
@@ -229,6 +232,7 @@ export function DatePicker({
   className = '',
 }: DatePickerProps) {
   const id = useId();
+  const calendarNames = datePickerCalendarLabels(label);
   const today = useLocalToday(withCalendar);
   const inputs = useRef<Partial<Record<keyof DateFields, HTMLInputElement | null>>>({});
   const [draft, setDraft] = useState(() => fromDate(defaultValue));
@@ -237,10 +241,15 @@ export function DatePicker({
   const [viewMonth, setViewMonth] = useState(() => todayDate().slice(0, 7));
   const bounds = calendarBounds(today, min, max);
   // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-  const inert = ariaDisabled === true || ariaDisabled === 'true';
-  if (open && (!withCalendar || disabled || readOnly || inert)) setOpen(false);
+  const { inert, editable, calendarAvailable } = datePickerAvailability({
+    withCalendar,
+    disabled,
+    readOnly,
+    ariaDisabled,
+  });
+  if (open && !calendarAvailable) setOpen(false);
   const { value, problem } = validateDate(draft, required, min, max);
-  const error = !disabled && !readOnly && !inert && visited ? problem : '';
+  const error = visibleDateError(problem, visited, disabled, readOnly, inert);
   const separated = layout === 'separated';
   const parts = separated ? separatedFields : consolidatedFields;
   const describedBy =
@@ -266,7 +275,7 @@ export function DatePicker({
   }, [defaultValue, required, min, max, onValueChange]);
 
   function update(next: DateFields) {
-    if (readOnly || disabled || inert || inputs.current.year?.matches(':disabled')) return;
+    if (!editable || inputs.current.year?.matches(':disabled')) return;
     setDraft(next);
     const { value: nextValue } = validateDate(next, required, min, max);
     if (value !== nextValue) onValueChange?.(nextValue);
@@ -290,13 +299,13 @@ export function DatePicker({
           data-disabled={disabled || inert || undefined}
           data-readonly={readOnly || undefined}
         >
-          {order.map((key, index) => (
+          {dateFieldOrder.map((key, index) => (
             <label key={key} className={parts[key]}>
-              <span className={parts.label}>{fields[key]}</span>
+              <span className={parts.label}>{dateFieldLabels[key]}</span>
               <input
                 type="text"
                 inputMode="numeric"
-                maxLength={key === 'year' ? 4 : 2}
+                maxLength={dateFieldMaxLength[key]}
                 className={parts.input}
                 value={draft[key]}
                 required={required}
@@ -311,22 +320,12 @@ export function DatePicker({
                 onInvalid={() => setVisited(true)}
                 onChange={(e) => update({ ...draft, [key]: e.target.value })}
                 onKeyDown={(e) => {
-                  const field = e.currentTarget;
-                  if (
-                    separated ||
-                    e.shiftKey ||
-                    e.ctrlKey ||
-                    e.altKey ||
-                    e.metaKey ||
-                    field.selectionStart !== field.selectionEnd
-                  )
-                    return;
-                  const target =
-                    e.key === 'ArrowLeft' && field.selectionStart === 0
-                      ? order[index - 1]
-                      : e.key === 'ArrowRight' && field.selectionEnd === field.value.length
-                        ? order[index + 1]
-                        : undefined;
+                  const { selectionStart, selectionEnd, value } = e.currentTarget;
+                  const target = adjacentDateField(index, separated, e, {
+                    selectionStart,
+                    selectionEnd,
+                    valueLength: value.length,
+                  });
                   if (target) {
                     e.preventDefault();
                     inputs.current[target]?.focus();
@@ -353,7 +352,7 @@ export function DatePicker({
               className={styles.calendarButton}
               disabled={disabled || readOnly}
               aria-disabled={ariaDisabled}
-              aria-label={`${label}をカレンダーから選択`}
+              aria-label={calendarNames.trigger}
             >
               <svg className={styles.calendarIcon} viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -372,7 +371,7 @@ export function DatePicker({
               align="start"
               sideOffset={4}
             >
-              <PopoverTitle className={visuallyHidden}>{label}のカレンダー</PopoverTitle>
+              <PopoverTitle className={visuallyHidden}>{calendarNames.dialog}</PopoverTitle>
               <DatePickerRoot
                 mode="single"
                 locale="ja-JP"
@@ -380,8 +379,8 @@ export function DatePicker({
                 onOpenChange={setOpen}
                 disabled={disabled}
                 readOnly={readOnly}
-                value={value && value === clampDate(value, bounds.min, bounds.max) ? value : null}
-                month={clampDate(`${viewMonth}-01`, bounds.min, bounds.max).slice(0, 7)}
+                value={calendarDateInBounds(value, bounds)}
+                month={calendarMonthInBounds(viewMonth, bounds)}
                 onMonthChange={setViewMonth}
                 fixedWeeks={false}
                 showOutsideDays={false}
@@ -403,14 +402,14 @@ export function DatePicker({
                       setOpen(false);
                     }}
                   >
-                    削除
+                    {calendarLabels.clear}
                   </Button>
                   <DatePickerPreset
                     value={today}
                     disabled={!today}
                     render={<Button variant="outline" size="sm" />}
                   >
-                    今日
+                    {calendarLabels.today}
                   </DatePickerPreset>
                 </CalendarPanel>
               </DatePickerRoot>

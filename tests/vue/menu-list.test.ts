@@ -1,10 +1,24 @@
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
-import { h, shallowRef } from 'vue';
+import { KeepAlive, h, nextTick, shallowRef } from 'vue';
 import MenuList, { MenuListButton, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
 import MenuListExample from '../../vue/examples/menu-list.vue';
 import MenuListDisclosureModel from './MenuListDisclosureModel.vue';
+
+test('the public menu-list name preserves KeepAlive include matching', async () => {
+  const show = shallowRef(true);
+  const view = await render({
+    render: () => h(KeepAlive, { include: 'menu-list' }, () => (show.value ? h(MenuList) : null)),
+  });
+  const original = view.getByRole('list').element();
+  show.value = false;
+  await nextTick();
+  expect(original.isConnected).toBe(false);
+  show.value = true;
+  await nextTick();
+  expect(view.getByRole('list').element()).toBe(original);
+});
 
 test('MenuList keeps links and disclosure controls in reading order', async () => {
   const view = await render({

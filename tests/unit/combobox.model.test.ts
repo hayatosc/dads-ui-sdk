@@ -13,34 +13,51 @@ const city: ComboboxFieldProps = {
 function setup(value: string | null) {
   const commits: (string | null)[] = [];
   const queries: string[] = [];
+  const effects: string[] = [];
   const bind = createComboboxBehavior();
   const bindings = {
     id: 'city',
     value,
     query: 'Tok',
-    trigger: () => null,
+    prepareFilter: () => effects.push('prepare'),
+    restoreTriggerFocus: () => effects.push('restore'),
     setQuery: (next: string) => queries.push(next),
     commitValue: (next: string | null) => commits.push(next),
   };
-  return { bind: (props: ComboboxFieldProps) => bind(props, bindings), queries, commits };
+  return { bind: (props: ComboboxFieldProps) => bind(props, bindings), queries, commits, effects };
 }
 
 await test('selection filters without committing a draft and clears the query when opened', () => {
   const { bind, commits, queries } = setup(null);
-  let cancellations = 0;
-  const cancel = () => cancellations++;
-  const selection = bind(city).root;
-  const suggestion = bind({ ...city, mode: 'suggestion' }).root;
+  const selection = bind(city);
+  const suggestion = bind({ ...city, mode: 'suggestion' });
 
-  selection.onValueChange('Tok', { reason: 'input-change', cancel });
-  selection.onValueChange('Tokyo', { reason: 'item-press', cancel });
-  selection.onOpenChange(true, { reason: 'trigger-press' });
-  suggestion.onValueChange('Other city', { reason: 'input-change', cancel });
-  suggestion.onOpenChange(true, { reason: 'input-change' });
-
-  assert.equal(cancellations, 1);
+  assert.equal(selection.proposeValue('Tok', 'draft'), false);
+  assert.equal(selection.proposeValue('Tokyo', 'confirmed'), true);
+  selection.changeVisibility(true, false);
+  assert.equal(suggestion.proposeValue('Other city', 'draft'), true);
+  suggestion.changeVisibility(true, false);
   assert.deepEqual(commits, ['Tokyo', 'Other city']);
   assert.deepEqual(queries, ['']);
+});
+
+await test('only completed selection dismissal by item or Escape requests focus restoration', () => {
+  const { bind, effects } = setup(null);
+  const selection = bind(city);
+  selection.changeVisibility(true, false);
+  selection.completeVisibilityChange(true);
+  selection.changeVisibility(false, true);
+  assert.deepEqual(effects, ['prepare']);
+  selection.completeVisibilityChange(false);
+  selection.completeVisibilityChange(false);
+  selection.changeVisibility(false, true);
+  selection.completeVisibilityChange(false);
+  selection.changeVisibility(false, false);
+  selection.completeVisibilityChange(false);
+  const suggestion = bind({ ...city, mode: 'suggestion' });
+  suggestion.changeVisibility(false, true);
+  suggestion.completeVisibilityChange(false);
+  assert.deepEqual(effects, ['prepare', 'restore', 'restore']);
 });
 
 await test('both adapters receive the same SDK bindings for each mode', () => {

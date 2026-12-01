@@ -12,7 +12,7 @@
     "build": "bun run vite build",
     "tokens": "bun tokens.ts",
     "fmt": "oxfmt",
-    "check": "tsrs --fast --noEmit && bun run --cwd packages/vue typecheck && TSRS_FAST=1 oxlint --type-aware --deny-warnings",
+    "check": "tsrs --fast --noEmit && tsrs --fast --noEmit -p tsconfig.portable.json && bun run --cwd packages/vue typecheck && TSRS_FAST=1 oxlint --type-aware --deny-warnings",
     "test": "bun test && bun run vitest run",
     "test:e2e": "bun run playwright test"
   },
@@ -42,6 +42,7 @@
     "@vitest/browser-playwright": "5.1.2",
     "@vue/compiler-sfc": "3.5.46",
     "axe-core": "4.14.1",
+    "lightningcss": "1.33.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "playwright": "1.65.1",

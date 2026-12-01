@@ -2,21 +2,22 @@
 
 import { useId } from 'react';
 import type { ReactNode, Ref } from 'react';
+import {
+  notificationDefaults,
+  notificationSeverityLabels,
+  type NotificationType,
+} from '@dads-ui/core/notification-banner.model';
 import { bannerClasses, styles } from '@dads-ui/styles/notification-banner';
 import '@dads-ui/styles/theme.css';
 
-const typeNames = {
-  success: '成功',
-  error: 'エラー',
-  warning: '警告',
-  'info-1': 'インフォメーション',
-  'info-2': 'インフォメーション',
-};
-type NotificationType = keyof typeof typeNames;
-
 function NotificationIcon({ type, className }: { type: NotificationType; className: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" role="img" aria-label={typeNames[type]}>
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      role="img"
+      aria-label={notificationSeverityLabels[type]}
+    >
       {type === 'success' ? (
         <>
           <circle cx="12" cy="12" r="10" fill="currentColor" />
@@ -87,14 +88,14 @@ export type NotificationBannerProps = {
 
 /** With href, keep the banner body noninteractive. Use actions instead for multiple destinations. */
 export function NotificationBanner({
-  type = 'info-1',
-  variant = 'standard',
+  type = notificationDefaults.type,
+  variant = notificationDefaults.variant,
   heading,
-  headingAs: Heading = 'h2',
+  headingAs: Heading = notificationDefaults.headingAs,
   timestamp,
   children,
   onDismiss,
-  closeLabel = '閉じる',
+  closeLabel = notificationDefaults.closeLabel,
   closeRef,
   href,
   linkLabel,

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { computed, normalizeClass, useAttrs, type AnchorHTMLAttributes } from 'vue';
 import { buttonClasses, type Appearance } from './button.classes';
 import { typedAttrs } from './typed-attrs';
@@ -16,7 +17,7 @@ const props = withDefaults(defineProps<ButtonLinkProps>(), { variant: 'solid-fil
 defineSlots<{ default?: () => unknown }>();
 
 const Attrs = typedAttrs<Omit<AnchorHTMLAttributes, keyof ButtonLinkProps>>();
-const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const inert = computed(() => isAriaDisabled(props.ariaDisabled));
 const attrs = useAttrs();
 // Without href the link would leave the tab order, which DADS asks to keep.
 function tabindex() {

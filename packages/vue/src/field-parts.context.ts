@@ -1,6 +1,8 @@
 import { computed, inject, type InjectionKey } from 'vue';
 import { mergeFieldGroupAssociation, type FieldAssociation } from '@dads-ui/core/field-parts.model';
 
+export { isFieldInvalid } from '@dads-ui/core/field-parts.model';
+
 export const fieldGroupAssociationKey: InjectionKey<() => FieldAssociation> =
   Symbol('FieldGroupAssociation');
 

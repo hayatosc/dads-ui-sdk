@@ -1,3 +1,11 @@
+export function firstEnabledTabValue(items: readonly { value: string; disabled?: boolean }[]) {
+  return items.find((item) => !item.disabled)?.value ?? null;
+}
+
+export function serviceTabValue(items: readonly { value: string }[], selected: string | undefined) {
+  return items.some(({ value }) => value === selected) ? selected : items[0]?.value;
+}
+
 export function alternateTabStep(key: string, vertical: boolean, rtl: boolean): -1 | 1 | undefined {
   if (vertical && (key === 'ArrowLeft' || key === 'ArrowRight')) {
     return (key === 'ArrowLeft') === rtl ? 1 : -1;

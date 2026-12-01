@@ -30,6 +30,7 @@ import {
   type VNode,
   type VNodeArrayChildren,
 } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { selectStyles } from '@dads-ui/styles/select';
 import FieldParts from './field-parts.vue';
 import FieldChevron from './field-parts.chevron.vue';
@@ -412,7 +413,7 @@ function updateModelFromChange(value: Value | undefined) {
 }
 
 // DADS keeps an aria-disabled select focusable, so only cancel what would change or open it.
-const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const inert = computed(() => isAriaDisabled(props.ariaDisabled));
 function preventSelection(event: Event) {
   if (event instanceof KeyboardEvent && (event.key === 'Tab' || event.key === 'Escape')) return;
   event.preventDefault();

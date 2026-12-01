@@ -9,6 +9,7 @@ export interface ServiceTabProps {
 
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from 'vue';
+import { serviceTabValue } from '@dads-ui/core/tab.model';
 import { styles } from '@dads-ui/styles/tab';
 
 defineOptions({ inheritAttrs: false });
@@ -17,11 +18,7 @@ defineSlots<{ panel?: (props: { value: string }) => unknown }>();
 
 const id = useId();
 const selectedValue = ref(props.items[0]?.value);
-const activeValue = computed(() =>
-  props.items.some(({ value }) => value === selectedValue.value)
-    ? selectedValue.value
-    : props.items[0]?.value,
-);
+const activeValue = computed(() => serviceTabValue(props.items, selectedValue.value));
 const parts = computed(() =>
   props.position === 'bottom' ? (['panels', 'list'] as const) : (['list', 'panels'] as const),
 );

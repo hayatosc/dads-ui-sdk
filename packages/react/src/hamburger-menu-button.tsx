@@ -1,3 +1,4 @@
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from 'cn';
 import type { ComponentProps } from 'react';
 import { hamburgerMenuButtonView } from '@dads-ui/core/hamburger-menu-button.model';
@@ -28,7 +29,7 @@ export function HamburgerMenuButton({
   ...props
 }: HamburgerMenuButtonProps) {
   const { text, icon } = hamburgerMenuButtonView(expanded, compact, label, closeLabel);
-  const inert = props['aria-disabled'] === true || props['aria-disabled'] === 'true';
+  const inert = isAriaDisabled(props['aria-disabled']);
   return (
     <button
       type="button"

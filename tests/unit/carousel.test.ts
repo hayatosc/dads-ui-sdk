@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { carouselView, type CarouselSlide } from '../../packages/core/src/carousel.model';
+import {
+  carouselMarkerTarget,
+  carouselView,
+  type CarouselSlide,
+} from '../../packages/core/src/carousel.model';
+
+await test('vertical marker keys wrap through the carousel', () => {
+  const acceptsEvent: KeyboardEvent extends Parameters<typeof carouselMarkerTarget>[2]
+    ? true
+    : false = false;
+  assert.equal(acceptsEvent, false);
+  assert.equal(carouselMarkerTarget(2, 3, 'ArrowDown'), 0);
+  assert.equal(carouselMarkerTarget(0, 3, 'ArrowUp'), 2);
+  assert.equal(carouselMarkerTarget(0, 3, 'ArrowRight'), undefined);
+});
 
 const slide = (id: string): CarouselSlide => ({
   id,

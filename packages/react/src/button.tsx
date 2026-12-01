@@ -1,3 +1,4 @@
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import type { ComponentProps } from 'react';
 import { type Appearance, buttonClasses } from '@dads-ui/styles/button';
 export { buttonClasses } from '@dads-ui/styles/button';
@@ -21,7 +22,7 @@ export function Button({
   onClickCapture,
   ...props
 }: ButtonProps) {
-  const inert = ariaDisabled === true || ariaDisabled === 'true';
+  const inert = isAriaDisabled(ariaDisabled);
   return (
     <button
       {...props}
@@ -48,7 +49,7 @@ export function ButtonLink({
   onClickCapture,
   ...props
 }: ComponentProps<'a'> & Appearance & { href: string }) {
-  const disabled = ariaDisabled === true || ariaDisabled === 'true';
+  const disabled = isAriaDisabled(ariaDisabled);
   return (
     <a
       {...props}

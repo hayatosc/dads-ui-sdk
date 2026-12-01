@@ -12,6 +12,11 @@ export function wrapCarouselIndex(index: number, length: number) {
   return ((index % length) + length) % length;
 }
 
+export function carouselMarkerTarget(index: number, count: number, key: string) {
+  if (key !== 'ArrowDown' && key !== 'ArrowUp') return undefined;
+  return wrapCarouselIndex(index + (key === 'ArrowDown' ? 1 : -1), count);
+}
+
 export function carouselView(
   slides: readonly CarouselSlide[],
   selectedId: string | null,

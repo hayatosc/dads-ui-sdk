@@ -23,6 +23,9 @@ for (const { id, href } of [
       await page.goto(href);
       await expect(page.locator('main > h1, .intro h1')).toBeVisible();
       if (id === 'index') {
+        await expect(page.locator('.specimen .eyebrow')).toHaveText(
+          `SPECIMEN 001 / ${String(catalog.components.length).padStart(3, '0')}`,
+        );
         await expect(page.locator('.shelf li a')).toHaveCount(catalog.components.length);
         const filter = page.getByRole('searchbox');
         await filter.fill('date-picker');

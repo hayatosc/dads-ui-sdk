@@ -1,5 +1,6 @@
 'use client';
 
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from 'cn';
 import type { ReactNode, Ref } from 'react';
 import { styles } from '@dads-ui/styles/chip-tag';
@@ -33,7 +34,7 @@ export function ChipTag({
   className = '',
   ref,
 }: ChipTagProps) {
-  const inert = ariaDisabled === true || ariaDisabled === 'true';
+  const inert = isAriaDisabled(ariaDisabled);
   return (
     <button
       ref={ref}

@@ -236,6 +236,9 @@ importers:
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
       oxfmt:
         specifier: 0.80.0
         version: 0.80.0

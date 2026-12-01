@@ -2,11 +2,22 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join } from 'node:path';
+import { basename, join, posix } from 'node:path';
 import { test } from 'node:test';
+import { transform } from 'lightningcss';
 import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
+import corePackage from '../../packages/core/package.json';
 import sources from '../../packages/core/sources.json';
+import { isAriaDisabled } from '../../packages/core/src/aria-disabled';
+import { notificationSeverityLabels } from '../../packages/core/src/notification-banner.model';
+import {
+  formatPageNumber,
+  pageNavigationLabels,
+} from '../../packages/core/src/page-navigation.model';
+import reactPackage from '../../packages/react/package.json';
+import stylesPackage from '../../packages/styles/package.json';
+import type { bannerClasses } from '../../packages/styles/src/notification-banner.styles';
 import tokens from '../../packages/tokens/tokens.json';
 import vuePackage from '../../packages/vue/package.json';
 import { buildRegistry, sourceImports } from '../../registry';
@@ -90,6 +101,39 @@ await test('rewrites only static module specifiers, including type-only imports 
   assert.throws(() => sourceImports('broken.ts', 'import {'), /broken\.ts/);
 });
 
+await test('workspace source and installed source use the same third-party dependency pins', () => {
+  const pins = new Map(Object.entries(manifest.dependencies));
+  for (const pkg of [corePackage, reactPackage, stylesPackage, vuePackage]) {
+    for (const [name, version] of Object.entries(pkg.dependencies)) {
+      if (name.startsWith('@dads-ui/')) continue;
+      assert.ok(pins.has(name), `${pkg.name}: missing root pin for ${name}`);
+      assert.equal(version, pins.get(name), `${pkg.name}: ${name}`);
+    }
+  }
+  const installedPins = new Set([...pins].map(([name, version]) => `${name}@${version}`));
+  for (const { index, items } of [react, vue])
+    for (const { name, dependencies } of items)
+      for (const dependency of dependencies)
+        assert.ok(installedPins.has(dependency), `@${index.name}/${name}: ${dependency}`);
+});
+
+await test('notification labels cover all recipe severities', () => {
+  type StyledSeverity = Parameters<typeof bannerClasses>[0];
+  const labels: Record<StyledSeverity, string> = notificationSeverityLabels;
+  assert.deepEqual(labels, {
+    success: '成功',
+    error: 'エラー',
+    warning: '警告',
+    'info-1': 'インフォメーション',
+    'info-2': 'インフォメーション',
+  });
+});
+
+await test('page navigation retains Japanese defaults and grouping', () => {
+  assert.deepEqual(pageNavigationLabels, { previous: '前のページ', next: '次のページ' });
+  assert.equal(formatPageNumber(12345), '12,345');
+});
+
 await test('both registries install complete, acyclic graphs with the theme and verbatim licenses', () => {
   for (const { index, items } of [react, vue]) {
     const named = new Map(items.map((i) => [`@${index.name}/${i.name}`, i]));
@@ -111,6 +155,7 @@ await test('both registries install complete, acyclic graphs with the theme and 
     }
     assert.deepEqual(named.get(`@${index.name}/button`)?.dependencies, ['cn@0.5.2']);
     assert.deepEqual(named.get(`@${index.name}/button`)?.registryDependencies, [
+      `@${index.name}/aria-disabled`,
       `@${index.name}/dads-theme`,
       ...(index.name === 'dads-vue' ? ['@dads-vue/typed-attrs'] : []),
     ]);
@@ -137,6 +182,140 @@ await test('both registries install complete, acyclic graphs with the theme and 
   ]);
 });
 
+function assertInstalledSourceGraph({ index, items }: ReturnType<typeof buildRegistry>) {
+  const named = new Map(items.map((item) => [`@${index.name}/${item.name}`, item]));
+  const reachable = (name: string, visited = new Set<string>()) => {
+    if (visited.has(name)) return visited;
+    visited.add(name);
+    const item = named.get(name);
+    assert.ok(item, name);
+    for (const dependency of item.registryDependencies) reachable(dependency, visited);
+    return visited;
+  };
+  const edges = new Map<string, string[]>();
+  for (const [name, item] of named) {
+    const available = new Set<string>();
+    for (const entry of reachable(name))
+      for (const file of named.get(entry)?.files ?? []) available.add(basename(file.path));
+    for (const { path, content } of item.files) {
+      const css = path.endsWith('.css');
+      const local = css
+        ? (
+            transform({ filename: path, code: Buffer.from(content), analyzeDependencies: true })
+              .dependencies ?? []
+          ).flatMap((dep) =>
+            dep.type === 'import' && !/^(?:[a-z][\w+.-]*:|\/|#)/i.test(dep.url) ? [dep.url] : [],
+          )
+        : /\.(?:tsx?|vue)$/.test(path)
+          ? sourceImports(path, content).flatMap(({ name }) =>
+              /^\.\.?\//.test(name) ? [name] : [],
+            )
+          : [];
+      const dependencies: string[] = [];
+      for (const specifier of local) {
+        const target = posix.normalize(specifier);
+        const candidates = css
+          ? [target]
+          : [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`];
+        const resolved = candidates.find((candidate) => available.has(candidate));
+        assert.ok(resolved, `${index.name}: ${path} -> ${specifier}`);
+        dependencies.push(resolved);
+      }
+      edges.set(basename(path), dependencies);
+    }
+  }
+  const checked = new Set<string>();
+  const visit = (file: string, active: string[]) => {
+    assert.ok(!active.includes(file), `${index.name}: ${[...active, file].join(' -> ')}`);
+    if (checked.has(file)) return;
+    for (const dependency of edges.get(file) ?? []) visit(dependency, [...active, file]);
+    checked.add(file);
+  };
+  for (const file of edges.keys()) visit(file, []);
+}
+
+await test('adapters and models do not interpret ARIA disabled literals locally', () => {
+  const aria = String.raw`(?:ariaDisabled|['"]aria-disabled['"]\s*\])`;
+  const literal = String.raw`(?:true|false|['"](?:true|false)['"])`;
+  const comparison = String.raw`[!=]==?`;
+  const localCheck = new RegExp(
+    `${aria}\\s*${comparison}\\s*${literal}|${literal}\\s*${comparison}\\s*[^\\n;]*?${aria}`,
+  );
+  for (const layer of ['core', 'react', 'vue']) {
+    const dir = `packages/${layer}/src`;
+    for (const filename of readdirSync(dir)) {
+      const path = `${dir}/${filename}`;
+      assert.doesNotMatch(text(path), localCheck, `${path}: use isAriaDisabled`);
+    }
+  }
+});
+
+await test('one dependency supplies the ARIA disabled rule to all affected items', () => {
+  for (const value of [true, 'true']) assert.equal(isAriaDisabled(value), true);
+  for (const value of [false, 'false', undefined, null, '', 'TRUE', 1])
+    assert.equal(isAriaDisabled(value), false);
+
+  for (const { index, items } of [react, vue]) {
+    const ref = `@${index.name}/aria-disabled`;
+    const helper = items.find(({ name }) => name === 'aria-disabled');
+    assert.ok(helper);
+    assert.equal(helper.type, 'registry:lib');
+    assert.deepEqual(helper.dependencies, []);
+    assert.deepEqual(helper.registryDependencies, [`@${index.name}/notices`]);
+    assert.deepEqual(
+      items
+        .filter(({ registryDependencies }) => registryDependencies.includes(ref))
+        .map(({ name }) => name),
+      [
+        'button',
+        'checkbox',
+        'chip-tag',
+        'date-picker',
+        'hamburger-menu-button',
+        'input-text',
+        ...(index.name === 'dads-vue' ? ['menu-list-box'] : []),
+        'radio',
+        'select',
+        'textarea',
+      ],
+    );
+    assert.deepEqual(
+      items.flatMap((item) =>
+        item.files
+          .filter(({ path }) => basename(path) === 'aria-disabled.ts')
+          .map(({ content }) => [item.name, content]),
+      ),
+      [['aria-disabled', text('packages/core/src/aria-disabled.ts')]],
+    );
+  }
+});
+
+await test('static imports in installed source resolve without file-level cycles', () => {
+  for (const registry of [react, vue]) assertInstalledSourceGraph(registry);
+});
+
+await test('installed CSS dependencies include URL imports and detect missing files and cycles', () => {
+  const withThemeImport = (specifier: string) => ({
+    ...vue,
+    items: vue.items.map((item) => ({
+      ...item,
+      files: item.files.map((file) =>
+        file.path === 'dads-theme.css'
+          ? { ...file, content: `@import url(${specifier}) layer(base); ${file.content}` }
+          : file,
+      ),
+    })),
+  });
+  assert.throws(
+    () => assertInstalledSourceGraph(withThemeImport('"./missing.css"')),
+    /dads-theme\.css -> \.\/missing\.css/,
+  );
+  assert.throws(
+    () => assertInstalledSourceGraph(withThemeImport('./dads-theme.css')),
+    /dads-theme\.css -> dads-theme\.css/,
+  );
+});
+
 await test('InputText installs a private shared field-parts helper in both registries', () => {
   for (const { index, items } of [react, vue]) {
     const input = items.find(({ name }) => name === 'input-text');
@@ -145,6 +324,7 @@ await test('InputText installs a private shared field-parts helper in both regis
     assert.equal(input.type, 'registry:ui');
     assert.equal(field.type, 'registry:lib');
     assert.deepEqual(input.registryDependencies, [
+      `@${index.name}/aria-disabled`,
       `@${index.name}/dads-theme`,
       `@${index.name}/field-parts`,
       ...(index.name === 'dads-vue' ? ['@dads-vue/typed-attrs'] : []),
@@ -178,6 +358,7 @@ await test('only Vue Checkbox ships Vue equality and uses the shared form reset 
   ]);
   assert.equal(vuePackage.dependencies['@vue/shared'], manifest.dependencies.vue);
   assert.deepEqual(checkbox.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -192,6 +373,7 @@ await test('Vue Select installs its native adapter with private field chevron an
   assert.ok(select && input && field);
   assert.deepEqual(select.files.map(({ path }) => path).sort(), ['select.styles.ts', 'select.vue']);
   assert.deepEqual(select.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -239,6 +421,7 @@ await test('Vue Radio installs its native adapter and re-exports the private fie
   assert.ok(radio && field);
   assert.deepEqual(radio.files.map(({ path }) => path).sort(), ['radio.styles.ts', 'radio.vue']);
   assert.deepEqual(radio.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -328,6 +511,7 @@ await test('Vue DatePicker installs both calendar adapters and uses the single S
     'date-picker.vue',
   ]);
   assert.deepEqual(picker.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/button',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
@@ -382,13 +566,13 @@ await test('the adapters install identical editable recipes and models', () => {
     'search-box': ['search-box.styles.ts'],
     radio: ['radio.styles.ts'],
     select: ['select.styles.ts'],
-    'notification-banner': ['notification-banner.styles.ts'],
-    'page-navigation': ['page-navigation.styles.ts'],
+    'notification-banner': ['notification-banner.styles.ts', 'notification-banner.model.ts'],
+    'page-navigation': ['page-navigation.styles.ts', 'page-navigation.model.ts'],
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
     switch: ['switch.styles.ts'],
     tab: ['tab.styles.ts', 'tab.model.ts'],
     table: ['table.styles.ts'],
-    'table-control': ['table-control.styles.ts'],
+    'table-control': ['table-control.styles.ts', 'table-control.model.ts'],
     textarea: ['textarea.styles.ts', 'textarea.model.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
@@ -470,6 +654,7 @@ await test('the Vue notification banner installs the status part and shared styl
   const banner = vue.items.find((i) => i.name === 'notification-banner');
   assert.ok(banner);
   assert.deepEqual(banner.files.map((file) => file.path).sort(), [
+    'notification-banner.model.ts',
     'notification-banner.status.vue',
     'notification-banner.styles.ts',
     'notification-banner.vue',
@@ -715,6 +900,7 @@ await test('the Vue table-control installs all parts and its pinned pagination d
   const control = vue.items.find((i) => i.name === 'table-control');
   assert.ok(control);
   assert.deepEqual(control.files.map((file) => file.path).sort(), [
+    'table-control.model.ts',
     'table-control.page-size.vue',
     'table-control.pagination.vue',
     'table-control.search.vue',
@@ -738,6 +924,7 @@ await test('the Vue menu-list-box installs its item part, menu list, and pinned 
     'menu-list-box.vue',
   ]);
   assert.deepEqual(box.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/menu-list',
     '@dads-vue/typed-attrs',
@@ -778,6 +965,7 @@ await test('the Vue textarea installs its counter and shared field helper withou
   ]);
   assert.deepEqual(textarea.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
   assert.deepEqual(textarea.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -795,6 +983,20 @@ await test('both committed stylesheets reproduce the token definitions and keep 
   assert.ok(css.includes('--color-key-900: var(--color-primitive-blue-900);'));
   assert.throws(() => tokenVariables({ a: { value: '{unknown}' } }), /a -> unknown/);
   assert.throws(() => tokenVariables({ a: { value: '{b}' }, b: { value: '{a}' } }), /a -> b -> a/);
+});
+
+await test('the Combobox policy has no SDK imports in source or installed items', () => {
+  assert.deepEqual(
+    sourceImports('combobox.model.ts', text('packages/core/src/combobox.model.ts')),
+    [],
+  );
+  for (const { items } of [react, vue]) {
+    const model = items
+      .find(({ name }) => name === 'combobox')
+      ?.files.find(({ path }) => basename(path) === 'combobox.model.ts');
+    assert.ok(model);
+    assert.deepEqual(sourceImports(model.path, model.content), []);
+  }
 });
 
 await test('shared layers do not depend on rendering frameworks', () => {

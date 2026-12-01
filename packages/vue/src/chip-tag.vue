@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { cn } from 'cn';
 import { normalizeClass, useAttrs, type ButtonHTMLAttributes } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { styles } from '@dads-ui/styles/chip-tag';
 import { typedAttrs } from './typed-attrs';
 
@@ -22,7 +23,7 @@ defineSlots<{
 
 const Attrs = typedAttrs<Omit<ButtonHTMLAttributes, keyof ChipTagProps | 'type' | 'aria-label'>>();
 const attrs = useAttrs();
-const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+const isInert = () => isAriaDisabled(attrs['aria-disabled']);
 // DADS keeps an aria-disabled button in the tab order, so cancel its activation instead.
 function preventActivation(event: MouseEvent) {
   event.preventDefault();

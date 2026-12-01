@@ -1,7 +1,8 @@
 'use client';
 
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import type { ComponentProps, ReactNode } from 'react';
-import { FieldChoice, FieldGroup, useFieldGroupAssociation } from './field-parts';
+import { FieldChoice, FieldGroup, isFieldInvalid, useFieldGroupAssociation } from './field-parts';
 import type { FieldSize } from './field-parts';
 import { radioClasses } from '@dads-ui/styles/radio';
 import '@dads-ui/styles/theme.css';
@@ -17,7 +18,7 @@ export type RadioProps = Omit<ComponentProps<'input'>, 'children' | 'size' | 'ty
 
 export function Radio({ label, size = 'sm', className, ...input }: RadioProps) {
   const association = useFieldGroupAssociation(input);
-  const invalid = String(association['aria-invalid']) === 'true';
+  const invalid = isFieldInvalid(association);
   const classes = radioClasses(size, invalid, className);
   return (
     <FieldChoice size={size} label={label} classes={classes}>
@@ -28,14 +29,14 @@ export function Radio({ label, size = 'sm', className, ...input }: RadioProps) {
         className={classes.input}
         onClick={(event) => {
           // DADS keeps an aria-disabled choice focusable, so cancel the selection instead.
-          if (input['aria-disabled'] === true || input['aria-disabled'] === 'true') {
+          if (isAriaDisabled(input['aria-disabled'])) {
             event.preventDefault();
             event.stopPropagation();
           } else input.onClick?.(event);
         }}
         onChange={(event) => {
           // React derives change from the canceled click, so withhold it from the owner too.
-          if (input['aria-disabled'] !== true && input['aria-disabled'] !== 'true') {
+          if (!isAriaDisabled(input['aria-disabled'])) {
             input.onChange?.(event);
           }
         }}

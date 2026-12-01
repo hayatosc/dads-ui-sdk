@@ -1,10 +1,3 @@
-import type { ChangeDetails } from '@ui-sdk/core';
-import type {
-  ComboboxOpenChangeReason,
-  ComboboxValueChangeReason,
-  ListAnnouncement,
-} from '@ui-sdk/core/combobox';
-
 export type ComboboxMode = 'selection' | 'suggestion';
 
 export interface ComboboxFieldProps {
@@ -24,7 +17,9 @@ export const comboboxCopy = {
   empty: '該当する候補はありません。',
 };
 
-export function announce(change: ListAnnouncement) {
+export function announce(
+  change: { type: 'results'; count: number } | { type: 'removed'; label: string },
+) {
   return change.type === 'results'
     ? `候補は${change.count}件です。`
     : `${change.label}を解除しました。`;
@@ -38,10 +33,10 @@ interface ComboboxBindings {
   id: string;
   value: string | null | undefined;
   query: string;
-  trigger: () => HTMLButtonElement | null | undefined;
   setQuery: (query: string) => void;
   commitValue: (value: string | null) => void;
-  prepareFilter?: (trigger: HTMLButtonElement | null | undefined) => void;
+  prepareFilter?: () => void;
+  restoreTriggerFocus: () => void;
 }
 
 export function createComboboxBehavior() {
@@ -49,7 +44,8 @@ export function createComboboxBehavior() {
 
   return function bind(props: ComboboxFieldProps, bindings: ComboboxBindings) {
     const { mode, label, options, name, description, error } = props;
-    const { id, value, query, trigger, setQuery, commitValue, prepareFilter } = bindings;
+    const { id, value, query, setQuery, commitValue, prepareFilter, restoreTriggerFocus } =
+      bindings;
     const selection = mode === 'selection';
     const labelId = `${id}-label`;
     const valueId = `${id}-value`;
@@ -73,28 +69,23 @@ export function createComboboxBehavior() {
         allowCustomValue: !selection,
         announcement: announce,
         ...(selection && { ...field, query }),
-        onValueChange: (
-          next: string | null,
-          details: Pick<ChangeDetails<ComboboxValueChangeReason>, 'reason' | 'cancel'>,
-        ) => {
-          if (selection && details.reason === 'input-change') details.cancel();
-          else commitValue(next);
-        },
-        onOpenChange: (
-          open: boolean,
-          { reason }: Pick<ChangeDetails<ComboboxOpenChangeReason>, 'reason'>,
-        ) => {
-          if (selection && open) {
-            setQuery('');
-            prepareFilter?.(trigger());
-          }
-          returnFocus = selection && !open && (reason === 'item-press' || reason === 'escape-key');
-        },
-        onOpenChangeComplete: (open: boolean) => {
-          if (open || !returnFocus) return;
-          returnFocus = false;
-          trigger()?.focus();
-        },
+      },
+      proposeValue(next: string | null, source: 'draft' | 'confirmed') {
+        if (selection && source === 'draft') return false;
+        commitValue(next);
+        return true;
+      },
+      changeVisibility(open: boolean, restoreOnClose: boolean) {
+        if (selection && open) {
+          setQuery('');
+          prepareFilter?.();
+        }
+        returnFocus = selection && !open && restoreOnClose;
+      },
+      completeVisibilityChange: (open: boolean) => {
+        if (open || !returnFocus) return;
+        returnFocus = false;
+        restoreTriggerFocus();
       },
       trigger: {
         id: `${id}-trigger`,
@@ -108,12 +99,6 @@ export function createComboboxBehavior() {
         ...fieldAria,
       },
       list: { 'aria-label': `${label}の候補` },
-      focusInvalid(target: EventTarget | null) {
-        // The SDK form control can receive focus while the popup input is unmounted.
-        if (!selection || !(target instanceof Element) || !target.matches(':invalid')) return;
-        const button = trigger();
-        if (button?.getAttribute('aria-expanded') === 'false') button.focus();
-      },
     };
   };
 }

@@ -168,7 +168,7 @@ function Index() {
           </div>
           <aside className={styles.specimen} aria-label="部品見本">
             <p className={styles.eyebrow}>
-              SPECIMEN <span>001 / 049</span>
+              SPECIMEN <span>001 / {String(catalog.components.length).padStart(3, '0')}</span>
             </p>
             <div className={styles.sampleGrid}>
               <ButtonLink href="?component=button">ボタンを見る</ButtonLink>

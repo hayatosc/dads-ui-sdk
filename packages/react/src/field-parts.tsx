@@ -5,11 +5,14 @@ import { createContext, useContext, useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import {
   fieldAssociation,
+  isFieldInvalid,
   mergeFieldGroupAssociation,
   type FieldAssociation,
 } from '@dads-ui/core/field-parts.model';
 import { styles } from '@dads-ui/styles/field-parts';
 import '@dads-ui/styles/theme.css';
+
+export { isFieldInvalid };
 
 export type FieldSize = 'sm' | 'md' | 'lg';
 

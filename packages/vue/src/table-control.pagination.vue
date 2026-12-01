@@ -2,6 +2,7 @@
 import { normalizeClass, watch, type HTMLAttributes } from 'vue';
 import { cn } from 'cn';
 import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/vue/pagination';
+import { tablePaginationStatus } from '@dads-ui/core/table-control.model';
 import { styles } from '@dads-ui/styles/table-control';
 
 const props = withDefaults(
@@ -43,7 +44,7 @@ watch(
       </template>
     </PaginationPrevious>
     <span aria-live="polite" aria-atomic="true">
-      {{ pageCount === 0 ? 0 : state.page }} / {{ pageCount }}
+      {{ tablePaginationStatus(state.page, pageCount) }}
     </span>
     <PaginationNext aria-label="次のページ">
       <template #render="{ props: buttonProps, state: step }">

@@ -2,8 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   fieldAssociation,
+  isFieldInvalid,
   mergeFieldGroupAssociation,
 } from '../../packages/core/src/field-parts.model';
+
+await test('choice error styling uses only boolean true or its ARIA string', () => {
+  for (const value of [true, 'true'] as const)
+    assert.equal(isFieldInvalid({ 'aria-invalid': value }), true);
+  for (const value of [false, 'false', 'grammar', 'spelling', undefined] as const)
+    assert.equal(isFieldInvalid({ 'aria-invalid': value }), false);
+});
 
 await test('fieldAssociation derives IDs from present text and lists error, hint and caller descriptions in order', () => {
   assert.deepEqual(
