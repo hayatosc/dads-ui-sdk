@@ -59,6 +59,20 @@ export function validateDate(
 
 type DateBounds = { min?: string; max?: string };
 
+export const calendarMonthControlLabels = { previous: '前の月', next: '次の月' } as const;
+
+export function calendarHeadingYear(month: string) {
+  return `${month.slice(0, 4)}年`;
+}
+
+export function calendarHeadingMonth(month: string) {
+  return `${Number(month.slice(5, 7))}月`;
+}
+
+export function calendarDayNumber(date: string) {
+  return Number(date.slice(8));
+}
+
 export function calendarYearLabel(year: number) {
   const era = formatDate(`${String(year).padStart(4, '0')}-01-01`, 'ja-JP-u-ca-japanese', {
     year: 'numeric',

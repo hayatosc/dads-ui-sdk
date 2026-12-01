@@ -7,3 +7,15 @@ export const notificationSeverityLabels = {
 } as const;
 
 export type NotificationType = keyof typeof notificationSeverityLabels;
+
+export const notificationDefaults = {
+  type: 'info-1',
+  variant: 'standard',
+  headingAs: 'h2',
+  closeLabel: '閉じる',
+} as const satisfies {
+  type: NotificationType;
+  variant: string;
+  headingAs: string;
+  closeLabel: string;
+};

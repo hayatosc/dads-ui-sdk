@@ -3,6 +3,7 @@
 import { useId } from 'react';
 import type { ReactNode, Ref } from 'react';
 import {
+  notificationDefaults,
   notificationSeverityLabels,
   type NotificationType,
 } from '@dads-ui/core/notification-banner.model';
@@ -87,14 +88,14 @@ export type NotificationBannerProps = {
 
 /** With href, keep the banner body noninteractive. Use actions instead for multiple destinations. */
 export function NotificationBanner({
-  type = 'info-1',
-  variant = 'standard',
+  type = notificationDefaults.type,
+  variant = notificationDefaults.variant,
   heading,
-  headingAs: Heading = 'h2',
+  headingAs: Heading = notificationDefaults.headingAs,
   timestamp,
   children,
   onDismiss,
-  closeLabel = '閉じる',
+  closeLabel = notificationDefaults.closeLabel,
   closeRef,
   href,
   linkLabel,

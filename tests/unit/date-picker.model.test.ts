@@ -5,6 +5,9 @@ import {
   dateFieldMaxLength,
   calendarBounds,
   calendarDateInBounds,
+  calendarDayNumber,
+  calendarHeadingMonth,
+  calendarHeadingYear,
   calendarMonthInBounds,
   calendarYearLabel,
   validateDate,
@@ -45,6 +48,13 @@ await test('implicit anniversary bounds constrain the calendar but not text entr
   const { value } = validateDate({ year: '2025', month: '3', day: '1' }, false);
   assert.equal(value, '2025-03-01');
   assert.equal(calendarDateInBounds(value, bounds), null);
+});
+
+await test('calendar headings preserve the year and omit leading zeros from months and days', () => {
+  assert.equal(calendarHeadingYear('2026-02'), '2026年');
+  assert.equal(calendarHeadingMonth('2026-02'), '2月');
+  assert.equal(calendarDayNumber('2026-02-03'), 3);
+  assert.equal(calendarDayNumber('2026-02-18'), 18);
 });
 
 await test('calendar year labels include the Japanese era on January 1', () => {

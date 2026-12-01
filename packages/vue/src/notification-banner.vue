@@ -5,6 +5,7 @@ export { default as NotificationBannerStatus } from './notification-banner.statu
 <script setup lang="ts">
 import { computed, normalizeClass, useId, useTemplateRef, type HTMLAttributes } from 'vue';
 import {
+  notificationDefaults,
   notificationSeverityLabels,
   type NotificationType,
 } from '@dads-ui/core/notification-banner.model';
@@ -24,12 +25,7 @@ interface NotificationBannerProps {
 }
 
 defineOptions({ inheritAttrs: false });
-const props = withDefaults(defineProps<NotificationBannerProps>(), {
-  type: 'info-1',
-  variant: 'standard',
-  headingAs: 'h2',
-  closeLabel: '閉じる',
-});
+const props = withDefaults(defineProps<NotificationBannerProps>(), notificationDefaults);
 const emit = defineEmits<{ dismiss: [] }>();
 defineSlots<{ default?: () => unknown; actions?: () => unknown }>();
 

@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { calendarYearLabel } from '@dads-ui/core/date-picker.model';
+import {
+  calendarDayNumber,
+  calendarHeadingMonth,
+  calendarHeadingYear,
+  calendarMonthControlLabels,
+  calendarYearLabel,
+} from '@dads-ui/core/date-picker.model';
 import {
   CalendarDay,
   CalendarGrid,
@@ -42,7 +48,7 @@ defineSlots<{ footer: () => unknown }>();
       </span>
     </span>
     <div :class="styles.calendarNavigation">
-      <CalendarPrevious aria-label="前の月">
+      <CalendarPrevious :aria-label="calendarMonthControlLabels.previous">
         <template #render="{ props }">
           <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -55,10 +61,10 @@ defineSlots<{ footer: () => unknown }>();
         </template>
       </CalendarPrevious>
       <CalendarHeading v-slot="{ state }">
-        <span :class="visuallyHidden">{{ state.month.slice(0, 4) }}年</span>
-        {{ Number(state.month.slice(5, 7)) }}月
+        <span :class="visuallyHidden">{{ calendarHeadingYear(state.month) }}</span>
+        {{ calendarHeadingMonth(state.month) }}
       </CalendarHeading>
-      <CalendarNext aria-label="次の月">
+      <CalendarNext :aria-label="calendarMonthControlLabels.next">
         <template #render="{ props }">
           <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -76,7 +82,7 @@ defineSlots<{ footer: () => unknown }>();
     <CalendarWeekdays />
     <CalendarWeeks v-slot="{ cell }">
       <CalendarDay :key="cell.date" :value="cell.date">
-        <span>{{ Number(cell.date.slice(8)) }}</span>
+        <span>{{ calendarDayNumber(cell.date) }}</span>
       </CalendarDay>
     </CalendarWeeks>
   </CalendarGrid>

@@ -27,6 +27,10 @@ import {
   calendarBounds,
   dateFieldsMonth,
   calendarDateInBounds,
+  calendarDayNumber,
+  calendarHeadingMonth,
+  calendarHeadingYear,
+  calendarMonthControlLabels,
   calendarMonthInBounds,
   calendarYearLabel,
   adjacentDateField,
@@ -88,7 +92,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
           </span>
         </span>
         <div className={styles.calendarNavigation}>
-          <CalendarPrevious render={step} aria-label="前の月">
+          <CalendarPrevious render={step} aria-label={calendarMonthControlLabels.previous}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -99,12 +103,12 @@ function CalendarPanel({ children }: { children: ReactNode }) {
           <CalendarHeading>
             {(state) => (
               <>
-                <span className={visuallyHidden}>{state.month.slice(0, 4)}年</span>
-                {Number(state.month.slice(5, 7))}月
+                <span className={visuallyHidden}>{calendarHeadingYear(state.month)}</span>
+                {calendarHeadingMonth(state.month)}
               </>
             )}
           </CalendarHeading>
-          <CalendarNext render={step} aria-label="次の月">
+          <CalendarNext render={step} aria-label={calendarMonthControlLabels.next}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -119,7 +123,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
         <CalendarWeeks>
           {(cell) => (
             <CalendarDay value={cell.date}>
-              <span>{Number(cell.date.slice(8))}</span>
+              <span>{calendarDayNumber(cell.date)}</span>
             </CalendarDay>
           )}
         </CalendarWeeks>
