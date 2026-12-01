@@ -54,6 +54,9 @@ test('submitted keywords filter all rows; reset recovers an empty search', async
   await search.fill('見つからない手続');
   await submit.click();
   await expect(page.getByRole('status')).toHaveText('0 件');
+  const pager = page.getByRole('navigation', { name: '一覧のページ' });
+  await expect(pager).toContainText('0 / 0');
+  await expect(pager.getByRole('button', { name: '前のページ' })).toBeDisabled();
   await expect(table.getByRole('cell', { name: '該当する手続はありません。' })).toBeVisible();
   await expect(page.getByRole('button', { name: '次のページ' })).toBeDisabled();
   await page.getByRole('button', { name: 'リセット' }).click();

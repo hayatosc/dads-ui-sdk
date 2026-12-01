@@ -572,7 +572,7 @@ await test('the adapters install identical editable recipes and models', () => {
     switch: ['switch.styles.ts'],
     tab: ['tab.styles.ts', 'tab.model.ts'],
     table: ['table.styles.ts'],
-    'table-control': ['table-control.styles.ts'],
+    'table-control': ['table-control.styles.ts', 'table-control.model.ts'],
     textarea: ['textarea.styles.ts', 'textarea.model.ts'],
     'utility-link': ['utility-link.styles.ts'],
     'modal-dialog': ['modal-dialog.styles.ts'],
@@ -900,6 +900,7 @@ await test('the Vue table-control installs all parts and its pinned pagination d
   const control = vue.items.find((i) => i.name === 'table-control');
   assert.ok(control);
   assert.deepEqual(control.files.map((file) => file.path).sort(), [
+    'table-control.model.ts',
     'table-control.page-size.vue',
     'table-control.pagination.vue',
     'table-control.search.vue',

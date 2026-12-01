@@ -3,6 +3,7 @@
 import { cn } from 'cn';
 import { useRef } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { tablePaginationStatus } from '@dads-ui/core/table-control.model';
 import { styles, parts } from '@dads-ui/styles/table-control';
 import '@dads-ui/styles/theme.css';
 
@@ -115,7 +116,7 @@ export function TableControlPagination({
         </svg>
       </button>
       <span aria-live="polite" aria-atomic="true">
-        {pageCount === 0 ? 0 : page} / {pageCount}
+        {tablePaginationStatus(page, pageCount)}
       </span>
       <button
         type="button"
