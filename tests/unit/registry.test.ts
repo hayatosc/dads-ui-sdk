@@ -6,7 +6,10 @@ import { basename, join } from 'node:path';
 import { test } from 'node:test';
 import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
+import corePackage from '../../packages/core/package.json';
 import sources from '../../packages/core/sources.json';
+import reactPackage from '../../packages/react/package.json';
+import stylesPackage from '../../packages/styles/package.json';
 import tokens from '../../packages/tokens/tokens.json';
 import vuePackage from '../../packages/vue/package.json';
 import { buildRegistry, sourceImports } from '../../registry';
@@ -88,6 +91,22 @@ await test('rewrites only static module specifiers, including type-only imports 
       assert.equal(source.slice(start + 1, end - 1), name);
   }
   assert.throws(() => sourceImports('broken.ts', 'import {'), /broken\.ts/);
+});
+
+await test('workspace source and installed source use the same third-party dependency pins', () => {
+  const pins = new Map(Object.entries(manifest.dependencies));
+  for (const pkg of [corePackage, reactPackage, stylesPackage, vuePackage]) {
+    for (const [name, version] of Object.entries(pkg.dependencies)) {
+      if (name.startsWith('@dads-ui/')) continue;
+      assert.ok(pins.has(name), `${pkg.name}: missing root pin for ${name}`);
+      assert.equal(version, pins.get(name), `${pkg.name}: ${name}`);
+    }
+  }
+  const installedPins = new Set([...pins].map(([name, version]) => `${name}@${version}`));
+  for (const { index, items } of [react, vue])
+    for (const { name, dependencies } of items)
+      for (const dependency of dependencies)
+        assert.ok(installedPins.has(dependency), `@${index.name}/${name}: ${dependency}`);
 });
 
 await test('both registries install complete, acyclic graphs with the theme and verbatim licenses', () => {
