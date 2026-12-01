@@ -30,7 +30,8 @@ import {
   calendarDayNumber,
   calendarHeadingMonth,
   calendarHeadingYear,
-  calendarMonthControlLabels,
+  calendarLabels,
+  datePickerCalendarLabels,
   calendarMonthInBounds,
   calendarYearLabel,
   adjacentDateField,
@@ -78,7 +79,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
             <CalendarYearSelect
               className={selectStyles.select}
               data-size="sm"
-              aria-label="表示する年"
+              aria-label={calendarLabels.year}
             >
               {(state) =>
                 state.options.map((option) => (
@@ -92,7 +93,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
           </span>
         </span>
         <div className={styles.calendarNavigation}>
-          <CalendarPrevious render={step} aria-label={calendarMonthControlLabels.previous}>
+          <CalendarPrevious render={step} aria-label={calendarLabels.previous}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -108,7 +109,7 @@ function CalendarPanel({ children }: { children: ReactNode }) {
               </>
             )}
           </CalendarHeading>
-          <CalendarNext render={step} aria-label={calendarMonthControlLabels.next}>
+          <CalendarNext render={step} aria-label={calendarLabels.next}>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -181,7 +182,7 @@ export function Calendar({
           disabled={disabled}
           onClick={() => controller.setValue(null)}
         >
-          削除
+          {calendarLabels.clear}
         </Button>
         <Button
           variant="outline"
@@ -193,7 +194,7 @@ export function Calendar({
             controller.setValue(allowedToday);
           }}
         >
-          今日
+          {calendarLabels.today}
         </Button>
       </CalendarPanel>
     </CalendarRoot>
@@ -229,6 +230,7 @@ export function DatePicker({
   className = '',
 }: DatePickerProps) {
   const id = useId();
+  const calendarNames = datePickerCalendarLabels(label);
   const today = useLocalToday(withCalendar);
   const inputs = useRef<Partial<Record<keyof DateFields, HTMLInputElement | null>>>({});
   const [draft, setDraft] = useState(() => fromDate(defaultValue));
@@ -338,7 +340,7 @@ export function DatePicker({
               className={styles.calendarButton}
               disabled={disabled || readOnly}
               aria-disabled={ariaDisabled}
-              aria-label={`${label}をカレンダーから選択`}
+              aria-label={calendarNames.trigger}
             >
               <svg className={styles.calendarIcon} viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -357,7 +359,7 @@ export function DatePicker({
               align="start"
               sideOffset={4}
             >
-              <PopoverTitle className={visuallyHidden}>{label}のカレンダー</PopoverTitle>
+              <PopoverTitle className={visuallyHidden}>{calendarNames.dialog}</PopoverTitle>
               <DatePickerRoot
                 mode="single"
                 locale="ja-JP"
@@ -388,14 +390,14 @@ export function DatePicker({
                       setOpen(false);
                     }}
                   >
-                    削除
+                    {calendarLabels.clear}
                   </Button>
                   <DatePickerPreset
                     value={today}
                     disabled={!today}
                     render={<Button variant="outline" size="sm" />}
                   >
-                    今日
+                    {calendarLabels.today}
                   </DatePickerPreset>
                 </CalendarPanel>
               </DatePickerRoot>

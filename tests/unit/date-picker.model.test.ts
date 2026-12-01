@@ -8,6 +8,8 @@ import {
   calendarDayNumber,
   calendarHeadingMonth,
   calendarHeadingYear,
+  calendarLabels,
+  datePickerCalendarLabels,
   calendarMonthInBounds,
   calendarYearLabel,
   validateDate,
@@ -55,6 +57,20 @@ await test('calendar headings preserve the year and omit leading zeros from mont
   assert.equal(calendarHeadingMonth('2026-02'), '2月');
   assert.equal(calendarDayNumber('2026-02-03'), 3);
   assert.equal(calendarDayNumber('2026-02-18'), 18);
+});
+
+await test('calendar controls and the field-specific popup retain their visible and accessible labels', () => {
+  assert.deepEqual(calendarLabels, {
+    previous: '前の月',
+    next: '次の月',
+    year: '表示する年',
+    clear: '削除',
+    today: '今日',
+  });
+  assert.deepEqual(datePickerCalendarLabels('来庁日'), {
+    trigger: '来庁日をカレンダーから選択',
+    dialog: '来庁日のカレンダー',
+  });
 });
 
 await test('calendar year labels include the Japanese era on January 1', () => {

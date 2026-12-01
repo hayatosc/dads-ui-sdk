@@ -6,7 +6,11 @@ import {
   createCalendarController,
   type CalendarValue,
 } from '@ui-sdk/vue/calendar';
-import { calendarBounds, calendarDateInBounds } from '@dads-ui/core/date-picker.model';
+import {
+  calendarBounds,
+  calendarDateInBounds,
+  calendarLabels,
+} from '@dads-ui/core/date-picker.model';
 import { styles } from '@dads-ui/styles/date-picker';
 import Button from './button.vue';
 import CalendarPanel from './date-picker.panel.vue';
@@ -67,7 +71,7 @@ function selectToday() {
     <CalendarPanel>
       <template #footer>
         <Button variant="text" size="sm" :disabled="disabled" v-bind="{ onClick: clear }">
-          削除
+          {{ calendarLabels.clear }}
         </Button>
         <Button
           variant="outline"
@@ -75,7 +79,7 @@ function selectToday() {
           :disabled="disabled || !allowedToday"
           v-bind="{ onClick: selectToday }"
         >
-          今日
+          {{ calendarLabels.today }}
         </Button>
       </template>
     </CalendarPanel>

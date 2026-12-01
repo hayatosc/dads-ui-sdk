@@ -59,7 +59,17 @@ export function validateDate(
 
 type DateBounds = { min?: string; max?: string };
 
-export const calendarMonthControlLabels = { previous: '前の月', next: '次の月' } as const;
+export const calendarLabels = {
+  previous: '前の月',
+  next: '次の月',
+  year: '表示する年',
+  clear: '削除',
+  today: '今日',
+} as const;
+
+export function datePickerCalendarLabels(label: string) {
+  return { trigger: `${label}をカレンダーから選択`, dialog: `${label}のカレンダー` };
+}
 
 export function calendarHeadingYear(month: string) {
   return `${month.slice(0, 4)}年`;

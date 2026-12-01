@@ -3,7 +3,7 @@ import {
   calendarDayNumber,
   calendarHeadingMonth,
   calendarHeadingYear,
-  calendarMonthControlLabels,
+  calendarLabels,
   calendarYearLabel,
 } from '@dads-ui/core/date-picker.model';
 import {
@@ -32,7 +32,7 @@ defineSlots<{ footer: () => unknown }>();
           v-slot="{ state }"
           :class="selectStyles.select"
           data-size="sm"
-          aria-label="表示する年"
+          :aria-label="calendarLabels.year"
         >
           <option
             v-for="option in state.options"
@@ -48,7 +48,7 @@ defineSlots<{ footer: () => unknown }>();
       </span>
     </span>
     <div :class="styles.calendarNavigation">
-      <CalendarPrevious :aria-label="calendarMonthControlLabels.previous">
+      <CalendarPrevious :aria-label="calendarLabels.previous">
         <template #render="{ props }">
           <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -64,7 +64,7 @@ defineSlots<{ footer: () => unknown }>();
         <span :class="visuallyHidden">{{ calendarHeadingYear(state.month) }}</span>
         {{ calendarHeadingMonth(state.month) }}
       </CalendarHeading>
-      <CalendarNext :aria-label="calendarMonthControlLabels.next">
+      <CalendarNext :aria-label="calendarLabels.next">
         <template #render="{ props }">
           <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">

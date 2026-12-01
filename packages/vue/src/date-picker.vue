@@ -26,6 +26,8 @@ import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from '@ui-sdk/v
 import {
   calendarBounds,
   calendarDateInBounds,
+  calendarLabels,
+  datePickerCalendarLabels,
   calendarMonthInBounds,
   adjacentDateField,
   dateFieldLabels,
@@ -79,6 +81,7 @@ const draft = shallowRef(
 const visited = shallowRef(false);
 const open = shallowRef(false);
 const viewMonth = shallowRef<string>();
+const calendarNames = computed(() => datePickerCalendarLabels(props.label));
 const today = useDatePickerToday(() => props.withCalendar);
 const bounds = computed(() => calendarBounds(today.value, props.min, props.max));
 const popupMonth = computed(() => {
@@ -271,7 +274,7 @@ function clear() {
           :class="styles.calendarButton"
           :disabled="disabled || isReadOnly"
           :aria-disabled="ariaDisabled"
-          :aria-label="`${label}をカレンダーから選択`"
+          :aria-label="calendarNames.trigger"
         >
           <svg :class="styles.calendarIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -290,7 +293,7 @@ function clear() {
           align="start"
           :side-offset="4"
         >
-          <PopoverTitle :class="visuallyHidden">{{ label }}のカレンダー</PopoverTitle>
+          <PopoverTitle :class="visuallyHidden">{{ calendarNames.dialog }}</PopoverTitle>
           <DatePickerRoot
             v-bind="{ ...bounds, ...(today && { today }) }"
             v-model:open="open"
@@ -307,10 +310,14 @@ function clear() {
           >
             <CalendarPanel>
               <template #footer>
-                <Button variant="text" size="sm" v-bind="{ onClick: clear }">削除</Button>
+                <Button variant="text" size="sm" v-bind="{ onClick: clear }">{{
+                  calendarLabels.clear
+                }}</Button>
                 <DatePickerPreset :value="today" :disabled="!today">
                   <template #render="{ props }">
-                    <Button v-bind="props" variant="outline" size="sm">今日</Button>
+                    <Button v-bind="props" variant="outline" size="sm">{{
+                      calendarLabels.today
+                    }}</Button>
                   </template>
                 </DatePickerPreset>
               </template>
