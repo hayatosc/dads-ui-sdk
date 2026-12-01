@@ -199,7 +199,11 @@ function edit(field: keyof DateFields, event: Event) {
 function navigate(index: number, event: KeyboardEvent) {
   const field = event.currentTarget;
   if (event.isComposing || !(field instanceof HTMLInputElement)) return;
-  const target = adjacentDateField(index, props.layout === 'separated', event, field);
+  const target = adjacentDateField(index, props.layout === 'separated', event, {
+    selectionStart: field.selectionStart,
+    selectionEnd: field.selectionEnd,
+    valueLength: field.value.length,
+  });
   if (target) {
     event.preventDefault();
     inputs[target]?.focus();

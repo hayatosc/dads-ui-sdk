@@ -1,10 +1,3 @@
-import type { ChangeDetails } from '@ui-sdk/core';
-import type {
-  ComboboxOpenChangeReason,
-  ComboboxValueChangeReason,
-  ListAnnouncement,
-} from '@ui-sdk/core/combobox';
-
 export type ComboboxMode = 'selection' | 'suggestion';
 
 export interface ComboboxFieldProps {
@@ -24,7 +17,9 @@ export const comboboxCopy = {
   empty: '該当する候補はありません。',
 };
 
-export function announce(change: ListAnnouncement) {
+export function announce(
+  change: { type: 'results'; count: number } | { type: 'removed'; label: string },
+) {
   return change.type === 'results'
     ? `候補は${change.count}件です。`
     : `${change.label}を解除しました。`;
@@ -74,28 +69,23 @@ export function createComboboxBehavior() {
         allowCustomValue: !selection,
         announcement: announce,
         ...(selection && { ...field, query }),
-        onValueChange: (
-          next: string | null,
-          details: Pick<ChangeDetails<ComboboxValueChangeReason>, 'reason' | 'cancel'>,
-        ) => {
-          if (selection && details.reason === 'input-change') details.cancel();
-          else commitValue(next);
-        },
-        onOpenChange: (
-          open: boolean,
-          { reason }: Pick<ChangeDetails<ComboboxOpenChangeReason>, 'reason'>,
-        ) => {
-          if (selection && open) {
-            setQuery('');
-            prepareFilter?.();
-          }
-          returnFocus = selection && !open && (reason === 'item-press' || reason === 'escape-key');
-        },
-        onOpenChangeComplete: (open: boolean) => {
-          if (open || !returnFocus) return;
-          returnFocus = false;
-          restoreTriggerFocus();
-        },
+      },
+      proposeValue(next: string | null, source: 'draft' | 'confirmed') {
+        if (selection && source === 'draft') return false;
+        commitValue(next);
+        return true;
+      },
+      changeVisibility(open: boolean, restoreOnClose: boolean) {
+        if (selection && open) {
+          setQuery('');
+          prepareFilter?.();
+        }
+        returnFocus = selection && !open && restoreOnClose;
+      },
+      completeVisibilityChange: (open: boolean) => {
+        if (open || !returnFocus) return;
+        returnFocus = false;
+        restoreTriggerFocus();
       },
       trigger: {
         id: `${id}-trigger`,

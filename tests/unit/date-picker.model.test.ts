@@ -61,9 +61,13 @@ await test('only a visited, editable date field exposes its validation error', (
 });
 
 await test('date segments preserve native editing except at an unmodified caret boundary', () => {
+  const acceptsInputElement: HTMLInputElement extends Parameters<typeof adjacentDateField>[3]
+    ? true
+    : false = false;
+  assert.equal(acceptsInputElement, false);
   const left = { key: 'ArrowLeft', altKey: false, ctrlKey: false, metaKey: false, shiftKey: false };
   const right = { ...left, key: 'ArrowRight' };
-  const start = { selectionStart: 0, selectionEnd: 0, value: '12' };
+  const start = { selectionStart: 0, selectionEnd: 0, valueLength: 2 };
   const end = { ...start, selectionStart: 2, selectionEnd: 2 };
   assert.deepEqual(dateFieldMaxLength, { year: 4, month: 2, day: 2 });
   assert.equal(adjacentDateField(1, false, left, start), 'year');

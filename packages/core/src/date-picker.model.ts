@@ -13,9 +13,9 @@ export function adjacentDateField(
   index: number,
   separated: boolean,
   key: { key: string; shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean },
-  field: { selectionStart: number | null; selectionEnd: number | null; value: string },
+  caret: { selectionStart: number | null; selectionEnd: number | null; valueLength: number },
 ): keyof DateFields | undefined {
-  const { selectionStart, selectionEnd, value } = field;
+  const { selectionStart, selectionEnd, valueLength } = caret;
   if (
     separated ||
     key.shiftKey ||
@@ -26,7 +26,7 @@ export function adjacentDateField(
   )
     return undefined;
   if (key.key === 'ArrowLeft' && selectionStart === 0) return dateFieldOrder[index - 1];
-  if (key.key === 'ArrowRight' && selectionEnd === value.length) return dateFieldOrder[index + 1];
+  if (key.key === 'ArrowRight' && selectionEnd === valueLength) return dateFieldOrder[index + 1];
   return undefined;
 }
 

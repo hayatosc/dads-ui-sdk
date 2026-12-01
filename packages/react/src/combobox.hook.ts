@@ -1,3 +1,6 @@
+import type { ChangeDetails } from '@ui-sdk/core';
+import type { ComboboxValueChangeReason } from '@ui-sdk/core/combobox';
+import type { ComboboxProps as SdkComboboxProps } from '@ui-sdk/react/combobox';
 import { useId, useState } from 'react';
 import {
   createComboboxBehavior,
@@ -33,6 +36,19 @@ export function useDadsCombobox(props: ComboboxProps) {
   if (view.selection && value === undefined && view.selected !== localValue)
     setLocalValue(view.selected);
 
+  const handlers = {
+    onValueChange(next: string | null, details: ChangeDetails<ComboboxValueChangeReason>) {
+      if (!view.proposeValue(next, details.reason === 'input-change' ? 'draft' : 'confirmed'))
+        details.cancel();
+    },
+    onOpenChange(open, { reason }) {
+      view.changeVisibility(open, reason === 'item-press' || reason === 'escape-key');
+    },
+    onOpenChangeComplete: view.completeVisibilityChange,
+  } satisfies Pick<
+    SdkComboboxProps<string, false>,
+    'onValueChange' | 'onOpenChange' | 'onOpenChangeComplete'
+  >;
   return {
     ...view,
     focusInvalid(target: EventTarget | null) {
@@ -47,6 +63,7 @@ export function useDadsCombobox(props: ComboboxProps) {
     },
     root: {
       ...view.root,
+      ...handlers,
       ...(view.selection
         ? {
             value: view.selected,

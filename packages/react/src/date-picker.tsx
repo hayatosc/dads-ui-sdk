@@ -320,7 +320,12 @@ export function DatePicker({
                 onInvalid={() => setVisited(true)}
                 onChange={(e) => update({ ...draft, [key]: e.target.value })}
                 onKeyDown={(e) => {
-                  const target = adjacentDateField(index, separated, e, e.currentTarget);
+                  const { selectionStart, selectionEnd, value } = e.currentTarget;
+                  const target = adjacentDateField(index, separated, e, {
+                    selectionStart,
+                    selectionEnd,
+                    valueLength: value.length,
+                  });
                   if (target) {
                     e.preventDefault();
                     inputs.current[target]?.focus();

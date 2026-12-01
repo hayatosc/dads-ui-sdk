@@ -984,6 +984,20 @@ await test('both committed stylesheets reproduce the token definitions and keep 
   assert.throws(() => tokenVariables({ a: { value: '{b}' }, b: { value: '{a}' } }), /a -> b -> a/);
 });
 
+await test('the Combobox policy has no SDK imports in source or installed items', () => {
+  assert.deepEqual(
+    sourceImports('combobox.model.ts', text('packages/core/src/combobox.model.ts')),
+    [],
+  );
+  for (const { items } of [react, vue]) {
+    const model = items
+      .find(({ name }) => name === 'combobox')
+      ?.files.find(({ path }) => basename(path) === 'combobox.model.ts');
+    assert.ok(model);
+    assert.deepEqual(sourceImports(model.path, model.content), []);
+  }
+});
+
 await test('shared layers do not depend on rendering frameworks', () => {
   for (const layer of ['core', 'styles']) {
     const dir = `packages/${layer}/src`;
