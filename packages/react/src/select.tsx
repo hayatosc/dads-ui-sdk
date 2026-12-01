@@ -1,5 +1,6 @@
 'use client';
 
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from 'cn';
 import type { ComponentProps } from 'react';
 import { Field, FieldChevron } from './field-parts';
@@ -21,7 +22,7 @@ export function Select({
   ...select
 }: SelectProps) {
   // DADS keeps an aria-disabled select focusable, so only cancel what would change or open it.
-  const inert = select['aria-disabled'] === true || select['aria-disabled'] === 'true';
+  const inert = isAriaDisabled(select['aria-disabled']);
   return (
     <Field
       label={label}

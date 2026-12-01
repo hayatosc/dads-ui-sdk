@@ -43,6 +43,7 @@ import {
   watchPostEffect,
   type InputHTMLAttributes,
 } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { isSet, looseEqual, looseIndexOf } from '@vue/shared';
 import { checkboxClasses } from '@dads-ui/styles/checkbox';
 import FieldChoice from './field-parts.choice.vue';
@@ -83,7 +84,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: CheckboxModelUpdate<NoIn
 defineSlots<{ label?: () => unknown }>();
 
 const attrs = useAttrs();
-const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+const isInert = () => isAriaDisabled(attrs['aria-disabled']);
 // DADS keeps an aria-disabled choice focusable, so cancel the toggle instead.
 function preventChoice(event: MouseEvent) {
   event.preventDefault();

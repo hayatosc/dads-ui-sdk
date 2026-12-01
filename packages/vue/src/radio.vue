@@ -17,6 +17,7 @@ import {
   type InputHTMLAttributes,
   type ObjectDirective,
 } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { radioClasses } from '@dads-ui/styles/radio';
 import FieldChoice from './field-parts.choice.vue';
 import { useFieldGroupAssociation } from './field-parts.context';
@@ -148,7 +149,7 @@ onUpdated(reconcileChecked);
 onBeforeUnmount(() => stopSync?.());
 
 const attrs = useAttrs();
-const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+const isInert = () => isAriaDisabled(attrs['aria-disabled']);
 // DADS keeps an aria-disabled choice focusable, so cancel the selection instead.
 function preventChoice(event: MouseEvent) {
   event.preventDefault();

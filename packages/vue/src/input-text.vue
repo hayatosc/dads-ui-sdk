@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { cn } from 'cn';
 import { computed, normalizeClass, useTemplateRef, type InputHTMLAttributes } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { styles } from '@dads-ui/styles/input-text';
 import FieldParts from './field-parts.vue';
 import { useNativeTextEdit } from './field-parts.text-edit';
@@ -55,7 +56,7 @@ const { captureReset, updateModel } = useTextFieldReset(input, {
   write: (value) => emit('update:modelValue', value),
 });
 // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
-const inert = computed(() => props.ariaDisabled === true || props.ariaDisabled === 'true');
+const inert = computed(() => isAriaDisabled(props.ariaDisabled));
 const inputProps = computed(() => ({
   class: cn(styles.input, normalizeClass(props.class)),
   type: props.type,

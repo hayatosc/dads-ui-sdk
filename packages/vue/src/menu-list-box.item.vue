@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, type AnchorHTMLAttributes } from 'vue';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { MenuItem, type MenuItemProps } from '@ui-sdk/vue/menu';
 import { MenuListButton, MenuListLink } from './menu-list.vue';
 import { typedAttrs } from './typed-attrs';
@@ -26,9 +27,7 @@ const Attrs =
   >();
 
 const commandDisabled = computed(
-  () =>
-    props.href === undefined &&
-    (props.disabled || props.ariaDisabled === true || props.ariaDisabled === 'true'),
+  () => props.href === undefined && (props.disabled || isAriaDisabled(props.ariaDisabled)),
 );
 </script>
 

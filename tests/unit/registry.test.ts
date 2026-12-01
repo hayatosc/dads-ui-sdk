@@ -9,6 +9,7 @@ import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
 import corePackage from '../../packages/core/package.json';
 import sources from '../../packages/core/sources.json';
+import { isAriaDisabled } from '../../packages/core/src/aria-disabled';
 import { notificationSeverityLabels } from '../../packages/core/src/notification-banner.model';
 import {
   formatPageNumber,
@@ -154,6 +155,7 @@ await test('both registries install complete, acyclic graphs with the theme and 
     }
     assert.deepEqual(named.get(`@${index.name}/button`)?.dependencies, ['cn@0.5.2']);
     assert.deepEqual(named.get(`@${index.name}/button`)?.registryDependencies, [
+      `@${index.name}/aria-disabled`,
       `@${index.name}/dads-theme`,
       ...(index.name === 'dads-vue' ? ['@dads-vue/typed-attrs'] : []),
     ]);
@@ -232,6 +234,46 @@ function assertInstalledSourceGraph({ index, items }: ReturnType<typeof buildReg
   for (const file of edges.keys()) visit(file, []);
 }
 
+await test('one dependency supplies the ARIA disabled rule to all affected items', () => {
+  for (const value of [true, 'true']) assert.equal(isAriaDisabled(value), true);
+  for (const value of [false, 'false', undefined, null, '', 'TRUE', 1])
+    assert.equal(isAriaDisabled(value), false);
+
+  for (const { index, items } of [react, vue]) {
+    const ref = `@${index.name}/aria-disabled`;
+    const helper = items.find(({ name }) => name === 'aria-disabled');
+    assert.ok(helper);
+    assert.equal(helper.type, 'registry:lib');
+    assert.deepEqual(helper.dependencies, []);
+    assert.deepEqual(helper.registryDependencies, [`@${index.name}/notices`]);
+    assert.deepEqual(
+      items
+        .filter(({ registryDependencies }) => registryDependencies.includes(ref))
+        .map(({ name }) => name),
+      [
+        'button',
+        'checkbox',
+        'chip-tag',
+        'date-picker',
+        'hamburger-menu-button',
+        'input-text',
+        ...(index.name === 'dads-vue' ? ['menu-list-box'] : []),
+        'radio',
+        'select',
+        'textarea',
+      ],
+    );
+    assert.deepEqual(
+      items.flatMap((item) =>
+        item.files
+          .filter(({ path }) => basename(path) === 'aria-disabled.ts')
+          .map(({ content }) => [item.name, content]),
+      ),
+      [['aria-disabled', text('packages/core/src/aria-disabled.ts')]],
+    );
+  }
+});
+
 await test('static imports in installed source resolve without file-level cycles', () => {
   for (const registry of [react, vue]) assertInstalledSourceGraph(registry);
 });
@@ -266,6 +308,7 @@ await test('InputText installs a private shared field-parts helper in both regis
     assert.equal(input.type, 'registry:ui');
     assert.equal(field.type, 'registry:lib');
     assert.deepEqual(input.registryDependencies, [
+      `@${index.name}/aria-disabled`,
       `@${index.name}/dads-theme`,
       `@${index.name}/field-parts`,
       ...(index.name === 'dads-vue' ? ['@dads-vue/typed-attrs'] : []),
@@ -299,6 +342,7 @@ await test('only Vue Checkbox ships Vue equality and uses the shared form reset 
   ]);
   assert.equal(vuePackage.dependencies['@vue/shared'], manifest.dependencies.vue);
   assert.deepEqual(checkbox.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -313,6 +357,7 @@ await test('Vue Select installs its native adapter with private field chevron an
   assert.ok(select && input && field);
   assert.deepEqual(select.files.map(({ path }) => path).sort(), ['select.styles.ts', 'select.vue']);
   assert.deepEqual(select.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -360,6 +405,7 @@ await test('Vue Radio installs its native adapter and re-exports the private fie
   assert.ok(radio && field);
   assert.deepEqual(radio.files.map(({ path }) => path).sort(), ['radio.styles.ts', 'radio.vue']);
   assert.deepEqual(radio.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',
@@ -449,6 +495,7 @@ await test('Vue DatePicker installs both calendar adapters and uses the single S
     'date-picker.vue',
   ]);
   assert.deepEqual(picker.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/button',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
@@ -860,6 +907,7 @@ await test('the Vue menu-list-box installs its item part, menu list, and pinned 
     'menu-list-box.vue',
   ]);
   assert.deepEqual(box.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/menu-list',
     '@dads-vue/typed-attrs',
@@ -900,6 +948,7 @@ await test('the Vue textarea installs its counter and shared field helper withou
   ]);
   assert.deepEqual(textarea.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
   assert.deepEqual(textarea.registryDependencies, [
+    '@dads-vue/aria-disabled',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/typed-attrs',

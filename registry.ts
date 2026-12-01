@@ -36,6 +36,9 @@ export function sourceImports(path: string, content: string) {
     .sort((a, b) => a.start - b.start);
 }
 
+const ariaDisabledItem = 'aria-disabled';
+const ariaDisabledSource = `packages/core/src/${ariaDisabledItem}.ts`;
+
 type RegistryImport =
   | { kind: 'sibling'; path: string; specifier?: string }
   | { kind: 'item'; id: string; specifier?: string }
@@ -51,6 +54,11 @@ function resolveImport(
 ): RegistryImport {
   if (name === '@dads-ui/styles/theme.css')
     return { kind: 'item', id: 'dads-theme', specifier: './dads-theme.css' };
+  if (
+    name === `@dads-ui/core/${ariaDisabledItem}` ||
+    (dirname(path) === dirname(ariaDisabledSource) && name === `./${ariaDisabledItem}`)
+  )
+    return { kind: 'item', id: ariaDisabledItem, specifier: `./${ariaDisabledItem}` };
   if (name.startsWith('@dads-ui/')) {
     const [, layer, key] = name.split('/');
     if (
@@ -141,6 +149,12 @@ export function buildRegistry(framework: 'react' | 'vue') {
   const sheet = `@layer base {${variablesCss}}\n${read(themePath)}`;
   const css = react ? sheet : `@import './dads-notices.css';\n${tailwindCss}\n${sheet}`;
   const items = [
+    item(
+      ariaDisabledItem,
+      'Shared interpretation of the ARIA disabled attribute.',
+      [file(ariaDisabledSource, read(ariaDisabledSource))],
+      ['notices'],
+    ),
     item(
       'notices',
       'Third-party notices and permissions. Keep these with redistributed source.',

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, normalizeClass, useAttrs, useTemplateRef, type ButtonHTMLAttributes } from 'vue';
 import { cn } from 'cn';
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { hamburgerMenuButtonView } from '@dads-ui/core/hamburger-menu-button.model';
 import { styles } from '@dads-ui/styles/hamburger-menu-button';
 import { typedAttrs } from './typed-attrs';
@@ -30,7 +31,7 @@ const view = computed(() =>
 
 const Attrs = typedAttrs<Omit<ButtonHTMLAttributes, keyof HamburgerMenuButtonProps>>();
 const attrs = useAttrs();
-const isInert = () => attrs['aria-disabled'] === true || attrs['aria-disabled'] === 'true';
+const isInert = () => isAriaDisabled(attrs['aria-disabled']);
 // DADS keeps an aria-disabled button in the tab order, so cancel its activation instead.
 function preventActivation(event: MouseEvent) {
   event.preventDefault();

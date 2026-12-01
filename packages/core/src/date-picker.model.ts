@@ -1,4 +1,5 @@
 import { addDays, addYears, clampDate, formatDate, isISODate } from '@ui-sdk/core/date';
+import { isAriaDisabled } from './aria-disabled';
 
 export const dateFieldOrder = ['year', 'month', 'day'] as const;
 export const dateFieldLabels = { year: '年', month: '月', day: '日' } as const;
@@ -72,7 +73,7 @@ export function datePickerAvailability({
   readOnly: boolean | undefined;
   ariaDisabled: boolean | 'true' | 'false' | undefined;
 }) {
-  const inert = ariaDisabled === true || ariaDisabled === 'true';
+  const inert = isAriaDisabled(ariaDisabled);
   const editable = canEditDate(disabled, readOnly, inert);
   return { inert, editable, calendarAvailable: Boolean(withCalendar) && editable };
 }

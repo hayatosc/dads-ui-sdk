@@ -1,5 +1,6 @@
 'use client';
 
+import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import type { ComponentProps, ReactNode } from 'react';
 import { FieldChoice, FieldGroup, useFieldGroupAssociation } from './field-parts';
 import type { FieldSize } from './field-parts';
@@ -34,7 +35,7 @@ export function Checkbox({
         className={classes.input}
         onClick={(event) => {
           // DADS keeps an aria-disabled choice focusable, so cancel the toggle instead.
-          if (input['aria-disabled'] === true || input['aria-disabled'] === 'true') {
+          if (isAriaDisabled(input['aria-disabled'])) {
             event.preventDefault();
             event.stopPropagation();
           } else input.onClick?.(event);
