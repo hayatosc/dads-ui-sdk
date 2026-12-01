@@ -48,6 +48,18 @@ export function formatBytes(bytes: number) {
   return `${(bytes / 1024 ** exponent).toLocaleString('ja-JP', { maximumFractionDigits: 2 })}${units[exponent]}`;
 }
 
+export function defaultUploadMultiple(maxFiles?: number) {
+  return maxFiles !== undefined && maxFiles > 1;
+}
+
+export function fileSizeLabel(bytes: number) {
+  return `${formatBytes(bytes)}（${bytes.toLocaleString('ja-JP')}バイト）`;
+}
+
+export function uploadSelectionSummary(count: number, total: number) {
+  return count ? `選択中：${count}個、${fileSizeLabel(total)}` : '';
+}
+
 export function validateFiles(
   rows: readonly UploadRow[],
   { accept, maxFiles, maxFileBytes, maxTotalBytes }: FileLimits,
