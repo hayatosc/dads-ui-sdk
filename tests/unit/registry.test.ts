@@ -9,8 +9,14 @@ import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
 import corePackage from '../../packages/core/package.json';
 import sources from '../../packages/core/sources.json';
+import { notificationSeverityLabels } from '../../packages/core/src/notification-banner.model';
+import {
+  formatPageNumber,
+  pageNavigationLabels,
+} from '../../packages/core/src/page-navigation.model';
 import reactPackage from '../../packages/react/package.json';
 import stylesPackage from '../../packages/styles/package.json';
+import type { bannerClasses } from '../../packages/styles/src/notification-banner.styles';
 import tokens from '../../packages/tokens/tokens.json';
 import vuePackage from '../../packages/vue/package.json';
 import { buildRegistry, sourceImports } from '../../registry';
@@ -108,6 +114,23 @@ await test('workspace source and installed source use the same third-party depen
     for (const { name, dependencies } of items)
       for (const dependency of dependencies)
         assert.ok(installedPins.has(dependency), `@${index.name}/${name}: ${dependency}`);
+});
+
+await test('notification labels cover all recipe severities', () => {
+  type StyledSeverity = Parameters<typeof bannerClasses>[0];
+  const labels: Record<StyledSeverity, string> = notificationSeverityLabels;
+  assert.deepEqual(labels, {
+    success: '成功',
+    error: 'エラー',
+    warning: '警告',
+    'info-1': 'インフォメーション',
+    'info-2': 'インフォメーション',
+  });
+});
+
+await test('page navigation retains Japanese defaults and grouping', () => {
+  assert.deepEqual(pageNavigationLabels, { previous: '前のページ', next: '次のページ' });
+  assert.equal(formatPageNumber(12345), '12,345');
 });
 
 await test('both registries install complete, acyclic graphs with the theme and verbatim licenses', () => {
@@ -481,7 +504,7 @@ await test('the adapters install identical editable recipes and models', () => {
     radio: ['radio.styles.ts'],
     select: ['select.styles.ts'],
     'notification-banner': ['notification-banner.styles.ts', 'notification-banner.model.ts'],
-    'page-navigation': ['page-navigation.styles.ts'],
+    'page-navigation': ['page-navigation.styles.ts', 'page-navigation.model.ts'],
     'step-navigation': ['step-navigation.styles.ts', 'step-navigation.model.ts'],
     switch: ['switch.styles.ts'],
     tab: ['tab.styles.ts', 'tab.model.ts'],

@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023", "WebWorker"], "types": [], "skipLibCheck": true },
+  "include": ["packages/core/src"],
+  "exclude": ["packages/core/src/combobox.model.ts"]
+}
