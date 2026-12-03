@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useId } from 'react';
 import type { ComponentProps } from 'react';
 import { List } from './list';

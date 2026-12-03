@@ -163,10 +163,6 @@ const config = defineConfig({
           {
             pattern: '\\[(?i:box-shadow|outline):',
           },
-          {
-            // [& > *] stays so CardContent and ResourceList caller overrides remain in the same merge group.
-            pattern: '\\[&(?:>(?!\\*\\])|_)',
-          },
         ],
       },
     ],

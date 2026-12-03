@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: cn(
@@ -7,7 +7,7 @@ export const styles = {
     'rounded-full border-dads-key-900 bg-dads-key-50 text-dads-key-900',
     'font-dads [font-size:inherit] leading-[inherit] [font-weight:inherit]',
     'cursor-pointer wrap-anywhere [font-style:inherit]',
-    'dads-in-svg:shrink-0',
+    '[&_svg]:shrink-0',
     '[&:enabled:hover]:bg-dads-key-100 [&:enabled:hover]:underline',
     'dads-enabled-active:bg-dads-key-200',
     'disabled:border-current disabled:text-dads-gray-600',

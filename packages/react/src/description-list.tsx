@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import type { ComponentProps, ReactNode } from 'react';
 import { styles } from '@dads-ui/styles/description-list';
 import '@dads-ui/styles/theme.css';

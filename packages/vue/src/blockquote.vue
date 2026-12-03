@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, type BlockquoteHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { parts } from '@dads-ui/styles/blockquote';
 
 interface BlockquoteProps {

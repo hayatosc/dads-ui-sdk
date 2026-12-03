@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, normalizeClass, onMounted, ref, watch, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Progress, ProgressLabel, ProgressValue } from '@ui-sdk/vue/progress';
 import {
   formatPercent,

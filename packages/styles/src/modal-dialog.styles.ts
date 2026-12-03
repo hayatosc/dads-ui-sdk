@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { yellowFocusRing, hoverText, trackedFont } from './presets.styles';
 
 export const styles = {

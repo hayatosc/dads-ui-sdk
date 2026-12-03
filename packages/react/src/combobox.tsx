@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import {
   Combobox as ComboboxRoot,
   ComboboxContent,

@@ -1,7 +1,7 @@
 'use client';
 
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import type { ReactNode, Ref } from 'react';
 import { styles } from '@dads-ui/styles/chip-tag';
 import '@dads-ui/styles/theme.css';

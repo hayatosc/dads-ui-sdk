@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, type AnchorHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { menuListStyles } from '@dads-ui/styles/menu-list';
 import type { MenuListSize, MenuListVariant } from './menu-list.types';
 

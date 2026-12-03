@@ -1,5 +1,5 @@
 import { hoverText, borderedSurface } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: 'w-fit dads-component-defaults',

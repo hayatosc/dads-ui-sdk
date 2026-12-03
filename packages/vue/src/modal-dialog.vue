@@ -4,7 +4,7 @@ export { default as NativeModal } from './modal-dialog.native.vue';
 
 <script setup lang="ts">
 import { normalizeClass, useId, useTemplateRef, type DialogHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/modal-dialog';
 import NativeModal from './modal-dialog.native.vue';
 import { typedAttrs } from './typed-attrs';

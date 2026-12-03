@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, useId, useTemplateRef, type FormHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { parts, styles } from '@dads-ui/styles/table-control';
 
 const props = defineProps<{

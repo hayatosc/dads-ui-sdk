@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: 'font-dads dads-component-defaults text-dads-gray-900',
@@ -30,14 +30,14 @@ export const styles = {
   ),
   content: cn(
     'grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-6 p-6 wrap-anywhere',
-    'dads-in-a-any-link:text-dads-key-1000 dads-in-a-any-link:underline',
-    'dads-in-a-any-link:underline-offset-3',
+    '[&_a:any-link]:text-dads-key-1000 [&_a:any-link]:underline',
+    '[&_a:any-link]:underline-offset-3',
     '[@media(max-width:47.99rem)]:grid-cols-[1fr]',
   ),
   summary: cn(
     'grid content-start justify-items-start gap-3 pe-6',
     '[border-inline-end:1px_solid_var(--color-neutral-solid-gray-420)]',
-    'dads-in-strong:text-xl',
+    '[&_strong]:text-xl',
     '[@media(max-width:47.99rem)]:pe-0 [@media(max-width:47.99rem)]:[border-inline-end:0]',
   ),
   destinations: cn(

@@ -57,6 +57,8 @@ function resolveImport(
 ): RegistryImport {
   if (name === '@dads-ui/styles/theme.css')
     return { kind: 'item', id: 'dads-theme', specifier: './dads-theme.css' };
+  if (name === '@dads-ui/styles/dads-cn')
+    return { kind: 'item', id: 'dads-cn', specifier: './dads-cn' };
   if (
     name === `@dads-ui/core/${ariaDisabledItem}` ||
     (dirname(path) === dirname(ariaDisabledSource) && name === `./${ariaDisabledItem}`)
@@ -162,11 +164,22 @@ export function buildRegistry(framework: 'react' | 'vue') {
       ['notices'],
     ),
     item(
+      'dads-cn',
+      'Installed class merger. Custom focus halos share the shadow group with shadow-none.',
+      [file('packages/styles/src/dads-cn.ts', read('packages/styles/src/dads-cn.ts'))],
+      [],
+      [`cn@${manifest.dependencies.cn}`],
+    ),
+    item(
       stylePresetsItem,
       'Shared DADS hooks and utility presets.',
-      [file(stylePresetsSource, read(stylePresetsSource))],
-      ['dads-theme'],
-      [`cn@${manifest.dependencies.cn}`],
+      [
+        file(
+          stylePresetsSource,
+          read(stylePresetsSource).replaceAll("from '@dads-ui/styles/dads-cn'", "from './dads-cn'"),
+        ),
+      ],
+      ['dads-theme', 'dads-cn'],
     ),
     item(
       'notices',

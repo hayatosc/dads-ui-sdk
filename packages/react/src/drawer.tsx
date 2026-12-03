@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useId } from 'react';
 import { HamburgerMenuButton } from './hamburger-menu-button';
 import { NativeModal } from './modal-dialog';

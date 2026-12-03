@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { focusOutline, focusHalo, focusSurface, inheritedControlFont } from './presets.styles';
 
 export const styles = {
@@ -35,7 +35,7 @@ export const styles = {
     'z-1 max-h-(--available-height) w-max max-w-(--available-width) min-w-[min(12rem,var(--available-width))]',
     'overflow-auto border border-solid bg-dads-white py-2 text-dads-gray-800',
     'rounded-lg border-dads-gray-420',
-    'dads-in-ul:m-0 dads-in-ul:list-none dads-in-ul:p-0',
+    '[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0',
   ),
   sublink: cn(
     'flex min-h-11 items-center gap-2 px-4 py-2 font-dads text-inherit',

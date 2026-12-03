@@ -64,7 +64,7 @@ await test(
 );
 
 const slop =
-  'dads-undefined-probe bg-indigo-500 hover:bg-[rebeccapurple] text-[color:tomato] [background-color:rebeccapurple] [background:rebeccapurple] bg-[RGB(255_0_0)] bg-[rebeccapurple!important] [background:#fed!important] bg-[linear-gradient(90deg,tomato,#fff)] bg-(--off-system,rebeccapurple) hover:text-(color:--off-system,#fed) hover:transition-all transition-(--dads-motion,all) [transition-property:all] [transition-property:opacity,ALL] [transition-property:unset] transition-[all] [transition:all_150ms] [transition:150ms] dark:bg-dads-white font-black hover:font-[750] font-(--off-system-weight) [font-weight:750] [font:750_1rem_serif] [font-family:Papyrus] hover:[FoNt-FaMiLy:Papyrus] w-[13px] ml-2 text-left! hover:border-l! md:rounded-tl! !mr-2 [&_img]:block [&>div]:block [box-shadow:none] [outline:none] flex flex';
+  'dads-undefined-probe bg-indigo-500 hover:bg-[rebeccapurple] text-[color:tomato] [background-color:rebeccapurple] [background:rebeccapurple] bg-[RGB(255_0_0)] bg-[rebeccapurple!important] [background:#fed!important] bg-[linear-gradient(90deg,tomato,#fff)] bg-(--off-system,rebeccapurple) hover:text-(color:--off-system,#fed) hover:transition-all transition-(--dads-motion,all) [transition-property:all] [transition-property:opacity,ALL] [transition-property:unset] transition-[all] [transition:all_150ms] [transition:150ms] dark:bg-dads-white font-black hover:font-[750] font-(--off-system-weight) [font-weight:750] [font:750_1rem_serif] [font-family:Papyrus] hover:[FoNt-FaMiLy:Papyrus] w-[13px] ml-2 text-left! hover:border-l! md:rounded-tl! !mr-2 [box-shadow:none] [outline:none] flex flex';
 
 type Diagnostic = {
   code: string;
@@ -156,8 +156,6 @@ function assertRules(diagnostics: Diagnostic[], file: string, line: number, sour
     ['hover:border-l!', 'no-restricted-classes'],
     ['md:rounded-tl!', 'no-restricted-classes'],
     ['!mr-2', 'no-restricted-classes'],
-    ['[&_img]:block', 'no-restricted-classes'],
-    ['[&>div]:block', 'no-restricted-classes'],
     ['[box-shadow:none]', 'no-restricted-classes'],
     ['[outline:none]', 'no-restricted-classes'],
     ['flex', 'no-duplicate-classes'],

@@ -43,7 +43,7 @@ export default function MegaMenuExample() {
         }
         mobileNavigation={
           <nav aria-label="手続メニュー">
-            <ul className="space-y-3 dads-in-a:inline-flex dads-in-a:min-h-11 dads-in-a:items-center">
+            <ul className="space-y-3 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               {sections.map(({ id, label, pages }) => (
                 <li key={id}>
                   <a href={`#${id}`}>{label}</a>

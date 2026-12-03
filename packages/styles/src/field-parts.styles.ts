@@ -1,5 +1,5 @@
 import { bodyRhythm, defineVariants } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 const labelSize = defineVariants({ sm: 'text-base', md: 'text-[1.0625rem]', lg: 'text-lg' }, 'md');
 const errorSpacing = defineVariants({ sm: 'mt-1', md: 'mt-2', lg: 'mt-2' }, 'md');

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, normalizeClass, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/tab';
 import ApplicationTab, { type ApplicationTabProps } from './tab.application.vue';
 import ServiceTab, { type ServiceTabProps } from './tab.service.vue';

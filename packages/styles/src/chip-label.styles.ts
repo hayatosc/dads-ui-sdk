@@ -1,5 +1,5 @@
 import { trackedFont, defineVariants } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export type ChipVariant = 'text' | 'outlined' | 'filled-1' | 'filled-2';
 export function chipClasses(variant: ChipVariant, color: keyof typeof colors, className?: string) {
@@ -117,6 +117,6 @@ export const parts = {
     '-mt-[calc((1.5rem-1cap)/2)]',
     'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',
     'forced-colors:fill-[CanvasText]',
-    'dads-child-svg:block dads-child-svg:size-6',
+    '[&>svg]:block [&>svg]:size-6',
   ),
 };

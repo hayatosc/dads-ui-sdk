@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
   type ObjectDirective,
 } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import {
   Combobox as ComboboxRoot,
   ComboboxContent,

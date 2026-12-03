@@ -3,7 +3,7 @@ export { selectStyles } from '@dads-ui/styles/select';
 </script>
 
 <script setup lang="ts" generic="Value extends string | number = string">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import {
   cloneVNode,
   Comment,

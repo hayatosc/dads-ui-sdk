@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/react/pagination';
 import { formatPageNumber, pageNavigationLabels } from '@dads-ui/core/page-navigation.model';
 import { styles } from '@dads-ui/styles/page-navigation';

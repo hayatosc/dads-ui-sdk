@@ -11,7 +11,7 @@ import {
   useId,
   type HTMLAttributes,
 } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/toc';
 import TocList, { type TocItem } from './toc.list.vue';
 

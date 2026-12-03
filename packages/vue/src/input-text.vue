@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { computed, normalizeClass, useTemplateRef, type InputHTMLAttributes } from 'vue';
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { styles } from '@dads-ui/styles/input-text';

@@ -207,9 +207,13 @@ await test('both registries install complete, acyclic graphs with the theme and 
       }
       assert.doesNotMatch(item.dependencies.join(), /workspace:|@dads-ui\//);
     }
-    assert.deepEqual(named.get(`@${index.name}/button`)?.dependencies, ['cn@0.5.2']);
+    assert.deepEqual(named.get(`@${index.name}/button`)?.dependencies, []);
+    const merger = named.get(`@${index.name}/dads-cn`);
+    assert.deepEqual(merger?.dependencies, ['cn@0.5.2']);
+    assert.match(merger?.files[0]?.content ?? '', /dads-focus-halo-inset-6/);
     assert.deepEqual(named.get(`@${index.name}/button`)?.registryDependencies, [
       `@${index.name}/aria-disabled`,
+      `@${index.name}/dads-cn`,
       `@${index.name}/dads-theme`,
       `@${index.name}/style-presets`,
       ...(index.name === 'dads-vue' ? ['@dads-vue/typed-attrs'] : []),
@@ -250,6 +254,7 @@ await test('both registries install complete, acyclic graphs with the theme and 
   );
   const toc = vue.items.find((i) => i.name === 'toc');
   assert.deepEqual(toc?.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/list',
     '@dads-vue/style-presets',
@@ -404,16 +409,18 @@ await test('InputText installs a private shared field-parts helper in both regis
     assert.equal(field.type, 'registry:lib');
     assert.deepEqual(input.registryDependencies, [
       `@${index.name}/aria-disabled`,
+      `@${index.name}/dads-cn`,
       `@${index.name}/dads-theme`,
       `@${index.name}/field-parts`,
       `@${index.name}/style-presets`,
       ...(index.name === 'dads-vue' ? ['@dads-vue/typed-attrs'] : []),
     ]);
     assert.deepEqual(field.registryDependencies, [
+      `@${index.name}/dads-cn`,
       `@${index.name}/dads-theme`,
       `@${index.name}/style-presets`,
     ]);
-    assert.deepEqual(input.dependencies, ['cn@0.5.2']);
+    assert.deepEqual(input.dependencies, []);
     assert.ok(
       field.files.some(
         ({ path }) =>
@@ -435,13 +442,11 @@ await test('only Vue Checkbox ships Vue equality and uses the shared form reset 
   const field = vue.items.find(({ name }) => name === 'field-parts');
   assert.ok(checkbox && field);
   assert.deepEqual(dependedOnVueShared, [checkbox]);
-  assert.deepEqual(checkbox.dependencies, [
-    `@vue/shared@${manifest.dependencies.vue}`,
-    `cn@${manifest.dependencies.cn}`,
-  ]);
+  assert.deepEqual(checkbox.dependencies, [`@vue/shared@${manifest.dependencies.vue}`]);
   assert.equal(vuePackage.dependencies['@vue/shared'], manifest.dependencies.vue);
   assert.deepEqual(checkbox.registryDependencies, [
     '@dads-vue/aria-disabled',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/style-presets',
@@ -458,12 +463,13 @@ await test('Vue Select installs its native adapter with private field chevron an
   assert.deepEqual(select.files.map(({ path }) => path).sort(), ['select.styles.ts', 'select.vue']);
   assert.deepEqual(select.registryDependencies, [
     '@dads-vue/aria-disabled',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
   ]);
-  assert.deepEqual(select.dependencies, ['cn@0.5.2']);
+  assert.deepEqual(select.dependencies, []);
   assert.equal(field.type, 'registry:lib');
   const fieldSources = readdirSync('packages/vue/src', { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.startsWith('field-parts.'))
@@ -507,12 +513,13 @@ await test('Vue Radio installs its native adapter and re-exports the private fie
   assert.deepEqual(radio.files.map(({ path }) => path).sort(), ['radio.styles.ts', 'radio.vue']);
   assert.deepEqual(radio.registryDependencies, [
     '@dads-vue/aria-disabled',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
   ]);
-  assert.deepEqual(radio.dependencies, ['cn@0.5.2']);
+  assert.deepEqual(radio.dependencies, []);
   const source = radio.files.find(({ path }) => path === 'radio.vue');
   assert.ok(source);
   const imports = sourceImports(source.path, source.content).map(({ name }) => name);
@@ -544,6 +551,7 @@ await test('Vue Accordion and Disclosure install the private details-state helpe
     const component = vue.items.find((item) => item.name === name);
     assert.ok(component, name);
     assert.deepEqual(component.registryDependencies, [
+      '@dads-vue/dads-cn',
       '@dads-vue/dads-theme',
       '@dads-vue/details-state',
       '@dads-vue/style-presets',
@@ -568,12 +576,13 @@ await test('Vue SearchBox installs its native scope and icon with the shared fie
   ]);
   assert.deepEqual(searchBox.registryDependencies, [
     '@dads-vue/button',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
   ]);
-  assert.deepEqual(searchBox.dependencies, ['cn@0.5.2']);
+  assert.deepEqual(searchBox.dependencies, []);
 
   const adapter = searchBox.files.find(({ path }) => path === 'search-box.vue');
   const field = vue.items.find(({ name }) => name === 'field-parts');
@@ -601,6 +610,7 @@ await test('Vue DatePicker installs both calendar adapters and uses the single S
   assert.deepEqual(picker.registryDependencies, [
     '@dads-vue/aria-disabled',
     '@dads-vue/button',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/select',
@@ -609,7 +619,6 @@ await test('Vue DatePicker installs both calendar adapters and uses the single S
   assert.deepEqual(picker.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
   const panel = picker.files.find(({ path }) => path === 'date-picker.panel.vue');
   const select = vue.items.find(({ name }) => name === 'select');
@@ -673,7 +682,7 @@ await test('the adapters install identical editable recipes and models', () => {
     for (const name of siblings) {
       const expected = text(
         `packages/${name.endsWith('.model.ts') ? 'core' : 'styles'}/src/${name}`,
-      );
+      ).replaceAll("from '@dads-ui/styles/dads-cn'", "from './dads-cn'");
       for (const { items } of [react, vue])
         assert.equal(
           items.find((i) => i.name === id)?.files.find((f) => basename(f.path) === name)?.content,
@@ -693,11 +702,14 @@ await test('Vue MegaMenu installs its public parts with the SDK bindings and the
     'mega-menu.styles.ts',
     'mega-menu.vue',
   ]);
-  assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/typed-attrs']);
+  assert.deepEqual(menu.registryDependencies, [
+    '@dads-vue/dads-cn',
+    '@dads-vue/dads-theme',
+    '@dads-vue/typed-attrs',
+  ]);
   assert.deepEqual(menu.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
 });
 
@@ -711,6 +723,7 @@ await test('Vue Switch installs its binary and mode sources with the shared fiel
     'switch.vue',
   ]);
   assert.deepEqual(item.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/style-presets',
@@ -719,7 +732,6 @@ await test('Vue Switch installs its binary and mode sources with the shared fiel
   assert.deepEqual(item.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
 });
 
@@ -732,13 +744,14 @@ await test('the Vue Drawer installs its close part, native modal, and hamburger 
     'drawer.vue',
   ]);
   assert.deepEqual(drawer.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/hamburger-menu-button',
     '@dads-vue/modal-dialog',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
   ]);
-  assert.deepEqual(drawer.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(drawer.dependencies, []);
 });
 
 await test('the Vue notification banner installs the status part and shared styles without an SDK binding', () => {
@@ -750,8 +763,9 @@ await test('the Vue notification banner installs the status part and shared styl
     'notification-banner.styles.ts',
     'notification-banner.vue',
   ]);
-  assert.deepEqual(banner.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(banner.dependencies, []);
   assert.deepEqual(banner.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/style-presets',
   ]);
@@ -772,9 +786,9 @@ await test('the Vue carousel installs its sibling parts and Vue Disclosure with 
   assert.deepEqual(carousel.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(carousel.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/disclosure',
     '@dads-vue/style-presets',
@@ -790,8 +804,9 @@ await test('Vue step navigation installs its badge without interactive SDK depen
     'step-navigation.styles.ts',
     'step-navigation.vue',
   ]);
-  assert.deepEqual(item.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(item.dependencies, []);
   assert.deepEqual(item.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
@@ -815,9 +830,12 @@ await test('the Vue horizontal menu installs its local recipe and pinned SDK dep
   assert.deepEqual(menu.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
-  assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/style-presets']);
+  assert.deepEqual(menu.registryDependencies, [
+    '@dads-vue/dads-cn',
+    '@dads-vue/dads-theme',
+    '@dads-vue/style-presets',
+  ]);
 });
 
 await test('the Vue MobileMenu installs both navigation parts and composes the Drawer and MenuList', () => {
@@ -852,9 +870,12 @@ await test('the Vue tab installs both panel modes, the shared model and its pinn
   assert.deepEqual(tab.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
-  assert.deepEqual(tab.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/style-presets']);
+  assert.deepEqual(tab.registryDependencies, [
+    '@dads-vue/dads-cn',
+    '@dads-vue/dads-theme',
+    '@dads-vue/style-presets',
+  ]);
 });
 
 await test('the Vue image slider installs its wrapper and depends on Vue Carousel without copying it', () => {
@@ -887,9 +908,9 @@ await test('the Vue table installs its scroll and sort parts with pinned depende
   assert.deepEqual(table.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(table.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
@@ -922,7 +943,7 @@ await test('FileUpload installs portable models and adapter-local native helpers
     'packages/core/src/file-upload.model.ts',
     'packages/styles/src/file-upload.styles.ts',
   ]) {
-    const content = text(path);
+    const content = text(path).replaceAll("from '@dads-ui/styles/dads-cn'", "from './dads-cn'");
     assert.equal(reactUpload.files.find((file) => file.path === path)?.content, content);
     assert.equal(vueUpload.files.find((file) => file.path === basename(path))?.content, content);
     assert.doesNotMatch(
@@ -964,6 +985,7 @@ await test('Vue FileUpload resolves the Button-owned recipe', () => {
   assert.deepEqual(upload.registryDependencies, [
     '@dads-vue/button',
     '@dads-vue/checkbox',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/typed-attrs',
   ]);
@@ -995,12 +1017,12 @@ await test('Vue progress-indicator installs its graphic and uses the existing th
   ]);
   assert.equal(
     item.files.find((file) => basename(file.path) === 'progress-indicator.graphic.vue')?.content,
-    text('packages/vue/src/progress-indicator.graphic.vue').replace(
-      '@dads-ui/styles/progress-indicator',
-      './progress-indicator.styles',
-    ),
+    text('packages/vue/src/progress-indicator.graphic.vue')
+      .replace('@dads-ui/styles/progress-indicator', './progress-indicator.styles')
+      .replaceAll("from '@dads-ui/styles/dads-cn'", "from './dads-cn'"),
   );
   assert.deepEqual(item.registryDependencies, [
+    `@${vue.index.name}/dads-cn`,
     `@${vue.index.name}/dads-theme`,
     `@${vue.index.name}/style-presets`,
   ]);
@@ -1020,9 +1042,9 @@ await test('the Vue table-control installs all parts and its pinned pagination d
   assert.deepEqual(control.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(control.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
@@ -1039,6 +1061,7 @@ await test('the Vue menu-list-box installs its item part, menu list, and pinned 
   ]);
   assert.deepEqual(box.registryDependencies, [
     '@dads-vue/aria-disabled',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/menu-list',
     '@dads-vue/style-presets',
@@ -1047,7 +1070,6 @@ await test('the Vue menu-list-box installs its item part, menu list, and pinned 
   assert.deepEqual(box.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
 });
 
@@ -1062,9 +1084,9 @@ await test('the Vue language selector installs its Vue source, focus model and p
   assert.deepEqual(languageSelector.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
-    `cn@${vuePackage.dependencies.cn}`,
   ]);
   assert.deepEqual(languageSelector.registryDependencies, [
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/style-presets',
   ]);
@@ -1081,9 +1103,10 @@ await test('the Vue textarea installs its counter and shared field helper withou
     'textarea.styles.ts',
     'textarea.vue',
   ]);
-  assert.deepEqual(textarea.dependencies, [`cn@${vuePackage.dependencies.cn}`]);
+  assert.deepEqual(textarea.dependencies, []);
   assert.deepEqual(textarea.registryDependencies, [
     '@dads-vue/aria-disabled',
+    '@dads-vue/dads-cn',
     '@dads-vue/dads-theme',
     '@dads-vue/field-parts',
     '@dads-vue/style-presets',
@@ -1136,7 +1159,9 @@ await test('shared layers do not depend on rendering frameworks', () => {
       for (const dep of sourceImports(name, text(`${dir}/${name}`))) {
         assert.match(
           dep.name,
-          layer === 'core' ? /^(?:\.\/|@ui-sdk\/core(?:\/|$))/ : /^(?:\.\/|cn$)/,
+          layer === 'core'
+            ? /^(?:\.\/|@ui-sdk\/core(?:\/|$))/
+            : /^(?:\.\/|cn(?:\/config)?$|@dads-ui\/styles\/dads-cn$)/,
         );
       }
   }

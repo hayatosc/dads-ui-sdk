@@ -1,5 +1,5 @@
 import { bodyTypography } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 const bar =
   'text-dads-key-1200 [stroke-dasharray:100] [stroke-dashoffset:calc(100-clamp(0,var(--value,35),100))] forced-colors:text-[CanvasText]';
@@ -30,7 +30,7 @@ export const styles = {
     'animate-[dads-linear-rotate_4s_linear_infinite] [stroke-dasharray:35_65]',
   border: 'text-dads-key-1200 forced-colors:text-[CanvasText]',
   spinner: cn(
-    'dads-in-g:origin-center',
+    '[&_g]:origin-center',
     '[&[data-indeterminate]_g]:animate-[dads-spinner-rotate_13s_linear_infinite]',
     '[&[data-indeterminate]_g>g]:animate-[dads-spinner-group-rotate_2.5s_linear_infinite]',
     'motion-reduce:animate-none!',
@@ -39,7 +39,7 @@ export const styles = {
   linear: cn('max-w-full', 'motion-reduce:animate-none! motion-reduce:**:animate-none!'),
   static: 'text-dads-key-1200 forced-colors:text-[CanvasText]',
   percentage: cn(
-    'dads-in-span:inline-block dads-in-span:min-w-[2ch] dads-in-span:text-end dads-in-span:tracking-normal dads-in-span:tabular-nums',
+    '[&_span]:inline-block [&_span]:min-w-[2ch] [&_span]:text-end [&_span]:tracking-normal [&_span]:tabular-nums',
   ),
   announcement: cn(
     'absolute -m-px size-px overflow-hidden border-0 p-0 whitespace-nowrap [clip-path:inset(50%)]',

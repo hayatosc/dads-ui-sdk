@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useId, useState } from 'react';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { menuListStyles } from '@dads-ui/styles/menu-list';

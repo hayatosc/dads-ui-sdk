@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { focusOutline, focusHalo, bodyRhythm } from './presets.styles';
 
 export const styles = {

@@ -4,7 +4,7 @@ export { default as DrawerClose } from './drawer.close.vue';
 
 <script setup lang="ts">
 import { normalizeClass, useId, type DialogHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { parts, styles } from '@dads-ui/styles/drawer';
 import DrawerClose from './drawer.close.vue';
 import NativeModal from './modal-dialog.native.vue';

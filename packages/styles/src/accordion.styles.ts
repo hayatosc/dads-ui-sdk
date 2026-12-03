@@ -1,5 +1,5 @@
 import { focusSurface, linkHover, linkActive, bodyTypography } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const parts = {
   root: 'border-b border-dads-gray-420 dads-component-defaults',

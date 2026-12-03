@@ -9,6 +9,7 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       'cn',
+      'cn/config',
       'react',
       'react/jsx-runtime',
       'react-dom',

@@ -1,23 +1,23 @@
 import { bodyInk, defineVariants, fixedFocusRing, focusSurface } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 const variants = {
   padding: defineVariants(
-    { dense: 'dads-in-is-td-th:py-3', normal: 'dads-in-is-td-th:py-5' },
+    { dense: '[&_:is(td,th)]:py-3', normal: '[&_:is(td,th)]:py-5' },
     'normal',
   ),
   stripe: defineVariants(
-    { enabled: 'dads-in-tr-nth-child-even:bg-dads-gray-50', disabled: '' },
+    { enabled: '[&_tr:nth-child(even)]:bg-dads-gray-50', disabled: '' },
     'disabled',
   ),
   rowHover: defineVariants(
-    { enabled: 'hover:dads-in-tr-hover:bg-dads-key-50', disabled: '' },
+    { enabled: 'hover:[&_tr:hover]:bg-dads-key-50', disabled: '' },
     'disabled',
   ),
   border: defineVariants(
     {
-      emphasized: 'dads-in-where-td-th:border-dads-gray-500',
-      normal: 'dads-in-where-td-th:border-dads-gray-420',
+      emphasized: '[&_:where(td,th)]:border-dads-gray-500',
+      normal: '[&_:where(td,th)]:border-dads-gray-420',
     },
     'normal',
   ),
@@ -58,10 +58,10 @@ export const styles = {
   caption: 'text-[1.0625rem] font-bold',
   table: cn(
     'border-collapse',
-    'dads-in-is-th-td:px-4 dads-in-is-th-td:text-start dads-in-is-th-td:align-baseline dads-in-th:font-bold',
-    'dads-in-th-scope:border-dads-gray-500 dads-in-th-scope:bg-dads-gray-100 dads-in-th-scope:text-dads-gray-900',
-    'dads-in-tr-last-child-th-is-scope-col-scope-colgroup:border-b dads-in-tr-last-child-th-is-scope-col-scope-colgroup:border-b-dads-black',
-    'dads-in-th-is-scope-row-scope-rowgroup-last-of-type:border-e dads-in-th-is-scope-row-scope-rowgroup-last-of-type:border-e-dads-black',
+    '[&_:is(th,td)]:px-4 [&_:is(th,td)]:text-start [&_:is(th,td)]:align-baseline [&_th]:font-bold',
+    '[&_th[scope]]:border-dads-gray-500 [&_th[scope]]:bg-dads-gray-100 [&_th[scope]]:text-dads-gray-900',
+    '[&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b [&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b-dads-black',
+    '[&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-e [&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-e-dads-black',
     '[&[data-selectable]>:is(thead,tbody,tfoot)>tr>:where(td,th)]:border-dads-gray-500',
     'dads-selectable-empty-cell:relative',
     'dads-selectable-empty-cell:box-border',
@@ -78,11 +78,11 @@ export const styles = {
     "[&[data-selectable]>tbody:is([data-cell-border=''],[data-cell-border~=left])>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]",
     '[&[data-selectable]:is([data-cell-border~=right])>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)+:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]',
     '[&[data-selectable]>tbody[data-cell-border~=right]>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)+:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]',
-    "dads-in-data-cell-border-where-td-th:border [&:is([data-cell-border=''])_:where(td,th)]:border",
-    'dads-in-data-cell-border-bottom-where-td-th:border-b [&[data-cell-border~=bottom]_:where(td,th)]:border-b',
-    'dads-in-data-cell-border-top-where-td-th:border-t [&[data-cell-border~=top]_:where(td,th)]:border-t',
-    'dads-in-data-cell-border-right-where-td-th:border-e [&[data-cell-border~=right]_:where(td,th)]:border-e',
-    'dads-in-data-cell-border-left-where-td-th:border-s [&[data-cell-border~=left]_:where(td,th)]:border-s',
+    "[&_[data-cell-border='']_:where(td,th)]:border [&:is([data-cell-border=''])_:where(td,th)]:border",
+    '[&_[data-cell-border~=bottom]_:where(td,th)]:border-b [&[data-cell-border~=bottom]_:where(td,th)]:border-b',
+    '[&_[data-cell-border~=top]_:where(td,th)]:border-t [&[data-cell-border~=top]_:where(td,th)]:border-t',
+    '[&_[data-cell-border~=right]_:where(td,th)]:border-e [&[data-cell-border~=right]_:where(td,th)]:border-e',
+    '[&_[data-cell-border~=left]_:where(td,th)]:border-s [&[data-cell-border~=left]_:where(td,th)]:border-s',
   ),
   sortHeader: '[[data-size=dense]_&[data-sort-header]]:py-0',
   sortInner: 'flex items-start justify-between gap-x-1',

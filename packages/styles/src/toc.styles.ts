@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import {
   focusOutline,
   focusHalo,
@@ -25,11 +25,11 @@ export const styles = {
     'data-border:ps-5 data-border:pb-6',
     'data-[border=dotted]:border-dotted',
     'data-[border=solid]:border-solid',
-    'dads-child-is-ol-ul-data-spacing-has-is-ol-ul-data-spacing:list-none dads-child-is-ol-ul-data-spacing-has-is-ol-ul-data-spacing:ps-0',
-    'dads-child-is-ol-ul-data-spacing-has-is-ol-ul-data-spacing:font-bold',
-    'dads-child-is-ol-ul-data-spacing-is-ol-ul-data-spacing:list-disc',
-    'dads-child-is-ol-ul-data-spacing-li-is-ol-ul-data-spacing:mt-0 dads-child-is-ol-ul-data-spacing-li-is-ol-ul-data-spacing:font-normal',
-    'dads-child-is-ol-ul-data-spacing-is-ol-ul-data-spacing-is-ol-ul-data-spacing:list-[circle]',
+    '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:list-none [&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:ps-0',
+    '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:font-bold',
+    '[&>:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]]:list-disc',
+    '[&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:mt-0 [&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:font-normal',
+    '[&>:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]]:list-[circle]',
   ),
   heading: cn('mt-0 mb-2', inheritedControlFont, 'tracking-[inherit]'),
 };

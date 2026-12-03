@@ -1,5 +1,5 @@
 import { defineVariants, fixedFocusRing } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 const presentation = defineVariants(
   {
@@ -63,10 +63,10 @@ export const styles = {
     '[a[href]:any-link_&]:underline',
     '[a[href]:any-link_&]:decoration-1',
     '[a[href]:any-link_&]:underline-offset-3',
-    'dads-in-a:text-dads-blue-1000 dads-in-a:underline dads-in-a:decoration-1',
-    'dads-in-a:isolate dads-in-a:-my-2 dads-in-a:block dads-in-a:pt-2 dads-in-a:underline-offset-3',
-    'dads-in-a:pb-2',
-    'dads-in-label:isolate dads-in-label:-my-2 dads-in-label:block dads-in-label:py-2',
+    '[&_a]:text-dads-blue-1000 [&_a]:underline [&_a]:decoration-1',
+    '[&_a]:isolate [&_a]:-my-2 [&_a]:block [&_a]:pt-2 [&_a]:underline-offset-3',
+    '[&_a]:pb-2',
+    '[&_label]:isolate [&_label]:-my-2 [&_label]:block [&_label]:py-2',
     '[[data-interaction=whole]_&_label::before]:absolute',
     '[[data-interaction=whole]_&_label::before]:inset-0',
     '[[data-interaction=whole]_&_label::before]:z-1',
@@ -74,10 +74,10 @@ export const styles = {
     `[[data-interaction=whole]_&_label::before]:dads-content-empty`,
     '[@media(hover:hover)]:[a[href]:any-link:hover_&]:text-dads-blue-900',
     '[@media(hover:hover)]:[a[href]:any-link:hover_&]:decoration-3',
-    '[@media(hover:hover)]:dads-in-a-hover:text-dads-blue-900 [@media(hover:hover)]:dads-in-a-hover:decoration-3',
+    '[@media(hover:hover)]:[&_a:hover]:text-dads-blue-900 [@media(hover:hover)]:[&_a:hover]:decoration-3',
     '[a[href]:any-link:active_&]:text-dads-orange-800',
     '[a[href]:any-link:active_&]:decoration-1',
-    'dads-in-a-active:text-dads-orange-800 dads-in-a-active:decoration-1',
+    '[&_a:active]:text-dads-orange-800 [&_a:active]:decoration-1',
     'dads-child-anchor-focus:my-0',
     'dads-child-anchor-focus:dads-focus-outline',
     'dads-child-anchor-focus:rounded-[calc(var(--dads-radius-md)*0.5)] dads-child-anchor-focus:outline-offset-2',

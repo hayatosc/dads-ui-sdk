@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { focusOutline, focusHalo, focusSurface, linkHover, linkActive } from './presets.styles';
 
 export const styles = {

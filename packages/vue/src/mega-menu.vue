@@ -6,7 +6,7 @@ export { default as MegaMenuSection } from './mega-menu.section.vue';
 
 <script setup lang="ts">
 import { normalizeClass, useId, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import {
   NavigationMenu,
   NavigationMenuList,

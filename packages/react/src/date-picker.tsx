@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { todayDate } from '@ui-sdk/core/date';
 import { Calendar as CalendarRoot, createCalendarController } from '@ui-sdk/react/calendar';

@@ -17,7 +17,7 @@ import {
   type FieldsetHTMLAttributes,
   type HTMLAttributes,
 } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { buttonClasses } from './button.classes';
 import { styles } from '@dads-ui/styles/file-upload';
 import {

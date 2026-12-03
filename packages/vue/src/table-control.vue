@@ -6,7 +6,7 @@ export { default as TableControlSearch } from './table-control.search.vue';
 
 <script setup lang="ts">
 import { normalizeClass, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/table-control';
 
 interface TableControlProps {

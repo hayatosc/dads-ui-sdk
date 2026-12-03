@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { yellowFocusRing, bodyInk, defineVariants, mediumActionDimensions } from './presets.styles';
 
 const actionColors = {
@@ -116,7 +116,7 @@ export const styles = {
     'px-4 pt-2 pb-6',
     bodyInk,
     'md:grid-cols-[2.25rem_1fr_auto] md:gap-x-6 md:px-6 md:pt-6 md:pb-8',
-    'dads-in-button:w-auto',
+    '[&_button]:w-auto',
   ),
   status: 'sr-only',
   icon: cn(
@@ -140,7 +140,7 @@ export const styles = {
   ),
   closeIcon: 'mt-0.5 size-6',
   body: cn('col-[1/4] -mt-1 grid gap-y-2 text-dads-gray-800', 'md:col-[2/4] md:mt-0', '*:my-0'),
-  timestamp: 'dads-in-time:[text-autospace:normal]',
+  timestamp: '[&_time]:[text-autospace:normal]',
   actions: cn(
     'col-[1/4] -mb-2 grid gap-2',
     'md:col-[2/4] md:grid-flow-col md:justify-end md:gap-4',

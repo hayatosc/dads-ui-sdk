@@ -1,5 +1,5 @@
 import { mediumActionDimensions } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: cn(
@@ -13,25 +13,25 @@ export const styles = {
   sizes: 'm-0 flex min-w-0 flex-wrap items-center gap-3 border-0 p-0',
   pagination: cn(
     'flex min-w-0 flex-wrap items-center gap-4',
-    'dads-in-span:min-w-15 dads-in-span:text-center',
-    'dads-in-button:grid dads-in-button:size-11 dads-in-button:place-items-center dads-in-button:border',
-    'dads-in-button:rounded-[50%] dads-in-button:border-solid dads-in-button:border-current',
-    'dads-in-button:cursor-pointer dads-in-button:bg-dads-white dads-in-button:text-dads-key-1000',
-    'dads-in-button-enabled-hover:[border-width:3px] dads-in-button-enabled-hover:bg-dads-key-200',
-    'dads-in-button-disabled:cursor-default dads-in-button-disabled:text-dads-gray-420',
-    'forced-colors:dads-in-button-disabled:text-[GrayText]',
+    '[&_span]:min-w-15 [&_span]:text-center',
+    '[&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:border',
+    '[&_button]:rounded-[50%] [&_button]:border-solid [&_button]:border-current',
+    '[&_button]:cursor-pointer [&_button]:bg-dads-white [&_button]:text-dads-key-1000',
+    '[&_button:enabled:hover]:[border-width:3px] [&_button:enabled:hover]:bg-dads-key-200',
+    '[&_button:disabled]:cursor-default [&_button:disabled]:text-dads-gray-420',
+    'forced-colors:[&_button:disabled]:text-[GrayText]',
   ),
   field: cn(
     'box-border inline-flex min-h-12 max-w-full items-center gap-2 border border-solid px-3',
     'rounded-lg border-dads-gray-600 bg-dads-white',
-    'dads-in-input:w-44 dads-in-input:min-w-0 dads-in-input:font-[inherit] dads-in-input:[font-size:inherit]',
-    'dads-in-input:border-0 dads-in-input:leading-[inherit] dads-in-input:[font-weight:inherit] dads-in-input:[font-style:inherit]',
-    'dads-in-input:border-none dads-in-input:bg-transparent',
-    'dads-in-input-placeholder:text-dads-gray-600 dads-in-input-placeholder:opacity-100',
-    'dads-in-svg:flex-none',
+    '[&_input]:w-44 [&_input]:min-w-0 [&_input]:font-[inherit] [&_input]:[font-size:inherit]',
+    '[&_input]:border-0 [&_input]:leading-[inherit] [&_input]:[font-weight:inherit] [&_input]:[font-style:inherit]',
+    '[&_input]:border-none [&_input]:bg-transparent',
+    '[&_input::placeholder]:text-dads-gray-600 [&_input::placeholder]:opacity-100',
+    '[&_svg]:flex-none',
     'focus-within:dads-focus-outline focus-within:outline-offset-2',
     'focus-within:dads-focus-halo',
-    'dads-in-input-focus-visible:shadow-none dads-in-input-focus-visible:dads-outline-none',
+    '[&_input:focus-visible]:shadow-none [&_input:focus-visible]:dads-outline-none',
   ),
   submit: cn(
     mediumActionDimensions,

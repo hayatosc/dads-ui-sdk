@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { computed, normalizeClass, provide, useId, type FieldsetHTMLAttributes } from 'vue';
 import { fieldAssociation, type FieldAssociation } from '@dads-ui/core/field-parts.model';
 import { styles } from '@dads-ui/styles/field-parts';

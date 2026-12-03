@@ -1,12 +1,12 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: cn(
     'dads-component-defaults',
     'grid w-[min(100%,24rem)] gap-2 text-dads-gray-800',
     'font-dads text-base/normal font-normal',
-    'dads-child-label:font-bold',
-    'dads-in-p:m-0',
+    '[&>label]:font-bold',
+    '[&_p]:m-0',
   ),
   popup: cn(
     'font-dads text-base font-normal text-dads-gray-800',
@@ -34,7 +34,7 @@ export const styles = {
   ),
   search: cn(
     'relative',
-    'dads-child-svg:pointer-events-none dads-child-svg:absolute dads-child-svg:inset-s-3 dads-child-svg:top-1/2 dads-child-svg:[translate:0_-50%]',
+    '[&>svg]:pointer-events-none [&>svg]:absolute [&>svg]:inset-s-3 [&>svg]:top-1/2 [&>svg]:[translate:0_-50%]',
   ),
   option: cn(
     '[&:not([hidden])]:flex [&:not([hidden])]:items-center [&:not([hidden])]:justify-between',
@@ -44,7 +44,7 @@ export const styles = {
     'data-highlighted:-outline-offset-1',
     'hover:bg-dads-key-50 hover:dads-outline-key-hairline hover:-outline-offset-1',
     'aria-selected:font-bold aria-selected:text-dads-key-900',
-    'dads-in-mark:bg-transparent dads-in-mark:font-bold dads-in-mark:text-inherit',
+    '[&_mark]:bg-transparent [&_mark]:font-bold [&_mark]:text-inherit',
   ),
   error: 'text-dads-error-1',
 };

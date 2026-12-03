@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { normalizeClass, type HTMLAttributes, type VNode } from 'vue';
 import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/vue/pagination';
 import { formatPageNumber, pageNavigationLabels } from '@dads-ui/core/page-navigation.model';

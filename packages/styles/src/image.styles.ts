@@ -1,5 +1,5 @@
 import { bodyTypography } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: 'm-0 w-fit dads-component-defaults data-full-width:w-full',

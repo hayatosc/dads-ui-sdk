@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useRef } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { tablePaginationStatus } from '@dads-ui/core/table-control.model';

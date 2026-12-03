@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { focusHalo, inheritedControlFont, trackedFont } from './presets.styles';
 
 export const styles = {
@@ -13,7 +13,7 @@ export const styles = {
   list: cn(
     'relative z-0 -m-1.5 flex flex-wrap overflow-hidden pe-1.5 pt-[calc(7/16*1rem)]',
     'list-none ps-[calc(7/16*1rem)] pb-1.5',
-    'dads-child-li:m-0 dads-child-li:contents',
+    '[&>li]:m-0 [&>li]:contents',
     'after:relative after:grow after:border-0 after:border-solid',
     `after:border-dads-gray-420`,
     '[[data-mode][data-position=top]_&::after]:-ms-px',
@@ -41,11 +41,11 @@ export const styles = {
     'focus-visible:rounded-sm focus-visible:outline-offset-2',
     'focus-visible:z-1',
     focusHalo,
-    'dads-child-span:relative dads-child-span:flex dads-child-span:grow dads-child-span:items-center dads-child-span:p-4',
-    'dads-child-span:border-0 dads-child-span:border-solid dads-child-span:border-dads-gray-50',
-    'dads-child-span:text-base dads-child-span:font-normal',
-    'dads-child-span:leading-[1.2] dads-child-span:tracking-normal',
-    `dads-child-span-before:absolute dads-child-span-before:dads-content-empty`,
+    '[&>span]:relative [&>span]:flex [&>span]:grow [&>span]:items-center [&>span]:p-4',
+    '[&>span]:border-0 [&>span]:border-solid [&>span]:border-dads-gray-50',
+    '[&>span]:text-base [&>span]:font-normal',
+    '[&>span]:leading-[1.2] [&>span]:tracking-normal',
+    `[&>span::before]:absolute [&>span::before]:dads-content-empty`,
     '[&:is([aria-selected=true],[aria-current])>span]:font-bold',
     '[&:is([aria-selected=true],[aria-current]):not(_:focus-visible)::before]:absolute',
     '[&:is([aria-selected=true],[aria-current]):not(_:focus-visible)::before]:border-0',
@@ -89,7 +89,7 @@ export const styles = {
     'dads-tab-idle-hover:decoration-1',
     '[@media(hover:hover)]:[&:not([aria-selected=true]):not([aria-current]):hover>span::before]:bg-dads-gray-420',
     'forced-colors:[&:is([aria-selected=true],[aria-current]):not(_:focus-visible)::before]:border-[Canvas]',
-    'forced-colors:dads-child-span:border-[Canvas]',
+    'forced-colors:[&>span]:border-[Canvas]',
     'forced-colors:[&:is([aria-selected=true],[aria-current])>span::before]:bg-[ButtonText]',
     'forced-colors:[&:is([aria-selected=true],[aria-current]):hover>span::before]:bg-[ButtonText]',
     'aria-disabled:cursor-not-allowed aria-disabled:text-dads-gray-600',

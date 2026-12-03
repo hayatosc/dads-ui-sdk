@@ -1,5 +1,5 @@
 import { hoverText } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const menuListStyles = {
   root: cn(

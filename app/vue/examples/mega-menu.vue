@@ -66,7 +66,7 @@ const sections = [
     </template>
     <template #mobile-navigation>
       <nav :aria-label="navigationLabel">
-        <ul class="space-y-3 dads-in-a:inline-flex dads-in-a:min-h-11 dads-in-a:items-center">
+        <ul class="space-y-3 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
           <li v-for="section in sections" :key="section.id">
             <a :href="`#${section.id}`">{{ section.label }}の概要</a>
             <ul class="ps-5">

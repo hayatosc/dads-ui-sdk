@@ -1,12 +1,12 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   root: cn(
     'dads-component-defaults',
     'block min-w-0 border-0 p-0 text-dads-gray-800',
     'font-dads text-base/[1.7] font-normal tracking-[.02em] wrap-anywhere',
-    'dads-in-legend:font-bold',
-    'dads-in-p:m-0',
+    '[&_legend]:font-bold',
+    '[&_p]:m-0',
   ),
   dropArea: cn(
     'mt-2 rounded-lg border border-solid border-dads-gray-536',
@@ -16,11 +16,11 @@ export const styles = {
     'data-dragover:dads-outline-success data-dragover:-outline-offset-4',
   ),
   picker: 'mt-2',
-  buttonArea: 'flex flex-wrap items-center gap-x-4 gap-y-2 dads-in-p:flex-[1_1_12em]',
+  buttonArea: 'flex flex-wrap items-center gap-x-4 gap-y-2 [&_p]:flex-[1_1_12em]',
   choose: cn(
     'relative',
-    'dads-in-input:absolute dads-in-input:inset-0 dads-in-input:size-full dads-in-input:opacity-0',
-    'dads-in-input:cursor-pointer',
+    '[&_input]:absolute [&_input]:inset-0 [&_input]:size-full [&_input]:opacity-0',
+    '[&_input]:cursor-pointer',
     'has-focus-visible:dads-focus-outline-fixed',
     'has-focus-visible:outline-offset-2',
     'has-focus-visible:dads-focus-halo-fixed',

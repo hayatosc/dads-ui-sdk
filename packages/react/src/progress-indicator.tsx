@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Progress, ProgressLabel, ProgressValue } from '@ui-sdk/react/progress';

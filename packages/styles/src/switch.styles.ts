@@ -1,5 +1,5 @@
 import { inheritedControlFont, trackedFont } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export const styles = {
   switchOnOff: 'inline-flex items-center dads-component-defaults',

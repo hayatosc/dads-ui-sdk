@@ -1,5 +1,5 @@
 import { choiceFocus, choiceValidity } from './presets.styles';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export function checkboxClasses(size: keyof typeof sizes, invalid: boolean, className?: string) {
   const variant = sizes[size];

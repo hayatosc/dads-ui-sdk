@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export function defineVariants<const Key extends string | number>(
   variants: Record<Key, string>,
