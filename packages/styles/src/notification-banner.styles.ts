@@ -140,7 +140,7 @@ export const styles = {
   ),
   closeIcon: 'mt-0.5 size-6',
   body: cn('col-[1/4] -mt-1 grid gap-y-2 text-dads-gray-800', 'md:col-[2/4] md:mt-0', '*:my-0'),
-  timestamp: '[&_time]:[text-autospace:normal]',
+  timestamp: '[&_time]:dads-autospace-normal',
   actions: cn(
     'col-[1/4] -mb-2 grid gap-2',
     'md:col-[2/4] md:grid-flow-col md:justify-end md:gap-4',

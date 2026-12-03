@@ -26,5 +26,5 @@ export const numbered = cn(
 );
 
 export const parts = {
-  root: 'my-0 [list-style-type:revert] ps-8 dads-component-defaults',
+  root: 'my-0 dads-list-revert ps-8 dads-component-defaults',
 };

@@ -34,7 +34,7 @@ export const styles = {
   ),
   search: cn(
     'relative',
-    '[&>svg]:pointer-events-none [&>svg]:absolute [&>svg]:inset-s-3 [&>svg]:top-1/2 [&>svg]:[translate:0_-50%]',
+    '[&>svg]:pointer-events-none [&>svg]:absolute [&>svg]:inset-s-3 [&>svg]:top-1/2 [&>svg]:-translate-y-1/2',
   ),
   option: cn(
     '[&:not([hidden])]:flex [&:not([hidden])]:items-center [&:not([hidden])]:justify-between',

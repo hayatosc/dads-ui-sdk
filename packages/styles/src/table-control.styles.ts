@@ -17,7 +17,7 @@ export const styles = {
     '[&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:border',
     '[&_button]:rounded-[50%] [&_button]:border-solid [&_button]:border-current',
     '[&_button]:cursor-pointer [&_button]:bg-dads-white [&_button]:text-dads-key-1000',
-    '[&_button:enabled:hover]:[border-width:3px] [&_button:enabled:hover]:bg-dads-key-200',
+    '[&_button:enabled:hover]:dads-border-3 [&_button:enabled:hover]:bg-dads-key-200',
     '[&_button:disabled]:cursor-default [&_button:disabled]:text-dads-gray-420',
     'forced-colors:[&_button:disabled]:text-[GrayText]',
   ),

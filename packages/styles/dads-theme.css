@@ -366,8 +366,6 @@
   }
 }
 
-
-
 @custom-variant dads-focus-after {
   &:focus-visible::after {
     @slot;
@@ -500,3 +498,228 @@
   }
 }
 
+@utility dads-accent-key {
+  accent-color: var(--color-key-900);
+}
+@utility dads-appearance-base-select {
+  appearance: base-select;
+}
+@utility dads-fade-start {
+  background: linear-gradient(to left, var(--color-neutral-opacity-gray-400), transparent);
+}
+@utility dads-fade-end {
+  background: linear-gradient(to right, var(--color-neutral-opacity-gray-400), transparent);
+}
+@utility dads-selected-cell {
+  background:
+    linear-gradient(var(--dads-table-selection-divider), var(--dads-table-selection-divider))
+      top/100% 1px no-repeat,
+    linear-gradient(90deg, var(--dads-table-selection-divider), var(--dads-table-selection-divider))
+      left/0px 100% no-repeat,
+    var(--color-key-100);
+}
+@utility dads-selected-cell-divided {
+  background:
+    linear-gradient(var(--dads-table-selection-divider), var(--dads-table-selection-divider))
+      top/100% 1px no-repeat,
+    linear-gradient(90deg, var(--dads-table-selection-divider), var(--dads-table-selection-divider))
+      left/1px 100% no-repeat,
+    var(--color-key-100);
+}
+@utility dads-border-b-5 {
+  border-bottom-width: 5px;
+}
+@utility dads-rule-420 {
+  border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+}
+@utility dads-rule-600 {
+  border-bottom: 1px solid var(--color-neutral-solid-gray-600);
+}
+@utility dads-rule-800 {
+  border-bottom: 1px solid var(--color-neutral-solid-gray-800);
+}
+@utility dads-rule-black {
+  border-bottom: 2px solid var(--color-neutral-black);
+}
+@utility dads-rule-current-4 {
+  border-bottom: 4px solid currentColor;
+}
+@utility dads-rule-key {
+  border-bottom: 4px solid var(--color-key-900);
+}
+@utility dads-border-e-5 {
+  border-inline-end-width: 5px;
+}
+@utility dads-border-e-clear {
+  border-inline-end: 1px solid transparent;
+}
+@utility dads-border-e-black {
+  border-inline-end: 1px solid var(--color-neutral-black);
+}
+@utility dads-border-e-420 {
+  border-inline-end: 1px solid var(--color-neutral-solid-gray-420);
+}
+@utility dads-border-s-5 {
+  border-inline-start-width: 5px;
+}
+@utility dads-border-s-clear {
+  border-inline-start: 1px solid transparent;
+}
+@utility dads-border-s-error {
+  border-inline-start: 4px solid var(--color-semantic-error-1);
+}
+@utility dads-border-t-5 {
+  border-top-width: 5px;
+}
+@utility dads-rule-top-200 {
+  border-top: 1px solid var(--color-neutral-solid-gray-200);
+}
+@utility dads-rule-top-420 {
+  border-top: 1px solid var(--color-neutral-solid-gray-420);
+}
+@utility dads-rule-top-600 {
+  border-top: 1px solid var(--color-neutral-solid-gray-600);
+}
+@utility dads-border-3 {
+  border-width: 0.1875rem;
+}
+@utility dads-border-open-top {
+  border-width: 0 1px 1px 1px;
+}
+@utility dads-border-open-end {
+  border-width: 1px 0 1px 1px;
+}
+@utility dads-border-open-bottom {
+  border-width: 1px 1px 0 1px;
+}
+@utility dads-border-open-start {
+  border-width: 1px 1px 1px 0;
+}
+@utility dads-border-3 {
+  border-width: 3px;
+}
+@utility dads-border-420 {
+  border: 1px var(--color-neutral-solid-gray-420);
+}
+@utility dads-border-solid-420 {
+  border: solid var(--color-neutral-solid-gray-420);
+}
+@utility dads-clip-inset {
+  clip-path: inset(50%);
+}
+@utility dads-mark-indeterminate {
+  clip-path: path('M2,6h10v2H2Z');
+}
+@utility dads-mark-checked {
+  clip-path: path('M5.6,11.2L12.65,4.15L11.25,2.75L5.6,8.4L2.75,5.55L1.35,6.95L5.6,11.2Z');
+}
+@utility dads-clip-rect {
+  clip: rect(0 0 0 0);
+}
+@utility dads-carousel-container {
+  container-name: dads-carousel-wide;
+}
+@utility dads-upload-count {
+  counter-increment: dads-upload-file;
+}
+@utility dads-upload-reset {
+  counter-reset: dads-upload-file;
+}
+@utility dads-list-square {
+  list-style-type: square;
+}
+@utility dads-list-revert {
+  list-style-type: revert;
+}
+@utility dads-dash-full {
+  stroke-dasharray: 100;
+}
+@utility dads-dash-arc {
+  stroke-dasharray: 35 65;
+}
+@utility dads-dash-offset {
+  stroke-dashoffset: calc(100-clamp(0, var(--value, 35), 100));
+}
+@utility dads-autospace-normal {
+  text-autospace: normal;
+}
+@utility dads-text-box-edge {
+  text-box-edge: cap alphabetic;
+}
+@utility dads-text-box-trim {
+  text-box-trim: trim-both;
+}
+@utility dads-trim-start {
+  text-spacing-trim: trim-start;
+}
+@utility dads-area-body {
+  grid-area: body;
+}
+@utility dads-area-brand {
+  grid-area: brand;
+}
+@utility dads-area-detail {
+  grid-area: detail;
+}
+@utility dads-area-field {
+  grid-area: field;
+}
+@utility dads-area-fields {
+  grid-area: fields;
+}
+@utility dads-area-header {
+  grid-area: header;
+}
+@utility dads-area-label {
+  grid-area: label;
+}
+@utility dads-area-main {
+  grid-area: main;
+}
+@utility dads-area-navigation {
+  grid-area: navigation;
+}
+@utility dads-area-next {
+  grid-area: next;
+}
+@utility dads-area-number {
+  grid-area: number;
+}
+@utility dads-area-panel {
+  grid-area: panel;
+}
+@utility dads-area-persistent {
+  grid-area: persistent;
+}
+@utility dads-area-submit {
+  grid-area: submit;
+}
+@utility dads-area-support-text {
+  grid-area: support-text;
+}
+@utility dads-area-trigger {
+  grid-area: trigger;
+}
+@utility dads-area-utility {
+  grid-area: utility;
+}
+
+@custom-variant dads-visited-link (a:visited &);
+@custom-variant dads-hover-ancestor-link (a:hover &);
+@custom-variant dads-active-ancestor-link (a:active &);
+@custom-variant dads-summary-hover (summary:hover &);
+@custom-variant dads-disabled-select (select:disabled + &);
+@custom-variant dads-modal-body (body:has(&:modal));
+@custom-variant dads-modal-html (html:has(&:modal));
+@custom-variant dads-choice-idle-hover {
+  @media (hover: hover) {
+    &:hover:has(input:enabled:not(:focus):not([aria-disabled='true']):hover) {
+      @slot;
+    }
+  }
+}
+@custom-variant dads-switch-pressed (span:has(> button[role='switch']):active &);
+@custom-variant dads-switch-disabled (span:has(> button[role='switch']):has(:disabled, [aria-disabled='true']) &);
+@custom-variant dads-switch-checked-last (span:has(> button[role='switch']):has(:last-of-type[aria-checked='true']) &);
+@custom-variant dads-switch-disabled-control (span:has(> button[role='switch']):has(:disabled) &);
+@custom-variant dads-switch-aria-disabled (span:has(> button[role='switch']):has([aria-disabled='true']) &);

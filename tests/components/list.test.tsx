@@ -5,7 +5,7 @@ import ListExample from '../../app/react/examples/list';
 
 test('caller classes can replace the native marker default', async () => {
   const screen = await render(
-    <List className="[list-style-type:square]">
+    <List className="dads-list-square">
       <li>Item</li>
     </List>,
   );

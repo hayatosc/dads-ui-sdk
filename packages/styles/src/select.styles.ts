@@ -34,8 +34,8 @@ export const selectStyles = {
   ),
   chevron: cn(
     'pointer-events-none absolute inset-y-0 inset-e-4 my-auto size-4',
-    '[select:disabled+&]:text-dads-gray-420',
+    'dads-disabled-select:text-dads-gray-420',
     'forced-colors:text-[ButtonText]',
-    'forced-colors:[select:disabled+&]:text-[GrayText]',
+    'forced-colors:dads-disabled-select:text-[GrayText]',
   ),
 };

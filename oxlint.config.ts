@@ -163,6 +163,11 @@ const config = defineConfig({
           {
             pattern: '\\[(?i:box-shadow|outline):',
           },
+          {
+            // Grid templates have no utility. inherit and revert stay so callers can restore the cascade.
+            pattern:
+              '\\[(?!(?:grid-template(?:-areas)?):)(?![a-z-]+:(?:inherit|revert)\\])[a-z][a-z0-9-]*:',
+          },
         ],
       },
     ],

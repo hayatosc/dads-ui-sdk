@@ -90,7 +90,7 @@ export const styles = {
     '[div[data-size=sm]_&]:h-10',
     '[div[data-size=md]_&]:h-12',
     '[div[data-size=lg]_&]:h-14',
-    'dads-hover-enabled:[border-width:0.1875rem]',
+    'dads-hover-enabled:dads-border-3',
     'dads-hover-enabled:bg-dads-key-200',
     'dads-hover-enabled:px-2.5',
     'dads-enabled-active:bg-dads-key-300',
@@ -124,7 +124,7 @@ export const styles = {
   calendarNavButton: cn(
     'data-[size=sm]:w-11 data-[size=sm]:min-w-0',
     'data-[size=sm]:p-0',
-    '[@media(hover:hover)]:[&[data-size=sm]:hover]:[border-width:3px]',
+    '[@media(hover:hover)]:[&[data-size=sm]:hover]:dads-border-3',
   ),
   calendarGrid: cn(
     'mx-auto mt-0 mb-2 w-84 max-w-[calc(100%-1.5rem)] table-fixed border-collapse text-center',

@@ -99,7 +99,7 @@ export const styles = {
     'focus-visible:bg-dads-yellow-300 focus-visible:shadow-none',
   ),
   items: 'm-0 grid list-none gap-y-4 p-0 dads-component-defaults',
-  control: cn('m-0 size-6 [accent-color:var(--color-key-900)]', fixedFocusRing),
+  control: cn('m-0 size-6 dads-accent-key', fixedFocusRing),
 };
 
 export const parts = {

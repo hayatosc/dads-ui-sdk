@@ -8,7 +8,7 @@ export const styles = {
     'block',
     'data-bordered:dads-outline-gray-420 data-bordered:-outline-offset-1',
     '[&:any-link]:dads-outline-blue-900 [&:any-link]:-outline-offset-1',
-    'dads-hover-link:[outline-width:4px]',
+    'dads-hover-link:outline-4',
     'dads-hover-link:-outline-offset-4',
     'dads-any-link-focus:dads-focus-outline',
     'dads-any-link-focus:outline-offset-2',

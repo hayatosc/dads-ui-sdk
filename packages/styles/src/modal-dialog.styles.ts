@@ -47,9 +47,9 @@ export const styles = {
   scrollArea: cn(
     'flex scrollbar-thin flex-col gap-y-3 overflow-y-auto',
     'not-first:-mt-1',
-    'not-first:[border-top:1px_solid_var(--color-neutral-solid-gray-600)]',
+    'not-first:dads-rule-top-600',
     'not-last:mb-1',
-    'not-last:[border-bottom:1px_solid_var(--color-neutral-solid-gray-600)]',
+    'not-last:dads-rule-600',
     'md:gap-y-4',
     'md:not-first:mt-2',
     'md:not-last:mb-2',
@@ -59,6 +59,6 @@ export const styles = {
 export const parts = {
   root: cn(
     'dads-component-defaults',
-    '[body:has(&:modal)]:scrollbar-gutter-stable [body:has(&:modal)]:overflow-auto [html:has(&:modal)]:scrollbar-gutter-auto [html:has(&:modal)]:overflow-clip',
+    'dads-modal-body:scrollbar-gutter-stable dads-modal-body:overflow-auto dads-modal-html:scrollbar-gutter-auto dads-modal-html:overflow-clip',
   ),
 };

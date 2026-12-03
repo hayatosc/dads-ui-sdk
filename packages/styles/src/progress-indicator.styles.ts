@@ -2,7 +2,7 @@ import { bodyTypography } from './presets.styles';
 import { cn } from '@dads-ui/styles/dads-cn';
 
 const bar =
-  'text-dads-key-1200 [stroke-dasharray:100] [stroke-dashoffset:calc(100-clamp(0,var(--value,35),100))] forced-colors:text-[CanvasText]';
+  'text-dads-key-1200 dads-dash-full dads-dash-offset forced-colors:text-[CanvasText]';
 
 export const styles = {
   root: cn(
@@ -27,7 +27,7 @@ export const styles = {
     'animate-[dads-spinner-bar-rotate_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite,dads-spinner-bar-dash_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite]',
   linearBar: bar,
   linearBarIndeterminate:
-    'animate-[dads-linear-rotate_4s_linear_infinite] [stroke-dasharray:35_65]',
+    'animate-[dads-linear-rotate_4s_linear_infinite] dads-dash-arc',
   border: 'text-dads-key-1200 forced-colors:text-[CanvasText]',
   spinner: cn(
     '[&_g]:origin-center',
@@ -42,6 +42,6 @@ export const styles = {
     '[&_span]:inline-block [&_span]:min-w-[2ch] [&_span]:text-end [&_span]:tracking-normal [&_span]:tabular-nums',
   ),
   announcement: cn(
-    'absolute -m-px size-px overflow-hidden border-0 p-0 whitespace-nowrap [clip-path:inset(50%)]',
+    'absolute -m-px size-px overflow-hidden border-0 p-0 whitespace-nowrap dads-clip-inset',
   ),
 };

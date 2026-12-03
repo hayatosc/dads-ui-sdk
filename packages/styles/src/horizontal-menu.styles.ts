@@ -4,7 +4,7 @@ import { focusOutline, focusHalo, focusSurface, inheritedControlFont } from './p
 export const styles = {
   root: cn(
     'dads-component-defaults',
-    'm-0 flex flex-wrap items-stretch p-0 [border-bottom:1px_solid_var(--color-neutral-solid-gray-420)]',
+    'm-0 flex flex-wrap items-stretch p-0 dads-rule-420',
     'list-none text-base leading-[1.3] font-bold text-dads-gray-900',
     'font-dads tracking-normal',
   ),
@@ -15,10 +15,10 @@ export const styles = {
     'cursor-pointer text-inherit no-underline',
     'hover:bg-dads-gray-50',
     'dads-hover-after:absolute dads-hover-after:inset-x-0 dads-hover-after:bottom-0',
-    'dads-hover-after:dads-content-empty dads-hover-after:[border-bottom:2px_solid_var(--color-neutral-black)]',
+    'dads-hover-after:dads-content-empty dads-hover-after:dads-rule-black',
     'aria-[current]:bg-dads-white aria-[current]:text-dads-key-1000',
     'dads-current-after:absolute dads-current-after:inset-e-0 dads-current-after:bottom-0',
-    'dads-current-after:inset-s-0 dads-current-after:dads-content-empty dads-current-after:[border-bottom:4px_solid_var(--color-key-900)]',
+    'dads-current-after:inset-s-0 dads-current-after:dads-content-empty dads-current-after:dads-rule-key',
     'dads-current-hover:text-dads-key-900 dads-current-hover:underline',
     'dads-current-hover:decoration-1 dads-current-hover:underline-offset-3',
     focusOutline,

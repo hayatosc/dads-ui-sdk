@@ -6,7 +6,7 @@ import ListExample from '../../app/vue/examples/list.vue';
 
 test('caller classes can replace the native marker default', async () => {
   const view = await render(List, {
-    props: { class: '[list-style-type:square]' },
+    props: { class: 'dads-list-square' },
     slots: { default: () => h('li', 'Item') },
   });
   await expect.element(view.getByRole('list')).toHaveStyle({ listStyleType: 'square' });

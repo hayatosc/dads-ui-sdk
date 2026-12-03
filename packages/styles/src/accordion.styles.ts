@@ -29,7 +29,7 @@ export const parts = {
   backLink: cn(
     'flex w-fit items-start gap-1.5',
     'text-dads-blue-1000 underline decoration-1 underline-offset-3',
-    '[text-spacing-trim:trim-start]',
+    'dads-trim-start',
     linkHover,
     focusSurface,
     linkActive,

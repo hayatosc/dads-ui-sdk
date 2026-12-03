@@ -33,8 +33,8 @@ export const styles = {
   errorMessages: 'mx-0 mt-2 mb-0 list-none p-0 text-dads-error-2',
   expandDropArea: '-ms-1 me-0 mt-12 -mb-4',
   emptyMessage: '[fieldset[data-multiple]>&]:mt-4',
-  fileList: 'mx-0 mt-4 mb-0 list-none p-0 [counter-reset:dads-upload-file]',
-  fileItem: cn('flex items-baseline [counter-increment:dads-upload-file]', '[li+&]:mt-1'),
+  fileList: 'mx-0 mt-4 mb-0 list-none p-0 dads-upload-reset',
+  fileItem: cn('flex items-baseline dads-upload-count', '[li+&]:mt-1'),
   removeButton: cn(
     'data-[size=xs]:min-w-12 data-[size=xs]:flex-none',
     'data-[size=xs]:min-h-7.5 data-[size=xs]:text-base',
@@ -54,7 +54,7 @@ export const styles = {
   ),
   fileInfo: cn(
     'min-w-0 flex-1',
-    '[li[data-error]_&]:[border-inline-start:4px_solid_var(--color-semantic-error-1)]',
+    '[li[data-error]_&]:dads-border-s-error',
     '[li[data-error]_&]:ps-2',
     '[li[data-error]_&]:text-dads-error-1',
   ),

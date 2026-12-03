@@ -2,7 +2,7 @@ import { cn } from '@dads-ui/styles/dads-cn';
 import { focusOutline, focusHalo, bodyRhythm, fixedFocusRing } from './presets.styles';
 
 export const styles = {
-  root: '@container block dads-component-defaults data-[layout=responsive]:[container-name:dads-carousel-wide]',
+  root: '@container block dads-component-defaults data-[layout=responsive]:dads-carousel-container',
   single: 'relative w-fit max-w-full dads-component-defaults',
   inner: cn(
     'relative z-0 box-border max-w-5xl text-base font-normal text-dads-gray-800',
@@ -31,22 +31,22 @@ export const styles = {
     `grid [grid-template:'main'_auto/auto]`,
     '@min-[64rem]/dads-carousel-wide:-mx-12',
     `@min-[64rem]/dads-carousel-wide:[grid-template:'number_main_next_.'_auto/3rem_3fr_1fr_3rem]`,
-    'before:hidden before:justify-self-center before:[grid-area:number]',
-    `before:h-full before:[border-inline-end:1px_solid_var(--color-neutral-black)]`,
+    'before:hidden before:justify-self-center before:dads-area-number',
+    `before:h-full before:dads-border-e-black`,
     '@min-[64rem]/dads-carousel-wide:[[data-layout]:has(details[open])_&::before]:block',
   ),
   panelNumber: cn(
-    'hidden justify-self-center [grid-area:number]',
+    'hidden justify-self-center dads-area-number',
     'dads-carousel-wide-others-open:flex',
   ),
   mainBg: cn(
-    'relative -z-1 overflow-clip [grid-area:main]',
+    'relative -z-1 overflow-clip dads-area-main',
     '[&>div]:absolute [&>div]:inset-s-0 [&>div]:inset-e-0 [&>div]:inset-bs-[-50%] [&>div]:inset-be-[-50%] [&>div]:flex [&>div]:flex-col [&>div]:items-center',
     '[&>div]:transform-[translate3d(0,0,0)] [&>div]:filter-[blur(25px)]',
     '[&>div::after]:absolute [&>div::after]:inset-0 [&>div::after]:bg-dads-white',
     `[&>div::after]:mix-blend-soft-light [&>div::after]:dads-content-empty`,
   ),
-  main: 'relative min-w-0 [grid-area:main]',
+  main: 'relative min-w-0 dads-area-main',
   mainLink: cn(
     'block',
     '[@media(hover:hover)]:[&:any-link:hover:not(:focus-visible)]:dads-outline-key',
@@ -67,7 +67,7 @@ export const styles = {
     '-outline-offset-2',
   ),
   nextBg: cn(
-    'relative -z-1 hidden overflow-clip [grid-area:next]',
+    'relative -z-1 hidden overflow-clip dads-area-next',
     '[&>div]:absolute [&>div]:inset-s-0 [&>div]:inset-e-0 [&>div]:inset-bs-[-50%] [&>div]:inset-be-[-50%] [&>div]:flex [&>div]:flex-col [&>div]:items-center',
     '[&>div]:transform-[translate3d(0,0,0)] [&>div]:filter-[blur(25px)]',
     '[&>div::after]:absolute [&>div::after]:inset-0 [&>div::after]:bg-dads-white',
@@ -76,8 +76,8 @@ export const styles = {
     'dads-carousel-wide-others-open:hidden',
   ),
   next: cn(
-    'm-0 hidden min-w-0 border border-solid border-dads-gray-420 [grid-area:next]',
-    '[border-inline-start-width:0] p-6',
+    'm-0 hidden min-w-0 border border-solid border-dads-gray-420 dads-area-next',
+    'border-s-0 p-6',
     '@min-[64rem]/dads-carousel-wide:block',
     '[&>button]:relative [&>button]:border [&>button]:border-solid',
     '[&>button]:border-dads-gray-420 [&>button]:bg-dads-white [&>button]:p-0',
@@ -100,7 +100,7 @@ export const styles = {
   ),
   nextImageLabel: cn(
     'block',
-    '[border-top:1px_solid_var(--color-neutral-solid-gray-420)]',
+    'dads-rule-top-420',
     'p-4',
     'text-base/[1.7] font-bold',
     'tracking-[0.02em] [text-decoration-thickness:inherit]',
@@ -135,7 +135,7 @@ export const styles = {
     '[&>span]:relative [&>span]:shrink-0',
     '[&>span:not(:last-child)::before]:absolute [&>span:not(:last-child)::before]:top-1/2',
     '[&>span:not(:last-child)::before]:inset-s-full [&>span:not(:last-child)::before]:w-4',
-    '[&>span:not(:last-child)::before]:[border-bottom:1px_solid_var(--color-neutral-solid-gray-800)]',
+    '[&>span:not(:last-child)::before]:dads-rule-800',
     `[&>span:not(:last-child)::before]:dads-content-empty`,
   ),
   step: cn(
@@ -164,7 +164,7 @@ export const styles = {
     'dads-child-button-focus:dads-focus-outline',
     'dads-child-button-focus:outline-offset-2',
     'dads-child-button-focus:dads-focus-halo',
-    '[&>span]:[text-box-edge:cap_alphabetic] [&>span]:[text-box-trim:trim-both]',
+    '[&>span]:dads-text-box-edge [&>span]:dads-text-box-trim',
     '[[data-layout]:has(details[open])_&]:hidden',
   ),
   tabPanels: cn(

@@ -46,7 +46,7 @@ const parts = {
   radio: cn(
     'relative flex shrink-0 items-center justify-center',
     'rounded-full',
-    'hover:has-[input:enabled:not(:focus):not([aria-disabled=true]):hover]:bg-dads-gray-420',
+    'dads-choice-idle-hover:bg-dads-gray-420',
   ),
   label: 'font-dads font-normal tracking-normal text-dads-gray-800',
   input: 'relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
