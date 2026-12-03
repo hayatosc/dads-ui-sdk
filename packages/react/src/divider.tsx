@@ -1,6 +1,6 @@
-import { cn } from 'cn';
 import type { ComponentPropsWithoutRef } from 'react';
-import { colors, widths, lines, parts } from '@dads-ui/styles/divider';
+import { dividerClasses, dividerDefaults } from '@dads-ui/styles/divider';
+import type { colors, widths, lines } from '@dads-ui/styles/divider';
 import '@dads-ui/styles/theme.css';
 
 export type DividerProps = Omit<ComponentPropsWithoutRef<'hr'>, 'children' | 'color'> & {
@@ -11,10 +11,10 @@ export type DividerProps = Omit<ComponentPropsWithoutRef<'hr'>, 'children' | 'co
 };
 
 export function Divider({
-  decorative = false,
-  color = 'solid-gray-420',
-  lineStyle = 'solid',
-  width = 1,
+  decorative = dividerDefaults.decorative,
+  color = dividerDefaults.color,
+  lineStyle = dividerDefaults.lineStyle,
+  width = dividerDefaults.width,
   className,
   ...props
 }: DividerProps) {
@@ -22,7 +22,7 @@ export function Divider({
   return (
     <Element
       {...props}
-      className={cn(parts.root, colors[color], lines[lineStyle], widths[width], className)}
+      className={dividerClasses(color, lineStyle, width, className)}
       data-color={color}
       data-style={lineStyle}
       data-width={width}

@@ -1,40 +1,54 @@
 import { cn } from 'cn';
+import {
+  focusOutline,
+  focusHalo,
+  focusSurface,
+  styleHook,
+  linkHover,
+  linkActive,
+} from './presets.styles';
 
 export const styles = {
   summary: cn(
-    'dads-disclosure__summary',
+    styleHook('dads-disclosure__summary'),
     'flex w-fit cursor-default list-none items-baseline justify-start gap-2',
     'hover:underline hover:underline-offset-3',
-    'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-    'focus-visible:rounded-sm focus-visible:bg-dads-yellow-300',
-    'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
-    `[&::marker]:content-empty`,
+    focusOutline,
+    focusSurface,
+    focusHalo,
+    `[&::marker]:dads-content-empty`,
     '[&::-webkit-details-marker]:hidden',
   ),
   icon: cn(
-    'dads-disclosure__icon',
+    styleHook('dads-disclosure__icon'),
     'relative top-1.5 -mt-1.5 mb-1.5 shrink-0 text-dads-key-1000',
     'forced-colors:text-inherit',
     '[.dads-disclosure[open]>summary>&]:rotate-180',
   ),
-  iconCircle: String.raw`dads-disclosure__icon-circle [@media(hover:hover)]:[.dads-disclosure\_\_summary:hover_&]:fill-[Canvas]`,
-  iconTriangle: String.raw`dads-disclosure__icon-triangle [@media(hover:hover)]:[.dads-disclosure\_\_summary:hover_&]:fill-current`,
-  content: 'dads-disclosure__content ps-8 mt-6 mb-0 mx-0',
+  iconCircle: styleHook(
+    'dads-disclosure__icon-circle',
+    String.raw`[@media(hover:hover)]:[.dads-disclosure\_\_summary:hover_&]:fill-[Canvas]`,
+  ),
+  iconTriangle: styleHook(
+    'dads-disclosure__icon-triangle',
+    String.raw`[@media(hover:hover)]:[.dads-disclosure\_\_summary:hover_&]:fill-current`,
+  ),
+  content: styleHook('dads-disclosure__content', 'mx-0 mt-6 mb-0 ps-8'),
   backLink: cn(
-    'dads-disclosure__back-link',
+    styleHook('dads-disclosure__back-link'),
     '[&:any-link]:flex [&:any-link]:w-fit [&:any-link]:items-start [&:any-link]:gap-1.5',
     '[&:any-link]:text-dads-blue-1000 [&:any-link]:underline',
     '[&:any-link]:decoration-1 [&:any-link]:underline-offset-3',
     '[&:any-link]:[text-spacing-trim:trim-start]',
-    'hover:text-dads-blue-900 hover:decoration-3',
-    'active:text-dads-orange-800 active:decoration-1',
-    'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-    'focus-visible:rounded-sm focus-visible:bg-dads-yellow-300',
-    'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
+    linkHover,
+    linkActive,
+    focusOutline,
+    focusSurface,
+    focusHalo,
   ),
-  backLinkIcon: 'dads-disclosure__back-link-icon mt-[calc((1lh_-_1.5rem)_/_2)] shrink-0',
+  backLinkIcon: styleHook('dads-disclosure__back-link-icon', 'mt-[calc((1lh-1.5rem)/2)] shrink-0'),
 };
 
 export const parts = {
-  root: 'dads-disclosure',
+  root: styleHook('dads-disclosure'),
 };

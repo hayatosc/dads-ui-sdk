@@ -1,13 +1,14 @@
 import { cn } from 'cn';
+import { yellowFocusRing, styleHook, hoverText, trackedFont } from './presets.styles';
 
 export const styles = {
   root: cn(
-    'dads-menu-list-box',
+    styleHook('dads-menu-list-box'),
     'relative block w-fit text-base leading-[1.2] font-normal text-dads-gray-900',
-    'font-dads tracking-[0.02em]',
+    trackedFont,
   ),
   opener: cn(
-    'dads-menu-list-box__opener',
+    styleHook('dads-menu-list-box__opener'),
     'box-border flex items-center rounded-lg border-0 bg-transparent py-1',
     'font-[inherit] [font-size:inherit] [font-weight:inherit] text-dads-gray-900',
     'leading-[inherit] tracking-[inherit] [font-style:inherit]',
@@ -17,29 +18,27 @@ export const styles = {
     'data-[style=outlined]:border-dads-gray-420 data-[style=outlined]:bg-transparent',
     'data-[style=filled]:bg-dads-gray-50',
     'data-[text-weight=bold]:font-bold',
-    'hover:bg-dads-gray-50 hover:underline hover:underline-offset-3',
+    hoverText,
     'data-[style=outlined]:hover:border-dads-black',
     'data-[style=filled]:hover:bg-dads-gray-100',
-    'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-    'focus-visible:bg-dads-yellow-300',
-    'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
+    yellowFocusRing,
     'data-[style=filled]:focus-visible:bg-dads-gray-50',
   ),
   iconOpener: cn(
-    'dads-menu-list-box__opener',
+    styleHook('dads-menu-list-box__opener'),
     'flex size-11 cursor-pointer items-center justify-center',
     'rounded-sm bg-transparent text-dads-gray-900',
     'focus-visible:bg-dads-yellow-300',
   ),
-  openerIcon: 'dads-menu-list-box__opener-icon shrink-0 size-5',
+  openerIcon: styleHook('dads-menu-list-box__opener-icon', 'size-5 shrink-0'),
   soleIcon: 'size-6 shrink-0',
   openerArrow: cn(
-    'dads-menu-list-box__opener-arrow',
+    styleHook('dads-menu-list-box__opener-arrow'),
     'mt-1 size-4 shrink-0',
     '[[aria-expanded=true]>&]:transform-[rotate(180deg)]',
   ),
   popup: cn(
-    'dads-menu-list-box__popup',
+    styleHook('dads-menu-list-box__popup'),
     'box-border max-h-[min(var(--available-height,100dvh),calc((16+44*6.5)/16*1rem))] w-max',
     'max-w-[calc(100vw-1rem)] overflow-y-auto',
     'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] border',

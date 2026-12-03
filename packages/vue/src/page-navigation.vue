@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<PageNavigationProps>(), {
 // One-based page number. In link mode the destination URL controls the page.
 const page = defineModel<number>('page', { required: true });
 const Attrs = typedAttrs<Omit<HTMLAttributes, keyof PageNavigationProps | 'page'>>();
-const parts = ['prev', 'counter', 'next'] as const;
+const segments = ['prev', 'counter', 'next'] as const;
 
 const stepButtonSelector = 'button[data-control]';
 let focusedStep: HTMLButtonElement | null = null;
@@ -65,7 +65,7 @@ function restoreStepFocus({ el }: VNode) {
           @vue:before-update="captureStepFocus"
           @vue:updated="restoreStepFocus"
         >
-          <template v-for="part in parts" :key="part">
+          <template v-for="part in segments" :key="part">
             <span
               v-if="part === 'counter'"
               :class="styles.counter"

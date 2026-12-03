@@ -1,3 +1,4 @@
+import { defineVariants, styleHook } from './presets.styles';
 import { cn } from 'cn';
 
 export function listClasses(
@@ -5,7 +6,7 @@ export function listClasses(
   fixedNumbers: boolean,
   className?: string,
 ) {
-  return cn(parts.root, spacingClasses[spacing], fixedNumbers && numbered, className);
+  return cn(parts.root, spacingVariant(spacing), fixedNumbers && numbered, className);
 }
 
 export const spacingClasses = {
@@ -15,6 +16,9 @@ export const spacingClasses = {
   12: '[&>li]:py-3 [&>li>ul]:mt-3 [&>li>ul]:-mb-3',
 };
 
+export const listDefaults = { spacing: 4 } as const;
+const spacingVariant = defineVariants(spacingClasses, listDefaults.spacing);
+
 export const numbered = cn(
   'list-none ps-0 [&>li]:ps-8 [&>li>a:only-child]:-ms-8 [&>li>a:only-child]:ps-8',
   '[&>li>span:first-child]:-ms-8 [&>li>span:first-child]:inline-block [&>li>span:first-child]:min-w-8 [&>li>span:first-child]:whitespace-nowrap',
@@ -22,5 +26,5 @@ export const numbered = cn(
 );
 
 export const parts = {
-  root: 'dads-list my-0 ps-8 [list-style-type:revert]',
+  root: styleHook('dads-list', 'my-0 [list-style-type:revert] ps-8'),
 };

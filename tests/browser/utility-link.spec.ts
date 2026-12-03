@@ -14,6 +14,8 @@ test('utility link distinguishes a new tab and a keyboard-activatable local link
   );
   await page.keyboard.press('Tab');
   await expect(contact).toBeFocused();
+  await expect(contact).toHaveCSS('border-top-left-radius', '4px');
+  await expect(contact).toHaveCSS('background-color', 'rgb(255, 212, 61)');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#contact$/);
   await expect(page.getByRole('heading', { name: '問い合わせ窓口' })).toBeFocused();

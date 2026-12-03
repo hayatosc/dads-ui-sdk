@@ -22,7 +22,7 @@
     "packages/core/src",
     "app/react",
     "tests",
-    "registry.ts",
+    "scripts",
     "*.config.ts"
   ],
   "exclude": ["tests/vue"]

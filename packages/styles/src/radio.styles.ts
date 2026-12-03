@@ -1,3 +1,4 @@
+import { choiceFocus, choiceValidity, styleHook } from './presets.styles';
 import { cn } from 'cn';
 
 export function radioClasses(size: keyof typeof sizes, invalid: boolean, className?: string) {
@@ -8,18 +9,10 @@ export function radioClasses(size: keyof typeof sizes, invalid: boolean, classNa
     label: cn(parts.label, variant.label),
     input: cn(
       parts.input,
-      invalid
-        ? cn(
-            'border-dads-error-1 text-dads-error-1',
-            'enabled-hover:border-dads-red-1000 enabled-hover:text-dads-red-1000',
-          )
-        : cn(
-            'border-dads-gray-600 text-dads-key-900',
-            'enabled-hover:border-dads-black enabled-hover:text-dads-key-1100',
-          ),
+      choiceValidity(invalid ? 'invalid' : 'valid'),
       parts.state,
       parts.mark,
-      parts.focus,
+      choiceFocus,
       parts.forcedColors,
       variant.input,
       className,
@@ -30,40 +23,45 @@ export function radioClasses(size: keyof typeof sizes, invalid: boolean, classNa
 const sizes = {
   sm: {
     gap: 'gap-1',
-    box: 'size-6 top-0.75 -mt-0.75 mb-0.75',
+    box: 'top-0.75 -mt-0.75 mb-0.75 size-6',
     input: 'size-5 border-2 before:size-2.5',
     label: 'text-base/[1.3]',
   },
   md: {
     gap: 'gap-2',
-    box: 'size-8 top-1.5 -mt-1.5 mb-1.5',
+    box: 'top-1.5 -mt-1.5 mb-1.5 size-8',
     input: 'size-6.5 border-2 before:size-3',
     label: 'text-base/[1.3]',
   },
   lg: {
     gap: 'gap-3',
-    box: 'size-11 top-2.75 -mt-2.75 mb-2.75',
+    box: 'top-2.75 -mt-2.75 mb-2.75 size-11',
     input: 'size-9 border-3 before:size-4',
     label: 'text-[1.0625rem]/[1.3]',
   },
 };
 
 const parts = {
-  root: 'dads-radio flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2',
+  root: styleHook(
+    'dads-radio',
+    'flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2',
+  ),
   radio: cn(
-    'dads-radio__radio',
+    styleHook('dads-radio__radio'),
     'relative flex shrink-0 items-center justify-center',
     'rounded-full',
     'hover:has-[input:enabled:not(:focus):not([aria-disabled=true]):hover]:bg-dads-gray-420',
   ),
-  label: 'dads-radio__label font-dads font-normal tracking-normal text-dads-gray-800',
-  input: 'dads-radio__input relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
+  label: styleHook('dads-radio__label', 'font-dads font-normal tracking-normal text-dads-gray-800'),
+  input: styleHook(
+    'dads-radio__input',
+    'relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
+  ),
   state: cn(
     'checked:border-current',
-    '[&:enabled:not([aria-disabled=true])]:checked:hover:border-current [:disabled,[aria-disabled=true]]:border-dads-gray-300 [:disabled,[aria-disabled=true]]:bg-dads-gray-50 [:disabled,[aria-disabled=true]]:text-dads-gray-300',
+    '[&:enabled:not([aria-disabled=true])]:checked:hover:border-current',
+    '[:disabled,[aria-disabled=true]]:border-dads-gray-300 [:disabled,[aria-disabled=true]]:bg-dads-gray-50 [:disabled,[aria-disabled=true]]:text-dads-gray-300',
   ),
-  mark: 'checked-before:absolute checked-before:inset-0 checked-before:m-auto checked-before:rounded-[51%] checked-before:bg-current',
-  focus:
-    'focus:outline-4 focus:outline-offset-2 focus:outline-dads-black focus:ring-2 focus:ring-dads-yellow-300',
-  forcedColors: 'forced-colors:appearance-auto forced-colors:checked-before:hidden',
+  mark: 'dads-checked-before:absolute dads-checked-before:inset-0 dads-checked-before:m-auto dads-checked-before:rounded-[51%] dads-checked-before:bg-current',
+  forcedColors: 'forced-colors:appearance-auto forced-colors:dads-checked-before:hidden',
 };

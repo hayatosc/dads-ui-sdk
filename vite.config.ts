@@ -2,7 +2,7 @@ import tailwind from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
-import { buildRegistry } from './registry.ts';
+import { buildRegistry } from './scripts/registry.ts';
 
 function registryFiles() {
   const files = new Map<string, string>();

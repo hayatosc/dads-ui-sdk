@@ -3,9 +3,10 @@ import { basename, dirname } from 'node:path';
 import { registryItemSchema, registrySchema } from '@shadcn/registry/schema';
 import { parse as parseSfc } from '@vue/compiler-sfc';
 import { parseSync } from 'vite';
-import manifest from './package.json' with { type: 'json' };
-import catalog from './packages/core/catalog.json' with { type: 'json' };
+import manifest from '../package.json' with { type: 'json' };
+import catalog from '../packages/core/catalog.json' with { type: 'json' };
 import { tailwindCss, theme, variablesCss } from './tokens.ts';
+import { tailwindDirectives } from './registry-theme.ts';
 
 const read = (path: string) => readFileSync(path, 'utf8');
 const stem = (path: string) => basename(path).replace(/\..*$/, '');
@@ -38,6 +39,8 @@ export function sourceImports(path: string, content: string) {
 
 const ariaDisabledItem = 'aria-disabled';
 const ariaDisabledSource = `packages/core/src/${ariaDisabledItem}.ts`;
+const stylePresetsItem = 'style-presets';
+const stylePresetsSource = 'packages/styles/src/presets.styles.ts';
 
 type RegistryImport =
   | { kind: 'sibling'; path: string; specifier?: string }
@@ -59,6 +62,8 @@ function resolveImport(
     (dirname(path) === dirname(ariaDisabledSource) && name === `./${ariaDisabledItem}`)
   )
     return { kind: 'item', id: ariaDisabledItem, specifier: `./${ariaDisabledItem}` };
+  if (dirname(path) === dirname(stylePresetsSource) && name === './presets.styles')
+    return { kind: 'item', id: stylePresetsItem };
   if (name.startsWith('@dads-ui/')) {
     const [, layer, key] = name.split('/');
     if (
@@ -115,7 +120,7 @@ export function buildRegistry(framework: 'react' | 'vue') {
     payload: ReturnType<typeof file>[],
     deps: Iterable<string> = [],
     packages: Iterable<string> = [],
-    theme?: Record<string, string>,
+    theme?: { variables: Record<string, string>; css: ReturnType<typeof tailwindDirectives> },
   ) {
     const guide = guides.get(name);
     const result = {
@@ -127,7 +132,7 @@ export function buildRegistry(framework: 'react' | 'vue') {
       files: payload,
       registryDependencies: [...deps].sort().map((id) => `@${namespace}/${id}`),
       dependencies: [...packages].sort(),
-      ...(theme && { cssVars: { theme } }),
+      ...(theme && { cssVars: { theme: theme.variables }, css: theme.css }),
     };
     registryItemSchema.parse(result);
     return result;
@@ -146,7 +151,8 @@ export function buildRegistry(framework: 'react' | 'vue') {
         ),
       ];
   const themePath = 'packages/styles/dads-theme.css';
-  const sheet = `@layer base {${variablesCss}}\n${read(themePath)}`;
+  const themeSheet = read(themePath);
+  const sheet = `@layer base {${variablesCss}}\n${themeSheet}`;
   const css = react ? sheet : `@import './dads-notices.css';\n${tailwindCss}\n${sheet}`;
   const items = [
     item(
@@ -154,6 +160,13 @@ export function buildRegistry(framework: 'react' | 'vue') {
       'Shared interpretation of the ARIA disabled attribute.',
       [file(ariaDisabledSource, read(ariaDisabledSource))],
       ['notices'],
+    ),
+    item(
+      stylePresetsItem,
+      'Shared DADS hooks and utility presets.',
+      [file(stylePresetsSource, read(stylePresetsSource))],
+      ['dads-theme'],
+      [`cn@${manifest.dependencies.cn}`],
     ),
     item(
       'notices',
@@ -166,7 +179,7 @@ export function buildRegistry(framework: 'react' | 'vue') {
       [file(themePath, css)],
       ['notices'],
       [],
-      react ? theme : undefined,
+      react ? { variables: theme, css: tailwindDirectives(themeSheet) } : undefined,
     ),
   ];
   const groups = new Map<string, string[]>();

@@ -70,6 +70,18 @@ test('Checkbox example uses native keyboard and label activation and submits onl
   await expect.element(view.getByRole('status')).toHaveTextContent('送信内容: 広報');
 });
 
+test('Checkbox caller classes override the default disabled border', async () => {
+  const view = await render({
+    render: () =>
+      h(Checkbox, {
+        label: 'Unavailable',
+        'aria-disabled': true,
+        class: '[&:is(:disabled,[aria-disabled=true])]:border-dads-red-900',
+      }),
+  });
+  await expect.element(view.getByRole('checkbox')).toHaveStyle({ borderColor: 'rgb(206, 0, 0)' });
+});
+
 test('CheckboxGroup preserves label slots and reactively associates native controls with group feedback', async () => {
   const error = shallowRef('Choose one or more topics.');
   const disabled = shallowRef(false);

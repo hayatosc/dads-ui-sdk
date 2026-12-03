@@ -1,6 +1,40 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { ChipLabel } from '@dads-ui/react/chip-label';
+import { SwitchMode } from '@dads-ui/react/switch';
+
+test.each([
+  ['text-lg', '18px', '28px'],
+  ['leading-8', '16px', '32px'],
+])(
+  'preserves chip and mode switch typography with a %s override',
+  async (override, fontSize, lineHeight) => {
+    const screen = await render(
+      <>
+        <ChipLabel className={override} data-testid="status-chip">
+          Status
+        </ChipLabel>
+        <SwitchMode
+          className={override}
+          label="Schedule"
+          options={[
+            { label: 'Short', value: 'short' },
+            { label: 'Long', value: 'long' },
+          ]}
+          value="short"
+          onValueChange={() => {}}
+        />
+      </>,
+    );
+    const mode = screen.getByRole('switch', { name: 'Short' }).element().parentElement;
+    for (const element of [mode, screen.getByTestId('status-chip').element()]) {
+      if (!element) throw new Error('Expected a typography target');
+      expect(element.classList.contains('text-base/none')).toBe(false);
+      const style = getComputedStyle(element);
+      expect([style.fontSize, style.lineHeight]).toEqual([fontSize, lineHeight]);
+    }
+  },
+);
 
 test('uses noninteractive text and a decorative icon for application status', async () => {
   const screen = await render(

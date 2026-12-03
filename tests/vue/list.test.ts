@@ -4,6 +4,14 @@ import { h } from 'vue';
 import List from '@dads-ui/vue/list';
 import ListExample from '../../app/vue/examples/list.vue';
 
+test('caller classes can replace the native marker default', async () => {
+  const view = await render(List, {
+    props: { class: '[list-style-type:square]' },
+    slots: { default: () => h('li', 'Item') },
+  });
+  await expect.element(view.getByRole('list')).toHaveStyle({ listStyleType: 'square' });
+});
+
 test('List keeps native nesting, bullets and fixed numbers in the catalogue example', async () => {
   const view = await render(ListExample);
   const outer = view.getByRole('list', { name: '講座の持ち物' });

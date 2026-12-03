@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import tokens from './packages/tokens/tokens.json' with { type: 'json' };
+import tokens from '../packages/tokens/tokens.json' with { type: 'json' };
 
 export function tokenVariables(
   definitions: Record<string, { value: string }>,
@@ -35,6 +35,6 @@ export const variablesCss = cssBlock(':root', tokenVariables(tokens));
 export const tailwindCss = cssBlock('@theme inline', theme);
 
 if (import.meta.main) {
-  writeFileSync(new URL('./packages/tokens/variables.css', import.meta.url), variablesCss);
-  writeFileSync(new URL('./packages/styles/tailwind.css', import.meta.url), tailwindCss);
+  writeFileSync(new URL('../packages/tokens/variables.css', import.meta.url), variablesCss);
+  writeFileSync(new URL('../packages/styles/tailwind.css', import.meta.url), tailwindCss);
 }

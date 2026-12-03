@@ -5,6 +5,16 @@ import { defineComponent, h } from 'vue';
 import Card, { CardContent, CardTitle } from '@dads-ui/vue/card';
 import CardExample from '../../app/vue/examples/card.vue';
 
+test.each([
+  ['[&>*]:min-w-8', '32px'],
+  ['*:min-w-8', '0px'],
+])('CardContent preserves selector priority for %s', async (override, minWidth) => {
+  const view = await render({
+    render: () => h(CardContent, { class: override }, { default: () => h('div', 'Card child') }),
+  });
+  await expect.element(view.getByText('Card child')).toHaveStyle({ minWidth });
+});
+
 test('Card groups its subject and gives each destination one native keyboard stop', async () => {
   const view = await render(CardExample);
   const card = view.getByRole('article', { name: '里山の観察会' });

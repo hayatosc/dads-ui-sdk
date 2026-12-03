@@ -1,26 +1,32 @@
+import { styleHook, trackedFont, defineVariants } from './presets.styles';
 import { cn } from 'cn';
 
 export type ChipVariant = 'text' | 'outlined' | 'filled-1' | 'filled-2';
 export function chipClasses(variant: ChipVariant, color: keyof typeof colors, className?: string) {
   const palette = colors[color];
-  const variants = {
-    text: ['py-1 px-2', palette.text],
-    outlined: ['border bg-dads-white', palette.border, palette.text],
-    'filled-1': ['border', palette.border, palette.light],
-    'filled-2': ['border border-transparent text-dads-white', palette.solid],
-  };
+  const appearance = defineVariants(
+    {
+      text: cn('px-2 py-1', palette.text),
+      outlined: cn('border bg-dads-white', palette.border, palette.text),
+      'filled-1': cn('border', palette.border, palette.light),
+      'filled-2': cn('border border-transparent text-dads-white', palette.solid),
+    },
+    'text',
+  );
   return {
-    root: cn(base, variants[variant], className),
+    root: cn(base, appearance(variant), className),
     icon: cn(parts.icon, variant === 'filled-1' && palette.icon),
   };
 }
 
 const base = cn(
-  'dads-chip-label',
+  styleHook('dads-chip-label'),
   'box-border inline-grid min-h-8 shrink-0 grid-cols-[auto_auto] content-center items-baseline',
   'rounded-lg',
   'px-1.75 py-0.75',
-  'font-dads text-base leading-none font-normal tracking-[0.02em]',
+  trackedFont,
+  'text-base font-normal',
+  'leading-none',
   'wrap-anywhere',
 );
 
@@ -106,7 +112,7 @@ export const colors = {
 
 export const parts = {
   icon: cn(
-    'dads-chip-label__icon',
+    styleHook('dads-chip-label__icon'),
     'relative top-[calc((1.5rem-1cap)/2)]',
     '-mt-[calc((1.5rem-1cap)/2)]',
     'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',

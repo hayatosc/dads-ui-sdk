@@ -1,17 +1,24 @@
+import { styleHook, mediumActionDimensions } from './presets.styles';
 import { cn } from 'cn';
 
 export const styles = {
   root: cn(
-    'dads-table-control',
+    styleHook('dads-table-control'),
     'grid grid-cols-[minmax(0,1fr)] gap-4 text-dads-gray-900',
     'font-dads leading-normal',
   ),
-  bar: 'dads-table-control__bar flex items-center flex-wrap gap-3 min-w-0',
-  trailing: 'dads-table-control__trailing flex items-center flex-wrap gap-3 min-w-0 ms-auto',
-  search: 'dads-table-control__search flex items-center flex-wrap gap-3 min-w-0',
-  sizes: 'dads-table-control__sizes flex items-center flex-wrap gap-3 min-w-0 m-0 p-0 border-0',
+  bar: styleHook('dads-table-control__bar', 'flex min-w-0 flex-wrap items-center gap-3'),
+  trailing: styleHook(
+    'dads-table-control__trailing',
+    'ms-auto flex min-w-0 flex-wrap items-center gap-3',
+  ),
+  search: styleHook('dads-table-control__search', 'flex min-w-0 flex-wrap items-center gap-3'),
+  sizes: styleHook(
+    'dads-table-control__sizes',
+    'm-0 flex min-w-0 flex-wrap items-center gap-3 border-0 p-0',
+  ),
   pagination: cn(
-    'dads-table-control__pagination',
+    styleHook('dads-table-control__pagination'),
     'flex min-w-0 flex-wrap items-center gap-4',
     '[&_span]:min-w-15 [&_span]:text-center',
     '[&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:border',
@@ -22,7 +29,7 @@ export const styles = {
     'forced-colors:[&_button:disabled]:text-[GrayText]',
   ),
   field: cn(
-    'dads-table-control__field',
+    styleHook('dads-table-control__field'),
     'box-border inline-flex min-h-12 max-w-full items-center gap-2 border border-solid px-3',
     'rounded-lg border-dads-gray-600 bg-dads-white',
     '[&_input]:w-44 [&_input]:min-w-0 [&_input]:font-[inherit] [&_input]:[font-size:inherit]',
@@ -35,14 +42,15 @@ export const styles = {
     '[&_input:focus-visible]:shadow-none [&_input:focus-visible]:[outline:none]',
   ),
   submit: cn(
-    'dads-table-control__submit',
-    'min-h-12 min-w-24 rounded-lg border-4 border-double border-transparent px-4 py-2',
+    styleHook('dads-table-control__submit'),
+    mediumActionDimensions,
+    'rounded-lg border-4 border-double border-transparent',
     'bg-dads-key-900 font-[inherit] [font-size:inherit] font-bold text-dads-white',
     'cursor-pointer leading-[inherit] [font-style:inherit]',
     'hover:bg-dads-key-1000 hover:underline',
   ),
   textButton: cn(
-    'dads-table-control__text-button',
+    styleHook('dads-table-control__text-button'),
     'min-h-11 border-0 bg-transparent p-1 text-dads-key-1000 underline',
     'font-[inherit] [font-size:inherit] [font-weight:inherit] underline-offset-3',
     'cursor-pointer leading-[inherit] [font-style:inherit]',

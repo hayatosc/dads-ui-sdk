@@ -1,5 +1,12 @@
 import { expect, test } from '@playwright/test';
 
+for (const route of ['/', '/vue/']) {
+  test(`preserves the resource label margin reset on ${route}`, async ({ page }) => {
+    await page.goto(`${route}?component=resource-list`);
+    await expect(page.getByText('ガイド', { exact: true })).toHaveCSS('margin-top', '0px');
+  });
+}
+
 test('keeps resource navigation, row selection, and disabled resources distinct', async ({
   page,
 }) => {

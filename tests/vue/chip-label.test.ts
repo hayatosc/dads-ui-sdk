@@ -3,6 +3,42 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import ChipLabel from '@dads-ui/vue/chip-label';
+import { SwitchMode } from '@dads-ui/vue/switch';
+
+test.each([
+  ['text-lg', '18px', '28px'],
+  ['leading-8', '16px', '32px'],
+])(
+  'preserves chip and mode switch typography with a %s override',
+  async (override, fontSize, lineHeight) => {
+    const view = await render({
+      render: () =>
+        h('div', [
+          h(
+            ChipLabel,
+            { class: override, 'data-testid': 'status-chip' },
+            { default: () => 'Status' },
+          ),
+          h(SwitchMode, {
+            class: override,
+            label: 'Schedule',
+            options: [
+              { label: 'Short', value: 'short' },
+              { label: 'Long', value: 'long' },
+            ],
+            modelValue: 'short',
+          }),
+        ]),
+    });
+    const mode = view.getByRole('switch', { name: 'Short' }).element().parentElement;
+    for (const element of [mode, view.getByTestId('status-chip').element()]) {
+      if (!element) throw new Error('Expected a typography target');
+      expect(element.classList.contains('text-base/none')).toBe(false);
+      const style = getComputedStyle(element);
+      expect([style.fontSize, style.lineHeight]).toEqual([fontSize, lineHeight]);
+    }
+  },
+);
 
 test('ChipLabel displays status text and adds no tab stops with or without an icon', async () => {
   const view = await render({

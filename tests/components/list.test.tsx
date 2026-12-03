@@ -1,6 +1,16 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
+import { List } from '@dads-ui/react/list';
 import ListExample from '../../app/react/examples/list';
+
+test('caller classes can replace the native marker default', async () => {
+  const screen = await render(
+    <List className="[list-style-type:square]">
+      <li>Item</li>
+    </List>,
+  );
+  await expect.element(screen.getByRole('list')).toHaveStyle({ listStyleType: 'square' });
+});
 
 test('nests the numbered items inside their bullet parent and retains copyable fixed markers', async () => {
   const screen = await render(<ListExample />);

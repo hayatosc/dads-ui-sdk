@@ -77,11 +77,11 @@
 }
 
 /* Arbitrary descendant pseudos do not get Tailwind's automatic before/after content. */
-@utility content-empty {
+@utility dads-content-empty {
   content: '';
 }
 
-@custom-variant calendar-day-hover {
+@custom-variant dads-calendar-day-hover {
   @media (hover: hover) {
     & [role='gridcell']:not([aria-disabled='true'], [aria-selected='true']):hover span {
       @slot;
@@ -89,7 +89,7 @@
   }
 }
 
-@custom-variant tab-idle-hover {
+@custom-variant dads-tab-idle-hover {
   @media (hover: hover) {
     &:not([aria-selected='true'], [aria-current]):hover > span {
       @slot;
@@ -97,7 +97,7 @@
   }
 }
 
-@custom-variant hover-link-after {
+@custom-variant dads-hover-link-after {
   @media (hover: hover) {
     &:any-link:hover:not(:focus-visible)::after {
       @slot;
@@ -105,7 +105,7 @@
   }
 }
 
-@custom-variant hover-child-button {
+@custom-variant dads-hover-child-button {
   @media (hover: hover) {
     & > button:hover {
       @slot;
@@ -113,7 +113,7 @@
   }
 }
 
-@custom-variant hover-child-button-after {
+@custom-variant dads-hover-child-button-after {
   @media (hover: hover) {
     & > button:hover:not(:focus-visible)::after {
       @slot;
@@ -121,7 +121,7 @@
   }
 }
 
-@custom-variant hover-option {
+@custom-variant dads-hover-option {
   @media (hover: hover) {
     & option:hover {
       @slot;
@@ -129,7 +129,7 @@
   }
 }
 
-@custom-variant enabled-hover {
+@custom-variant dads-enabled-hover {
   @media (hover: hover) {
     &:enabled:not([aria-disabled='true']):hover {
       @slot;
@@ -137,7 +137,7 @@
   }
 }
 
-@custom-variant hover-enabled {
+@custom-variant dads-hover-enabled {
   @media (hover: hover) {
     &:enabled:hover {
       @slot;
@@ -145,7 +145,7 @@
   }
 }
 
-@custom-variant hover-link {
+@custom-variant dads-hover-link {
   @media (hover: hover) {
     &:any-link:hover {
       @slot;
@@ -153,7 +153,7 @@
   }
 }
 
-@custom-variant hover-writable {
+@custom-variant dads-hover-writable {
   @media (hover: hover) {
     &:not(:read-only):hover {
       @slot;
@@ -161,7 +161,7 @@
   }
 }
 
-@custom-variant hover-unselected {
+@custom-variant dads-hover-unselected {
   @media (hover: hover) {
     &:not([aria-selected='true']):hover {
       @slot;
@@ -169,7 +169,7 @@
   }
 }
 
-@custom-variant hover-switch-mode {
+@custom-variant dads-hover-switch-mode {
   @media (hover: hover) {
     .dads-switch-mode:hover & {
       @slot;
@@ -177,7 +177,7 @@
   }
 }
 
-@custom-variant hover-invalid {
+@custom-variant dads-hover-invalid {
   @media (hover: hover) {
     &:is(:user-invalid, [aria-invalid='true']):hover {
       @slot;
@@ -185,7 +185,7 @@
   }
 }
 
-@custom-variant disabled-hover {
+@custom-variant dads-disabled-hover {
   @media (hover: hover) {
     &:is(:disabled, [aria-disabled='true']):hover {
       @slot;
@@ -193,7 +193,7 @@
   }
 }
 
-@custom-variant forced-disabled-hover {
+@custom-variant dads-forced-disabled-hover {
   @media (forced-colors: active) {
     &[aria-disabled='true']:hover {
       @slot;
@@ -201,7 +201,7 @@
   }
 }
 
-@custom-variant forced-disabled {
+@custom-variant dads-forced-disabled {
   @media (forced-colors: active) {
     &[aria-disabled='true'] {
       @slot;
@@ -209,7 +209,7 @@
   }
 }
 
-@custom-variant forced-switch-hover {
+@custom-variant dads-forced-switch-hover {
   @media (forced-colors: active) {
     .dads-switch-mode:hover & {
       @slot;
@@ -217,13 +217,13 @@
   }
 }
 
-@custom-variant enabled-active {
+@custom-variant dads-enabled-active {
   &:enabled:active {
     @slot;
   }
 }
 
-@custom-variant current-hover {
+@custom-variant dads-current-hover {
   @media (hover: hover) {
     &[aria-current]:hover {
       @slot;
@@ -231,67 +231,67 @@
   }
 }
 
-@custom-variant checked-enabled {
+@custom-variant dads-checked-enabled {
   &:has(:is(:checked:enabled)) {
     @slot;
   }
 }
 
-@custom-variant any-link-focus {
+@custom-variant dads-any-link-focus {
   &:any-link:focus-visible {
     @slot;
   }
 }
 
-@custom-variant child-button-focus {
+@custom-variant dads-child-button-focus {
   & > button:focus-visible {
     @slot;
   }
 }
 
-@custom-variant child-anchor-focus {
+@custom-variant dads-child-anchor-focus {
   & a:focus-visible {
     @slot;
   }
 }
 
-@custom-variant option-focus {
+@custom-variant dads-option-focus {
   & option:focus-visible {
     @slot;
   }
 }
 
-@custom-variant child-input-focus {
+@custom-variant dads-child-input-focus {
   & > input:focus-visible {
     @slot;
   }
 }
 
-@custom-variant child-select-focus {
+@custom-variant dads-child-select-focus {
   & > select:focus-visible {
     @slot;
   }
 }
 
-@custom-variant focus-after {
+@custom-variant dads-focus-after {
   &:focus-visible::after {
     @slot;
   }
 }
 
-@custom-variant checked-before {
+@custom-variant dads-checked-before {
   &:checked::before {
     @slot;
   }
 }
 
-@custom-variant current-after {
+@custom-variant dads-current-after {
   &[aria-current]::after {
     @slot;
   }
 }
 
-@custom-variant hover-after {
+@custom-variant dads-hover-after {
   @media (hover: hover) {
     &:hover::after {
       @slot;
@@ -299,7 +299,7 @@
   }
 }
 
-@custom-variant forced-control-disabled {
+@custom-variant dads-forced-control-disabled {
   @media (forced-colors: active) {
     &:disabled {
       @slot;
@@ -307,7 +307,7 @@
   }
 }
 
-@custom-variant forced-data-disabled {
+@custom-variant dads-forced-data-disabled {
   @media (forced-colors: active) {
     &[data-disabled] {
       @slot;
@@ -315,7 +315,7 @@
   }
 }
 
-@custom-variant forced-after {
+@custom-variant dads-forced-after {
   @media (forced-colors: active) {
     &::after {
       @slot;
@@ -323,7 +323,7 @@
   }
 }
 
-@custom-variant enabled-not-disabled-hover {
+@custom-variant dads-enabled-not-disabled-hover {
   @media (hover: hover) {
     &:enabled:not([aria-disabled='true']):hover {
       @slot;
@@ -331,19 +331,19 @@
   }
 }
 
-@custom-variant standard-focus {
+@custom-variant dads-standard-focus {
   &[data-type='standard']:focus-visible {
     @slot;
   }
 }
 
-@custom-variant box-focus {
+@custom-variant dads-box-focus {
   &[data-type='box']:focus-visible {
     @slot;
   }
 }
 
-@custom-variant base-select-picker {
+@custom-variant dads-base-select-picker {
   @supports (appearance: base-select) {
     & > select::picker(select) {
       @slot;
@@ -351,7 +351,7 @@
   }
 }
 
-@custom-variant selectable-empty-checkbox {
+@custom-variant dads-selectable-empty-checkbox {
   &[data-selectable]
     > :is(thead, tbody)
     > tr
@@ -361,7 +361,7 @@
   }
 }
 
-@custom-variant selectable-empty-cell {
+@custom-variant dads-selectable-empty-cell {
   &[data-selectable]
     > :is(thead, tbody)
     > tr
@@ -370,7 +370,7 @@
   }
 }
 
-@custom-variant forced-disabled-control {
+@custom-variant dads-forced-disabled-control {
   @media (forced-colors: active) {
     &:is(:disabled, [aria-disabled='true']) {
       @slot;
@@ -378,7 +378,7 @@
   }
 }
 
-@custom-variant horizontal-field {
+@custom-variant dads-horizontal-field {
   @media (width >= 48rem) {
     &[data-direction='horizontal'] {
       @slot;
@@ -386,7 +386,7 @@
   }
 }
 
-@custom-variant carousel-wide-others-open {
+@custom-variant dads-carousel-wide-others-open {
   @container dads-carousel-wide (width >= 64rem) {
     .dads-carousel:has(.dads-carousel__others[open]) & {
       @slot;
