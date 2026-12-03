@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, type HTMLAttributes } from 'vue';
-import { listClasses, type spacingClasses } from '@dads-ui/styles/list';
+import { listClasses, listDefaults, type spacingClasses } from '@dads-ui/styles/list';
 
 interface ListProps {
   spacing?: keyof typeof spacingClasses;
@@ -10,7 +10,7 @@ interface ListProps {
 }
 
 defineOptions({ inheritAttrs: false });
-const props = withDefaults(defineProps<ListProps>(), { spacing: 4 });
+const props = withDefaults(defineProps<ListProps>(), listDefaults);
 defineSlots<{ default?: () => unknown }>();
 </script>
 

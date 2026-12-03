@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';

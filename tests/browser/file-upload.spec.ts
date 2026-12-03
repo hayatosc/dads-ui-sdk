@@ -32,7 +32,7 @@ test('a keyboard chooser and local drop retain good and invalid rows, focus and 
 }) => {
   await page.goto('/?component=file-upload');
   const chooser = page.getByRole('button', { name: '添付資料 ファイルを選択', exact: true });
-  const zone = page.locator('.dads-file-upload__drop-area');
+  const zone = page.locator('fieldset > div:has(> div > p)');
   const preview = page.getByRole('button', { name: '添付内容を確認' });
   await expect(zone).toHaveCSS('padding', '32px');
   await expect(zone).toHaveCSS('border-radius', '8px');
@@ -85,7 +85,7 @@ test('limits are inclusive, apply across batches and recover after the offending
   page,
 }) => {
   await page.goto('/?component=file-upload');
-  const area = page.locator('.dads-file-upload__drop-area');
+  const area = page.locator('fieldset > div:has(> div > p)');
   const form = page.locator('form');
   const alert = page.getByRole('alert');
   await drop(page, area, [
@@ -115,7 +115,7 @@ test('whole-window drops are opt-in and exclusive, without intercepting text or 
   const first = page.getByRole('group', { name: '主資料' });
   const second = page.getByRole('group', { name: '補足資料' });
   const outside = page.getByRole('heading', { level: 1 });
-  const overlay = page.locator('.dads-file-upload__viewport-overlay');
+  const overlay = page.locator('div[aria-hidden="true"]:has(> div > span + span)');
   await drop(page, outside, [pdf('ignored.pdf')]);
   await expect(first.getByRole('listitem')).toHaveCount(0);
   await first.getByRole('checkbox').press('Space');
@@ -152,7 +152,7 @@ test('without a drop zone a required single attachment can replace a stored ID a
   const chooser = group.getByRole('button', { name: /ファイルを選択/ });
   await expect(group.getByRole('button', { name: 'stored.pdfを解除' })).toBeVisible();
   await expect(group.getByRole('checkbox')).toHaveCount(0);
-  await expect(group.locator('.dads-file-upload__drop-area')).toHaveCount(0);
+  await expect(group.locator('fieldset > div:has(> div > p)')).toHaveCount(0);
   const existing = () =>
     form.evaluate((el) => {
       if (!(el instanceof HTMLFormElement)) throw Error('Expected a form');
@@ -182,7 +182,7 @@ test('ancestor fieldset blocks drops and chooser changes without retaining files
   await page.goto('/?component=form-validity-fixture');
   const chooser = page.getByRole('button', { name: '添付資料 ファイルを選択' });
   await expect(chooser).toBeDisabled();
-  const zone = page.locator('.dads-file-upload__drop-area');
+  const zone = page.locator('fieldset > div:has(> div > p)');
   const dataTransfer = await transfer(page, [pdf('blocked.pdf')]);
   await zone.dispatchEvent('dragenter', { dataTransfer });
   await expect(zone).not.toHaveAttribute('data-dragover');

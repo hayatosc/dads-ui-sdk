@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, useTemplateRef, type ButtonHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { menuListStyles } from '@dads-ui/styles/menu-list';
 import type { MenuListSize, MenuListVariant } from './menu-list.types';
 import { typedAttrs } from './typed-attrs';

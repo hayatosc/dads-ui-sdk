@@ -1,23 +1,26 @@
+import { trackedFont } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
+
 export const styles = {
-  root: [
-    'dads-drawer',
-    'm-[unset] max-w-full max-h-[unset] box-border w-72 h-dvh [box-shadow:var(--elevation-2)]',
-    'bg-dads-white border-0 p-0 text-dads-gray-800 font-normal',
-    'text-base leading-[1.7] font-dads tracking-[0.02em]',
-    'data-[placement=right]:left-auto data-[placement=right]:[border-left:1px_solid_transparent]',
-    'data-[placement=left]:right-auto data-[placement=left]:[border-right:1px_solid_transparent]',
-    `[&[open]]:grid [&[open]]:[grid-template:'header'_auto_'body'_1fr_/_1fr]`,
-    '[&::backdrop]:bg-dads-opacity-gray-100',
-    'forced-colors:[&::backdrop]:bg-[#000b]',
+  root: cn(
+    'dads-component-defaults',
+    'm-[unset] box-border h-dvh max-h-[unset] w-72 max-w-full [box-shadow:var(--elevation-2)]',
+    'border-0 bg-dads-white p-0 font-normal text-dads-gray-800',
+    trackedFont,
+    'text-base/[1.7]',
+    'data-[placement=right]:inset-s-auto data-[placement=right]:[border-inline-start:1px_solid_transparent]',
+    'data-[placement=left]:inset-e-auto data-[placement=left]:[border-inline-end:1px_solid_transparent]',
+    `[[open]]:grid [[open]]:[grid-template:'header'_auto_'body'_1fr/1fr]`,
+    'backdrop:bg-dads-opacity-gray-100',
+    'forced-colors:backdrop:bg-dads-forced-scrim',
     'data-[placement=full]:w-full',
-  ].join(' '),
-  header: [
-    'dads-drawer__header',
-    'flex [grid-area:header] py-5 px-4',
-    '[.dads-drawer[data-placement=right]_&]:justify-end',
-    '[.dads-drawer[data-placement=left]_&]:justify-start',
-  ].join(' '),
-  body: 'dads-drawer__body [grid-area:body] overflow-auto overscroll-contain [scrollbar-gutter:stable]',
+  ),
+  header: cn(
+    'flex px-4 py-5 [grid-area:header]',
+    '[:is(dialog,[role=dialog])[data-placement=right]_&]:justify-end',
+    '[:is(dialog,[role=dialog])[data-placement=left]_&]:justify-start',
+  ),
+  body: 'scrollbar-gutter-stable overflow-auto overscroll-contain [grid-area:body]',
 };
 
 export const parts = {

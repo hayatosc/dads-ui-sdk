@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { KeepAlive, h, nextTick, shallowRef } from 'vue';
 import MenuList, { MenuListButton, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
-import MenuListExample from '../../vue/examples/menu-list.vue';
+import MenuListExample from '../../app/vue/examples/menu-list.vue';
 import MenuListDisclosureModel from './MenuListDisclosureModel.vue';
 
 test('the public menu-list name preserves KeepAlive include matching', async () => {

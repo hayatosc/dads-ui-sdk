@@ -1,45 +1,42 @@
+import { cn } from '@dads-ui/styles/dads-cn';
+import { yellowFocusRing, hoverText, trackedFont } from './presets.styles';
+
 export const styles = {
-  root: [
-    'dads-menu-list-box',
-    'relative block w-fit text-dads-gray-900 font-normal text-base leading-[1.2]',
-    'font-dads tracking-[0.02em]',
-  ].join(' '),
-  opener: [
-    'dads-menu-list-box__opener',
-    'flex items-center box-border rounded-lg border-0 bg-transparent pt-1 pb-1',
-    'text-dads-gray-900 [font-family:inherit] [font-size:inherit] [font-weight:inherit]',
-    'leading-[inherit] [font-style:inherit] tracking-[inherit]',
-    'data-[size=sm]:min-h-9 data-[size=sm]:pr-1 data-[size=sm]:pl-1 data-[size=sm]:gap-x-1',
-    'data-[size=md]:min-h-11 data-[size=md]:pr-4 data-[size=md]:pl-4 data-[size=md]:gap-x-2',
+  root: cn(
+    'dads-component-defaults',
+    'relative block w-fit text-base leading-[1.2] font-normal text-dads-gray-900',
+    trackedFont,
+  ),
+  opener: cn(
+    'box-border flex items-center rounded-lg border-0 bg-transparent py-1',
+    'font-[inherit] [font-size:inherit] [font-weight:inherit] text-dads-gray-900',
+    'leading-[inherit] tracking-[inherit] [font-style:inherit]',
+    'data-[size=sm]:min-h-9 data-[size=sm]:gap-x-1 data-[size=sm]:px-1',
+    'data-[size=md]:min-h-11 data-[size=md]:gap-x-2 data-[size=md]:px-4',
     'data-[style=outlined]:border data-[style=outlined]:border-solid',
     'data-[style=outlined]:border-dads-gray-420 data-[style=outlined]:bg-transparent',
     'data-[style=filled]:bg-dads-gray-50',
     'data-[text-weight=bold]:font-bold',
-    'hover:bg-dads-gray-50 hover:underline hover:underline-offset-3',
+    hoverText,
     'data-[style=outlined]:hover:border-dads-black',
     'data-[style=filled]:hover:bg-dads-gray-100',
-    'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-    'focus-visible:bg-dads-yellow-300',
-    'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
+    yellowFocusRing,
     'data-[style=filled]:focus-visible:bg-dads-gray-50',
-  ].join(' '),
-  iconOpener: [
-    'dads-menu-list-box__opener flex size-11 cursor-pointer items-center justify-center rounded-sm bg-transparent text-dads-gray-900',
+  ),
+  iconOpener: cn(
+    'flex size-11 cursor-pointer items-center justify-center',
+    'rounded-sm bg-transparent text-dads-gray-900',
     'focus-visible:bg-dads-yellow-300',
-  ].join(' '),
-  openerIcon: 'dads-menu-list-box__opener-icon shrink-0 size-5',
+  ),
+  openerIcon: 'size-5 shrink-0',
   soleIcon: 'size-6 shrink-0',
-  openerArrow: [
-    'dads-menu-list-box__opener-arrow',
-    'mt-1 shrink-0 size-4',
-    '[[aria-expanded=true]>&]:[transform:rotate(180deg)]',
-  ].join(' '),
-  popup: [
-    'dads-menu-list-box__popup',
-    'box-border w-max max-h-[min(var(--available-height,100dvh),calc((16_+_44_*_6.5)_/_16_*_1rem))]',
-    'max-w-[calc(100vw_-_1rem)] overflow-y-auto rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] border',
-    'border-solid border-dads-gray-420 bg-dads-white py-4 px-0',
-    '[box-shadow:var(--elevation-1)]',
-    '[&_[data-disabled]]:text-dads-gray-600',
-  ].join(' '),
+  openerArrow: cn('mt-1 size-4 shrink-0', '[[aria-expanded=true]>&]:transform-[rotate(180deg)]'),
+  popup: cn(
+    'box-border max-h-[min(var(--available-height,100dvh),calc((16+44*6.5)/16*1rem))] w-max',
+    'max-w-[calc(100vw-1rem)] overflow-y-auto',
+    'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] border',
+    'border-solid border-dads-gray-420 bg-dads-white px-0 py-4',
+    'dads-elevation-1',
+    '**:data-disabled:text-dads-gray-600',
+  ),
 };

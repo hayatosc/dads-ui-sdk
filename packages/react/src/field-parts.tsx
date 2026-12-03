@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { createContext, useContext, useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import {
@@ -32,9 +32,17 @@ function SupportText({ id, text }: { id: string | undefined; text?: string | und
   ) : null;
 }
 
-function ErrorText({ id, text }: { id: string | undefined; text?: string | undefined }) {
+function ErrorText({
+  id,
+  text,
+  size,
+}: {
+  id: string | undefined;
+  text?: string | undefined;
+  size: FieldSize;
+}) {
   return text ? (
-    <p className={styles.errorText} id={id}>
+    <p className={styles.errorText(size)} id={id}>
       {text}
     </p>
   ) : null;
@@ -63,7 +71,7 @@ export function Field({
   const { aria, supportId, errorId } = fieldAssociation(controlId, text);
   return (
     <div className={styles.root} data-size={size}>
-      <label className={styles.label} htmlFor={controlId}>
+      <label className={styles.label(size)} htmlFor={controlId}>
         {label}
         {required && (
           <span className={styles.requirement} data-required="true">
@@ -77,7 +85,7 @@ export function Field({
       <SupportText id={supportId} text={text.supportText} />
       <div className={styles.field}>
         {children({ id: controlId, ...aria })}
-        <ErrorText id={errorId} text={text.errorText} />
+        <ErrorText id={errorId} text={text.errorText} size={size} />
       </div>
     </div>
   );
@@ -115,12 +123,12 @@ export function FieldGroup({
       data-size={size}
     >
       <legend className={styles.legend}>
-        <span className={styles.label}>{label}</span>
+        <span className={styles.label(size)}>{label}</span>
       </legend>
       <SupportText id={supportId} text={supportText} />
       <div className={styles.field}>
         <FieldGroupContext value={aria}>{children}</FieldGroupContext>
-        <ErrorText id={errorId} text={errorText} />
+        <ErrorText id={errorId} text={errorText} size={size} />
       </div>
     </fieldset>
   );

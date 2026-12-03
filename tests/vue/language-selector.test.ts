@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
 import LanguageSelector from '@dads-ui/vue/language-selector';
-import LanguageSelectorExample from '../../vue/examples/language-selector.vue';
+import LanguageSelectorExample from '../../app/vue/examples/language-selector.vue';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '#guide-ja' },
@@ -123,7 +123,7 @@ test('LanguageSelector keeps real link activation, matches only the current loca
   await expect.element(opener).toHaveAttribute('type', 'button');
   await expect.element(opener).toHaveAttribute('aria-haspopup', 'dialog');
   expect(opener.element().closest('#languages')?.classList.value.split(' ')).toEqual(
-    expect.arrayContaining(['dads-language-selector', 'text-start', 'mt-2']),
+    expect.arrayContaining(['text-start', 'mt-2']),
   );
   await opener.click();
   const panel = view.getByRole('dialog', { name: 'Language' });

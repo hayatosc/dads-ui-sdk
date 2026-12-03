@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useId, useLayoutEffect, useRef } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode, RefObject } from 'react';
 import { styles, parts } from '@dads-ui/styles/modal-dialog';

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/progress-indicator';
 
 const props = defineProps<{
@@ -52,7 +53,15 @@ const circle = computed(() => ({
     :viewBox="`0 0 ${width} 4`"
   >
     <line :class="styles.track" x1="0" y1="2" :x2="width" y2="2" stroke-width="4" />
-    <line :class="styles.bar" x1="0" y1="2" :x2="width" y2="2" stroke-width="4" pathLength="100" />
+    <line
+      :class="cn(styles.linearBar, indeterminate && styles.linearBarIndeterminate)"
+      x1="0"
+      y1="2"
+      :x2="width"
+      y2="2"
+      stroke-width="4"
+      pathLength="100"
+    />
     <line :class="styles.border" x1="0" y1="3.5" :x2="width" y2="3.5" stroke-width="1" />
   </svg>
   <svg
@@ -69,7 +78,11 @@ const circle = computed(() => ({
     <circle v-bind="circle" :class="styles.track" />
     <g>
       <g>
-        <circle v-bind="circle" :class="styles.bar" pathLength="100" />
+        <circle
+          v-bind="circle"
+          :class="cn(styles.spinnerBar, indeterminate && styles.spinnerBarIndeterminate)"
+          pathLength="100"
+        />
       </g>
     </g>
     <circle v-bind="circle" :class="styles.border" :r="small ? 9.5 : 23.5" stroke-width="1" />

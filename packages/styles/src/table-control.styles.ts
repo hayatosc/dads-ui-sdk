@@ -1,53 +1,53 @@
+import { mediumActionDimensions } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
+
 export const styles = {
-  root: [
-    'dads-table-control',
+  root: cn(
+    'dads-component-defaults',
     'grid grid-cols-[minmax(0,1fr)] gap-4 text-dads-gray-900',
     'font-dads leading-normal',
-  ].join(' '),
-  bar: 'dads-table-control__bar flex items-center flex-wrap gap-3 min-w-0',
-  trailing: 'dads-table-control__trailing flex items-center flex-wrap gap-3 min-w-0 ms-auto',
-  search: 'dads-table-control__search flex items-center flex-wrap gap-3 min-w-0',
-  sizes: 'dads-table-control__sizes flex items-center flex-wrap gap-3 min-w-0 m-0 p-0 border-0',
-  pagination: [
-    'dads-table-control__pagination',
-    'flex items-center flex-wrap gap-4 min-w-0',
+  ),
+  bar: 'flex min-w-0 flex-wrap items-center gap-3',
+  trailing: 'ms-auto flex min-w-0 flex-wrap items-center gap-3',
+  search: 'flex min-w-0 flex-wrap items-center gap-3',
+  sizes: 'm-0 flex min-w-0 flex-wrap items-center gap-3 border-0 p-0',
+  pagination: cn(
+    'flex min-w-0 flex-wrap items-center gap-4',
     '[&_span]:min-w-15 [&_span]:text-center',
-    '[&_button]:grid [&_button]:place-items-center [&_button]:w-11 [&_button]:h-11 [&_button]:border',
-    '[&_button]:border-solid [&_button]:border-current [&_button]:rounded-[50%]',
-    '[&_button]:text-dads-key-1000 [&_button]:bg-dads-white [&_button]:cursor-pointer',
-    '[&_button:enabled:hover]:[border-width:3px] [&_button:enabled:hover]:bg-dads-key-200',
-    '[&_button:disabled]:text-dads-gray-420 [&_button:disabled]:cursor-default',
+    '[&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:border',
+    '[&_button]:rounded-[50%] [&_button]:border-solid [&_button]:border-current',
+    '[&_button]:cursor-pointer [&_button]:bg-dads-white [&_button]:text-dads-key-1000',
+    '[&_button:enabled:hover]:dads-border-3 [&_button:enabled:hover]:bg-dads-key-200',
+    '[&_button:disabled]:cursor-default [&_button:disabled]:text-dads-gray-420',
     'forced-colors:[&_button:disabled]:text-[GrayText]',
-  ].join(' '),
-  field: [
-    'dads-table-control__field',
-    'inline-flex items-center gap-2 box-border max-w-full min-h-12 px-3 border border-solid',
-    'border-dads-gray-600 rounded-lg bg-dads-white',
-    '[&_input]:w-44 [&_input]:min-w-0 [&_input]:[font-family:inherit] [&_input]:[font-size:inherit]',
-    '[&_input]:[font-weight:inherit] [&_input]:leading-[inherit] [&_input]:[font-style:inherit] [&_input]:border-0',
+  ),
+  field: cn(
+    'box-border inline-flex min-h-12 max-w-full items-center gap-2 border border-solid px-3',
+    'rounded-lg border-dads-gray-600 bg-dads-white',
+    '[&_input]:w-44 [&_input]:min-w-0 [&_input]:font-[inherit] [&_input]:[font-size:inherit]',
+    '[&_input]:border-0 [&_input]:leading-[inherit] [&_input]:[font-weight:inherit] [&_input]:[font-style:inherit]',
     '[&_input]:border-none [&_input]:bg-transparent',
     '[&_input::placeholder]:text-dads-gray-600 [&_input::placeholder]:opacity-100',
     '[&_svg]:flex-none',
-    'focus-within:[outline:0.25rem_solid_var(--color-neutral-black)] focus-within:outline-offset-2',
-    'focus-within:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
-    '[&_input:focus-visible]:[outline:none] [&_input:focus-visible]:shadow-none',
-  ].join(' '),
-  submit: [
-    'dads-table-control__submit',
-    'min-w-24 min-h-12 border-4 border-double border-transparent rounded-lg py-2 px-4',
-    'bg-dads-key-900 text-dads-white [font-family:inherit] [font-size:inherit] font-bold',
-    'leading-[inherit] [font-style:inherit] cursor-pointer',
+    'focus-within:dads-focus-outline focus-within:outline-offset-2',
+    'focus-within:dads-focus-halo',
+    '[&_input:focus-visible]:shadow-none [&_input:focus-visible]:dads-outline-none',
+  ),
+  submit: cn(
+    mediumActionDimensions,
+    'rounded-lg border-4 border-double border-transparent',
+    'bg-dads-key-900 font-[inherit] [font-size:inherit] font-bold text-dads-white',
+    'cursor-pointer leading-[inherit] [font-style:inherit]',
     'hover:bg-dads-key-1000 hover:underline',
-  ].join(' '),
-  textButton: [
-    'dads-table-control__text-button',
+  ),
+  textButton: cn(
     'min-h-11 border-0 bg-transparent p-1 text-dads-key-1000 underline',
-    'underline-offset-3 [font-family:inherit] [font-size:inherit] [font-weight:inherit]',
-    'leading-[inherit] [font-style:inherit] cursor-pointer',
+    'font-[inherit] [font-size:inherit] [font-weight:inherit] underline-offset-3',
+    'cursor-pointer leading-[inherit] [font-style:inherit]',
     'hover:bg-dads-key-50',
-    `[&[aria-pressed='true']]:text-inherit [&[aria-pressed='true']]:font-bold`,
-    `[&[aria-pressed='true']]:no-underline`,
-  ].join(' '),
+    `aria-pressed:font-bold aria-pressed:text-inherit`,
+    `aria-pressed:no-underline`,
+  ),
 };
 
 export const parts = {

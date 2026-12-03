@@ -4,7 +4,7 @@ export { default as MenuListBoxItem } from './menu-list-box.item.vue';
 
 <script setup lang="ts">
 import { normalizeClass, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Menu, MenuContent, MenuTrigger } from '@ui-sdk/vue/menu';
 import { styles } from '@dads-ui/styles/menu-list-box';
 import MenuList from './menu-list.vue';

@@ -1,0 +1,37 @@
+/* Catalogue-only. Installed theme bindings stay additive so a consumer shadcn palette is not erased. */
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-catalogue-display: 750;
+  --font-catalogue-mark: monospace;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  --color-catalogue-ink: #1a1a1a;
+  --color-catalogue-focus: #151515;
+  --color-catalogue-mast-divider: #d8dadc;
+  --color-catalogue-divider: #bfc4ca;
+  --color-catalogue-specimen-border: #adb4bc;
+  --color-catalogue-input-border: #62666c;
+  --color-catalogue-shelf-divider: #bac0c7;
+  --color-catalogue-row-divider: #e0e4e8;
+  --color-catalogue-meta: #48515d;
+  --color-catalogue-id: #4a5360;
+  --catalogue-grid-dot: #b8c5d5;
+  --catalogue-grid-background: #f5f8fc;
+  --shadow-catalogue-focus: 0 0 0 2px #ffd43d;
+
+  /* Preflight reads this after --font-sans is gone. DADS specifies Noto Sans JP, not Tailwind's system stack. */
+  --default-font-family: var(--font-family-sans);
+  --font-catalogue-sans: var(--font-family-sans);
+  --font-catalogue-mono: ui-monospace, monospace;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+}

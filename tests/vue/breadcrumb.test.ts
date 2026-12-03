@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
 import Breadcrumb from '@dads-ui/vue/breadcrumb';
-import BreadcrumbExample from '../../vue/examples/breadcrumb.vue';
+import BreadcrumbExample from '../../app/vue/examples/breadcrumb.vue';
 
 const home = { href: '#trail-home', label: '案内トップ' };
 const forms = { href: '#trail-forms', label: '手続き一覧' };

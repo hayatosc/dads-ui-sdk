@@ -1,7 +1,7 @@
 'use client';
 
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import type { ComponentProps } from 'react';
 import { Field, FieldChevron } from './field-parts';
 import type { FieldSize, FieldText } from './field-parts';

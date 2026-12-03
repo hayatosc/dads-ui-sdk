@@ -123,6 +123,17 @@ test('an aria-disabled select keeps focus and submission but ignores selection k
   expect(new FormData(nativeForm(select.element())).get('office')).toBe('desk');
 });
 
+test('Checkbox caller classes override the default disabled border', async () => {
+  const screen = await render(
+    <Checkbox
+      label="Unavailable"
+      aria-disabled
+      className="[&:is(:disabled,[aria-disabled=true])]:border-dads-red-900"
+    />,
+  );
+  await expect.element(screen.getByRole('checkbox')).toHaveStyle({ borderColor: 'rgb(206, 0, 0)' });
+});
+
 test('aria-disabled choices stay focusable and keep their checked state', async () => {
   const change = vi.fn();
   const screen = await render(

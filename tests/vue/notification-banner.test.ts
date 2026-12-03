@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h, shallowRef } from 'vue';
 import NotificationBanner, { NotificationBannerStatus } from '@dads-ui/vue/notification-banner';
-import NotificationBannerExample from '../../vue/examples/notification-banner.vue';
+import NotificationBannerExample from '../../app/vue/examples/notification-banner.vue';
 
 const noticeKey = 'dads-example:counter-hours:2026-09';
 
@@ -168,7 +168,7 @@ test('NotificationBanner actions stay native, including a disabled action and a 
   await expect.element(banner.getByRole('heading', { level: 3 })).toBeVisible();
   await expect.element(banner).toHaveAttribute('id', 'application-notice');
   await expect.element(banner).toHaveStyle({ borderRadius: '0px', paddingInline: '32px' });
-  expect(banner.element().querySelector('.dads-notification-banner__body')).toBeNull();
+  expect(banner.element().querySelector(':scope > div:not(:has(> a, > button))')).toBeNull();
   await expect.element(banner.getByRole('link')).not.toBeInTheDocument();
   await expect.element(close).toHaveAttribute('type', 'button');
   await expect.element(disabled).toHaveAttribute('disabled');

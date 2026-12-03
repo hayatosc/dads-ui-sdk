@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { createApp, h, KeepAlive, nextTick, shallowRef, Teleport } from 'vue';
 import { render } from 'vitest-browser-vue';
 import FileUpload from '@dads-ui/vue/file-upload';
-import Example from '../../vue/examples/file-upload.vue';
+import Example from '../../app/vue/examples/file-upload.vue';
 
 const pdf = (name: string, bytes = 1) =>
   new File([new Uint8Array(bytes)], name, { type: 'application/pdf' });
@@ -37,12 +37,12 @@ function drag(target: EventTarget, type: string, dataTransfer: DataTransfer) {
 }
 
 function dropArea(fieldset: Element) {
-  const area = fieldset.querySelector('.dads-file-upload__drop-area');
+  const area = fieldset.querySelector('fieldset > div:has(> div > p)');
   if (!area) throw new Error('Expected a local drop area');
   return area;
 }
 
-const overlaySelector = '.dads-file-upload__viewport-overlay';
+const overlaySelector = 'div[aria-hidden="true"]:has(> div > span + span)';
 
 test('FileUpload example uses a native keyboard chooser and retains and describes mixed dropped files', async () => {
   const view = await render(Example);
@@ -227,7 +227,7 @@ test('FileUpload without a drop area replaces a single remote row and allows res
   await expect.element(stored).toHaveAccessibleDescription('＊Expired upload.');
   expect(form.checkValidity()).toBe(false);
   expect(native.multiple).toBe(false);
-  expect(group.element().querySelector('.dads-file-upload__drop-area')).toBeNull();
+  expect(group.element().querySelector('fieldset > div:has(> div > p)')).toBeNull();
   expect(drag(group.element(), 'drop', transfer(pdf('ignored.pdf')))).toBe(true);
   expect(new FormData(form).getAll('documents')).toContain('old-id');
 

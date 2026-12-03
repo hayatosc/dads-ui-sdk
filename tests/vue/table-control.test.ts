@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
 import TableControl from '@dads-ui/vue/table-control';
-import TableControlExample from '../../vue/examples/table-control.vue';
+import TableControlExample from '../../app/vue/examples/table-control.vue';
 import TableControlModel from './TableControlModel.vue';
 
 test('TableControlSearch filters a named native table only on submit and restores it on reset', async () => {

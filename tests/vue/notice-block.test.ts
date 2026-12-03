@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import NoticeBlock from '@dads-ui/vue/notice-block';
-import NoticeBlockExample from '../../vue/examples/notice-block.vue';
+import NoticeBlockExample from '../../app/vue/examples/notice-block.vue';
 
 test('NoticeBlock example labels the note and describes the field with visible supplemental help', async () => {
   const view = await render(NoticeBlockExample);
@@ -62,7 +62,7 @@ test('NoticeBlock needs no heading and does not hide requirements or expose clos
   const link = note.getByText('通知書の例を見る');
   const next = view.getByRole('button', { name: '次へ' });
   await expect.element(note).not.toHaveAttribute('aria-labelledby');
-  expect(note.element().querySelector('.dads-notice-block__header')).toBeNull();
+  expect(note.element().querySelector(':scope > :is(h2,h3,h4,h5,h6)')).toBeNull();
   await expect
     .element(note)
     .toHaveStyle({ borderLeftWidth: '1px', backgroundColor: 'rgb(255, 255, 255)' });

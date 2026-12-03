@@ -7,7 +7,7 @@ import {
   watch,
   type DialogHTMLAttributes,
 } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { parts } from '@dads-ui/styles/modal-dialog';
 import '@dads-ui/styles/theme.css';
 import { typedAttrs } from './typed-attrs';

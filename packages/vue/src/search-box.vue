@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { normalizeClass, shallowRef, useId, useTemplateRef } from 'vue';
 import type { FormHTMLAttributes, InputHTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/search-box';

@@ -117,7 +117,7 @@ test('only displaced header slots have a compact disclosure', async ({ page }) =
   await variant.selectOption('brand');
   await expect(header.getByRole('link', { name: 'くらしの手続案内' })).toBeVisible();
   await expect(header.getByRole('button')).toHaveCount(0);
-  await expect(header.locator('.dads-header-container__panel')).toHaveCount(0);
+  await expect(header.locator('[data-open]')).toHaveCount(0);
   await variant.selectOption('utilities');
   await header.getByRole('button', { name: 'メニュー' }).click();
   await expect(header.getByRole('link', { name: 'お問い合わせ' })).toBeVisible();

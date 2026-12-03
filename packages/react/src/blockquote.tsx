@@ -1,4 +1,4 @@
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import type { ComponentProps } from 'react';
 import { parts } from '@dads-ui/styles/blockquote';
 import '@dads-ui/styles/theme.css';

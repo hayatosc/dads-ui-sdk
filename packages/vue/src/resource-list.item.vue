@@ -3,7 +3,7 @@ const controlledCheckedInputs = new WeakSet<HTMLInputElement>();
 </script>
 
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { computed, nextTick, normalizeClass, useId, useTemplateRef, watchPostEffect } from 'vue';
 import type { DirectiveBinding, HTMLAttributes, ObjectDirective } from 'vue';
 import { parts, resourceClasses, styles } from '@dads-ui/styles/resource-list';
@@ -136,7 +136,7 @@ async function changeSelection(event: Event) {
       :href="wholeLink ? href : undefined"
       :class="styles.body"
     >
-      <label v-if="selection" :class="cn(`dads-${selection.type}`, parts.label)">
+      <label v-if="selection" :class="parts.label">
         <input
           ref="control"
           :type="selection.type"

@@ -1,27 +1,69 @@
 /* Adapted from DADS HTML snippets (MIT); see dads-snippets-MIT.txt and dads-tokens-MIT.txt. */
-@layer base {
-  :where([class^='dads-'], [class*=' dads-']) {
-    --spacing: var(--dads-space);
-    --radius-md: var(--dads-radius-sm);
-    --radius-lg: var(--dads-radius-md);
-    --radius-xl: calc(var(--dads-radius-md) * 1.5);
-    --radius-2xl: calc(var(--dads-radius-md) * 2);
-  }
-  :where([class^='dads-'], [class*=' dads-']) :where(a:any-link) {
+@utility dads-component-defaults {
+  --spacing: var(--dads-space);
+  --radius-md: var(--dads-radius-sm);
+  --radius-lg: var(--dads-radius-md);
+  --radius-xl: calc(var(--dads-radius-md) * 1.5);
+  --radius-2xl: calc(var(--dads-radius-md) * 2);
+
+  :where(& a:any-link) {
     color: var(--color-primitive-blue-1000);
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
   }
-  :where(
-    [class^='dads-'],
-    [class*=' dads-'],
-    [class^='dads-'] *,
-    [class*=' dads-'] *
-  ):focus-visible {
+
+  :where(&:focus-visible, & *:focus-visible) {
     outline: 0.25rem solid var(--color-neutral-black);
     outline-offset: 0.125rem;
     box-shadow: 0 0 0 0.125rem var(--color-primitive-yellow-300);
   }
+}
+
+@utility dads-focus-outline {
+  outline: 0.25rem solid var(--color-neutral-black);
+}
+@utility dads-focus-outline-fixed {
+  outline: 4px solid var(--color-neutral-black);
+}
+@utility dads-focus-halo {
+  box-shadow: 0 0 0 0.125rem var(--color-primitive-yellow-300);
+}
+@utility dads-focus-halo-fixed {
+  box-shadow: 0 0 0 2px var(--color-primitive-yellow-300);
+}
+@utility dads-focus-halo-inset {
+  box-shadow: inset 0 0 0 0.125rem var(--color-primitive-yellow-300);
+}
+@utility dads-focus-halo-inset-white {
+  box-shadow: inset 0 0 0 0.125rem var(--color-neutral-white);
+}
+@utility dads-focus-halo-inset-wide {
+  box-shadow: inset 0 0 0 0.375rem var(--color-primitive-yellow-300);
+}
+@utility dads-focus-halo-inset-6 {
+  box-shadow: inset 0 0 0 6px var(--color-primitive-yellow-300);
+}
+@utility dads-elevation-1 {
+  box-shadow: var(--elevation-1);
+}
+@utility dads-outline-none {
+  outline: none;
+}
+@utility dads-framed-image {
+  & img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+
+  figure[data-full-width] & img {
+    width: 100%;
+  }
+}
+@utility dads-backdrop-image {
+  height: 200%;
+  width: auto;
+  max-width: none;
 }
 
 @keyframes dads-spinner-rotate {
@@ -76,11 +118,355 @@
   }
 }
 
+/* Arbitrary descendant pseudos do not get Tailwind's automatic before/after content. */
+@utility dads-content-empty {
+  content: '';
+}
+
+@custom-variant dads-calendar-day-hover {
+  @media (hover: hover) {
+    & [role='gridcell']:not([aria-disabled='true'], [aria-selected='true']):hover span {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-tab-idle-hover {
+  @media (hover: hover) {
+    &:not([aria-selected='true'], [aria-current]):hover > span {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-link-after {
+  @media (hover: hover) {
+    &:any-link:hover:not(:focus-visible)::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-child-button {
+  @media (hover: hover) {
+    & > button:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-child-button-after {
+  @media (hover: hover) {
+    & > button:hover:not(:focus-visible)::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-option {
+  @media (hover: hover) {
+    & option:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-enabled-hover {
+  @media (hover: hover) {
+    &:enabled:not([aria-disabled='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-enabled {
+  @media (hover: hover) {
+    &:enabled:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-link {
+  @media (hover: hover) {
+    &:any-link:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-writable {
+  @media (hover: hover) {
+    &:not(:read-only):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-unselected {
+  @media (hover: hover) {
+    &:not([aria-selected='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-switch-mode {
+  @media (hover: hover) {
+    span:has(> button[role='switch']):hover & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-hover-invalid {
+  @media (hover: hover) {
+    &:is(:user-invalid, [aria-invalid='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-disabled-hover {
+  @media (hover: hover) {
+    &:is(:disabled, [aria-disabled='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-forced-disabled-hover {
+  @media (forced-colors: active) {
+    &[aria-disabled='true']:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-forced-disabled {
+  @media (forced-colors: active) {
+    &[aria-disabled='true'] {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-forced-switch-hover {
+  @media (forced-colors: active) {
+    span:has(> button[role='switch']):hover & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-enabled-active {
+  &:enabled:active {
+    @slot;
+  }
+}
+
+@custom-variant dads-current-hover {
+  @media (hover: hover) {
+    &[aria-current]:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-checked-enabled {
+  &:has(:is(:checked:enabled)) {
+    @slot;
+  }
+}
+
+@custom-variant dads-any-link-focus {
+  &:any-link:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-child-button-focus {
+  & > button:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-child-anchor-focus {
+  & a:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-child-input-focus {
+  & > input:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-child-select-focus {
+  & > select:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-option-focus {
+  & option:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-focus-after {
+  &:focus-visible::after {
+    @slot;
+  }
+}
+
+@custom-variant dads-checked-before {
+  &:checked::before {
+    @slot;
+  }
+}
+
+@custom-variant dads-current-after {
+  &[aria-current]::after {
+    @slot;
+  }
+}
+
+@custom-variant dads-hover-after {
+  @media (hover: hover) {
+    &:hover::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-forced-control-disabled {
+  @media (forced-colors: active) {
+    &:disabled {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-forced-data-disabled {
+  @media (forced-colors: active) {
+    &[data-disabled] {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-forced-after {
+  @media (forced-colors: active) {
+    &::after {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-enabled-not-disabled-hover {
+  @media (hover: hover) {
+    &:enabled:not([aria-disabled='true']):hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-standard-focus {
+  &[data-type='standard']:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-box-focus {
+  &[data-type='box']:focus-visible {
+    @slot;
+  }
+}
+
+@custom-variant dads-base-select-picker {
+  @supports (appearance: base-select) {
+    & > select::picker(select) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-selectable-empty-checkbox {
+  &[data-selectable]
+    > :is(thead, tbody)
+    > tr
+    > :first-child
+    > label:only-child:has(> span > input[type='checkbox']):has(> span + span:empty) {
+    @slot;
+  }
+}
+
+@custom-variant dads-selectable-empty-cell {
+  &[data-selectable]
+    > :is(thead, tbody)
+    > tr
+    > :first-child:has(> label:only-child > span > input[type='checkbox']):has(
+      > label:only-child > span + span:empty
+    ) {
+    @slot;
+  }
+}
+
+@custom-variant dads-forced-disabled-control {
+  @media (forced-colors: active) {
+    &:is(:disabled, [aria-disabled='true']) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-horizontal-field {
+  @media (width >= 48rem) {
+    &[data-direction='horizontal'] {
+      @slot;
+    }
+  }
+}
+
+@custom-variant dads-carousel-wide-others-open {
+  @container dads-carousel-wide (width >= 64rem) {
+    [data-layout='responsive']:has(details[open]) & {
+      @slot;
+    }
+  }
+}
+
 @keyframes dads-linear-rotate {
   0% {
     stroke-dashoffset: 100;
   }
   100% {
     stroke-dashoffset: -100;
+  }
+}
+
+@utility dads-rule-420 {
+  border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+}
+@utility dads-border-3 {
+  border-width: 3px;
+}
+@utility dads-clip-inset {
+  clip-path: inset(50%);
+}
+@utility dads-autospace-normal {
+  text-autospace: normal;
+}
+@utility dads-trim-start {
+  text-spacing-trim: trim-start;
+}
+
+@custom-variant dads-choice-idle-hover {
+  @media (hover: hover) {
+    &:hover:has(input:enabled:not(:focus):not([aria-disabled='true']):hover) {
+      @slot;
+    }
   }
 }

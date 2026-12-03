@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, watch, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Pagination, PaginationNext, PaginationPrevious } from '@ui-sdk/vue/pagination';
 import { tablePaginationStatus } from '@dads-ui/core/table-control.model';
 import { styles } from '@dads-ui/styles/table-control';

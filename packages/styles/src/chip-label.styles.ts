@@ -1,22 +1,35 @@
-import { cn } from 'cn';
+import { trackedFont, defineVariants } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export type ChipVariant = 'text' | 'outlined' | 'filled-1' | 'filled-2';
 export function chipClasses(variant: ChipVariant, color: keyof typeof colors, className?: string) {
   const palette = colors[color];
-  const variants = {
-    text: ['py-1 px-2', palette.text],
-    outlined: ['border bg-dads-white', palette.border, palette.text],
-    'filled-1': ['border', palette.border, palette.light],
-    'filled-2': ['border border-transparent text-dads-white', palette.solid],
-  };
+  const appearance = defineVariants(
+    {
+      text: cn('px-2 py-1', palette.text),
+      outlined: cn('border bg-dads-white', palette.border, palette.text),
+      'filled-1': cn('border', palette.border, palette.light),
+      'filled-2': cn('border border-transparent text-dads-white', palette.solid),
+    },
+    'text',
+  );
   return {
-    root: cn(base, variants[variant], className),
+    root: cn(base, appearance(variant), className),
     icon: cn(parts.icon, variant === 'filled-1' && palette.icon),
   };
 }
 
-const base =
-  'dads-chip-label inline-grid grid-cols-[auto_auto] items-baseline content-center shrink-0 box-border min-h-8 rounded-lg py-0.75 px-1.75 font-normal text-base leading-none font-dads tracking-[0.02em] wrap-anywhere';
+const base = cn(
+  'dads-component-defaults',
+  '',
+  'box-border inline-grid min-h-8 shrink-0 grid-cols-[auto_auto] content-center items-baseline',
+  'rounded-lg',
+  'px-1.75 py-0.75',
+  trackedFont,
+  'text-base font-normal',
+  'leading-none',
+  'wrap-anywhere',
+);
 
 export const colors = {
   gray: {
@@ -99,5 +112,11 @@ export const colors = {
 };
 
 export const parts = {
-  icon: 'dads-chip-label__icon relative top-[calc((1.5rem-1cap)/2)] -mt-[calc((1.5rem-1cap)/2)] mr-1 mb-[calc((1.5rem-1cap)/2)] shrink-0 forced-colors:fill-[CanvasText] [&>svg]:block [&>svg]:size-6',
+  icon: cn(
+    'relative top-[calc((1.5rem-1cap)/2)]',
+    '-mt-[calc((1.5rem-1cap)/2)]',
+    'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',
+    'forced-colors:fill-[CanvasText]',
+    '[&>svg]:block [&>svg]:size-6',
+  ),
 };

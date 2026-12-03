@@ -1,34 +1,35 @@
+import { inheritedControlFont } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
+
 export const styles = {
-  mobile: 'dads-header-container__mobile',
-  root: [
-    'dads-header-container',
+  mobile: '',
+  root: cn(
+    'dads-component-defaults',
     `grid grid-cols-[minmax(0,1fr)_auto_auto] [grid-template-areas:'brand_persistent_trigger'_'panel_panel_panel']`,
-    'items-center gap-x-2 min-h-18 px-4 [border-bottom:1px_solid_var(--color-neutral-solid-gray-420)]',
-    'bg-dads-white text-dads-gray-900 font-dads',
+    'min-h-18 items-center gap-x-2 px-4 dads-rule-420',
+    'bg-dads-white font-dads text-dads-gray-900',
     'md:grid-cols-[auto_minmax(0,1fr)_auto]',
-    `md:[grid-template-areas:'brand_persistent_utility'_'navigation_navigation_navigation'] md:gap-x-4`,
-    `md:[&[data-layout='slim']]:grid-cols-[auto_auto_minmax(0,1fr)_auto]`,
-    `md:[&[data-layout='slim']]:[grid-template-areas:'brand_persistent_navigation_utility']`,
-  ].join(' '),
-  brand: 'dads-header-container__brand [grid-area:brand] flex items-center min-h-18 wrap-anywhere',
-  persistent: 'dads-header-container__persistent [grid-area:persistent] md:justify-self-end',
-  utilities: 'dads-header-container__utilities [grid-area:utility]',
-  navigation: 'dads-header-container__navigation [grid-area:navigation] min-w-0',
-  trigger: [
-    'dads-header-container__trigger',
-    '[grid-area:trigger] inline-flex items-center gap-1 min-h-11 border-0',
-    'rounded-md bg-transparent text-dads-gray-800 py-1 px-3',
-    '[font-family:inherit] [font-size:inherit] [font-weight:inherit] leading-[inherit] [font-style:inherit]',
+    `md:gap-x-4 md:[grid-template-areas:'brand_persistent_utility'_'navigation_navigation_navigation']`,
+    `md:data-[layout='slim']:grid-cols-[auto_auto_minmax(0,1fr)_auto]`,
+    `md:data-[layout='slim']:[grid-template-areas:'brand_persistent_navigation_utility']`,
+  ),
+  brand: 'flex min-h-18 items-center wrap-anywhere [grid-area:brand]',
+  persistent: '[grid-area:persistent] md:justify-self-end',
+  utilities: '[grid-area:utility]',
+  navigation: 'min-w-0 [grid-area:navigation]',
+  trigger: cn(
+    'inline-flex min-h-11 items-center gap-1 border-0 [grid-area:trigger]',
+    'rounded-md bg-transparent px-3 py-1 text-dads-gray-800',
+    inheritedControlFont,
     'cursor-pointer',
     'hover:bg-dads-gray-50',
     'focus-visible:bg-dads-yellow-300',
-  ].join(' '),
-  panel: [
-    'dads-header-container__panel',
+  ),
+  panel: cn(
     'hidden [grid-area:panel]',
-    `[&[data-open='true']]:flex [&[data-open='true']]:flex-col [&[data-open='true']]:gap-3`,
-    `[&[data-open='true']]:py-4 [&[data-open='true']]:[border-top:1px_solid_var(--color-neutral-solid-gray-200)]`,
+    `data-[open='true']:flex data-[open='true']:flex-col data-[open='true']:gap-3`,
+    `data-[open='true']:py-4 data-[open='true']:[border-top:1px_solid_var(--color-neutral-solid-gray-200)]`,
     'md:contents',
-    `md:[&[data-open='true']]:contents`,
-  ].join(' '),
+    `md:data-[open='true']:contents`,
+  ),
 };

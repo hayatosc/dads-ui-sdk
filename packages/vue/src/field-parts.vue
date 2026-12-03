@@ -21,6 +21,7 @@ defineSlots<{
   default: (control: FieldAssociation & { id: string }) => unknown;
 }>();
 
+const size = 'md';
 const generatedId = useId();
 const controlId = computed(() => props.id ?? generatedId);
 const association = computed(() =>
@@ -34,8 +35,8 @@ const association = computed(() =>
 </script>
 
 <template>
-  <div :class="styles.root" v-bind="{ 'data-size': 'md' }">
-    <label :for="controlId" :class="styles.label">
+  <div :class="styles.root" v-bind="{ 'data-size': size }">
+    <label :for="controlId" :class="styles.label(size)">
       <slot name="label">{{ label }}</slot>
       <span v-if="required" :class="styles.requirement" v-bind="{ 'data-required': 'true' }">
         ※必須
@@ -49,7 +50,7 @@ const association = computed(() =>
     </p>
     <div :class="styles.field">
       <slot v-bind="{ id: controlId, ...association.aria }" />
-      <p v-if="association.errorId" :id="association.errorId" :class="styles.errorText">
+      <p v-if="association.errorId" :id="association.errorId" :class="styles.errorText(size)">
         {{ errorText }}
       </p>
     </div>

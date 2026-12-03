@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, normalizeClass, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
-import { colors, lines, parts, widths } from '@dads-ui/styles/divider';
+import { dividerClasses, dividerDefaults } from '@dads-ui/styles/divider';
+import type { colors, lines, widths } from '@dads-ui/styles/divider';
 import { typedAttrs } from './typed-attrs';
 
 interface DividerProps {
@@ -13,23 +13,12 @@ interface DividerProps {
 }
 
 defineOptions({ inheritAttrs: false });
-const props = withDefaults(defineProps<DividerProps>(), {
-  decorative: false,
-  color: 'solid-gray-420',
-  lineStyle: 'solid',
-  width: 1,
-});
+const props = withDefaults(defineProps<DividerProps>(), dividerDefaults);
 
 const Attrs = typedAttrs<Omit<HTMLAttributes, keyof DividerProps>>();
 
 const classes = computed(() =>
-  cn(
-    parts.root,
-    colors[props.color],
-    lines[props.lineStyle],
-    widths[props.width],
-    normalizeClass(props.class),
-  ),
+  dividerClasses(props.color, props.lineStyle, props.width, normalizeClass(props.class)),
 );
 </script>
 

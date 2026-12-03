@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { syncFiles } from './file-upload.files';
@@ -18,7 +18,7 @@ import {
   uploadSelectionSummary,
   validateFiles,
 } from '@dads-ui/core/file-upload.model';
-import { styles, parts } from '@dads-ui/styles/file-upload';
+import { styles } from '@dads-ui/styles/file-upload';
 import '@dads-ui/styles/theme.css';
 
 export type { ExistingUpload } from '@dads-ui/core/file-upload.model';
@@ -132,7 +132,7 @@ export function FileUpload({
       {description && <p id={`${id}-hint`}>{description}</p>}
       <div
         ref={area}
-        className={dropArea === 'none' ? styles.picker : cn(styles.dropArea, parts.area)}
+        className={dropArea === 'none' ? styles.picker : styles.dropArea}
         data-dragover={(dragging && !expanded) || undefined}
       >
         <div className={styles.buttonArea}>
@@ -182,7 +182,7 @@ export function FileUpload({
           </div>
         )}
       </div>
-      <div aria-live="polite" className={parts.div}>
+      <div aria-live="polite" className={styles.announcement}>
         {announcement}
       </div>
       {/* Keep the chooser reusable even when picking the exact same file again; submit a separate native FileList. */}

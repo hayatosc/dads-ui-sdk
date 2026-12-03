@@ -9,6 +9,7 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       'cn',
+      'cn/config',
       'react',
       'react/jsx-runtime',
       'react-dom',
@@ -34,7 +35,7 @@ export default defineConfig({
   },
   test: {
     include: ['tests/components/*.test.tsx', 'tests/vue/*.test.ts'],
-    setupFiles: ['./app/style.css'],
+    setupFiles: ['./app/shared/styles/catalogue.css'],
     maxWorkers: 3,
     browser: {
       enabled: true,

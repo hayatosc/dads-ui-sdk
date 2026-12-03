@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, shallowRef } from 'vue';
 import Accordion from '@dads-ui/vue/accordion';
-import AccordionExample from '../../vue/examples/accordion.vue';
+import AccordionExample from '../../app/vue/examples/accordion.vue';
 
 test('Accordion opens independently with Enter and Space and skips closed content in Tab order', async () => {
   const view = await render(AccordionExample);
@@ -95,14 +95,14 @@ test('Accordion syncs the native open state with v-model without affecting a nes
   if (!parent || !child || !parentSummary || !childSummary)
     throw new Error('Expected nested native accordions');
   expect(parent).toHaveAttribute('id', 'parent-accordion');
-  expect(parent).toHaveClass('dads-accordion', 'text-left');
+  expect(parent).toHaveClass('text-left');
   expect(parent).toHaveStyle({ borderBottomWidth: '0px' });
   expect(childSummary.querySelector('h3 > strong')).toHaveTextContent('子');
   expect(childSummary.id).not.toBe(parentSummary.id);
   expect(parent.open).toBe(true);
   expect(child.open).toBe(false);
   const angles = () =>
-    Array.from(view.container.querySelectorAll('.dads-accordion__icon'), (icon) =>
+    Array.from(view.container.querySelectorAll('summary > * > span[aria-hidden="true"]'), (icon) =>
       getComputedStyle(icon).getPropertyValue('rotate'),
     );
   expect(angles()).toEqual(['180deg', 'none']);

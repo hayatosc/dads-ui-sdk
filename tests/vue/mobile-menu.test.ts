@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import MobileMenu, { type MobileMenuItem } from '@dads-ui/vue/mobile-menu';
-import MobileMenuExample from '../../vue/examples/mobile-menu.vue';
+import MobileMenuExample from '../../app/vue/examples/mobile-menu.vue';
 
 function fragmentDestination(element: Element) {
   const href = element.getAttribute('href');

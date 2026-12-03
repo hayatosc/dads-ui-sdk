@@ -8,7 +8,7 @@ test('binary switch changes presentation immediately without submitting its form
   await expect(toggle).toHaveAttribute('type', 'button');
   await expect(toggle).not.toBeChecked();
   await expect(toggle).toHaveAccessibleDescription('見出しのふりがなの表示を切り替えます。');
-  await expect(toggle.locator('.dads-switch-on-off__track')).toHaveCSS('width', '56px');
+  await expect(toggle.locator(':scope > span[aria-hidden="true"]')).toHaveCSS('width', '56px');
   await page.$eval('form', (form) =>
     form.addEventListener('submit', () => {
       form.dataset.submitted = 'true';

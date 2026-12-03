@@ -3,7 +3,7 @@ export { default as ResourceListItem } from './resource-list.item.vue';
 </script>
 
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { normalizeClass, type HTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/resource-list';
 

@@ -3,7 +3,7 @@ import { commands, page, userEvent } from 'vitest/browser';
 import { createApp, createSSRApp, defineComponent, h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
 import SearchBox from '@dads-ui/vue/search-box';
-import Example from '../../vue/examples/search-box.vue';
+import Example from '../../app/vue/examples/search-box.vue';
 import SearchBoxFormOwners from './SearchBoxFormOwners.vue';
 import SearchBoxScopeOptions from './SearchBoxScopeOptions.vue';
 import { createSearchBoxScopeApp, type SearchBoxSSRScope } from './search-box.ssr';
@@ -706,7 +706,7 @@ test('SearchBox labels a native search field and submits the same named value by
   expect(input.form).toBe(form.element());
   expect(input.labels?.[0]?.htmlFor).toBe('term');
   await expect.element(form).toHaveAttribute('id', 'search-form');
-  await expect.element(form).toHaveClass('dads-search-box-form', 'mb-6');
+  await expect.element(form).toHaveClass('mb-6');
   await expect.element(query).toHaveAttribute('autocomplete', 'off');
   await expect.element(query).toBeRequired();
   await expect.element(query).toHaveAttribute('aria-invalid', 'true');

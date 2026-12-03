@@ -1,11 +1,12 @@
-import { cn } from 'cn';
+import { defineVariants } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
 
 export function listClasses(
   spacing: keyof typeof spacingClasses,
   fixedNumbers: boolean,
   className?: string,
 ) {
-  return cn(parts.root, spacingClasses[spacing], fixedNumbers && numbered, className);
+  return cn(parts.root, spacingVariant(spacing), fixedNumbers && numbered, className);
 }
 
 export const spacingClasses = {
@@ -15,12 +16,15 @@ export const spacingClasses = {
   12: '[&>li]:py-3 [&>li>ul]:mt-3 [&>li>ul]:-mb-3',
 };
 
-export const numbered = [
-  'list-none pl-0 [&>li]:pl-8 [&>li>a:only-child]:-ml-8 [&>li>a:only-child]:pl-8',
-  '[&>li>span:first-child]:inline-block [&>li>span:first-child]:-ml-8 [&>li>span:first-child]:min-w-8 [&>li>span:first-child]:whitespace-nowrap',
-  '[&>li>a:only-child>span:first-child]:inline-block [&>li>a:only-child>span:first-child]:-ml-8 [&>li>a:only-child>span:first-child]:min-w-8 [&>li>a:only-child>span:first-child]:whitespace-nowrap [&>li>a:only-child>span:first-child]:[text-decoration:inherit]',
-].join(' ');
+export const listDefaults = { spacing: 4 } as const;
+const spacingVariant = defineVariants(spacingClasses, listDefaults.spacing);
+
+export const numbered = cn(
+  'list-none ps-0 [&>li]:ps-8 [&>li>a:only-child]:-ms-8 [&>li>a:only-child]:ps-8',
+  '[&>li>span:first-child]:-ms-8 [&>li>span:first-child]:inline-block [&>li>span:first-child]:min-w-8 [&>li>span:first-child]:whitespace-nowrap',
+  '[&>li>a:only-child>span:first-child]:-ms-8 [&>li>a:only-child>span:first-child]:inline-block [&>li>a:only-child>span:first-child]:min-w-8 [&>li>a:only-child>span:first-child]:whitespace-nowrap [&>li>a:only-child>span:first-child]:[text-decoration:inherit]',
+);
 
 export const parts = {
-  root: 'dads-list my-0 pl-8 [list-style-type:revert]',
+  root: 'my-0 [list-style-type:revert] ps-8 dads-component-defaults',
 };

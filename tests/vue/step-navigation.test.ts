@@ -3,10 +3,10 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigation';
-import StepNavigationExample from '../../vue/examples/step-navigation.vue';
+import StepNavigationExample from '../../app/vue/examples/step-navigation.vue';
 
 function stepNumber(step: Element) {
-  const number = step.querySelector('.dads-step-navigation__number');
+  const number = step.querySelector('span:has(+ span):nth-child(2)');
   if (!number) throw new Error('Expected a step number');
   return number;
 }

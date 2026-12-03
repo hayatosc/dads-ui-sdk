@@ -20,10 +20,9 @@
     "packages/react/src",
     "packages/styles/src",
     "packages/core/src",
-    "examples",
-    "app",
+    "app/react",
     "tests",
-    "registry.ts",
+    "scripts",
     "*.config.ts"
   ],
   "exclude": ["tests/vue"]

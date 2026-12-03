@@ -1,31 +1,35 @@
+import { cn } from '@dads-ui/styles/dads-cn';
+import {
+  focusOutline,
+  focusHalo,
+  focusSurface,
+  trackedFont,
+  inheritedControlFont,
+} from './presets.styles';
+
 export const styles = {
-  link: [
-    'dads-toc__link',
+  link: cn(
     '[&:any-link]:text-inherit [&:any-link]:underline [&:any-link]:decoration-1',
     '[&:any-link]:underline-offset-3',
     'hover:decoration-3',
     'active:decoration-1',
-    'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-    'focus-visible:rounded-sm focus-visible:bg-dads-yellow-300',
-    'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
-  ].join(' '),
-  root: [
-    'dads-toc',
-    'w-fit text-dads-gray-800 font-normal text-base leading-[1.7]',
-    'font-dads tracking-[0.02em]',
-    'data-border:[border:1px_var(--color-neutral-solid-gray-420)] data-border:pt-3 data-border:pr-6',
-    'data-border:pb-6 data-border:pl-5',
+    focusOutline,
+    focusSurface,
+    focusHalo,
+  ),
+  root: cn(
+    'dads-component-defaults',
+    'w-fit text-base/[1.7] font-normal text-dads-gray-800',
+    trackedFont,
+    'data-border:pe-6 data-border:pt-3 data-border:[border:1px_var(--color-neutral-solid-gray-420)]',
+    'data-border:ps-5 data-border:pb-6',
     'data-[border=dotted]:border-dotted',
     'data-[border=solid]:border-solid',
-    '[&>.dads-list:has(.dads-list)]:pl-0 [&>.dads-list:has(.dads-list)]:list-none',
-    '[&>.dads-list:has(.dads-list)]:font-bold',
-    '[&>.dads-list_.dads-list]:list-disc',
-    '[&>.dads-list>li>.dads-list]:mt-0 [&>.dads-list>li>.dads-list]:font-normal',
-    '[&>.dads-list_.dads-list_.dads-list]:[list-style-type:circle]',
-  ].join(' '),
-  heading: [
-    'dads-toc__heading',
-    'mt-0 mb-2 [font-family:inherit] [font-size:inherit] [font-weight:inherit] leading-[inherit]',
-    '[font-style:inherit] tracking-[inherit]',
-  ].join(' '),
+    '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:list-none [&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:ps-0',
+    '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:font-bold',
+    '[&>:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]]:list-disc',
+    '[&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:mt-0 [&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:font-normal',
+    '[&>:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]]:list-[circle]',
+  ),
+  heading: cn('mt-0 mb-2', inheritedControlFont, 'tracking-[inherit]'),
 };

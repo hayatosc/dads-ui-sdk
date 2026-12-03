@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import BlockquoteExample from '../../examples/blockquote';
+import BlockquoteExample from '../../app/react/examples/blockquote';
 
 test('keeps attribution outside the quoted text and matches its cite URL', async () => {
   const screen = await render(<BlockquoteExample />);

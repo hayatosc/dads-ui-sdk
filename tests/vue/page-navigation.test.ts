@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
 import PageNavigation from '@dads-ui/vue/page-navigation';
-import PageNavigationExample from '../../vue/examples/page-navigation.vue';
+import PageNavigationExample from '../../app/vue/examples/page-navigation.vue';
 
 const href = (page: number) => `?component=page-navigation&page=${page}`;
 
@@ -74,7 +74,7 @@ test('PageNavigation leaves activation to a native link and does not update the 
   await expect.element(nav).toHaveAttribute('id', 'search-pagination');
   await expect.element(nav).toHaveAccessibleDescription('Two pages of search results');
   await expect.element(nav).toHaveAttribute('data-area', 'search');
-  await expect.element(nav).toHaveClass('dads-page-navigation', 'gap-8', 'text-left');
+  await expect.element(nav).toHaveClass('gap-8', 'text-left');
   const next = nav.getByRole('link', { name: '次のページ', exact: true });
   await expect.element(next).toHaveTextContent('次のページ');
   await expect.element(next).toHaveAttribute('href', '#results-2');

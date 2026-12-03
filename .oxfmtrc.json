@@ -2,5 +2,9 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
   "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "app/shared/styles/catalogue.css",
+    "functions": ["cn", "defineVariants"]
+  },
   "ignorePatterns": ["packages/tokens/variables.css", "packages/styles/tailwind.css", "licenses/**"]
 }

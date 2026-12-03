@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/carousel';
 import type { CarouselSlide } from '@dads-ui/core/carousel.model';
 import CarouselSlideContent from './carousel.slide-content.vue';
@@ -26,6 +26,6 @@ defineSlots<{ default?: () => unknown }>();
     <slot><CarouselSlideContent :key="slide.id" :slide="slide" :index="index" /></slot>
   </div>
   <div :class="styles.mainBg" aria-hidden="true">
-    <div><CarouselSlideImage :slide="slide" decorative /></div>
+    <div><CarouselSlideImage :slide="slide" decorative backdrop /></div>
   </div>
 </template>

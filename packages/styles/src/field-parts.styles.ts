@@ -1,46 +1,39 @@
+import { bodyRhythm, defineVariants } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
+
+const labelSize = defineVariants({ sm: 'text-base', md: 'text-[1.0625rem]', lg: 'text-lg' }, 'md');
+const errorSpacing = defineVariants({ sm: 'mt-1', md: 'mt-2', lg: 'mt-2' }, 'md');
+
 export const styles = {
-  root: [
-    'dads-field-parts',
-    `[min-inline-size:0] grid [grid-template:'label'_auto_'support-text'_auto_'field'_auto_/_auto] gap-x-6`,
-    'border-0 p-0 text-dads-gray-800 wrap-anywhere font-normal text-base',
-    'leading-[1.7] font-dads tracking-[0.02em]',
+  root: cn(
+    'dads-component-defaults',
+    `min-inline-0`,
+    `grid`,
+    `[grid-template:'label'_auto_'support-text'_auto_'field'_auto/auto]`,
+    `gap-x-6`,
+    'border-0 p-0 text-base font-normal wrap-anywhere text-dads-gray-800',
+    bodyRhythm,
     'data-[size=sm]:gap-y-1',
     'data-[size=md]:gap-y-2',
     'data-[size=lg]:gap-y-2',
-    `md:data-[direction=horizontal]:[grid-template:'label_field_field'_auto_'support-text_field_field'_1fr_/_1fr_1fr_1fr]`,
-    'md:data-[direction=horizontal]:justify-start md:data-[direction=horizontal]:items-baseline',
-  ].join(' '),
-  legend: 'dads-field-parts__legend contents',
-  label: [
-    'dads-field-parts__label',
-    '[grid-area:label] justify-self-start p-0 font-bold',
-    '[.dads-field-parts[data-size=sm]_&]:text-base',
-    '[.dads-field-parts[data-size=md]_&]:text-[1.0625rem]',
-    '[.dads-field-parts[data-size=lg]_&]:text-lg',
-  ].join(' '),
-  requirement: [
-    'dads-field-parts__requirement',
-    'ml-1 font-normal text-base/[1.7]',
+    `dads-horizontal-field:[grid-template:'label_field_field'_auto_'support-text_field_field'_1fr/1fr_1fr_1fr]`,
+    'dads-horizontal-field:items-baseline dads-horizontal-field:justify-start',
+  ),
+  legend: 'contents',
+  label: (size: 'sm' | 'md' | 'lg') =>
+    cn('justify-self-start p-0 font-bold [grid-area:label]', labelSize(size)),
+  requirement: cn(
+    'ms-1 text-base/[1.7] font-normal',
     'data-[required=true]:text-dads-error-1',
     `before:content-['_']`,
-  ].join(' '),
-  status: [
-    'dads-field-parts__status',
-    'ml-1 inline-block [outline:1px_solid_transparent] rounded-lg',
-    'bg-dads-gray-536 p-2 text-dads-white font-normal text-base',
+  ),
+  status: cn(
+    'ms-1 inline-block rounded-lg [outline:1px_solid_transparent]',
+    'bg-dads-gray-536 p-2 text-base font-normal text-dads-white',
     'leading-none tracking-[0.02em]',
-  ].join(' '),
-  supportText: [
-    'dads-field-parts__support-text',
-    '[grid-area:support-text] mt-0 mb-0 text-dads-gray-600',
-    String.raw`[.dads-field-parts\_\_field_&]:mb-2`,
-  ].join(' '),
-  field: 'dads-field-parts__field [grid-area:field] min-w-0',
-  errorText: [
-    'dads-field-parts__error-text',
-    'mb-0 text-dads-error-1 leading-[1.3] tracking-normal',
-    '[.dads-field-parts[data-size=sm]_&]:mt-1',
-    '[.dads-field-parts[data-size=md]_&]:mt-2',
-    '[.dads-field-parts[data-size=lg]_&]:mt-2',
-  ].join(' '),
+  ),
+  supportText: 'my-0 text-dads-gray-600 [grid-area:support-text]',
+  field: 'min-w-0 [grid-area:field]',
+  errorText: (size: 'sm' | 'md' | 'lg') =>
+    cn('mb-0 leading-[1.3] tracking-normal text-dads-error-1', errorSpacing(size)),
 };

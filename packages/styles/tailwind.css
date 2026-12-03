@@ -176,5 +176,6 @@
   --color-dads-key-1000: var(--color-key-1000);
   --color-dads-key-1100: var(--color-key-1100);
   --color-dads-key-1200: var(--color-key-1200);
+  --color-dads-forced-scrim: var(--color-forced-scrim);
   --font-dads: var(--font-family-sans);
 }

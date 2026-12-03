@@ -118,7 +118,7 @@ test('page links navigate to different documents and expose only the current pag
   await expect(overview).toHaveAttribute('aria-current', 'page');
   await expect(documents).toHaveAttribute('href', '?component=tab&section=documents');
   await expect(documents).not.toHaveAttribute('aria-current');
-  await expect(page.locator('.dads-tab[data-mode="links"] .dads-tab__panel')).toHaveCount(0);
+  await expect(page.locator('[data-mode="links"] [role="tabpanel"]')).toHaveCount(0);
   await expect(page.getByRole('tablist')).toHaveCount(2);
   await expect(page.getByRole('tabpanel')).toHaveCount(2);
   await overview.press('Tab');
@@ -147,7 +147,7 @@ test('Vue tab example follows page links with Enter and restores the current pag
   await expect(documents).toHaveAttribute('aria-current', 'page');
   await expect(overview).not.toHaveAttribute('aria-current');
   await expect(page.getByText('本人確認書類を用意してください。')).toBeVisible();
-  await expect(page.locator('.dads-tab[data-mode="links"] .dads-tab__panel')).toHaveCount(0);
+  await expect(page.locator('[data-mode="links"] [role="tabpanel"]')).toHaveCount(0);
   await page.goBack();
   await expect(overview).toHaveAttribute('aria-current', 'page');
 });

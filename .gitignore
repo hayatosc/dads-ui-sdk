@@ -4,6 +4,7 @@ dist/
 .pi/
 test-results/
 playwright-report/
+.vitest/
 *.tsbuildinfo
 .env
 .env.*

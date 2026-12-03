@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/vue/popover';
 import { normalizeClass, ref, useTemplateRef, type HTMLAttributes } from 'vue';
 import { languageLinkFocusIndex } from '@dads-ui/core/language-selector.model';

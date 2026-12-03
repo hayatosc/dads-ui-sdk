@@ -3,7 +3,23 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
 import ResourceList, { ResourceListItem } from '@dads-ui/vue/resource-list';
-import ResourceListExample from '../../vue/examples/resource-list.vue';
+import ResourceListExample from '../../app/vue/examples/resource-list.vue';
+
+test('ResourceList resets a caller margin on the label slot', async () => {
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h(ResourceList, { 'aria-label': 'Guides' }, () =>
+          h(
+            ResourceListItem,
+            { title: 'Procedure', href: '#procedure', interaction: 'whole' },
+            { label: () => h('span', { class: 'm-8' }, 'Guide') },
+          ),
+        ),
+    ),
+  );
+  await expect.element(view.getByText('Guide')).toHaveStyle({ marginTop: '0px' });
+});
 
 test('ResourceList exposes real whole and inline links with the requested heading level', async () => {
   const view = await render(ResourceListExample);
@@ -72,7 +88,7 @@ test('ResourceListItem separates whole and inline selection, disabled status and
   const action = inlineRow.getByRole('button', { name: '転入届の詳細を見る' });
   await expect.element(action).toHaveAttribute('type', 'button');
   expect(
-    inlineRow.element().querySelector('.dads-resource-list__body')?.contains(action.element()),
+    inlineRow.element().querySelector(':scope > :first-child')?.contains(action.element()),
   ).toBe(false);
   expect(inlineRow.element().querySelector('a, [role="button"], label button')).toBeNull();
   await inlineRow.getByText('窓口に提出する様式です。').click();

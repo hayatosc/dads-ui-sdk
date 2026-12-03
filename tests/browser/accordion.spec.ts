@@ -27,7 +27,8 @@ test('native heading summaries expand independently and return focus from the co
   await expect(content).toBeHidden();
   await page.keyboard.press('Tab');
   await expect(second).toBeFocused();
-  await expect(first.locator('.dads-accordion__icon')).toHaveCSS('width', '32px');
+  const icon = first.locator(':scope > * > span[aria-hidden="true"]');
+  await expect(icon).toHaveCSS('width', '32px');
   await page.setViewportSize({ width: 375, height: 700 });
-  await expect(first.locator('.dads-accordion__icon')).toHaveCSS('width', '20px');
+  await expect(icon).toHaveCSS('width', '20px');
 });

@@ -1,53 +1,47 @@
+import { bodyTypography } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
+
+const bar =
+  'text-dads-key-1200 [stroke-dasharray:100] [stroke-dashoffset:calc(100-clamp(0,_var(--value,_35),_100))] forced-colors:text-[CanvasText]';
+
 export const styles = {
-  root: [
-    'dads-progress-indicator',
-    'flex gap-y-4 gap-x-2 justify-center items-center text-dads-gray-900',
-    'font-normal text-base leading-[1.7] font-dads tracking-[0.02em]',
+  root: cn(
+    'dads-component-defaults',
+    'flex items-center justify-center gap-x-2 gap-y-4 text-dads-gray-900',
+    bodyTypography,
     'data-[type=stacked]:flex-col',
-    'data-[type=stacked-underlay]:flex-col data-[type=stacked-underlay]:mr-auto',
-    'data-[type=stacked-underlay]:ml-auto data-[type=stacked-underlay]:box-border',
+    'data-[type=stacked-underlay]:me-auto data-[type=stacked-underlay]:flex-col',
+    'data-[type=stacked-underlay]:ms-auto data-[type=stacked-underlay]:box-border',
     'data-[type=stacked-underlay]:w-fit data-[type=stacked-underlay]:max-w-full',
-    'data-[type=stacked-underlay]:rounded-[calc(var(--dads-radius-md)_*_2)] data-[type=stacked-underlay]:border',
+    'data-[type=stacked-underlay]:rounded-[calc(var(--dads-radius-md)*2)] data-[type=stacked-underlay]:border',
     'data-[type=stacked-underlay]:border-solid',
     'data-[type=stacked-underlay]:border-dads-gray-500',
     'data-[type=stacked-underlay]:bg-dads-white',
-    String.raw`[&[data-type=stacked-underlay]:has(_.dads-progress-indicator\_\_spinner,.dads-progress-indicator\_\_static_)]:min-w-32`,
-    String.raw`[&[data-type=stacked-underlay]:has(_.dads-progress-indicator\_\_spinner,.dads-progress-indicator\_\_static_)]:min-h-32`,
-    String.raw`[&[data-type=stacked-underlay]:has(_.dads-progress-indicator\_\_spinner,.dads-progress-indicator\_\_static_)]:p-4`,
-    String.raw`[&[data-type=stacked-underlay]:has(_.dads-progress-indicator\_\_linear_)]:p-6`,
-  ].join(' '),
-  track:
-    'dads-progress-indicator__track stroke-current text-dads-key-100 forced-colors:text-[Canvas]',
-  bar: [
-    'dads-progress-indicator__bar',
-    'text-dads-key-1200 [stroke-dashoffset:calc(100_-_clamp(0,var(--value,35),100))]',
-    String.raw`[.dads-progress-indicator\_\_spinner_&]:[stroke-dasharray:100]`,
-    String.raw`[.dads-progress-indicator\_\_spinner_&]:[transform:rotate(-90deg)]`,
-    String.raw`[.dads-progress-indicator\_\_spinner_&]:origin-[center]`,
-    String.raw`[.dads-progress-indicator\_\_spinner[data-indeterminate]_&]:animate-[dads-spinner-bar-rotate_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite,dads-spinner-bar-dash_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite]`,
-    String.raw`[.dads-progress-indicator\_\_linear_&]:[stroke-dasharray:100]`,
-    String.raw`[.dads-progress-indicator\_\_linear[data-indeterminate]_&]:[stroke-dasharray:35_65]`,
-    String.raw`[.dads-progress-indicator\_\_linear[data-indeterminate]_&]:animate-[dads-linear-rotate_4s_linear_infinite]`,
-    'forced-colors:text-[CanvasText]',
-  ].join(' '),
-  border: 'dads-progress-indicator__border text-dads-key-1200 forced-colors:text-[CanvasText]',
-  spinner: [
-    'dads-progress-indicator__spinner',
-    '[&_g]:origin-[center]',
+    'data-[type=stacked-underlay]:p-4',
+  ),
+  radialUnderlay: 'data-[type=stacked-underlay]:min-h-32 data-[type=stacked-underlay]:min-w-32',
+  linearUnderlay: 'data-[type=stacked-underlay]:p-6',
+  track: 'stroke-current text-dads-key-100 forced-colors:text-[Canvas]',
+  spinnerBar: cn(bar, 'origin-center transform-[rotate(-90deg)]'),
+  spinnerBarIndeterminate:
+    'animate-[dads-spinner-bar-rotate_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite,dads-spinner-bar-dash_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite]',
+  linearBar: bar,
+  linearBarIndeterminate:
+    'animate-[dads-linear-rotate_4s_linear_infinite] [stroke-dasharray:35_65]',
+  border: 'text-dads-key-1200 forced-colors:text-[CanvasText]',
+  spinner: cn(
+    '[&_g]:origin-center',
     '[&[data-indeterminate]_g]:animate-[dads-spinner-rotate_13s_linear_infinite]',
     '[&[data-indeterminate]_g>g]:animate-[dads-spinner-group-rotate_2.5s_linear_infinite]',
     'motion-reduce:animate-none!',
-    'motion-reduce:[&_*]:animate-none!',
-  ].join(' '),
-  linear:
-    'dads-progress-indicator__linear max-w-full motion-reduce:animate-none! motion-reduce:[&_*]:animate-none!',
-  static: 'dads-progress-indicator__static text-dads-key-1200 forced-colors:text-[CanvasText]',
-  percentage: [
-    'dads-progress-indicator__percentage',
-    '[&_span]:inline-block [&_span]:min-w-[2ch] [&_span]:text-right [&_span]:tracking-normal [&_span]:tabular-nums',
-  ].join(' '),
-  announcement: [
-    'dads-progress-indicator__announcement',
-    'absolute size-px p-0 -m-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap border-0',
-  ].join(' '),
+    'motion-reduce:**:animate-none!',
+  ),
+  linear: cn('max-w-full', 'motion-reduce:animate-none! motion-reduce:**:animate-none!'),
+  static: 'text-dads-key-1200 forced-colors:text-[CanvasText]',
+  percentage: cn(
+    '[&_span]:inline-block [&_span]:min-w-[2ch] [&_span]:text-end [&_span]:tracking-normal [&_span]:tabular-nums',
+  ),
+  announcement: cn(
+    'absolute -m-px size-px overflow-hidden border-0 p-0 whitespace-nowrap dads-clip-inset',
+  ),
 };

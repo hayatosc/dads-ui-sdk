@@ -5,7 +5,7 @@ import { h, shallowRef } from 'vue';
 import { MenuSub, MenuSubContent, MenuSubTrigger } from '@ui-sdk/vue/menu';
 import MenuList, { MenuListButton } from '@dads-ui/vue/menu-list';
 import MenuListBox, { MenuListBoxItem } from '@dads-ui/vue/menu-list-box';
-import MenuListBoxExample from '../../vue/examples/menu-list-box.vue';
+import MenuListBoxExample from '../../app/vue/examples/menu-list-box.vue';
 
 test('MenuListBox click puts only the active item in the tab order and selection restores focus', async () => {
   const view = await render(MenuListBoxExample);
@@ -250,7 +250,7 @@ test('MenuListBox composes with SDK submenus and leaves dismiss and focus restor
 
   await expect.element(view.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
   expect(opener.element().parentElement).toHaveAttribute('id', 'view-options');
-  expect(opener.element().parentElement).toHaveClass('dads-menu-list-box', 'mt-4', 'text-right');
+  expect(opener.element().parentElement).toHaveClass('mt-4', 'text-right');
   await expect.element(opener).toHaveStyle({ minHeight: '36px', fontWeight: '700' });
 
   await opener.click();

@@ -25,7 +25,7 @@ test('rounds only the visible percentage across determinate and indeterminate re
     await expect
       .element(progress)
       .toHaveAttribute(normalized === 100 ? 'data-complete' : 'data-progressing');
-    const percentage = root.querySelector('.dads-progress-indicator__percentage');
+    const percentage = root.querySelector('span[aria-hidden="true"]:has(> span)');
     expect(percentage?.textContent).toBe(`(${visible}%)`);
     expect(percentage).toHaveAttribute('aria-hidden', 'true');
   }
@@ -34,11 +34,11 @@ test('rounds only the visible percentage across determinate and indeterminate re
   await expect.element(progress).not.toHaveAttribute('aria-valuenow');
   await expect.element(progress).not.toHaveAttribute('aria-valuetext');
   expect(getComputedStyle(root).getPropertyValue('--value')).toBe('');
-  expect(root.querySelector('.dads-progress-indicator__percentage')).toBeNull();
+  expect(root.querySelector('span[aria-hidden="true"]:has(> span)')).toBeNull();
   await screen.rerender(indicator(99.6));
   await expect.element(progress).not.toHaveAttribute('data-indeterminate');
   await expect.element(progress).not.toHaveAttribute('data-complete');
-  const bar = root.querySelector('.dads-progress-indicator__bar');
+  const bar = root.querySelector('svg [pathLength="100"]');
   if (!bar) throw new Error('Missing progress ring');
   expect(getComputedStyle(bar).strokeDashoffset).toBe('calc(0.4px)');
   expect(screen.getByRole('status').elements()).toHaveLength(0);

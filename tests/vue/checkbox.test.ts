@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { defineComponent, h, nextTick, ref, shallowRef, toRaw } from 'vue';
 import { render } from 'vitest-browser-vue';
 import Checkbox, { CheckboxGroup } from '@dads-ui/vue/checkbox';
-import Example from '../../vue/examples/checkbox.vue';
+import Example from '../../app/vue/examples/checkbox.vue';
 import CheckboxModel from './CheckboxModel.vue';
 
 function nativeInput(element: Element) {
@@ -68,6 +68,18 @@ test('Checkbox example uses native keyboard and label activation and submits onl
   expect(allInput.indeterminate).toBe(true);
   await view.getByRole('button', { name: '送信' }).click();
   await expect.element(view.getByRole('status')).toHaveTextContent('送信内容: 広報');
+});
+
+test('Checkbox caller classes override the default disabled border', async () => {
+  const view = await render({
+    render: () =>
+      h(Checkbox, {
+        label: 'Unavailable',
+        'aria-disabled': true,
+        class: '[&:is(:disabled,[aria-disabled=true])]:border-dads-red-900',
+      }),
+  });
+  await expect.element(view.getByRole('checkbox')).toHaveStyle({ borderColor: 'rgb(206, 0, 0)' });
 });
 
 test('CheckboxGroup preserves label slots and reactively associates native controls with group feedback', async () => {

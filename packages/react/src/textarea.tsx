@@ -1,7 +1,7 @@
 'use client';
 
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
 import { textareaCounterAnnouncement, textareaLengthError } from '@dads-ui/core/textarea.model';

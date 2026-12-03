@@ -129,6 +129,7 @@
   --color-primitive-purple-1000: #41048e;
   --color-primitive-purple-1100: #30016c;
   --color-primitive-purple-1200: #21004b;
+  --dads-table-selection-divider: #ffffff;
   --color-neutral-white: #ffffff;
   --color-neutral-black: #000000;
   --color-neutral-solid-gray-50: #f2f2f2;
@@ -189,4 +190,5 @@
   --color-key-1000: var(--color-primitive-blue-1000);
   --color-key-1100: var(--color-primitive-blue-1100);
   --color-key-1200: var(--color-primitive-blue-1200);
+  --color-forced-scrim: #000b;
 }

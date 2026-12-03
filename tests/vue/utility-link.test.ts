@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import UtilityLink from '@dads-ui/vue/utility-link';
-import UtilityLinkExample from '../../vue/examples/utility-link.vue';
+import UtilityLinkExample from '../../app/vue/examples/utility-link.vue';
 
 test('UtilityLink example distinguishes a local destination from a new-tab link', async () => {
   const view = await render(UtilityLinkExample);
@@ -83,7 +83,7 @@ test('UtilityLink merges caller classes and forwards attrs and click listeners t
   const link = view.getByRole('link', { name: 'Guide' });
   await expect.element(link).toHaveAttribute('id', 'guide-link');
   await expect.element(link).toHaveAttribute('data-link', 'guide');
-  await expect.element(link).toHaveClass('dads-utility-link', 'text-left');
+  await expect.element(link).toHaveClass('text-left');
   await expect.element(link).toHaveStyle({ fontWeight: '700' });
   await expect.element(link.getByRole('img')).not.toBeInTheDocument();
   await link.click();

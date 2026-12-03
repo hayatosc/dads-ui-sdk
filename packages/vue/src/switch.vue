@@ -4,7 +4,7 @@ export { default as SwitchMode } from './switch.mode.vue';
 
 <script setup lang="ts">
 import { computed, getCurrentInstance, normalizeClass, type ButtonHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import {
   Switch as SdkSwitch,
   SwitchThumb,

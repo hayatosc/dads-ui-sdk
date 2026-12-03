@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { computed, normalizeClass, provide, useId, type FieldsetHTMLAttributes } from 'vue';
 import { fieldAssociation, type FieldAssociation } from '@dads-ui/core/field-parts.model';
 import { styles } from '@dads-ui/styles/field-parts';
@@ -46,14 +46,14 @@ provide(fieldGroupAssociationKey, () => association.value.aria);
     :class="cn(styles.root, normalizeClass(props.class))"
   >
     <legend :class="styles.legend">
-      <span :class="styles.label"><slot name="label">{{ label }}</slot></span>
+      <span :class="styles.label(size)"><slot name="label">{{ label }}</slot></span>
     </legend>
     <p v-if="association.supportId" :id="association.supportId" :class="styles.supportText">
       {{ supportText }}
     </p>
     <div :class="styles.field">
       <slot />
-      <p v-if="association.errorId" :id="association.errorId" :class="styles.errorText">
+      <p v-if="association.errorId" :id="association.errorId" :class="styles.errorText(size)">
         {{ errorText }}
       </p>
     </div>

@@ -1,4 +1,27 @@
-import { cn } from 'cn';
+import { bodyInk, defineVariants, fixedFocusRing, focusSurface } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
+
+const variants = {
+  padding: defineVariants(
+    { dense: '[&_:is(td,th)]:py-3', normal: '[&_:is(td,th)]:py-5' },
+    'normal',
+  ),
+  stripe: defineVariants(
+    { enabled: '[&_tr:nth-child(even)]:bg-dads-gray-50', disabled: '' },
+    'disabled',
+  ),
+  rowHover: defineVariants(
+    { enabled: 'hover:[&_tr:hover]:bg-dads-key-50', disabled: '' },
+    'disabled',
+  ),
+  border: defineVariants(
+    {
+      emphasized: '[&_:where(td,th)]:border-dads-gray-500',
+      normal: '[&_:where(td,th)]:border-dads-gray-420',
+    },
+    'normal',
+  ),
+};
 
 export function tableClasses(
   dense: boolean,
@@ -8,12 +31,10 @@ export function tableClasses(
 ) {
   return cn(
     styles.table,
-    dense ? '[&_:is(td,th)]:py-3' : '[&_:is(td,th)]:py-5',
-    striped || highlightRows
-      ? '[&_:where(td,th)]:border-dads-gray-500'
-      : '[&_:where(td,th)]:border-dads-gray-420',
-    striped && '[&_tr:nth-child(even)]:bg-dads-gray-50',
-    highlightRows && 'hover:[&_tr:hover]:bg-dads-key-50',
+    variants.padding(dense ? 'dense' : undefined),
+    variants.border(striped || highlightRows ? 'emphasized' : undefined),
+    variants.stripe(striped ? 'enabled' : undefined),
+    variants.rowHover(highlightRows ? 'enabled' : undefined),
     className,
   );
 }
@@ -27,66 +48,73 @@ export const sortIcons = {
 };
 
 export const styles = {
-  root: 'dads-table m-0 flex flex-col items-start gap-y-4 font-dads text-dads-gray-800 text-base/[1.7] tracking-[0.02em] data-[size=dense]:leading-[1.3] [&_[data-width=full]]:w-full [&_[data-layout=fixed]]:table-fixed',
-  caption: 'dads-table__caption font-bold text-[1.0625rem]',
-  table: [
-    'dads-table__table border-collapse [&_:is(th,td)]:px-4 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-baseline [&_th]:font-bold',
-    '[&_th[scope]]:bg-dads-gray-100 [&_th[scope]]:text-dads-gray-900 [&_th[scope]]:border-dads-gray-500',
+  root: cn(
+    'dads-component-defaults',
+    'm-0 flex flex-col items-start gap-y-4',
+    bodyInk,
+    'data-[size=dense]:leading-[1.3]',
+    '**:data-[layout=fixed]:table-fixed **:data-[width=full]:w-full',
+  ),
+  caption: 'text-[1.0625rem] font-bold',
+  table: cn(
+    'border-collapse',
+    '[&_:is(th,td)]:px-4 [&_:is(th,td)]:text-start [&_:is(th,td)]:align-baseline [&_th]:font-bold',
+    '[&_th[scope]]:border-dads-gray-500 [&_th[scope]]:bg-dads-gray-100 [&_th[scope]]:text-dads-gray-900',
     '[&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b [&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b-dads-black',
-    '[&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-r [&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-r-dads-black',
+    '[&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-e [&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-e-dads-black',
     '[&[data-selectable]>:is(thead,tbody,tfoot)>tr>:where(td,th)]:border-dads-gray-500',
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child:has(>.dads-checkbox:only-child>.dads-checkbox\_\_label:empty)]:relative`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child:has(>.dads-checkbox:only-child>.dads-checkbox\_\_label:empty)]:box-border`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child:has(>.dads-checkbox:only-child>.dads-checkbox\_\_label:empty)]:w-10`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child:has(>.dads-checkbox:only-child>.dads-checkbox\_\_label:empty)]:p-0`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child>.dads-checkbox:only-child:has(>.dads-checkbox\_\_label:empty)]:absolute`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child>.dads-checkbox:only-child:has(>.dads-checkbox\_\_label:empty)]:inset-0`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child>.dads-checkbox:only-child:has(>.dads-checkbox\_\_label:empty)]:grid`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child>.dads-checkbox:only-child:has(>.dads-checkbox\_\_label:empty)]:w-auto`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child>.dads-checkbox:only-child:has(>.dads-checkbox\_\_label:empty)]:justify-center`,
-    String.raw`[&[data-selectable]>:is(thead,tbody)>tr>:first-child>.dads-checkbox:only-child:has(>.dads-checkbox\_\_label:empty)]:pt-2.5`,
-    '[&[data-selectable]>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(white,white)_top/100%_1px_no-repeat,linear-gradient(90deg,white,white)_left/var(--dads-table-selection-inset,0px)_100%_no-repeat,var(--color-key-100)]',
-    "[&[data-selectable]:is([data-cell-border=''],[data-cell-border~=left])>tbody>tr>:is(td,th)]:[--dads-table-selection-inset:1px]",
-    "[&[data-selectable]>tbody:is([data-cell-border=''],[data-cell-border~=left])>tr>:is(td,th)]:[--dads-table-selection-inset:1px]",
-    '[&[data-selectable]:is([data-cell-border~=right])>tbody>tr>:is(td,th)+:is(td,th)]:[--dads-table-selection-inset:1px]',
-    '[&[data-selectable]>tbody[data-cell-border~=right]>tr>:is(td,th)+:is(td,th)]:[--dads-table-selection-inset:1px]',
-    "[&:is([data-cell-border=''])_:where(td,th)]:border [&_[data-cell-border='']_:where(td,th)]:border",
-    '[&[data-cell-border~=bottom]_:where(td,th)]:border-b [&_[data-cell-border~=bottom]_:where(td,th)]:border-b',
-    '[&[data-cell-border~=top]_:where(td,th)]:border-t [&_[data-cell-border~=top]_:where(td,th)]:border-t',
-    '[&[data-cell-border~=right]_:where(td,th)]:border-r [&_[data-cell-border~=right]_:where(td,th)]:border-r',
-    '[&[data-cell-border~=left]_:where(td,th)]:border-l [&_[data-cell-border~=left]_:where(td,th)]:border-l',
-  ].join(' '),
-  sortHeader: 'dads-table__sort-header [[data-size=dense]_&[data-sort-header]]:py-0',
+    'dads-selectable-empty-cell:relative',
+    'dads-selectable-empty-cell:box-border',
+    'dads-selectable-empty-cell:w-10',
+    'dads-selectable-empty-cell:p-0',
+    'dads-selectable-empty-checkbox:absolute',
+    'dads-selectable-empty-checkbox:inset-0',
+    'dads-selectable-empty-checkbox:grid',
+    'dads-selectable-empty-checkbox:w-auto',
+    'dads-selectable-empty-checkbox:justify-center',
+    'dads-selectable-empty-checkbox:pt-2.5',
+    '[&[data-selectable]>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/0px_100%_no-repeat,var(--color-key-100)]',
+    "[&[data-selectable]:is([data-cell-border=''],[data-cell-border~=left])>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]",
+    "[&[data-selectable]>tbody:is([data-cell-border=''],[data-cell-border~=left])>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]",
+    '[&[data-selectable]:is([data-cell-border~=right])>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)+:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]',
+    '[&[data-selectable]>tbody[data-cell-border~=right]>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)+:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]',
+    "[&_[data-cell-border='']_:where(td,th)]:border [&:is([data-cell-border=''])_:where(td,th)]:border",
+    '[&_[data-cell-border~=bottom]_:where(td,th)]:border-b [&[data-cell-border~=bottom]_:where(td,th)]:border-b',
+    '[&_[data-cell-border~=top]_:where(td,th)]:border-t [&[data-cell-border~=top]_:where(td,th)]:border-t',
+    '[&_[data-cell-border~=right]_:where(td,th)]:border-e [&[data-cell-border~=right]_:where(td,th)]:border-e',
+    '[&_[data-cell-border~=left]_:where(td,th)]:border-s [&[data-cell-border~=left]_:where(td,th)]:border-s',
+  ),
+  sortHeader: '[[data-size=dense]_&[data-sort-header]]:py-0',
   sortInner: 'flex items-start justify-between gap-x-1',
   sortLabel: 'min-w-0 py-2 [[data-size=dense]_&]:py-[0.6875rem]',
-  sortButton: [
-    'inline-flex max-w-full cursor-pointer items-start gap-x-1 text-left underline underline-offset-3 hover:decoration-3',
-    'focus-visible:rounded-sm focus-visible:bg-dads-yellow-300',
-  ].join(' '),
-  sortIcon: 'block size-6 shrink-0 self-start mt-0.5 [[data-size=dense]_&]:-mt-0.5',
-  headerAction: '-mr-4 shrink-0',
-  scroll: [
-    'dads-table__scroll',
+  sortButton: cn(
+    'inline-flex max-w-full cursor-pointer items-start gap-x-1',
+    'text-start underline underline-offset-3',
+    'hover:decoration-3',
+    focusSurface,
+  ),
+  sortIcon: 'mt-0.5 block size-6 shrink-0 self-start [[data-size=dense]_&]:-mt-0.5',
+  headerAction: '-me-4 shrink-0',
+  scroll: cn(
     'relative w-full min-w-0',
-    `[&[data-overflow-x]:not([data-at-x-start])::before]:content-['']`,
+    `[&[data-overflow-x]:not([data-at-x-start])::before]:dads-content-empty`,
     '[&[data-overflow-x]:not([data-at-x-start])::before]:absolute',
     '[&[data-overflow-x]:not([data-at-x-start])::before]:z-1',
-    '[&[data-overflow-x]:not([data-at-x-start])::before]:[inset-block:0]',
+    '[&[data-overflow-x]:not([data-at-x-start])::before]:inset-y-0',
     '[&[data-overflow-x]:not([data-at-x-start])::before]:w-6',
     '[&[data-overflow-x]:not([data-at-x-start])::before]:pointer-events-none',
-    `[&[data-overflow-x]:not([data-at-x-end])::after]:content-['']`,
+    `[&[data-overflow-x]:not([data-at-x-end])::after]:dads-content-empty`,
     '[&[data-overflow-x]:not([data-at-x-end])::after]:absolute',
     '[&[data-overflow-x]:not([data-at-x-end])::after]:z-1',
-    '[&[data-overflow-x]:not([data-at-x-end])::after]:[inset-block:0]',
+    '[&[data-overflow-x]:not([data-at-x-end])::after]:inset-y-0',
     '[&[data-overflow-x]:not([data-at-x-end])::after]:w-6',
     '[&[data-overflow-x]:not([data-at-x-end])::after]:pointer-events-none',
-    'before:left-0 before:[background:linear-gradient(to_right,var(--color-neutral-opacity-gray-400),transparent)]',
-    'after:right-0 after:[background:linear-gradient(to_left,var(--color-neutral-opacity-gray-400),transparent)]',
-  ].join(' '),
-  viewport: [
-    'dads-table__viewport',
-    'w-full overflow-x-auto',
-    'focus-visible:[outline:4px_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-    'focus-visible:[box-shadow:0_0_0_2px_var(--color-primitive-yellow-300)]',
-  ].join(' '),
+    // linear-gradient rejects logical directions, so RTL reverses the physical fade.
+    'before:inset-s-0 after:inset-e-0',
+    'before:[background:linear-gradient(to_right,var(--color-neutral-opacity-gray-400),transparent)]',
+    'after:[background:linear-gradient(to_left,var(--color-neutral-opacity-gray-400),transparent)]',
+    'rtl:before:[background:linear-gradient(to_left,var(--color-neutral-opacity-gray-400),transparent)]',
+    'rtl:after:[background:linear-gradient(to_right,var(--color-neutral-opacity-gray-400),transparent)]',
+  ),
+  viewport: cn('w-full overflow-x-auto', fixedFocusRing),
 };

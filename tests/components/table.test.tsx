@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import TableExample from '../../examples/table';
+import TableExample from '../../app/react/examples/table';
 
 test('names the table from the caption and associates headers with both axes and totals', async () => {
   const screen = await render(<TableExample />);

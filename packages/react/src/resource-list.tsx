@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { useId } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { styles, parts, resourceClasses } from '@dads-ui/styles/resource-list';
@@ -61,7 +61,7 @@ export function ResourceListItem({
   const content = (
     <>
       {selection && (
-        <label className={cn(`dads-${selection.type}`, parts.label)}>
+        <label className={parts.label}>
           <input
             {...selection}
             className={styles.control}

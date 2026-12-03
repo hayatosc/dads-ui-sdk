@@ -100,7 +100,7 @@ const classes = computed(() =>
       </p>
       <slot />
     </div>
-    <div v-if="link || $slots.actions" :class="classes.actions">
+    <div v-if="link || $slots.actions" :class="classes.actions" :style="classes.actionStyle">
       <a v-if="link" :class="styles.link" :href="link.href">{{ link.label }}</a>
       <slot v-else name="actions" />
     </div>

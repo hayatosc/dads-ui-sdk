@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
-import HorizontalMenuExample from '../../vue/examples/horizontal-menu.vue';
+import HorizontalMenuExample from '../../app/vue/examples/horizontal-menu.vue';
 
 const items = [
   { label: 'Service contact information', href: '#contact' },
@@ -135,7 +135,7 @@ test('HorizontalMenu wraps at narrow widths, fits the open panel, and follows a 
   await trigger.click();
   const forms = nav.getByRole('link', { name: 'Application forms' });
   await expect.element(forms).toBeInViewport({ ratio: 1 });
-  const panel = forms.element().closest('.dads-horizontal-menu__panel');
+  const panel = forms.element().closest('[data-open]:has(a)');
   expect(panel?.id).toBe(trigger.element().getAttribute('aria-controls'));
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   await trigger.click();

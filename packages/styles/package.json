@@ -6,6 +6,7 @@
   "exports": {
     "./theme.css": "./theme.css",
     "./tailwind.css": "./tailwind.css",
+    "./dads-cn": "./src/dads-cn.ts",
     "./*": "./src/*.styles.ts"
   },
   "dependencies": {

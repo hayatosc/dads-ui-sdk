@@ -4,7 +4,7 @@ import { createSSRApp, h, nextTick, shallowRef } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { render } from 'vitest-browser-vue';
 import Radio, { RadioGroup } from '@dads-ui/vue/radio';
-import Example from '../../vue/examples/radio.vue';
+import Example from '../../app/vue/examples/radio.vue';
 
 function nativeInput(element: Element) {
   if (!(element instanceof HTMLInputElement)) throw new Error('Expected a native input');

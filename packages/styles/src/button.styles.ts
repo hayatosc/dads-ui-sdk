@@ -1,46 +1,54 @@
-import { cn } from 'cn';
+import { mediumActionDimensions, trackedFont, defineVariants, focusHalo } from './presets.styles';
+import { cn } from '@dads-ui/styles/dads-cn';
 
-export const base = [
-  'dads-button box-border flex w-fit max-w-full items-center justify-center gap-x-1',
-  'font-dads font-bold tracking-[0.02em] underline-offset-3',
-  'focus-visible:outline-4 focus-visible:outline-solid focus-visible:outline-dads-black focus-visible:outline-offset-2',
-  'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
+export const base = cn(
+  'dads-component-defaults',
+  'box-border flex w-fit max-w-full items-center justify-center gap-x-1',
+  trackedFont,
+  'font-bold underline-offset-3',
+  'focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-dads-black focus-visible:outline-solid',
+  focusHalo,
   'disabled:cursor-default aria-disabled:cursor-default',
-  String.raw`[&_.dads-button\_\_icon]:shrink-0`,
-].join(' ');
+);
 
 export const variants = {
-  'solid-fill': [
+  'solid-fill': cn(
     'border-4 border-double border-transparent bg-dads-key-900 text-dads-white no-underline',
     'hover:bg-dads-key-1000 hover:underline hover:decoration-1 active:bg-dads-key-1200 active:underline',
-    '[&:is(:disabled,[aria-disabled=true])]:bg-dads-gray-300 [&:is(:disabled,[aria-disabled=true])]:text-dads-gray-50',
-    '[&:is(:disabled,[aria-disabled=true])]:no-underline forced-colors:[&:is(:disabled,[aria-disabled=true])]:border-[GrayText] forced-colors:[&:is(:disabled,[aria-disabled=true])]:text-[GrayText]',
-  ].join(' '),
-  outline: [
+    '[:disabled,[aria-disabled=true]]:bg-dads-gray-300 [:disabled,[aria-disabled=true]]:text-dads-gray-50',
+    'dads-forced-disabled-control:border-[GrayText] dads-forced-disabled-control:text-[GrayText]',
+    '[:disabled,[aria-disabled=true]]:no-underline',
+  ),
+  outline: cn(
     'border border-solid border-current bg-dads-white text-dads-key-900 no-underline',
     'hover:bg-dads-key-200 hover:text-dads-key-1000 hover:underline hover:decoration-1',
     'active:bg-dads-key-300 active:text-dads-key-1200 active:underline',
-    '[&:is(:disabled,[aria-disabled=true])]:bg-dads-white [&:is(:disabled,[aria-disabled=true])]:text-dads-gray-300',
-    '[&:is(:disabled,[aria-disabled=true])]:no-underline forced-colors:[&:is(:disabled,[aria-disabled=true])]:border-[GrayText] forced-colors:[&:is(:disabled,[aria-disabled=true])]:text-[GrayText]',
-  ].join(' '),
-  text: [
+    '[:disabled,[aria-disabled=true]]:bg-dads-white [:disabled,[aria-disabled=true]]:text-dads-gray-300',
+    'dads-forced-disabled-control:border-[GrayText] dads-forced-disabled-control:text-[GrayText]',
+    '[:disabled,[aria-disabled=true]]:no-underline',
+  ),
+  text: cn(
     'border-none bg-transparent text-dads-key-900 underline decoration-1',
     'hover:bg-dads-key-50 hover:text-dads-key-1000 hover:decoration-3',
-    'active:bg-dads-key-100 active:text-dads-key-1200 focus-visible:bg-dads-yellow-300',
-    '[&:is(:disabled,[aria-disabled=true])]:bg-transparent [&:is(:disabled,[aria-disabled=true])]:text-dads-gray-300',
-    '[&:is(:disabled,[aria-disabled=true])]:[text-decoration-thickness:revert] [&[aria-disabled=true]:focus-visible]:bg-dads-yellow-300 forced-colors:[&:is(:disabled,[aria-disabled=true])]:text-[GrayText]',
-  ].join(' '),
+    'focus-visible:bg-dads-yellow-300 active:bg-dads-key-100 active:text-dads-key-1200',
+    '[:disabled,[aria-disabled=true]]:bg-transparent [:disabled,[aria-disabled=true]]:text-dads-gray-300',
+    'dads-forced-disabled-control:text-[GrayText]',
+    '[:disabled,[aria-disabled=true]]:[text-decoration-thickness:revert]',
+    '[&[aria-disabled=true]:focus-visible]:bg-dads-yellow-300',
+  ),
 };
 
-export const smallTarget =
-  "relative after:absolute after:inset-0 after:m-auto after:h-11 after:content-['']";
+export const smallTarget = 'relative after:absolute after:inset-0 after:m-auto after:h-11';
 
 export const sizes = {
   lg: 'min-h-14 min-w-34 rounded-lg px-4 py-3 text-base/none',
-  md: 'min-h-12 min-w-24 rounded-lg px-4 py-2 text-base/none',
+  md: cn(mediumActionDimensions, 'rounded-lg text-base/none'),
   sm: `${smallTarget} min-h-9 min-w-20 rounded-md px-3 py-0.5 text-base/none`,
   xs: `${smallTarget} min-h-7 min-w-18 rounded-sm px-2 py-0.5 text-sm/none`,
 };
+
+const appearance = defineVariants(variants, 'solid-fill');
+const dimensions = defineVariants(sizes, 'md');
 
 export type Appearance = { variant?: keyof typeof variants; size?: keyof typeof sizes };
 
@@ -49,5 +57,5 @@ export function buttonClasses(
   size: keyof typeof sizes,
   className = '',
 ) {
-  return cn(base, variants[variant], sizes[size], className);
+  return cn(base, appearance(variant), dimensions(size), className);
 }

@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import ChipTag from '@dads-ui/vue/chip-tag';
-import ChipTagExample from '../../vue/examples/chip-tag.vue';
+import ChipTagExample from '../../app/vue/examples/chip-tag.vue';
 
 test('ChipTag removes only the targeted condition and returns focus so it can be selected again', async () => {
   const view = await render(ChipTagExample);
@@ -11,7 +11,11 @@ test('ChipTag removes only the targeted condition and returns focus so it can be
   const walkIn = view.getByRole('checkbox', { name: '予約不要', exact: true });
   const onlineTag = view.getByRole('button', { name: 'オンライン対応を解除', exact: true });
   const walkInTag = view.getByRole('button', { name: '予約不要を解除', exact: true });
-  await expect.element(onlineTag).toHaveStyle({ borderRadius: '9999px', minHeight: '32px' });
+  await expect.element(onlineTag).toHaveClass('rounded-full');
+  await expect.element(onlineTag).toHaveStyle({ minHeight: '32px' });
+  expect(
+    Number.parseFloat(getComputedStyle(onlineTag.element()).borderTopLeftRadius),
+  ).toBeGreaterThanOrEqual(16);
 
   for (const control of [online, walkIn, onlineTag]) {
     await userEvent.tab();

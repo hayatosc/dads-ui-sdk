@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h, onErrorCaptured } from 'vue';
 import ImageSlider, { type CarouselSlide } from '@dads-ui/vue/image-slider';
-import ImageSliderExample from '../../vue/examples/image-slider.vue';
+import ImageSliderExample from '../../app/vue/examples/image-slider.vue';
 
 function colorImages(count: number): CarouselSlide[] {
   return Array.from({ length: count }, (_, index) => ({

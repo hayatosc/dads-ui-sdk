@@ -17,7 +17,7 @@ test('confirmation is genuinely modal, with non-destructive Escape and a working
   expect(await dialog.evaluate((element) => element.matches(':modal'))).toBe(true);
   await expect(root).toHaveCSS('overflow', 'clip');
   await expect(page.locator('body')).toHaveCSS('scrollbar-gutter', 'stable');
-  await expect(dialog.locator('.dads-modal-dialog__dialog')).toHaveCSS('border-radius', '8px');
+  await expect(dialog.locator(':scope > div')).toHaveCSS('border-radius', '8px');
   await expect(dialog.getByText('更新したメモ')).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('button', { name: '閉じる' })).toBeFocused();

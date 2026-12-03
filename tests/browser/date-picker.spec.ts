@@ -10,7 +10,10 @@ test('typed segments preserve focus, reject impossible dates and submit an ISO d
   const day = group.getByRole('textbox', { name: '日', exact: true });
   const hint = '例：2026年10月16日。直接入力するか、カレンダーから選択してください。';
   await expect(group).toHaveAccessibleDescription(hint);
-  await expect(group.locator('.dads-date-picker__inputs')).toHaveCSS('height', '48px');
+  await expect(group.locator('div:has(> label > input[inputmode="numeric"])')).toHaveCSS(
+    'height',
+    '48px',
+  );
   await year.fill('2025');
   await expect(year).toBeFocused();
   await year.press('End');

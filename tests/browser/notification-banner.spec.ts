@@ -1,5 +1,37 @@
 import { expect, test } from '@playwright/test';
 
+for (const route of ['/', '/vue/']) {
+  test(`keeps the action palette local and above normal stylesheet declarations on ${route}`, async ({
+    page,
+  }) => {
+    await page.goto(`${route}?component=notification-banner`);
+    const link = page.getByRole('link', { name: '新しい受付時間を確認する' });
+    await expect(link).toHaveCSS('background-color', 'rgb(0, 23, 193)');
+    await page.addStyleTag({
+      content: 'section[data-style][aria-labelledby] > div:has(> a) { --color-key-900: red; }',
+    });
+    await expect(link).toHaveCSS('background-color', 'rgb(0, 23, 193)');
+    await page.addStyleTag({
+      content: 'section[data-style][aria-labelledby] { --color-primitive-blue-900: green; }',
+    });
+    await expect(link).toHaveCSS('background-color', 'rgb(0, 128, 0)');
+  });
+
+  test(`preserves physical heading margins on ${route} in vertical writing`, async ({ page }) => {
+    await page.goto(`${route}?component=notification-banner`);
+    const heading = page.getByRole('heading', { name: /受付時間を変更します/ });
+    await expect(heading).toBeVisible();
+    await page.addStyleTag({
+      content:
+        '@layer components { section[data-style][aria-labelledby] > :is(h2, h3, h4, h5, h6) { writing-mode: vertical-rl; margin: 12px; } }',
+    });
+    await expect(heading).toHaveCSS('margin-top', '0px');
+    await expect(heading).toHaveCSS('margin-bottom', '0px');
+    await expect(heading).toHaveCSS('margin-left', '12px');
+    await expect(heading).toHaveCSS('margin-right', '12px');
+  });
+}
+
 test('announces dismissal, remembers it and supports keyboard restoration', async ({ page }) => {
   await page.goto('/?component=notification-banner');
   const banner = page.getByRole('region', { name: /受付時間を変更します/ });

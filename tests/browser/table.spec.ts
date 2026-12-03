@@ -60,6 +60,9 @@ for (const [framework, route] of [
     const rowHeader = row.getByRole('rowheader');
     const otherHeader = other.getByRole('rowheader');
     await expect(rowHeader).toHaveCSS('background-color', 'rgb(230, 230, 230)');
+    await table.evaluate((element) => {
+      element.style.setProperty('--color-neutral-white', '#e5e5e5');
+    });
     await checkbox.press('Space');
     await expect(checkbox).toBeChecked();
     for (const cell of await row.locator('td, th').all()) {
@@ -110,6 +113,27 @@ for (const [framework, route] of [
     await expect(table.locator('[aria-sort]')).toHaveCount(0);
     await expect(names).toHaveText(initialOrder);
     await expect(morningHeader).toHaveCSS('padding-top', '20px');
+    const label = morning.locator('..');
+    const icon = morning.locator('svg');
+    const container = table.locator('xpath=ancestor::*[@data-size][1]');
+    await expect(label).toHaveCSS('padding-block-start', '8px');
+    await expect(icon).toHaveCSS('margin-top', '2px');
+    await container.evaluate((element) => element.setAttribute('data-size', 'dense'));
+    await expect(label).toHaveCSS('padding-block-start', '11px');
+    await expect(icon).toHaveCSS('margin-top', '-2px');
+    const consumerStyles = await page.addStyleTag({
+      content: '@layer utilities { .consumer-table-sort { padding-block: 1px; margin-top: 1px; } }',
+    });
+    await container.evaluate((element) => element.style.setProperty('--dads-space', '0.5rem'));
+    await label.evaluate((element) => element.classList.add('consumer-table-sort'));
+    await icon.evaluate((element) => element.classList.add('consumer-table-sort'));
+    await expect(label).toHaveCSS('padding-block-start', '11px');
+    await expect(icon).toHaveCSS('margin-top', '-4px');
+    await consumerStyles.evaluate((element) => element.parentNode?.removeChild(element));
+    await container.evaluate((element) => {
+      element.style.removeProperty('--dads-space');
+      element.setAttribute('data-size', 'normal');
+    });
     await expect(morning).toHaveCSS('text-decoration-line', 'underline');
     await morning.press('Enter');
     await expect(morning).toBeFocused();

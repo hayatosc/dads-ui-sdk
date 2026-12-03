@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, shallowRef } from 'vue';
 import Drawer, { DrawerClose } from '@dads-ui/vue/drawer';
-import DrawerExample from '../../vue/examples/drawer.vue';
+import DrawerExample from '../../app/vue/examples/drawer.vue';
 
 test('Drawer opens a named right-edge modal, blocks background interaction, and restores the trigger', async () => {
   await page.viewport(1024, 700);
@@ -125,7 +125,7 @@ test('Drawer fits narrow viewports, keeps the body scrollable, and supports left
     width: 288,
     height: 640,
   });
-  const body = element.querySelector('.dads-drawer__body');
+  const body = element.querySelector(':scope > div:last-child');
   if (!body) throw new Error('Expected a drawer body');
   expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
   body.scrollTop = body.scrollHeight;

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, normalizeClass, onMounted, ref, watch, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { Progress, ProgressLabel, ProgressValue } from '@ui-sdk/vue/progress';
 import {
   formatPercent,
@@ -85,7 +85,13 @@ onMounted(() => {
     :format="formatPercent"
     :style="percent === null ? undefined : { '--value': percent }"
     :data-type="layout"
-    :class="cn(styles.root, normalizeClass(props.class))"
+    :class="
+      cn(
+        styles.root,
+        kind === 'linear' ? styles.linearUnderlay : styles.radialUnderlay,
+        normalizeClass(props.class),
+      )
+    "
   >
     <ProgressGraphic :kind="kind" :small="small" :indeterminate="percent === null" />
     <span>

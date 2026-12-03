@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import DadsTable from '@dads-ui/vue/table';
-import TableExample from '../../vue/examples/table.vue';
+import TableExample from '../../app/vue/examples/table.vue';
 
 const sampleRows = '<tbody><tr><th scope="row">Applications</th><td>8</td></tr></tbody>';
 

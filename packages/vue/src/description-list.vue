@@ -4,7 +4,7 @@ export { default as DescriptionListItem } from './description-list.item.vue';
 
 <script setup lang="ts">
 import { normalizeClass, type HTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { styles } from '@dads-ui/styles/description-list';
 
 interface DescriptionListProps {

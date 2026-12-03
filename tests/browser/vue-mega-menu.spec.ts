@@ -13,8 +13,8 @@ test('Vue catalogue loads MegaMenu with a shared viewport anchored to the whole 
   await expect(catalogueLink).toHaveAttribute('aria-current', 'page');
   const nav = page.getByRole('navigation', { name: '手続メニュー' });
   const trigger = nav.getByRole('button', { name: '窓口案内' });
-  const list = nav.locator('.dads-mega-menu__list');
-  const viewport = nav.locator('.dads-mega-menu__viewport');
+  const list = nav.locator('[data-slot="navigation-menu-list"]');
+  const viewport = nav.locator('[data-slot="navigation-menu-viewport"]');
   await expect(trigger).toHaveCSS('min-height', '64px');
   await trigger.click();
   await expect(viewport).toHaveCSS('border-top-width', '1px');

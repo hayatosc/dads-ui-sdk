@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { normalizeClass, type AnchorHTMLAttributes } from 'vue';
-import { cn } from 'cn';
+import { cn } from '@dads-ui/styles/dads-cn';
 import { NavigationMenuItem, NavigationMenuLink } from '@ui-sdk/vue/navigation-menu';
 import { typedAttrs } from './typed-attrs';
 import { styles } from '@dads-ui/styles/mega-menu';

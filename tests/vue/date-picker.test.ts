@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
 import DatePicker, { Calendar } from '@dads-ui/vue/date-picker';
-import Example from '../../vue/examples/date-picker.vue';
+import Example from '../../app/vue/examples/date-picker.vue';
 import DatePickerReadonly from './DatePickerReadonly.vue';
 
 function fixedToday() {
