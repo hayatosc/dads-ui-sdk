@@ -92,6 +92,15 @@ test('the React example heading keeps its spacing on the block axis in vertical 
   await expect(title).toHaveCSS('margin-bottom', '0px');
 });
 
+test('catalogue preflight uses the DADS sans family', async ({ page }) => {
+  for (const href of ['/', '/vue/']) {
+    await page.goto(href);
+    const root = page.locator('html');
+    await expect(root).toHaveCSS('font-family', /Noto Sans JP/u);
+    await expect(root).not.toHaveCSS('font-family', /Segoe UI/u);
+  }
+});
+
 test('React catalogue typography does not apply component link and focus styles to native markup', async ({
   page,
 }) => {

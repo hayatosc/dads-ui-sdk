@@ -27,10 +27,8 @@
   --catalogue-grid-background: #f5f8fc;
   --shadow-catalogue-focus: 0 0 0 2px #ffd43d;
 
-  /* Preflight reads this after --font-sans is gone. The stack matches Tailwind's default. */
-  --default-font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
-    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  /* Preflight reads this after --font-sans is gone. DADS specifies Noto Sans JP, not Tailwind's system stack. */
+  --default-font-family: var(--font-family-sans);
   --font-catalogue-sans: var(--font-family-sans);
   --font-catalogue-mono: ui-monospace, monospace;
   --font-mono:

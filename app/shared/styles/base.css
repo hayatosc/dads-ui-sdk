@@ -1,4 +1,9 @@
 @layer base {
+  html {
+    /* Match the Noto Sans JP x-height if the face has not loaded yet. */
+    font-size-adjust: from-font;
+  }
+
   body {
     font-size: 1rem;
     line-height: 1.5;
