@@ -5,12 +5,12 @@ export type StepState = keyof typeof numberStates;
 
 const badgeStyles = {
   size: {
-    small: 'inset-s-[calc(50%+0.25rem)] -top-2.25 [&>svg]:size-5',
+    small: 'inset-s-[calc(50%+0.25rem)] -top-2.25 dads-child-svg:size-5',
     normal: 'inset-s-[calc(50%+0.375rem)] -top-2.5',
   },
   color: {
-    complete: 'forced-colors:[&_circle]:fill-[CanvasText] forced-colors:[&_path]:fill-[Canvas]',
-    other: 'forced-colors:[&_path]:fill-[CanvasText]',
+    complete: 'forced-colors:dads-in-circle:fill-[CanvasText] forced-colors:dads-in-path:fill-[Canvas]',
+    other: 'forced-colors:dads-in-path:fill-[CanvasText]',
   },
   visibleLabel: cn(
     'absolute -inset-x-full top-[calc(100%+0.5rem)] mx-auto h-[1.2em] w-[4em]',
@@ -136,7 +136,7 @@ const numberStates = {
 };
 
 const parts = {
-  stateIcon: cn('absolute', 'rounded-full bg-dads-white', '[&>svg]:block [&>svg]:max-w-none'),
+  stateIcon: cn('absolute', 'rounded-full bg-dads-white', 'dads-child-svg:block dads-child-svg:max-w-none'),
   header: cn(
     'group/step',
     'block',

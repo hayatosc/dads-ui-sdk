@@ -28,7 +28,7 @@ export const styles = {
     `before:content-['_']`,
   ),
   status: cn(
-    'ms-1 inline-block rounded-lg [outline:1px_solid_transparent]',
+    'ms-1 inline-block rounded-lg dads-outline-transparent',
     'bg-dads-gray-536 p-2 text-base font-normal text-dads-white',
     'leading-none tracking-[0.02em]',
   ),

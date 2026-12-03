@@ -36,7 +36,7 @@ export const styles = {
     'max-w-[calc(100vw-1rem)] overflow-y-auto',
     'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] border',
     'border-solid border-dads-gray-420 bg-dads-white px-0 py-4',
-    '[box-shadow:var(--elevation-1)]',
+    'dads-elevation-1',
     '**:data-disabled:text-dads-gray-600',
   ),
 };

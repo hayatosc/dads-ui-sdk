@@ -19,9 +19,9 @@ import { styles as tab } from '../../packages/styles/src/tab.styles';
 import { tableClasses } from '../../packages/styles/src/table.styles';
 
 await test('the published Tab decoration retains its custom content utility alongside caller utilities', () => {
-  const override = '[&>span::before]:content-none';
+  const override = 'dads-child-span-before:content-none';
   const classes = cn(tab.tab, override).split(' ');
-  assert.ok(classes.includes('[&>span::before]:dads-content-empty'));
+  assert.ok(classes.includes('dads-child-span-before:dads-content-empty'));
   assert.equal(classes.at(-1), override);
 });
 
@@ -45,18 +45,18 @@ await test('Button combines each appearance and size with caller classes last', 
 await test('List spacing stays independent of fixed markers and caller overrides', () => {
   assert.equal(listDefaults.spacing, 4);
   for (const [spacing, padding] of [
-    [0, '[&>li]:py-0'],
-    [4, '[&>li]:py-1'],
-    [8, '[&>li]:py-2'],
-    [12, '[&>li]:py-3'],
+    [0, 'dads-child-li:py-0'],
+    [4, 'dads-child-li:py-1'],
+    [8, 'dads-child-li:py-2'],
+    [12, 'dads-child-li:py-3'],
   ] as const) {
     const normal = listClasses(spacing, false).split(' ');
-    const fixed = listClasses(spacing, true, '[&>li]:py-5').split(' ');
+    const fixed = listClasses(spacing, true, 'dads-child-li:py-5').split(' ');
     assert.ok(normal.includes(padding));
     assert.ok(!normal.includes('list-none'));
     assert.ok(fixed.includes('list-none'));
     assert.ok(!fixed.includes(padding));
-    assert.equal(fixed.at(-1), '[&>li]:py-5');
+    assert.equal(fixed.at(-1), 'dads-child-li:py-5');
   }
 });
 
@@ -87,22 +87,22 @@ await test('table state axes stay independent and a caller can override the chos
     for (const striped of [false, true]) {
       for (const hover of [false, true]) {
         const classes = tableClasses(dense, striped, hover).split(' ');
-        assert.ok(classes.includes(dense ? '[&_:is(td,th)]:py-3' : '[&_:is(td,th)]:py-5'));
+        assert.ok(classes.includes(dense ? 'dads-in-is-td-th:py-3' : 'dads-in-is-td-th:py-5'));
         assert.ok(
           classes.includes(
             striped || hover
-              ? '[&_:where(td,th)]:border-dads-gray-500'
-              : '[&_:where(td,th)]:border-dads-gray-420',
+              ? 'dads-in-where-td-th:border-dads-gray-500'
+              : 'dads-in-where-td-th:border-dads-gray-420',
           ),
         );
-        assert.equal(classes.includes('[&_tr:nth-child(even)]:bg-dads-gray-50'), striped);
-        assert.equal(classes.includes('hover:[&_tr:hover]:bg-dads-key-50'), hover);
+        assert.equal(classes.includes('dads-in-tr-nth-child-even:bg-dads-gray-50'), striped);
+        assert.equal(classes.includes('hover:dads-in-tr-hover:bg-dads-key-50'), hover);
       }
     }
   }
-  const overridden = tableClasses(true, false, false, '[&_:is(td,th)]:py-2').split(' ');
-  assert.ok(overridden.includes('[&_:is(td,th)]:py-2'));
-  assert.ok(!overridden.includes('[&_:is(td,th)]:py-3'));
+  const overridden = tableClasses(true, false, false, 'dads-in-is-td-th:py-2').split(' ');
+  assert.ok(overridden.includes('dads-in-is-td-th:py-2'));
+  assert.ok(!overridden.includes('dads-in-is-td-th:py-3'));
 });
 
 await test('fixed focus slots keep the 4px outline and 2px halo', () => {
@@ -112,10 +112,8 @@ await test('fixed focus slots keep the 4px outline and 2px halo', () => {
     resourceList.control,
     table.viewport,
   ]) {
-    assert.ok(classes.includes('focus-visible:[outline:4px_solid_var(--color-neutral-black)]'));
-    assert.ok(
-      classes.includes('focus-visible:[box-shadow:0_0_0_2px_var(--color-primitive-yellow-300)]'),
-    );
+    assert.ok(classes.includes('focus-visible:dads-focus-outline-fixed'));
+    assert.ok(classes.includes('focus-visible:dads-focus-halo-fixed'));
   }
 });
 

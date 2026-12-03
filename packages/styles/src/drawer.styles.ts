@@ -4,7 +4,7 @@ import { cn } from 'cn';
 export const styles = {
   root: cn(
     'dads-component-defaults',
-    'm-[unset] box-border h-dvh max-h-[unset] w-72 max-w-full [box-shadow:var(--elevation-2)]',
+    'm-[unset] box-border h-dvh max-h-[unset] w-72 max-w-full dads-elevation-2',
     'border-0 bg-dads-white p-0 font-normal text-dads-gray-800',
     trackedFont,
     'text-base/[1.7]',

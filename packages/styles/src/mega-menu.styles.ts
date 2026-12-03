@@ -7,7 +7,7 @@ export const styles = {
     'z-10 max-h-(--available-height) w-[min(var(--anchor-width),var(--available-width))] overflow-auto',
     'border',
     'border-solid border-dads-gray-420 bg-dads-white',
-    '[box-shadow:0_0.25rem_0.5rem_var(--color-neutral-opacity-gray-100)]',
+    'dads-shadow-menu',
   ),
   list: cn(
     'm-0 flex flex-wrap items-stretch p-0',
@@ -30,14 +30,14 @@ export const styles = {
   ),
   content: cn(
     'grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-6 p-6 wrap-anywhere',
-    '[&_a:any-link]:text-dads-key-1000 [&_a:any-link]:underline',
-    '[&_a:any-link]:underline-offset-3',
+    'dads-in-a-any-link:text-dads-key-1000 dads-in-a-any-link:underline',
+    'dads-in-a-any-link:underline-offset-3',
     '[@media(max-width:47.99rem)]:grid-cols-[1fr]',
   ),
   summary: cn(
     'grid content-start justify-items-start gap-3 pe-6',
     '[border-inline-end:1px_solid_var(--color-neutral-solid-gray-420)]',
-    '[&_strong]:text-xl',
+    'dads-in-strong:text-xl',
     '[@media(max-width:47.99rem)]:pe-0 [@media(max-width:47.99rem)]:[border-inline-end:0]',
   ),
   destinations: cn(

@@ -24,9 +24,18 @@ export type CarouselProps = {
   headingAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 } & ({ heading: string; label?: never } | { heading?: never; label: string });
 
-function SlideImage({ slide, decorative = false }: { slide: CarouselSlide; decorative?: boolean }) {
+function SlideImage({
+  slide,
+  decorative = false,
+  backdrop = false,
+}: {
+  slide: CarouselSlide;
+  decorative?: boolean;
+  backdrop?: boolean;
+}) {
   return (
     <img
+      className={backdrop ? 'dads-backdrop-image' : 'block size-auto max-w-full'}
       src={slide.src}
       srcSet={slide.srcSet}
       width={slide.width}
@@ -57,7 +66,7 @@ function Background({ slide, area }: { slide: CarouselSlide; area: 'main' | 'nex
   return (
     <div className={area === 'main' ? styles.mainBg : styles.nextBg} aria-hidden="true">
       <div>
-        <SlideImage slide={slide} decorative />
+        <SlideImage slide={slide} decorative backdrop />
       </div>
     </div>
   );
@@ -190,7 +199,7 @@ export function Carousel({
           <>
             <div className={styles.next}>
               <button type="button" onClick={() => setSelectedId(next.id)}>
-                <span className={styles.nextImageContainer}>
+                <span>
                   <SlideImage slide={next} decorative />
                 </span>
                 <span className={styles.nextImageLabel}>次のスライド</span>

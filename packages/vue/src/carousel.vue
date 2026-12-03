@@ -116,14 +116,14 @@ async function moveVertically(event: KeyboardEvent, from: number) {
           <template v-if="responsive">
             <div :class="styles.next">
               <button type="button" @click="selected = view.next.id">
-                <span :class="styles.nextImageContainer">
+                <span>
                   <CarouselSlideImage :slide="view.next" decorative />
                 </span>
                 <span :class="styles.nextImageLabel">次のスライド</span>
               </button>
             </div>
             <div :class="styles.nextBg" aria-hidden="true">
-              <div><CarouselSlideImage :slide="view.next" decorative /></div>
+              <div><CarouselSlideImage :slide="view.next" decorative backdrop /></div>
             </div>
           </template>
         </div>

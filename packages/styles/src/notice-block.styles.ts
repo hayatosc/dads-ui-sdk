@@ -40,7 +40,7 @@ export const styles = {
   ),
   header: cn(
     'mx-0 mt-0 mb-1 block text-base/[1.7] font-bold tracking-[0.02em]',
-    '[&>span[data-style][data-color]:first-child]:me-1',
+    'dads-child-span-data-style-data-color-first-child:me-1',
   ),
-  body: cn('[&>*:first-child]:mt-0!', '[&>*:last-child]:mb-0!', '[&_details>div]:mt-2'),
+  body: cn('dads-child-first-child:mt-0!', 'dads-child-last-child:mb-0!', 'dads-in-details-div:mt-2'),
 };

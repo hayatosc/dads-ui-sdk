@@ -18,7 +18,7 @@ export const styles = {
     'w-fit rounded-sm border-0 bg-transparent p-0 text-dads-black',
     'flex min-h-11 min-w-11 touch-manipulation flex-col items-center justify-center',
     'font-dads text-[0.6875rem] leading-[1.2] font-bold',
-    'hover:bg-dads-gray-50 hover:[outline:1px_solid]',
+    'hover:bg-dads-gray-50 hover:dads-outline-current',
     yellowFocusRing,
   ),
   hamburgerMenuIconButtonIcon: 'h-7 w-11',

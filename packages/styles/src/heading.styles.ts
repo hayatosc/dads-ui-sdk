@@ -95,7 +95,7 @@ export const parts = {
   root: 'font-dads font-bold dads-component-defaults text-dads-gray-800',
   icon: cn(
     'me-[0.15em]',
-    "after:content-['_'] [&_svg]:inline-block [&_svg]:size-[1.25em] [&_svg]:align-[-0.25em]",
+    "after:content-['_'] dads-in-svg:inline-block dads-in-svg:size-[1.25em] dads-in-svg:align-[-0.25em]",
   ),
   shoulder: 'm-0 font-bold',
   heading: 'm-0 [font:inherit]',

@@ -160,6 +160,13 @@ const config = defineConfig({
             pattern:
               '(?:^|:)!?(?:-?(?:ml|mr|pl|pr|left|right)-|text-(?:left|right)!?$|(?:border-[lr]|rounded-(?:[tb]?[lr]))(?:-|!?$)|inset-\\[)',
           },
+          {
+            pattern: '\\[(?i:box-shadow|outline):',
+          },
+          {
+            // [& > *] stays so CardContent and ResourceList caller overrides remain in the same merge group.
+            pattern: '\\[&(?:>(?!\\*\\])|_)',
+          },
         ],
       },
     ],

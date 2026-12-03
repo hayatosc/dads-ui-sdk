@@ -117,6 +117,6 @@ export const parts = {
     '-mt-[calc((1.5rem-1cap)/2)]',
     'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',
     'forced-colors:fill-[CanvasText]',
-    '[&>svg]:block [&>svg]:size-6',
+    'dads-child-svg:block dads-child-svg:size-6',
   ),
 };

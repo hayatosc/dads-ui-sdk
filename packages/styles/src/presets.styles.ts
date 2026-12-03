@@ -33,15 +33,11 @@ export const linkActive = cn('active:text-dads-orange-800 active:decoration-1');
 
 export const hoverText = cn('hover:bg-dads-gray-50 hover:underline hover:underline-offset-3');
 
-export const focusOutline = cn(
-  'focus-visible:[outline:0.25rem_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
-);
+export const focusOutline = cn('focus-visible:dads-focus-outline focus-visible:outline-offset-2');
 
 export const focusSurface = cn('focus-visible:rounded-sm focus-visible:bg-dads-yellow-300');
 
-export const focusHalo = cn(
-  'focus-visible:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
-);
+export const focusHalo = cn('focus-visible:dads-focus-halo');
 
 export const yellowFocusRing = cn(focusOutline, 'focus-visible:bg-dads-yellow-300', focusHalo);
 
@@ -62,13 +58,10 @@ export const bodyTypography = cn(trackedFont, 'text-base/[1.7] font-normal');
 export const bodyInk = cn(trackedFont, 'text-base/[1.7] text-dads-gray-800');
 
 export const fixedFocusOutline = cn(
-  'focus-visible:[outline:4px_solid_var(--color-neutral-black)] focus-visible:outline-offset-2',
+  'focus-visible:dads-focus-outline-fixed focus-visible:outline-offset-2',
 );
 
-export const fixedFocusRing = cn(
-  fixedFocusOutline,
-  'focus-visible:[box-shadow:0_0_0_2px_var(--color-primitive-yellow-300)]',
-);
+export const fixedFocusRing = cn(fixedFocusOutline, 'focus-visible:dads-focus-halo-fixed');
 
 export const invalidFieldBorder = cn(
   '[:user-invalid,[aria-invalid=true]]:border-dads-error-1',
