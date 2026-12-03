@@ -16,8 +16,8 @@ export const styles = {
     'forced-colors:text-inherit',
     '[details[open]>summary>&]:rotate-180',
   ),
-  iconCircle: '[@media(hover:hover)]:dads-summary-hover:fill-[Canvas]',
-  iconTriangle: '[@media(hover:hover)]:dads-summary-hover:fill-current',
+  iconCircle: '[@media(hover:hover)]:[summary:hover_&]:fill-[Canvas]',
+  iconTriangle: '[@media(hover:hover)]:[summary:hover_&]:fill-current',
   content: 'mx-0 mt-6 mb-0 ps-8',
   backLink: cn(
     '[&:any-link]:flex [&:any-link]:w-fit [&:any-link]:items-start [&:any-link]:gap-1.5',

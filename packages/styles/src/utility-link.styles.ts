@@ -14,11 +14,11 @@ export const styles = {
   leadIcon: cn('inline-block size-4 align-[-0.15em] text-dads-gray-900'),
   label: cn(
     'text-dads-gray-800 underline decoration-1 underline-offset-3',
-    'dads-visited-link:text-dads-gray-800',
-    '[@media(hover:hover)]:dads-hover-ancestor-link:text-dads-gray-800',
-    '[@media(hover:hover)]:dads-hover-ancestor-link:decoration-3',
-    'dads-active-ancestor-link:text-dads-gray-800',
-    'dads-active-ancestor-link:decoration-1',
+    '[a:visited_&]:text-dads-gray-800',
+    '[@media(hover:hover)]:[a:hover_&]:text-dads-gray-800',
+    '[@media(hover:hover)]:[a:hover_&]:decoration-3',
+    '[a:active_&]:text-dads-gray-800',
+    '[a:active_&]:decoration-1',
   ),
   tailIcon: cn('inline-block size-4 align-[-0.15em] text-dads-gray-900'),
 };

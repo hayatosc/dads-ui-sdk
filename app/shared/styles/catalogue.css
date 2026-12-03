@@ -5,5 +5,4 @@
 @import '@dads-ui/styles/theme.css';
 @import '@dads-ui/styles/tailwind.css';
 @import './base.css' layer(base);
-@import './utilities.css';
 @import 'tailwindcss/utilities.css' layer(utilities);

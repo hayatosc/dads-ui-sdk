@@ -42,8 +42,8 @@ export const styles = {
     'p-4',
     '[&:any-link]:text-inherit [&:any-link]:no-underline',
     'not-last:rounded-e-none',
-    'hover:[&:any-link]:bg-dads-gray-50 hover:[&:any-link]:dads-outline-thin',
-    'hover:[[data-interaction=whole]_&:has(:enabled):not(:focus-visible)]:dads-outline-thin',
+    'hover:[&:any-link]:bg-dads-gray-50 hover:[&:any-link]:[outline:0.125rem_solid_var(--color-neutral-black)]',
+    'hover:[[data-interaction=whole]_&:has(:enabled):not(:focus-visible)]:[outline:0.125rem_solid_var(--color-neutral-black)]',
     'hover:[[data-interaction=whole]_&:has(:enabled):not(:focus-visible)]:bg-dads-gray-50',
     'dads-any-link-focus:dads-focus-outline',
     'dads-any-link-focus:outline-offset-2',
@@ -94,12 +94,12 @@ export const styles = {
   actionButton: cn(
     'flex h-full w-11 items-center justify-center rounded-[inherit] border-0 bg-transparent p-0',
     'text-inherit',
-    'dads-enabled-hover:bg-dads-gray-50 dads-enabled-hover:dads-outline-thin dads-enabled-hover:-outline-offset-1',
+    'dads-enabled-hover:bg-dads-gray-50 dads-enabled-hover:[outline:0.125rem_solid_var(--color-neutral-black)] dads-enabled-hover:-outline-offset-1',
     'focus-visible:dads-focus-outline focus-visible:-outline-offset-3',
     'focus-visible:bg-dads-yellow-300 focus-visible:shadow-none',
   ),
   items: 'm-0 grid list-none gap-y-4 p-0 dads-component-defaults',
-  control: cn('m-0 size-6 dads-accent-key', fixedFocusRing),
+  control: cn('m-0 size-6 [accent-color:var(--color-key-900)]', fixedFocusRing),
 };
 
 export const parts = {

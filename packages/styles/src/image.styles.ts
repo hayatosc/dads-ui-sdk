@@ -6,8 +6,8 @@ export const styles = {
   imageArea: cn(
     'dads-framed-image',
     'block',
-    'data-bordered:dads-outline-gray-420 data-bordered:-outline-offset-1',
-    '[&:any-link]:dads-outline-blue-900 [&:any-link]:-outline-offset-1',
+    'data-bordered:[outline:1px_solid_var(--color-neutral-solid-gray-420)] data-bordered:-outline-offset-1',
+    '[&:any-link]:[outline:1px_solid_var(--color-primitive-blue-900)] [&:any-link]:-outline-offset-1',
     'dads-hover-link:outline-4',
     'dads-hover-link:-outline-offset-4',
     'dads-any-link-focus:dads-focus-outline',

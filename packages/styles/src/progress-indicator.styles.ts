@@ -2,7 +2,7 @@ import { bodyTypography } from './presets.styles';
 import { cn } from '@dads-ui/styles/dads-cn';
 
 const bar =
-  'text-dads-key-1200 dads-dash-full dads-dash-offset forced-colors:text-[CanvasText]';
+  'text-dads-key-1200 [stroke-dasharray:100] [stroke-dashoffset:calc(100-clamp(0,_var(--value,_35),_100))] forced-colors:text-[CanvasText]';
 
 export const styles = {
   root: cn(
@@ -27,7 +27,7 @@ export const styles = {
     'animate-[dads-spinner-bar-rotate_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite,dads-spinner-bar-dash_2.5s_cubic-bezier(0.4,0,0.3,1)_infinite]',
   linearBar: bar,
   linearBarIndeterminate:
-    'animate-[dads-linear-rotate_4s_linear_infinite] dads-dash-arc',
+    'animate-[dads-linear-rotate_4s_linear_infinite] [stroke-dasharray:35_65]',
   border: 'text-dads-key-1200 forced-colors:text-[CanvasText]',
   spinner: cn(
     '[&_g]:origin-center',

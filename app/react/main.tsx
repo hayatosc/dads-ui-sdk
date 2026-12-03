@@ -13,7 +13,7 @@ const catalogueFocus = cn(
 
 const styles = {
   mast: cn(
-    'leading-[1.6] text-catalogue-ink catalogue-mark',
+    'leading-[1.6] text-catalogue-ink [border-top:0.375rem_solid_var(--color-key-900)]',
     'border-b border-catalogue-mast-divider',
     catalogueFocus,
   ),
@@ -37,7 +37,7 @@ const styles = {
   mastVersion: 'ms-auto text-[.8rem]',
   intro: cn(
     'grid grid-cols-[minmax(0,1.35fr)_minmax(15rem,.85fr)] items-center gap-[clamp(2rem,6vw,6rem)]',
-    'py-[clamp(3rem,7vw,6rem)] catalogue-rule',
+    'py-[clamp(3rem,7vw,6rem)] [border-bottom:2px_solid_currentColor]',
     '[&_h1]:text-[clamp(2.5rem,5vw,4.5rem)] [&_h1]:leading-[1.2] [&_h1]:font-catalogue-display [&_h1]:tracking-[-.045em]',
     '[&_h1]:mx-0 [&_h1]:my-[1.1rem]',
     '[@media(max-width:45rem)]:grid-cols-[1fr]',
@@ -74,7 +74,7 @@ const styles = {
   specimen: 'border border-solid border-catalogue-specimen-border p-5',
   sampleGrid: cn(
     'my-4 grid place-items-center min-block-44',
-    'catalogue-grid',
+    '[background:radial-gradient(var(--catalogue-grid-dot)_1px,transparent_1px)_0_0/0.8rem_0.8rem,var(--catalogue-grid-background)]',
     '[@media(max-width:45rem)]:min-block-28',
   ),
   sectionHead: cn(

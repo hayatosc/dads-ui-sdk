@@ -19,7 +19,7 @@ export const styles = {
   dialog: cn(
     'box-border flex w-fit shrink-0 flex-col gap-y-3',
     'min-h-0 max-w-full min-w-[min(30rem,calc(100cqw-2rem))] rounded-lg border border-solid',
-    'border-dads-black bg-dads-white dads-elevation-3',
+    'border-dads-black bg-dads-white [box-shadow:var(--elevation-3)]',
     'text-dads-gray-800 scheme-light',
     '[dialog[data-scroll=inner]_&]:shrink',
     '[dialog[data-scroll=inner]_&]:scrollbar-thin',
@@ -47,9 +47,9 @@ export const styles = {
   scrollArea: cn(
     'flex scrollbar-thin flex-col gap-y-3 overflow-y-auto',
     'not-first:-mt-1',
-    'not-first:dads-rule-top-600',
+    'not-first:[border-top:1px_solid_var(--color-neutral-solid-gray-600)]',
     'not-last:mb-1',
-    'not-last:dads-rule-600',
+    'not-last:[border-bottom:1px_solid_var(--color-neutral-solid-gray-600)]',
     'md:gap-y-4',
     'md:not-first:mt-2',
     'md:not-last:mb-2',
@@ -59,6 +59,6 @@ export const styles = {
 export const parts = {
   root: cn(
     'dads-component-defaults',
-    'dads-modal-body:scrollbar-gutter-stable dads-modal-body:overflow-auto dads-modal-html:scrollbar-gutter-auto dads-modal-html:overflow-clip',
+    '[body:has(&:modal)]:scrollbar-gutter-stable [body:has(&:modal)]:overflow-auto [html:has(&:modal)]:scrollbar-gutter-auto [html:has(&:modal)]:overflow-clip',
   ),
 };

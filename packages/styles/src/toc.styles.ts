@@ -21,7 +21,7 @@ export const styles = {
     'dads-component-defaults',
     'w-fit text-base/[1.7] font-normal text-dads-gray-800',
     trackedFont,
-    'data-border:pe-6 data-border:pt-3 data-border:dads-border-420',
+    'data-border:pe-6 data-border:pt-3 data-border:[border:1px_var(--color-neutral-solid-gray-420)]',
     'data-border:ps-5 data-border:pb-6',
     'data-[border=dotted]:border-dotted',
     'data-[border=solid]:border-solid',

@@ -7,7 +7,7 @@ export const styles = {
     'z-10 max-h-(--available-height) w-[min(var(--anchor-width),var(--available-width))] overflow-auto',
     'border',
     'border-solid border-dads-gray-420 bg-dads-white',
-    'dads-shadow-menu',
+    '[box-shadow:0_0.25rem_0.5rem_var(--color-neutral-opacity-gray-100)]',
   ),
   list: cn(
     'm-0 flex flex-wrap items-stretch p-0',
@@ -24,7 +24,7 @@ export const styles = {
     'focus-visible:bg-dads-yellow-300',
     `aria-expanded:font-bold`,
     `[&[aria-expanded='true']::after]:absolute [&[aria-expanded='true']::after]:inset-s-0 [&[aria-expanded='true']::after]:inset-e-0 [&[aria-expanded='true']::after]:inset-bs-auto [&[aria-expanded='true']::after]:inset-be-0`,
-    `[&[aria-expanded='true']::after]:dads-rule-current-4`,
+    `[&[aria-expanded='true']::after]:[border-bottom:4px_solid_currentColor]`,
     `[&[aria-expanded='true']::after]:dads-content-empty`,
     `[&[aria-expanded='true']_svg]:transform-[rotate(180deg)]`,
   ),
@@ -36,7 +36,7 @@ export const styles = {
   ),
   summary: cn(
     'grid content-start justify-items-start gap-3 pe-6',
-    'dads-border-e-420',
+    '[border-inline-end:1px_solid_var(--color-neutral-solid-gray-420)]',
     '[&_strong]:text-xl',
     '[@media(max-width:47.99rem)]:border-e-0 [@media(max-width:47.99rem)]:pe-0',
   ),

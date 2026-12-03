@@ -71,7 +71,7 @@ const parts = {
     'indeterminate:before:block dads-checked-before:block',
   ),
   shape:
-    "indeterminate:before:dads-mark-indeterminate dads-checked-before:dads-mark-checked",
+    "indeterminate:before:[clip-path:path('M2,6h10v2H2Z')] dads-checked-before:[clip-path:path('M5.6,11.2L12.65,4.15L11.25,2.75L5.6,8.4L2.75,5.55L1.35,6.95L5.6,11.2Z')]",
   forcedColors:
     'forced-colors:appearance-auto forced-colors:indeterminate:before:hidden forced-colors:dads-checked-before:hidden',
 };
