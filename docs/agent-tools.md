@@ -1,6 +1,6 @@
 # An explicit tool for a published part of the UI
 
-The [catalogue example](../examples/agent-bridge.tsx) binds a **single public tab group** to a [UI SDK tabs controller](https://ui-sdk.dev/docs/components/tabs). The same small tool can run inside the application or be registered with a supported browser's WebMCP API. It reads the controller, not the page text. Nothing is published by importing a component. No model, API key, external connection, SDK-wide snapshot or DOM automation is required.
+The [catalogue example](../app/react/examples/agent-bridge.tsx) binds a **single public tab group** to a [UI SDK tabs controller](https://ui-sdk.dev/docs/components/tabs). The same small tool can run inside the application or be registered with a supported browser's WebMCP API. It reads the controller, not the page text. Nothing is published by importing a component. No model, API key, external connection, SDK-wide snapshot or DOM automation is required.
 
 Add `@dads/agent-bridge` and `@dads/tab` to a React application. The tab item supplies the pinned UI SDK dependencies for the example; the bridge itself is independent of a particular tool-calling library. See the [general UI SDK agent bridge](https://ui-sdk.dev/docs/agents/connect-an-agent) and [browser connection](https://ui-sdk.dev/docs/agents/connect-an-agent/webmcp) for contrast: filtering permitted actions alone does not make a whole-page snapshot private.
 
