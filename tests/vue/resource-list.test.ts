@@ -72,7 +72,7 @@ test('ResourceListItem separates whole and inline selection, disabled status and
   const action = inlineRow.getByRole('button', { name: '転入届の詳細を見る' });
   await expect.element(action).toHaveAttribute('type', 'button');
   expect(
-    inlineRow.element().querySelector('.dads-resource-list__body')?.contains(action.element()),
+    inlineRow.element().querySelector(':scope > :first-child')?.contains(action.element()),
   ).toBe(false);
   expect(inlineRow.element().querySelector('a, [role="button"], label button')).toBeNull();
   await inlineRow.getByText('窓口に提出する様式です。').click();

@@ -10,7 +10,7 @@ test('a right drawer blocks the page and restores its keyboard invoker', async (
   await expect(drawer).toBeVisible();
   expect(await drawer.evaluate((element) => element.matches(':modal'))).toBe(true);
   await expect(drawer).toHaveCSS('width', '288px');
-  await expect(drawer.locator('.dads-drawer__body')).toHaveCSS('scrollbar-gutter', 'stable');
+  await expect(drawer.locator(':scope > div:last-child')).toHaveCSS('scrollbar-gutter', 'stable');
   expect(await drawer.evaluate((element) => element.getBoundingClientRect().right)).toBe(
     await page.evaluate(() => document.documentElement.clientWidth),
   );

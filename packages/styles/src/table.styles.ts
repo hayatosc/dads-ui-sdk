@@ -1,4 +1,4 @@
-import { styleHook, bodyInk, defineVariants, fixedFocusRing, focusSurface } from './presets.styles';
+import { bodyInk, defineVariants, fixedFocusRing, focusSurface } from './presets.styles';
 import { cn } from 'cn';
 
 const variants = {
@@ -49,30 +49,30 @@ export const sortIcons = {
 
 export const styles = {
   root: cn(
-    styleHook('dads-table'),
+    'dads-component-defaults',
     'm-0 flex flex-col items-start gap-y-4',
     bodyInk,
     'data-[size=dense]:leading-[1.3]',
     '**:data-[layout=fixed]:table-fixed **:data-[width=full]:w-full',
   ),
-  caption: styleHook('dads-table__caption', 'text-[1.0625rem] font-bold'),
+  caption: 'text-[1.0625rem] font-bold',
   table: cn(
-    styleHook('dads-table__table', 'border-collapse'),
+    'border-collapse',
     '[&_:is(th,td)]:px-4 [&_:is(th,td)]:text-start [&_:is(th,td)]:align-baseline [&_th]:font-bold',
     '[&_th[scope]]:border-dads-gray-500 [&_th[scope]]:bg-dads-gray-100 [&_th[scope]]:text-dads-gray-900',
     '[&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b [&_tr:last-child>th:is([scope=col],[scope=colgroup])]:border-b-dads-black',
     '[&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-e [&_th:is([scope=row],[scope=rowgroup]):last-of-type]:border-e-dads-black',
     '[&[data-selectable]>:is(thead,tbody,tfoot)>tr>:where(td,th)]:border-dads-gray-500',
-    String.raw`dads-selectable-empty-cell:relative`,
-    String.raw`dads-selectable-empty-cell:box-border`,
-    String.raw`dads-selectable-empty-cell:w-10`,
-    String.raw`dads-selectable-empty-cell:p-0`,
-    String.raw`dads-selectable-empty-checkbox:absolute`,
-    String.raw`dads-selectable-empty-checkbox:inset-0`,
-    String.raw`dads-selectable-empty-checkbox:grid`,
-    String.raw`dads-selectable-empty-checkbox:w-auto`,
-    String.raw`dads-selectable-empty-checkbox:justify-center`,
-    String.raw`dads-selectable-empty-checkbox:pt-2.5`,
+    'dads-selectable-empty-cell:relative',
+    'dads-selectable-empty-cell:box-border',
+    'dads-selectable-empty-cell:w-10',
+    'dads-selectable-empty-cell:p-0',
+    'dads-selectable-empty-checkbox:absolute',
+    'dads-selectable-empty-checkbox:inset-0',
+    'dads-selectable-empty-checkbox:grid',
+    'dads-selectable-empty-checkbox:w-auto',
+    'dads-selectable-empty-checkbox:justify-center',
+    'dads-selectable-empty-checkbox:pt-2.5',
     '[&[data-selectable]>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/0px_100%_no-repeat,var(--color-key-100)]',
     "[&[data-selectable]:is([data-cell-border=''],[data-cell-border~=left])>tbody>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]",
     "[&[data-selectable]>tbody:is([data-cell-border=''],[data-cell-border~=left])>tr:has(>:first-child_input[type=checkbox]:checked)>:is(td,th)]:[background:linear-gradient(var(--dads-table-selection-divider),var(--dads-table-selection-divider))_top/100%_1px_no-repeat,linear-gradient(90deg,var(--dads-table-selection-divider),var(--dads-table-selection-divider))_left/1px_100%_no-repeat,var(--color-key-100)]",
@@ -84,7 +84,7 @@ export const styles = {
     '[&_[data-cell-border~=right]_:where(td,th)]:border-e [&[data-cell-border~=right]_:where(td,th)]:border-e',
     '[&_[data-cell-border~=left]_:where(td,th)]:border-s [&[data-cell-border~=left]_:where(td,th)]:border-s',
   ),
-  sortHeader: styleHook('dads-table__sort-header', '[[data-size=dense]_&[data-sort-header]]:py-0'),
+  sortHeader: '[[data-size=dense]_&[data-sort-header]]:py-0',
   sortInner: 'flex items-start justify-between gap-x-1',
   sortLabel: 'min-w-0 py-2 [[data-size=dense]_&]:py-[0.6875rem]',
   sortButton: cn(
@@ -96,7 +96,6 @@ export const styles = {
   sortIcon: 'mt-0.5 block size-6 shrink-0 self-start [[data-size=dense]_&]:-mt-0.5',
   headerAction: '-me-4 shrink-0',
   scroll: cn(
-    styleHook('dads-table__scroll'),
     'relative w-full min-w-0',
     `[&[data-overflow-x]:not([data-at-x-start])::before]:dads-content-empty`,
     '[&[data-overflow-x]:not([data-at-x-start])::before]:absolute',
@@ -117,5 +116,5 @@ export const styles = {
     'rtl:before:[background:linear-gradient(to_left,var(--color-neutral-opacity-gray-400),transparent)]',
     'rtl:after:[background:linear-gradient(to_right,var(--color-neutral-opacity-gray-400),transparent)]',
   ),
-  viewport: cn(styleHook('dads-table__viewport'), 'w-full overflow-x-auto', fixedFocusRing),
+  viewport: cn('w-full overflow-x-auto', fixedFocusRing),
 };

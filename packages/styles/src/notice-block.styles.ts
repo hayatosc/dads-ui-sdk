@@ -1,4 +1,4 @@
-import { styleHook, bodyInk, defineVariants } from './presets.styles';
+import { bodyInk, defineVariants } from './presets.styles';
 import { cn } from 'cn';
 
 export type NoticeVariant = 'border-rounded' | 'border-solid' | 'fill-rounded' | 'fill-solid';
@@ -31,7 +31,7 @@ export function noticeClasses(
 
 export const styles = {
   root: cn(
-    styleHook('dads-notice-block'),
+    'dads-component-defaults',
     'box-border',
     'border bg-dads-white',
     'px-4 py-3',
@@ -39,14 +39,8 @@ export const styles = {
     'wrap-anywhere',
   ),
   header: cn(
-    styleHook('dads-notice-block__header'),
     'mx-0 mt-0 mb-1 block text-base/[1.7] font-bold tracking-[0.02em]',
-    '[&>.dads-chip-label:first-child]:me-1',
+    '[&>span[data-style][data-color]:first-child]:me-1',
   ),
-  body: cn(
-    styleHook('dads-notice-block__body'),
-    '[&>*:first-child]:mt-0!',
-    '[&>*:last-child]:mb-0!',
-    String.raw`[&_.dads-disclosure\_\_content]:mt-2`,
-  ),
+  body: cn('[&>*:first-child]:mt-0!', '[&>*:last-child]:mb-0!', '[&_details>div]:mt-2'),
 };

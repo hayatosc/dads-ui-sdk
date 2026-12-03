@@ -1,6 +1,6 @@
 # Migrate custom Tailwind utilities and variants
 
-DADS custom utility and variant names now start with `dads-`. This keeps DADS definitions separate from consumer definitions with the same legacy names. Native Tailwind classes, DADS tokens, component props, and DADS DOM hook names are unchanged.
+DADS custom utility and variant names now start with `dads-`. This keeps DADS definitions separate from consumer definitions with the same legacy names. Native Tailwind classes, DADS tokens, and component props are unchanged by this naming migration. For local styling, edit the element’s `className` (React) or `:class` (Vue) binding or its adjacent recipe. Marker-only classes are no longer emitted. The `dads-component-defaults` utility explicitly applies scoped DADS spacing, radii, link styles, and keyboard focus styles.
 
 When updating an existing component, update its shared theme and sibling recipes together. For React, also update the Tailwind entry point using the matching registry item; for Vue, keep importing the updated local theme. Port any local class overrides and CSS that target a DADS recipe to the new names. For example, change `enabled-hover:border-dads-black` to `dads-enabled-hover:border-dads-black`. If your stylesheet contains old definitions installed by DADS, remove only those definitions after migrating any usages. Leave your own same-named definitions and their consumers unchanged.
 

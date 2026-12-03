@@ -11,7 +11,7 @@ test('each chevron follows its own native disclosure, including when nested', as
       </Accordion>
     </Accordion>,
   );
-  const chevrons = view.container.querySelectorAll('.dads-accordion__icon');
+  const chevrons = view.container.querySelectorAll('summary > * > span[aria-hidden="true"]');
   const angles = () => Array.from(chevrons, (el) => getComputedStyle(el).rotate);
   expect(angles()).toEqual(['180deg', 'none']);
   await view.getByText('子', { exact: true }).click();
@@ -34,7 +34,7 @@ test('a local spacing override scales the chevron without changing a sibling acc
     view
       .getByText(summary, { exact: true })
       .element()
-      .querySelector('.dads-accordion__icon')
+      .querySelector('summary > * > span[aria-hidden="true"]')
       ?.getBoundingClientRect().width;
   const wide = window.matchMedia('(min-width: 48rem)').matches;
   expect(width('標準')).toBe(wide ? 32 : 20);

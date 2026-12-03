@@ -1,4 +1,4 @@
-import { styleHook, trackedFont, defineVariants } from './presets.styles';
+import { trackedFont, defineVariants } from './presets.styles';
 import { cn } from 'cn';
 
 export type ChipVariant = 'text' | 'outlined' | 'filled-1' | 'filled-2';
@@ -20,7 +20,8 @@ export function chipClasses(variant: ChipVariant, color: keyof typeof colors, cl
 }
 
 const base = cn(
-  styleHook('dads-chip-label'),
+  'dads-component-defaults',
+  '',
   'box-border inline-grid min-h-8 shrink-0 grid-cols-[auto_auto] content-center items-baseline',
   'rounded-lg',
   'px-1.75 py-0.75',
@@ -112,7 +113,6 @@ export const colors = {
 
 export const parts = {
   icon: cn(
-    styleHook('dads-chip-label__icon'),
     'relative top-[calc((1.5rem-1cap)/2)]',
     '-mt-[calc((1.5rem-1cap)/2)]',
     'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',

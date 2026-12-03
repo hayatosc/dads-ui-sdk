@@ -1,24 +1,17 @@
-import { styleHook, mediumActionDimensions } from './presets.styles';
+import { mediumActionDimensions } from './presets.styles';
 import { cn } from 'cn';
 
 export const styles = {
   root: cn(
-    styleHook('dads-table-control'),
+    'dads-component-defaults',
     'grid grid-cols-[minmax(0,1fr)] gap-4 text-dads-gray-900',
     'font-dads leading-normal',
   ),
-  bar: styleHook('dads-table-control__bar', 'flex min-w-0 flex-wrap items-center gap-3'),
-  trailing: styleHook(
-    'dads-table-control__trailing',
-    'ms-auto flex min-w-0 flex-wrap items-center gap-3',
-  ),
-  search: styleHook('dads-table-control__search', 'flex min-w-0 flex-wrap items-center gap-3'),
-  sizes: styleHook(
-    'dads-table-control__sizes',
-    'm-0 flex min-w-0 flex-wrap items-center gap-3 border-0 p-0',
-  ),
+  bar: 'flex min-w-0 flex-wrap items-center gap-3',
+  trailing: 'ms-auto flex min-w-0 flex-wrap items-center gap-3',
+  search: 'flex min-w-0 flex-wrap items-center gap-3',
+  sizes: 'm-0 flex min-w-0 flex-wrap items-center gap-3 border-0 p-0',
   pagination: cn(
-    styleHook('dads-table-control__pagination'),
     'flex min-w-0 flex-wrap items-center gap-4',
     '[&_span]:min-w-15 [&_span]:text-center',
     '[&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:border',
@@ -29,7 +22,6 @@ export const styles = {
     'forced-colors:[&_button:disabled]:text-[GrayText]',
   ),
   field: cn(
-    styleHook('dads-table-control__field'),
     'box-border inline-flex min-h-12 max-w-full items-center gap-2 border border-solid px-3',
     'rounded-lg border-dads-gray-600 bg-dads-white',
     '[&_input]:w-44 [&_input]:min-w-0 [&_input]:font-[inherit] [&_input]:[font-size:inherit]',
@@ -42,7 +34,6 @@ export const styles = {
     '[&_input:focus-visible]:shadow-none [&_input:focus-visible]:[outline:none]',
   ),
   submit: cn(
-    styleHook('dads-table-control__submit'),
     mediumActionDimensions,
     'rounded-lg border-4 border-double border-transparent',
     'bg-dads-key-900 font-[inherit] [font-size:inherit] font-bold text-dads-white',
@@ -50,7 +41,6 @@ export const styles = {
     'hover:bg-dads-key-1000 hover:underline',
   ),
   textButton: cn(
-    styleHook('dads-table-control__text-button'),
     'min-h-11 border-0 bg-transparent p-1 text-dads-key-1000 underline',
     'font-[inherit] [font-size:inherit] [font-weight:inherit] underline-offset-3',
     'cursor-pointer leading-[inherit] [font-style:inherit]',

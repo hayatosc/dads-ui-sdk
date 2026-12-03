@@ -1,10 +1,10 @@
-import { styleHook, inheritedControlFont, trackedFont } from './presets.styles';
+import { inheritedControlFont, trackedFont } from './presets.styles';
 import { cn } from 'cn';
 
 export const styles = {
-  switchOnOff: styleHook('dads-switch-on-off', 'inline-flex items-center'),
+  switchOnOff: 'inline-flex items-center dads-component-defaults',
   switchOnOffButton: cn(
-    styleHook('dads-switch-on-off__button', 'group/switch'),
+    'group/switch',
     'relative shrink-0 select-none',
     'border-0 bg-transparent',
     'p-0',
@@ -20,7 +20,6 @@ export const styles = {
     'dads-enabled-not-disabled-hover:active:*:ring-6 dads-enabled-not-disabled-hover:active:*:ring-dads-gray-600',
   ),
   switchOnOffTrack: cn(
-    styleHook('dads-switch-on-off__track'),
     'relative block w-14',
     'rounded-full border-2 border-dads-gray-600 bg-dads-white',
     'p-1',
@@ -29,19 +28,15 @@ export const styles = {
     'forced-colors:border-current forced-colors:bg-[Canvas] forced-colors:text-[ButtonText] forced-colors:forced-color-adjust-none',
     'forced-colors:group-disabled/switch:text-[GrayText] forced-colors:group-aria-checked/switch:text-[Highlight] forced-colors:group-aria-disabled/switch:text-[GrayText]',
   ),
-  switchOnOffThumb: styleHook(
-    'dads-switch-on-off__thumb',
-    'block size-6 rounded-full bg-current group-aria-checked/switch:ms-auto',
-  ),
+  switchOnOffThumb: 'block size-6 rounded-full bg-current group-aria-checked/switch:ms-auto',
   switchOnOffIcon: cn(
-    styleHook('dads-switch-on-off__icon'),
     'hidden size-6 shrink-0',
     'text-dads-white',
     'group-aria-checked/switch:block',
     'forced-colors:text-[Canvas]',
   ),
   switchMode: cn(
-    styleHook('dads-switch-mode'),
+    'dads-component-defaults',
     'isolate inline-flex items-center gap-4 font-normal text-dads-gray-800',
     trackedFont,
     'text-base',
@@ -51,7 +46,6 @@ export const styles = {
     'forced-colors:has-aria-disabled:text-[GrayText]',
   ),
   switchModeOption: cn(
-    styleHook('dads-switch-mode__option'),
     'relative flex items-center self-stretch border-0 bg-transparent p-0 text-inherit',
     inheritedControlFont,
     '[text-align:inherit] tracking-[inherit] select-none [-webkit-tap-highlight-color:transparent]',
@@ -71,34 +65,31 @@ export const styles = {
     'forced-colors:dads-focus-after:outline-[Highlight]',
   ),
   switchModeControl: cn(
-    styleHook('dads-switch-mode__control'),
     'pointer-events-none relative box-border w-15 shrink-0 rounded-full p-1.5',
     'dads-hover-switch-mode:[box-shadow:0_0_0_0.25rem_var(--color-neutral-solid-gray-420)]',
-    '[@media(hover:hover)]:[.dads-switch-mode:active_&]:[box-shadow:0_0_0_0.375rem_var(--color-neutral-solid-gray-600)]',
-    '[.dads-switch-mode:has(:disabled,[aria-disabled=true])_&]:shadow-none',
+    '[@media(hover:hover)]:[span:has(>button[role=switch]):active_&]:[box-shadow:0_0_0_0.375rem_var(--color-neutral-solid-gray-600)]',
+    '[span:has(>button[role=switch]):has(:disabled,[aria-disabled=true])_&]:shadow-none',
     'forced-colors:forced-color-adjust-none',
   ),
   switchModeRail: cn(
-    styleHook('dads-switch-mode__rail'),
     'box-border block h-4 rounded-lg border-2 border-solid bg-dads-blue-100',
     'border-dads-blue-900',
     'dads-hover-switch-mode:border-dads-blue-1100',
-    '[.dads-switch-mode:has(:disabled,[aria-disabled=true])_&]:border-dads-gray-300',
-    '[.dads-switch-mode:has(:disabled,[aria-disabled=true])_&]:bg-dads-gray-50',
+    '[span:has(>button[role=switch]):has(:disabled,[aria-disabled=true])_&]:border-dads-gray-300',
+    '[span:has(>button[role=switch]):has(:disabled,[aria-disabled=true])_&]:bg-dads-gray-50',
     'forced-colors:border-[ButtonText]',
     'dads-forced-switch-hover:border-[ButtonText]',
   ),
   switchModeThumb: cn(
-    styleHook('dads-switch-mode__thumb'),
     'absolute -inset-y-full inset-s-0 my-auto box-content size-6 rounded-full',
     'border-2 border-solid border-dads-white bg-dads-blue-900',
-    '[.dads-switch-mode:has(:last-of-type[aria-checked=true])_&]:inset-s-8',
+    '[span:has(>button[role=switch]):has(:last-of-type[aria-checked=true])_&]:inset-s-8',
     'dads-hover-switch-mode:bg-dads-blue-1100',
-    '[.dads-switch-mode:has(:disabled,[aria-disabled=true])_&]:bg-dads-gray-300',
+    '[span:has(>button[role=switch]):has(:disabled,[aria-disabled=true])_&]:bg-dads-gray-300',
     'forced-colors:border-[Canvas] forced-colors:bg-[ButtonText]',
     'dads-forced-switch-hover:bg-[ButtonText]',
     'dads-forced-switch-hover:border-[Canvas]',
-    'forced-colors:[.dads-switch-mode:has(:disabled)_&]:bg-[GrayText]',
-    'forced-colors:[.dads-switch-mode:has([aria-disabled=true])_&]:bg-[GrayText]',
+    'forced-colors:[span:has(>button[role=switch]):has(:disabled)_&]:bg-[GrayText]',
+    'forced-colors:[span:has(>button[role=switch]):has([aria-disabled=true])_&]:bg-[GrayText]',
   ),
 };

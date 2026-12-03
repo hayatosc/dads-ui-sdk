@@ -111,7 +111,7 @@ test('MegaMenu forwards native attributes and honors cancelled link activation',
   const forms = nav.getByRole('link', { name: 'Forms' });
   const help = nav.getByRole('link', { name: 'Help' });
   await expect.element(nav).toHaveAttribute('id', 'services-menu');
-  await expect.element(nav).toHaveClass('dads-mega-menu', 'mt-8', 'text-left');
+  await expect.element(nav).toHaveClass('mt-8', 'text-left');
   await expect.element(help).toHaveAttribute('target', '_blank');
   await expect.element(help).toHaveStyle({ minHeight: '48px' });
   await trigger.click();
@@ -119,7 +119,9 @@ test('MegaMenu forwards native attributes and honors cancelled link activation',
   await expect.element(forms).toHaveAttribute('id', 'forms');
   await expect.element(forms).toHaveClass('font-bold');
   expect(forms.element().parentElement?.tagName).toBe('LI');
-  expect(forms.element().closest('.dads-mega-menu__content')?.classList.contains('p-4')).toBe(true);
+  expect(
+    forms.element().closest('[data-slot="navigation-menu-content"]')?.classList.contains('p-4'),
+  ).toBe(true);
   const originalUrl = location.href;
   await forms.click();
   expect(cancel).toHaveBeenCalledOnce();
@@ -138,7 +140,7 @@ test('MegaMenu example disposes wide and compact DOM and keeps the signed-in and
   await trigger.click();
   const overview = nav.getByRole('link', { name: '窓口案内の概要' });
   await expect.element(overview).toBeVisible();
-  const desktopPanel = overview.element().closest('.dads-mega-menu__viewport');
+  const desktopPanel = overview.element().closest('[data-slot="navigation-menu-viewport"]');
   expect(desktopPanel).not.toBeNull();
 
   await page.viewport(375, 812);

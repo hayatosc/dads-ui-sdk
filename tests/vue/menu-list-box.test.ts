@@ -250,7 +250,7 @@ test('MenuListBox composes with SDK submenus and leaves dismiss and focus restor
 
   await expect.element(view.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
   expect(opener.element().parentElement).toHaveAttribute('id', 'view-options');
-  expect(opener.element().parentElement).toHaveClass('dads-menu-list-box', 'mt-4', 'text-right');
+  expect(opener.element().parentElement).toHaveClass('mt-4', 'text-right');
   await expect.element(opener).toHaveStyle({ minHeight: '36px', fontWeight: '700' });
 
   await opener.click();

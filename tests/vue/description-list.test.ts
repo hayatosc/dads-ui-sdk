@@ -60,7 +60,7 @@ test('DescriptionList custom mode styles the first span with or without the mark
   const list = view.container.querySelector('dl');
   expect(list).toHaveAttribute('id', 'services');
   expect(list).toHaveAttribute('aria-label', '窓口サービス');
-  expect(list).toHaveClass('dads-description-list', 'text-left');
+  expect(list).toHaveClass('text-left');
   expect(list).not.toHaveClass('gap-y-2');
   expect(list).toHaveStyle({ rowGap: '16px' });
 

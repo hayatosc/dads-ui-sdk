@@ -18,7 +18,7 @@ test('FileUpload keeps a nested drag active, expires it, and writes and focuses 
   if (!(native instanceof HTMLInputElement) || !native.form)
     throw Error('Expected a native chooser with a form owner');
   const form = native.form;
-  const area = screen.container.querySelector('.dads-file-upload__drop-area');
+  const area = screen.container.querySelector('fieldset > div:has(> div > p)');
   if (!area) throw Error('Expected a local drop area');
   const active = screen.getByText('ここにドロップできます。', { exact: true });
   const outside = screen.getByText('ドロップエリア外。', { exact: true });

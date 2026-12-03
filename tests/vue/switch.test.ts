@@ -46,7 +46,7 @@ test('Switch changes the example immediately on Enter, Space and label click wit
   await expect
     .element(toggle)
     .toHaveAccessibleDescription('見出しのふりがなの表示を切り替えます。');
-  expect(toggle.element().querySelector('.dads-switch-on-off__track')).toHaveStyle({
+  expect(toggle.element().querySelector(':scope > span[aria-hidden="true"]')).toHaveStyle({
     width: '56px',
   });
   expect(new FormData(form).has('furigana')).toBe(false);
@@ -91,7 +91,7 @@ test('SwitchMode has two focusable, complementary switches and submits its curre
 
   expect(group.element().tagName).toBe('FIELDSET');
   expect(group.element().firstElementChild?.tagName).toBe('LEGEND');
-  const thumb = group.element().querySelector('.dads-switch-mode__thumb');
+  const thumb = group.element().querySelector(':scope span[aria-hidden="true"] > span > span');
   expect(thumb).toHaveStyle({ left: '0px' });
   await expect.element(short).toHaveAttribute('type', 'button');
   await expect.element(full).toHaveAttribute('type', 'button');

@@ -1,4 +1,3 @@
-import { styleHook } from './presets.styles';
 import { cn } from 'cn';
 
 const chipTop = cn('before:top-[calc(0.5lh-0.45em)]');
@@ -93,12 +92,11 @@ export const chipStyle = cn(
 );
 
 export const parts = {
-  root: styleHook('dads-heading', 'font-dads font-bold text-dads-gray-800'),
+  root: 'font-dads font-bold dads-component-defaults text-dads-gray-800',
   icon: cn(
-    styleHook('dads-heading__icon'),
     'me-[0.15em]',
     "after:content-['_'] [&_svg]:inline-block [&_svg]:size-[1.25em] [&_svg]:align-[-0.25em]",
   ),
-  shoulder: styleHook('dads-heading__shoulder', 'm-0 font-bold'),
-  heading: styleHook('dads-heading__heading', 'm-0 [font:inherit]'),
+  shoulder: 'm-0 font-bold',
+  heading: 'm-0 [font:inherit]',
 };

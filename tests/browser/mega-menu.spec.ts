@@ -13,7 +13,7 @@ test('a panel opens on activation and exposes its overview and every child desti
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-  const panel = page.locator('.dads-mega-menu__viewport');
+  const panel = page.locator('[data-slot="navigation-menu-viewport"]');
   await expect(panel).toHaveCSS('border-top-width', '1px');
   await expect(panel.getByRole('link')).toHaveText([
     '窓口案内の概要',

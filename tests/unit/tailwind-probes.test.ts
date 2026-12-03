@@ -4,8 +4,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { pathToFileURL } from 'node:url';
-import { recipeHooks } from '../../scripts/tailwind/tailwind-recipe-hooks';
 
 await test(
   'the installed theme rejects catalogue-only utilities in published sources',
@@ -30,16 +28,28 @@ await test(
         paths[1],
         `<script setup>\nconst labelClass = '${candidate}';\n</script>\n<template><div :class="labelClass" class="font-catalogue-mono" /></template>`,
       );
-      writeFileSync(paths[2], `export const labelClass = '${candidate}';`);
+      writeFileSync(
+        paths[2],
+        `export const labelClass = '${candidate}';\nexport const bodyClass = 'dads-card__content bg-dads-key-900';`,
+      );
       writeFileSync(paths[3], jsx);
       const diagnostics = lint(...paths);
-      assert.equal(diagnostics.length, 4, JSON.stringify(diagnostics));
+      assert.equal(diagnostics.length, 6, JSON.stringify(diagnostics));
+      const marker = diagnostics.filter(({ message }) => message.includes('dads-card__content'));
+      assert.deepEqual(marker.map(({ code }) => code).sort(), [
+        'vue-classes(no-unavailable-installed-classes)',
+        'vue-classes(no-unknown-classes)',
+      ]);
+      assert.ok(marker.every(({ filename }) => filename === paths[2]));
       for (const [directory, count] of [
         [react, 1],
         [vue, 2],
         [styles, 1],
       ] as const) {
-        const reported = diagnostics.filter(({ filename }) => filename.includes(directory));
+        const reported = diagnostics.filter(
+          ({ filename, message }) =>
+            filename.includes(directory) && message.includes('font-catalogue-mono'),
+        );
         assert.equal(reported.length, count, JSON.stringify(diagnostics));
         for (const { code, message } of reported) {
           assert.match(code, /no-unavailable-installed-classes/);
@@ -52,22 +62,6 @@ await test(
     }
   },
 );
-
-await test('only explicit hook declarations exempt a recipe token', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'dads-style-hooks-'));
-  try {
-    writeFileSync(
-      join(directory, 'card.styles.ts'),
-      [
-        "const content = styleHook('dads-card__content', 'dads-card__contnet min-w-0');",
-        "const footer = 'dads-card__fotter flex';",
-      ].join('\n'),
-    );
-    assert.deepEqual(recipeHooks(pathToFileURL(`${directory}/`)), ['^dads-card__content$']);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
 
 const slop =
   'dads-undefined-probe bg-indigo-500 hover:bg-[rebeccapurple] text-[color:tomato] [background-color:rebeccapurple] [background:rebeccapurple] bg-[RGB(255_0_0)] bg-[rebeccapurple!important] [background:#fed!important] bg-[linear-gradient(90deg,tomato,#fff)] bg-(--off-system,rebeccapurple) hover:text-(color:--off-system,#fed) hover:transition-all transition-(--dads-motion,all) [transition-property:all] [transition-property:opacity,ALL] [transition-property:unset] transition-[all] [transition:all_150ms] [transition:150ms] dark:bg-dads-white font-black hover:font-[750] font-(--off-system-weight) [font-weight:750] [font:750_1rem_serif] [font-family:Papyrus] hover:[FoNt-FaMiLy:Papyrus] w-[13px] ml-2 text-left! hover:border-l! md:rounded-tl! !mr-2 flex flex';
@@ -590,7 +584,7 @@ await test(
     );
     const widthsProbe = `export const widths = { 1: '${slop}' };`;
     const linesProbe = `export const lines = { dashed: '${slop}' };`;
-    const hookProbe = `const body = styleHook('dads-card__content', '${slop}');`;
+    const recipeProbe = `const bodyClass = '${slop}';`;
     const variantProbe = `const axis = defineVariants({ natural: '${slop}' }, 'natural');`;
     const recipeConcat = `export const sample = cn(${badConcat});`;
     const recipeValidConcat = `export const validSample = cn('fl' + 'ex');`;
@@ -600,7 +594,7 @@ await test(
         "export const styles = { body: 'p-2 flex' };",
         widthsProbe,
         linesProbe,
-        hookProbe,
+        recipeProbe,
         variantProbe,
         recipeConcat,
         recipeValidConcat,
@@ -1001,7 +995,7 @@ await test(
       );
       assertRules(diagnostics, recipe, 2, widthsProbe);
       assertRules(diagnostics, recipe, 3, linesProbe);
-      assertRules(diagnostics, recipe, 4, hookProbe);
+      assertRules(diagnostics, recipe, 4, recipeProbe);
       assertRules(diagnostics, recipe, 5, variantProbe);
       const recipeConcatDiagnostics = diagnostics.filter(
         ({ filename, labels }) => filename === recipe && labels.some(({ span }) => span.line >= 6),
@@ -1025,11 +1019,6 @@ await test(
       );
       assert.ok(
         !diagnostics.some(({ message }) => message.includes('Unknown class detected: natural')),
-      );
-      assert.ok(
-        !diagnostics.some(({ message }) =>
-          message.includes('Unknown class detected: dads-card__content'),
-        ),
       );
       assert.ok(
         diagnostics.some(

@@ -85,7 +85,13 @@ onMounted(() => {
     :format="formatPercent"
     :style="percent === null ? undefined : { '--value': percent }"
     :data-type="layout"
-    :class="cn(styles.root, normalizeClass(props.class))"
+    :class="
+      cn(
+        styles.root,
+        kind === 'linear' ? styles.linearUnderlay : styles.radialUnderlay,
+        normalizeClass(props.class),
+      )
+    "
   >
     <ProgressGraphic :kind="kind" :small="small" :indeterminate="percent === null" />
     <span>

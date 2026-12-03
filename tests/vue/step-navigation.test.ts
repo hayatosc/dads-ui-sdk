@@ -6,7 +6,7 @@ import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigatio
 import StepNavigationExample from '../../app/vue/examples/step-navigation.vue';
 
 function stepNumber(step: Element) {
-  const number = step.querySelector('.dads-step-navigation__number');
+  const number = step.querySelector('span:has(+ span):nth-child(2)');
   if (!number) throw new Error('Expected a step number');
   return number;
 }

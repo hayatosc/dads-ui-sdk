@@ -1,4 +1,4 @@
-import { choiceFocus, choiceValidity, styleHook } from './presets.styles';
+import { choiceFocus, choiceValidity } from './presets.styles';
 import { cn } from 'cn';
 
 export function radioClasses(size: keyof typeof sizes, invalid: boolean, className?: string) {
@@ -42,21 +42,14 @@ const sizes = {
 };
 
 const parts = {
-  root: styleHook(
-    'dads-radio',
-    'flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2',
-  ),
+  root: 'flex w-fit items-baseline dads-component-defaults has-[>span:last-child:not(:empty)]:py-2',
   radio: cn(
-    styleHook('dads-radio__radio'),
     'relative flex shrink-0 items-center justify-center',
     'rounded-full',
     'hover:has-[input:enabled:not(:focus):not([aria-disabled=true]):hover]:bg-dads-gray-420',
   ),
-  label: styleHook('dads-radio__label', 'font-dads font-normal tracking-normal text-dads-gray-800'),
-  input: styleHook(
-    'dads-radio__input',
-    'relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
-  ),
+  label: 'font-dads font-normal tracking-normal text-dads-gray-800',
+  input: 'relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
   state: cn(
     'checked:border-current',
     '[&:enabled:not([aria-disabled=true])]:checked:hover:border-current',

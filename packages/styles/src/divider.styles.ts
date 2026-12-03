@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { defineVariants, styleHook } from './presets.styles';
+import { defineVariants } from './presets.styles';
 
 export const colors = {
   'solid-gray-420': 'border-t-dads-gray-420',
@@ -12,7 +12,7 @@ export const widths = { 1: 'border-t', 2: 'border-t-2', 3: 'border-t-3', 4: 'bor
 export const lines = { solid: 'border-solid', dashed: 'border-dashed' };
 
 export const parts = {
-  root: styleHook('dads-divider', 'm-0 border-0 opacity-100'),
+  root: 'm-0 border-0 dads-component-defaults opacity-100',
 };
 
 export const dividerDefaults = {

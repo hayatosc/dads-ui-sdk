@@ -19,7 +19,7 @@ import {
 } from 'vue';
 import { cn } from 'cn';
 import { buttonClasses } from './button.classes';
-import { parts, styles } from '@dads-ui/styles/file-upload';
+import { styles } from '@dads-ui/styles/file-upload';
 import {
   claimFileDrop,
   fileDragAction,
@@ -290,7 +290,7 @@ watch(
       </p>
       <div
         ref="area"
-        :class="dropArea === 'none' ? styles.picker : cn(styles.dropArea, parts.area)"
+        :class="dropArea === 'none' ? styles.picker : styles.dropArea"
         v-bind="{ 'data-dragover': dragging && !expanded ? '' : undefined }"
       >
         <div :class="styles.buttonArea">
@@ -329,7 +329,7 @@ watch(
           />
         </div>
       </div>
-      <div aria-live="polite" :class="parts.div">{{ announcement }}</div>
+      <div aria-live="polite" :class="styles.announcement">{{ announcement }}</div>
       <!-- The picker clears after every selection so the same file can be chosen again. -->
       <input ref="payload" type="file" :name="name" :multiple="multiple" hidden />
       <p v-if="!rows.length" :class="styles.emptyMessage">ファイルが選択されていません。</p>

@@ -49,7 +49,7 @@ test('ModalDialog example confirms deletion and still offers an explicit close w
 
   await trigger.click();
   await expect.element(dialog.getByText('（空のメモ）')).toBeVisible();
-  expect(dialog.element().querySelector('.dads-modal-dialog__actions')).toBeNull();
+  await expect.element(dialog.getByRole('button', { name: '消去する' })).not.toBeInTheDocument();
   await dialog.getByRole('button', { name: '閉じる' }).click();
   await expect.element(dialog).not.toBeInTheDocument();
   await expect.element(trigger).toHaveFocus();
@@ -81,10 +81,11 @@ test('ModalDialog renders the inner scroll structure and forwards dialog attrs a
   await expect.element(dialog).toHaveClass('text-left');
   await expect.element(dialog.getByRole('heading')).toHaveFocus();
   await expect.element(dialog.getByRole('button', { name: '戻る' })).toBeVisible();
-  const scrollArea = dialog.element().querySelector('.dads-modal-dialog__scroll-area');
-  expect(scrollArea?.querySelector('.dads-modal-dialog__body #details')).not.toBeNull();
-  expect(scrollArea?.nextElementSibling?.classList.contains('dads-modal-dialog__actions')).toBe(
-    true,
+  const details = dialog.element().querySelector('#details');
+  const scrollArea = details?.parentElement?.parentElement;
+  expect(scrollArea).toHaveStyle({ overflowY: 'auto' });
+  expect(scrollArea?.nextElementSibling).toContainElement(
+    dialog.getByRole('button', { name: '確認する' }).element(),
   );
 });
 

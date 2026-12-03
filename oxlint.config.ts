@@ -1,6 +1,5 @@
 import colorNames from 'color-name';
 import { defineConfig } from 'oxlint';
-import { recipeHooks } from './scripts/tailwind/tailwind-recipe-hooks.ts';
 
 const literalColorFunction =
   'rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk';
@@ -9,8 +8,6 @@ const arbitraryValueStart = '(?:^|:)!?(?:[\\w-]+-[\\[(]|\\[[\\w-]+:)';
 const colorValueBoundary = '[_(:,/]';
 const colorValueEnd = '(?=!important|[_\\],)/]|$)';
 const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${literalColorName})${colorValueEnd}|(?:${literalColorFunction})\\()`;
-
-const declaredHooks = recipeHooks(new URL('./packages/styles/src/', import.meta.url));
 
 const config = defineConfig({
   plugins: ['typescript', 'react', 'vue'],
@@ -30,7 +27,6 @@ const config = defineConfig({
             targetArgument: 0,
             match: [{ type: 'objectValues' }],
           },
-          { kind: 'callee', name: '^styleHook$', targetArgument: 1, match: [{ type: 'strings' }] },
           {
             kind: 'variable',
             name: '^(?!.*(?:[Cc][Ll][Aa][Ss][Ss][Ii][Cc]|[Cc][Ll][Aa][Ss][Ss][Ii][Ff][Yy])).*[Cc][Ll][Aa][Ss][Ss].*$',
@@ -92,12 +88,7 @@ const config = defineConfig({
         requireDefaultForNonUnion: false,
       },
     ],
-    'better-tailwindcss/no-unknown-classes': [
-      'error',
-      {
-        ignore: declaredHooks,
-      },
-    ],
+    'better-tailwindcss/no-unknown-classes': 'error',
     'better-tailwindcss/no-duplicate-classes': 'error',
     'better-tailwindcss/no-conflicting-classes': 'error',
     'better-tailwindcss/no-deprecated-classes': 'error',
@@ -201,7 +192,7 @@ export default defineConfig({
       rules: Object.fromEntries(
         ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((plugin) => [
           `${plugin}no-unavailable-installed-classes`,
-          ['error', { entryPoint: 'scripts/tailwind/installed.css', ignore: declaredHooks }],
+          ['error', { entryPoint: 'scripts/tailwind/installed.css' }],
         ]),
       ),
     },

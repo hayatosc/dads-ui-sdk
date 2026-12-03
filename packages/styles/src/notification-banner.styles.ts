@@ -1,11 +1,5 @@
 import { cn } from 'cn';
-import {
-  yellowFocusRing,
-  styleHook,
-  bodyInk,
-  defineVariants,
-  mediumActionDimensions,
-} from './presets.styles';
+import { yellowFocusRing, bodyInk, defineVariants, mediumActionDimensions } from './presets.styles';
 
 const actionColors = {
   success: {
@@ -116,33 +110,27 @@ const palettes = {
 
 export const styles = {
   root: cn(
-    styleHook('dads-notification-banner'),
+    'dads-component-defaults',
     'relative grid grid-cols-[1.5rem_1fr_auto] grid-rows-[minmax(2.25rem,auto)] gap-4',
     'bg-dads-white',
     'px-4 pt-2 pb-6',
     bodyInk,
     'md:grid-cols-[2.25rem_1fr_auto] md:gap-x-6 md:px-6 md:pt-6 md:pb-8',
-    '[&_.dads-button]:w-auto',
+    '[&_button]:w-auto',
   ),
-  status: styleHook('dads-notification-banner__status', 'sr-only'),
+  status: 'sr-only',
   icon: cn(
-    styleHook('dads-notification-banner__icon'),
     'size-7 max-h-none max-w-none justify-self-center pt-0.75',
     'md:-my-1 md:size-11 md:p-0',
     'forced-colors:text-current',
   ),
-  heading: styleHook(
-    'dads-notification-banner__heading',
-    cn('col-span-2 mt-0 grid grid-cols-subgrid gap-[inherit]', 'mb-0'),
-  ),
+  heading: cn('col-span-2 mt-0 grid grid-cols-subgrid gap-[inherit]', 'mb-0'),
   headingText: cn(
-    styleHook('dads-notification-banner__heading-text'),
     'pt-0.75 text-[1.0625rem] leading-[1.7] font-bold text-dads-gray-900',
     'tracking-[0.02em]',
     'md:pt-0.5 md:text-xl/normal',
   ),
   close: cn(
-    styleHook('dads-notification-banner__close'),
     'relative z-1 -me-3 flex items-center gap-x-1 self-start px-3 pt-1 pb-1.5',
     'rounded-lg border-0 border-none bg-transparent text-dads-gray-900',
     'font-[inherit] [font-size:inherit] leading-none [font-weight:inherit] tracking-[inherit] [font-style:inherit]',
@@ -150,21 +138,14 @@ export const styles = {
     'hover:underline-offset-3',
     yellowFocusRing,
   ),
-  closeIcon: styleHook('dads-notification-banner__close-icon', 'mt-0.5 size-6'),
-  body: cn(
-    styleHook('dads-notification-banner__body'),
-    'col-[1/4] -mt-1 grid gap-y-2 text-dads-gray-800',
-    'md:col-[2/4] md:mt-0',
-    '*:my-0',
-  ),
-  timestamp: styleHook('dads-notification-banner__timestamp', '[&_time]:[text-autospace:normal]'),
+  closeIcon: 'mt-0.5 size-6',
+  body: cn('col-[1/4] -mt-1 grid gap-y-2 text-dads-gray-800', 'md:col-[2/4] md:mt-0', '*:my-0'),
+  timestamp: '[&_time]:[text-autospace:normal]',
   actions: cn(
-    styleHook('dads-notification-banner__actions'),
     'col-[1/4] -mb-2 grid gap-2',
     'md:col-[2/4] md:grid-flow-col md:justify-end md:gap-4',
   ),
   link: cn(
-    styleHook('dads-notification-banner__link'),
     mediumActionDimensions,
     'flex items-center justify-center border-4 border-double',
     'rounded-lg border-transparent bg-dads-key-900 text-dads-white',

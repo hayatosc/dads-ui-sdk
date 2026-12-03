@@ -136,7 +136,7 @@ async function changeSelection(event: Event) {
       :href="wholeLink ? href : undefined"
       :class="styles.body"
     >
-      <label v-if="selection" :class="cn(`dads-${selection.type}`, parts.label)">
+      <label v-if="selection" :class="parts.label">
         <input
           ref="control"
           :type="selection.type"

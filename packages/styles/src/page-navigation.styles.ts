@@ -1,26 +1,24 @@
 import { cn } from 'cn';
-import { focusOutline, focusHalo, styleHook, fixedFocusRing, trackedFont } from './presets.styles';
+import { focusOutline, focusHalo, fixedFocusRing, trackedFont } from './presets.styles';
 
 export const styles = {
   root: cn(
-    styleHook('dads-page-navigation'),
+    'dads-component-defaults',
     'flex items-center gap-4 text-base font-normal text-dads-gray-800',
     'leading-none',
     'flex-wrap',
     trackedFont,
   ),
   counter: cn(
-    styleHook('dads-page-navigation__counter'),
     'min-w-15 text-base tracking-[0.02em] text-dads-gray-900',
     'leading-none',
     'text-center whitespace-nowrap',
   ),
   button: cn(
-    styleHook('dads-page-navigation__button'),
-    '[.dads-page-navigation_&[data-type=text][data-control=prev]]:ps-2',
-    '[.dads-page-navigation_&[data-type=text][data-control=next]]:pe-2',
-    '[.dads-page-navigation_&[data-type=outline][data-control=prev]]:pe-6',
-    '[.dads-page-navigation_&[data-type=outline][data-control=next]]:ps-6',
+    '[&[data-type=text][data-control=prev]]:ps-2',
+    '[&[data-type=text][data-control=next]]:pe-2',
+    '[&[data-type=outline][data-control=prev]]:pe-6',
+    '[&[data-type=outline][data-control=next]]:ps-6',
     'box-border inline-flex min-h-12 max-w-full min-w-24 items-center justify-center gap-1 border-0',
     'rounded-lg border-none bg-transparent px-4 py-2 font-bold text-dads-key-900',
     'cursor-pointer underline underline-offset-3',
@@ -35,7 +33,6 @@ export const styles = {
     'data-[type=text]:focus-visible:bg-dads-yellow-300',
   ),
   arrowButton: cn(
-    styleHook('dads-page-navigation__arrow-button'),
     'box-border flex shrink-0 items-center justify-center',
     'rounded-full border border-solid border-current',
     'bg-dads-white p-0 text-dads-key-1000',
@@ -50,5 +47,5 @@ export const styles = {
     focusOutline,
     focusHalo,
   ),
-  buttonIcon: styleHook('dads-page-navigation__button-icon', 'shrink-0'),
+  buttonIcon: 'shrink-0',
 };

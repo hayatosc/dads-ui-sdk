@@ -201,7 +201,7 @@ test('CarouselSlidePanel forwards native attributes and listeners to the visible
   });
   const panel = view.getByRole('region', { name: 'Featured slide' });
   await expect.element(panel).toHaveAttribute('id', 'featured');
-  await expect.element(panel).toHaveClass('dads-carousel__main', 'min-w-full', 'text-left');
+  await expect.element(panel).toHaveClass('min-w-full', 'text-left');
   await expect.element(panel).not.toHaveClass('min-w-0');
   await panel.getByRole('img', { name: 'Lighthouse' }).click();
   expect(clickTargets).toEqual([panel.element()]);

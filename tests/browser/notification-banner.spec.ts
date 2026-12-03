@@ -8,11 +8,11 @@ for (const route of ['/', '/vue/']) {
     const link = page.getByRole('link', { name: '新しい受付時間を確認する' });
     await expect(link).toHaveCSS('background-color', 'rgb(0, 23, 193)');
     await page.addStyleTag({
-      content: '.dads-notification-banner__actions { --color-key-900: red; }',
+      content: 'section[data-style][aria-labelledby] > div:has(> a) { --color-key-900: red; }',
     });
     await expect(link).toHaveCSS('background-color', 'rgb(0, 23, 193)');
     await page.addStyleTag({
-      content: '.dads-notification-banner { --color-primitive-blue-900: green; }',
+      content: 'section[data-style][aria-labelledby] { --color-primitive-blue-900: green; }',
     });
     await expect(link).toHaveCSS('background-color', 'rgb(0, 128, 0)');
   });
@@ -23,7 +23,7 @@ for (const route of ['/', '/vue/']) {
     await expect(heading).toBeVisible();
     await page.addStyleTag({
       content:
-        '@layer components { .dads-notification-banner__heading { writing-mode: vertical-rl; margin: 12px; } }',
+        '@layer components { section[data-style][aria-labelledby] > :is(h2, h3, h4, h5, h6) { writing-mode: vertical-rl; margin: 12px; } }',
     });
     await expect(heading).toHaveCSS('margin-top', '0px');
     await expect(heading).toHaveCSS('margin-bottom', '0px');

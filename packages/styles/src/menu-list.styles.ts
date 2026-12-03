@@ -1,14 +1,13 @@
-import { styleHook, hoverText } from './presets.styles';
+import { hoverText } from './presets.styles';
 import { cn } from 'cn';
 
 export const menuListStyles = {
   root: cn(
-    styleHook('dads-menu-list'),
+    'dads-component-defaults',
     'relative z-0 m-0 list-none ps-0 text-base font-normal text-dads-gray-800',
     'font-dads leading-[1.3] tracking-normal',
   ),
   item: cn(
-    styleHook('dads-menu-list__item'),
     'box-border flex w-[stretch] items-center gap-x-2 border-0 bg-transparent px-4',
     'text-start text-inherit',
     'font-[inherit] [font-size:inherit] [font-weight:inherit]',
@@ -38,12 +37,9 @@ export const menuListStyles = {
     'dads-box-focus:[box-shadow:inset_0_0_0_0.375rem_var(--color-primitive-yellow-300)]',
     'data-current:focus-visible:bg-dads-key-100',
     '[&:has(+*_[data-current]):focus-visible]:bg-dads-key-50',
-    String.raw`[&_.dads-menu-list\_\_front-icon]:shrink-0`,
-    String.raw`[&_.dads-menu-list\_\_tail-icon]:inline-block [&_.dads-menu-list\_\_tail-icon]:align-[-0.15em]`,
   ),
   endIcon: cn(
-    styleHook('dads-menu-list__end-icon'),
     'ms-auto -me-1 mt-0.5 shrink-0',
-    String.raw`[.dads-menu-list\_\_item[data-expanded]_&]:transform-[rotate(180deg)]`,
+    '[button[data-expanded]_&]:transform-[rotate(180deg)]',
   ),
 };

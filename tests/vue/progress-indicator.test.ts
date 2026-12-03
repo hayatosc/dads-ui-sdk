@@ -7,8 +7,8 @@ import ProgressIndicator from '@dads-ui/vue/progress-indicator';
 import ProgressIndicatorExample from '../../app/vue/examples/progress-indicator.vue';
 
 const label = '資料の準備中';
-const barSelector = '.dads-progress-indicator__bar';
-const percentageSelector = '.dads-progress-indicator__percentage';
+const barSelector = 'svg [pathLength="100"]';
+const percentageSelector = 'span[aria-hidden="true"]:has(> span)';
 
 test('ProgressIndicator rounds only the printed percentage and distinguishes unknown, zero and complete', async () => {
   const props: { label: string; value?: number | null } = { label };
@@ -73,7 +73,7 @@ test('ProgressIndicator forwards attrs only to the bar without changing its perc
   const progress = view.getByRole('progressbar', { name: label });
   await expect.element(progress).toHaveAttribute('id', 'loading-task');
   const root = progress.element();
-  expect(root).toHaveClass('dads-progress-indicator', 'text-left');
+  expect(root).toHaveClass('text-left');
   expect(root).toHaveAttribute('data-test-attr', 'preview');
   await expect.element(view.getByRole('status')).not.toHaveAttribute('id');
   expect(root).toHaveAttribute('aria-valuemin', '0');
@@ -101,7 +101,7 @@ test('ProgressIndicator renders a static hourglass for an unknown wait', async (
   const staticProgress = staticView.getByRole('progressbar', { name: 'お待ちください' });
   await expect.element(staticProgress).not.toHaveAttribute('aria-valuenow');
   const graphic = staticProgress.element().querySelector('svg');
-  expect(graphic).toHaveClass('dads-progress-indicator__static');
+  expect(graphic?.querySelector(':scope > path')).toBeInstanceOf(SVGPathElement);
   expect(graphic).toHaveAttribute('width', '24');
   expect(graphic).not.toHaveAttribute('data-indeterminate');
 });

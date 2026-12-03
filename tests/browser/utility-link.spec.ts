@@ -8,7 +8,7 @@ test('utility link distinguishes a new tab and a keyboard-activatable local link
   await expect(external).toHaveAttribute('target', '_blank');
   await expect(external).toHaveAttribute('href', 'https://www.digital.go.jp/');
   const contact = page.getByRole('link', { name: '問い合わせ窓口' });
-  await expect(contact.locator('.dads-utility-link__label')).toHaveCSS(
+  await expect(contact.locator(':scope > span:not([aria-hidden])')).toHaveCSS(
     'text-underline-offset',
     '3px',
   );

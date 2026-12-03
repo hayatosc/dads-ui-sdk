@@ -79,7 +79,7 @@ function ProgressGraphic({
       >
         <line className={styles.track} x1="0" y1="2" x2={width} y2="2" strokeWidth="4" />
         <line
-          className={styles.bar}
+          className={cn(styles.linearBar, indeterminate && styles.linearBarIndeterminate)}
           x1="0"
           y1="2"
           x2={width}
@@ -103,7 +103,11 @@ function ProgressGraphic({
       <circle {...circle} className={styles.track} />
       <g>
         <g>
-          <circle {...circle} className={styles.bar} pathLength="100" />
+          <circle
+            {...circle}
+            className={cn(styles.spinnerBar, indeterminate && styles.spinnerBarIndeterminate)}
+            pathLength="100"
+          />
         </g>
       </g>
       <circle {...circle} className={styles.border} r={small ? 9.5 : 23.5} strokeWidth="1" />
@@ -170,7 +174,11 @@ export function ProgressIndicator({
           format={formatPercent}
           style={style}
           data-type={layout}
-          className={cn(styles.root, className)}
+          className={cn(
+            styles.root,
+            kind === 'linear' ? styles.linearUnderlay : styles.radialUnderlay,
+            className,
+          )}
         >
           <ProgressGraphic kind={kind} small={size === 'sm'} indeterminate={percent === null} />
           <span>

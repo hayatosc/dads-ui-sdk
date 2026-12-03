@@ -18,9 +18,7 @@ const showDetails = ref(false);
           href="#procedure"
           interaction="whole"
         >
-          <template #label
-            ><span class="in-[.dads-resource-list\_\_label]:m-8">ガイド</span></template
-          >
+          <template #label><span class="in-data-interaction:m-8">ガイド</span></template>
           <p>転入時の手順を確認できます。</p>
         </ResourceListItem>
         <ResourceListItem title="注意事項" heading-as="h3" href="#notes">

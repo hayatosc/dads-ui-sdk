@@ -25,10 +25,6 @@ export const choiceFocus = cn(
   'focus:ring-2 focus:ring-dads-yellow-300 focus:outline-4 focus:outline-offset-2 focus:outline-dads-black',
 );
 
-export function styleHook(hook: `dads-${string}`, utilities?: string): string {
-  return utilities ? `${hook} ${utilities}` : hook;
-}
-
 export const mediumActionDimensions = cn('min-h-12 min-w-24 px-4 py-2');
 
 export const linkHover = cn('hover:text-dads-blue-900 hover:decoration-3');

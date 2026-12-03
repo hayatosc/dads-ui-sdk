@@ -706,7 +706,7 @@ test('SearchBox labels a native search field and submits the same named value by
   expect(input.form).toBe(form.element());
   expect(input.labels?.[0]?.htmlFor).toBe('term');
   await expect.element(form).toHaveAttribute('id', 'search-form');
-  await expect.element(form).toHaveClass('dads-search-box-form', 'mb-6');
+  await expect.element(form).toHaveClass('mb-6');
   await expect.element(query).toHaveAttribute('autocomplete', 'off');
   await expect.element(query).toBeRequired();
   await expect.element(query).toHaveAttribute('aria-invalid', 'true');

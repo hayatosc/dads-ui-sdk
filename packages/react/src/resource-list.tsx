@@ -61,7 +61,7 @@ export function ResourceListItem({
   const content = (
     <>
       {selection && (
-        <label className={cn(`dads-${selection.type}`, parts.label)}>
+        <label className={parts.label}>
           <input
             {...selection}
             className={styles.control}

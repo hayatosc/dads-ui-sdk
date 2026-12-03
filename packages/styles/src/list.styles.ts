@@ -1,4 +1,4 @@
-import { defineVariants, styleHook } from './presets.styles';
+import { defineVariants } from './presets.styles';
 import { cn } from 'cn';
 
 export function listClasses(
@@ -26,5 +26,5 @@ export const numbered = cn(
 );
 
 export const parts = {
-  root: styleHook('dads-list', 'my-0 [list-style-type:revert] ps-8'),
+  root: 'my-0 [list-style-type:revert] ps-8 dads-component-defaults',
 };

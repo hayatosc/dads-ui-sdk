@@ -1,26 +1,20 @@
 import { cn } from 'cn';
-import { focusOutline, focusHalo, styleHook, bodyRhythm, fixedFocusRing } from './presets.styles';
+import { focusOutline, focusHalo, bodyRhythm, fixedFocusRing } from './presets.styles';
 
 export const styles = {
-  root: styleHook(
-    'dads-carousel',
-    '@container block data-[layout=responsive]:[container-name:dads-carousel-wide]',
-  ),
-  single: styleHook('dads-carousel__single', 'relative w-fit max-w-full'),
+  root: '@container block dads-component-defaults data-[layout=responsive]:[container-name:dads-carousel-wide]',
+  single: 'relative w-fit max-w-full dads-component-defaults',
   inner: cn(
-    styleHook('dads-carousel__inner'),
     'relative z-0 box-border max-w-5xl text-base font-normal text-dads-gray-800',
     bodyRhythm,
     '@min-[64rem]/dads-carousel-wide:px-12',
   ),
   heading: cn(
-    styleHook('dads-carousel__heading'),
     'mt-0 mb-4 text-xl/normal font-bold tracking-[0.02em]',
     'min-[30rem]:text-2xl',
     'lg:text-[2rem] lg:tracking-[0.01em]',
   ),
   number: cn(
-    styleHook('dads-carousel__number'),
     'm-0 box-border flex size-8 items-center justify-center border border-solid',
     'rounded-[50%] border-dads-gray-800 bg-dads-white pt-0 pb-0.5',
     'px-0 font-[inherit] text-base font-bold text-dads-gray-800',
@@ -34,21 +28,18 @@ export const styles = {
     'aria-selected:[outline:1px_solid_var(--color-neutral-solid-gray-800)] aria-selected:outline-offset-2',
   ),
   panelSet: cn(
-    styleHook('dads-carousel__panel-set'),
     `grid [grid-template:'main'_auto/auto]`,
     '@min-[64rem]/dads-carousel-wide:-mx-12',
     `@min-[64rem]/dads-carousel-wide:[grid-template:'number_main_next_.'_auto/3rem_3fr_1fr_3rem]`,
     'before:hidden before:justify-self-center before:[grid-area:number]',
     `before:h-full before:[border-inline-end:1px_solid_var(--color-neutral-black)]`,
-    String.raw`@min-[64rem]/dads-carousel-wide:[.dads-carousel:has(.dads-carousel\_\_others[open])_&::before]:block`,
+    '@min-[64rem]/dads-carousel-wide:[[data-layout]:has(details[open])_&::before]:block',
   ),
   panelNumber: cn(
-    styleHook('dads-carousel__panel-number'),
     'hidden justify-self-center [grid-area:number]',
-    String.raw`dads-carousel-wide-others-open:flex`,
+    'dads-carousel-wide-others-open:flex',
   ),
   mainBg: cn(
-    styleHook('dads-carousel__main-bg'),
     'relative -z-1 overflow-clip [grid-area:main]',
     '[&>div]:absolute [&>div]:inset-s-0 [&>div]:inset-e-0 [&>div]:inset-bs-[-50%] [&>div]:inset-be-[-50%] [&>div]:flex [&>div]:flex-col [&>div]:items-center',
     '[&>div]:transform-[translate3d(0,0,0)] [&>div]:filter-[blur(25px)]',
@@ -56,9 +47,8 @@ export const styles = {
     '[&>div::after]:absolute [&>div::after]:inset-0 [&>div::after]:bg-dads-white',
     `[&>div::after]:mix-blend-soft-light [&>div::after]:dads-content-empty`,
   ),
-  main: styleHook('dads-carousel__main', 'relative min-w-0 [grid-area:main]'),
+  main: 'relative min-w-0 [grid-area:main]',
   mainLink: cn(
-    styleHook('dads-carousel__main-link'),
     'block',
     '[@media(hover:hover)]:[&:any-link:hover:not(:focus-visible)]:[outline:0.25rem_solid_var(--color-key-900)]',
     '[@media(hover:hover)]:[&:any-link:hover:not(:focus-visible)]:-outline-offset-2',
@@ -74,13 +64,11 @@ export const styles = {
     'dads-focus-after:pointer-events-none dads-focus-after:rounded-md',
   ),
   imageContainer: cn(
-    styleHook('dads-carousel__image-container'),
     'grid h-full place-content-center rounded-[inherit] [outline:2px_solid_var(--color-neutral-black)]',
     '-outline-offset-2',
     '[&_img]:block [&_img]:size-auto [&_img]:max-w-full',
   ),
   nextBg: cn(
-    styleHook('dads-carousel__next-bg'),
     'relative -z-1 hidden overflow-clip [grid-area:next]',
     '[&>div]:absolute [&>div]:inset-s-0 [&>div]:inset-e-0 [&>div]:inset-bs-[-50%] [&>div]:inset-be-[-50%] [&>div]:flex [&>div]:flex-col [&>div]:items-center',
     '[&>div]:transform-[translate3d(0,0,0)] [&>div]:filter-[blur(25px)]',
@@ -88,10 +76,9 @@ export const styles = {
     '[&>div::after]:absolute [&>div::after]:inset-0 [&>div::after]:bg-dads-white',
     `[&>div::after]:mix-blend-soft-light [&>div::after]:dads-content-empty`,
     '@min-[64rem]/dads-carousel-wide:block',
-    String.raw`dads-carousel-wide-others-open:hidden`,
+    'dads-carousel-wide-others-open:hidden',
   ),
   next: cn(
-    styleHook('dads-carousel__next'),
     'm-0 hidden min-w-0 border border-solid border-dads-gray-420 [grid-area:next]',
     '[border-inline-start-width:0] p-6',
     '@min-[64rem]/dads-carousel-wide:block',
@@ -112,14 +99,10 @@ export const styles = {
     'dads-child-button-focus:[outline:0.25rem_solid_var(--color-neutral-black)]',
     'dads-child-button-focus:rounded-sm dads-child-button-focus:outline-offset-2',
     'dads-child-button-focus:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
-    String.raw`dads-carousel-wide-others-open:hidden`,
+    'dads-carousel-wide-others-open:hidden',
   ),
-  nextImageContainer: styleHook(
-    'dads-carousel__next-image-container',
-    '[&_img]:block [&_img]:size-auto [&_img]:max-w-full',
-  ),
+  nextImageContainer: '[&_img]:block [&_img]:size-auto [&_img]:max-w-full',
   nextImageLabel: cn(
-    styleHook('dads-carousel__next-image-label'),
     'block',
     '[border-top:1px_solid_var(--color-neutral-solid-gray-420)]',
     'p-4',
@@ -127,35 +110,31 @@ export const styles = {
     'tracking-[0.02em] [text-decoration-thickness:inherit]',
   ),
   controls: cn(
-    styleHook('dads-carousel__controls'),
     'flex flex-wrap items-center gap-x-5 gap-y-3 px-0 py-3',
     '@min-[64rem]/dads-carousel-wide:gap-x-8',
-    String.raw`[.dads-carousel:has(.dads-carousel\_\_others[open])_&]:pb-14`,
+    '[[data-layout]:has(details[open])_&]:pb-14',
   ),
   others: cn(
-    styleHook('dads-carousel__others'),
     '[[open]]:flex-1',
-    String.raw`[&_.dads-disclosure\_\_summary]:rounded-lg [&_.dads-disclosure\_\_summary]:border`,
-    String.raw`[&_.dads-disclosure\_\_summary]:border-solid`,
-    String.raw`[&_.dads-disclosure\_\_summary]:border-dads-gray-600`,
-    String.raw`[&_.dads-disclosure\_\_summary]:bg-dads-white [&_.dads-disclosure\_\_summary]:py-2`,
-    String.raw`[&_.dads-disclosure\_\_summary]:cursor-pointer [&_.dads-disclosure\_\_summary]:px-3`,
-    String.raw`[&>.dads-disclosure\_\_content]:mt-3 [&>.dads-disclosure\_\_content]:mb-0`,
-    String.raw`[&>.dads-disclosure\_\_content]:mx-0 [&>.dads-disclosure\_\_content]:ps-0`,
-    String.raw`[&>.dads-disclosure\_\_content>ul]:grid [&>.dads-disclosure\_\_content>ul]:gap-y-6`,
-    String.raw`[&>.dads-disclosure\_\_content>ul]:m-0 [&>.dads-disclosure\_\_content>ul]:p-0`,
-    String.raw`[&>.dads-disclosure\_\_content>ul]:list-none`,
+    '[&_summary]:rounded-lg [&_summary]:border',
+    '[&_summary]:border-solid',
+    '[&_summary]:border-dads-gray-600',
+    '[&_summary]:bg-dads-white [&_summary]:py-2',
+    '[&_summary]:cursor-pointer [&_summary]:px-3',
+    '[&>div]:mt-3 [&>div]:mb-0',
+    '[&>div]:mx-0 [&>div]:ps-0',
+    '[&>div>ul]:grid [&>div>ul]:gap-y-6',
+    '[&>div>ul]:m-0 [&>div>ul]:p-0',
+    '[&>div>ul]:list-none',
     'min-w-0',
-    String.raw`[&>.dads-disclosure\_\_summary]:min-h-11`,
+    '[&>summary]:min-h-11',
   ),
   steps: cn(
-    styleHook('dads-carousel__steps'),
     'hidden',
     '@min-[64rem]/dads-carousel-wide:flex',
-    String.raw`dads-carousel-wide-others-open:hidden`,
+    'dads-carousel-wide-others-open:hidden',
   ),
   stepNav: cn(
-    styleHook('dads-carousel__step-nav'),
     'relative m-0 flex list-none justify-end gap-x-4 p-0',
     '[&>span]:relative [&>span]:shrink-0',
     '[&>span:not(:last-child)::before]:absolute [&>span:not(:last-child)::before]:top-1/2',
@@ -164,7 +143,6 @@ export const styles = {
     `[&>span:not(:last-child)::before]:dads-content-empty`,
   ),
   step: cn(
-    styleHook('dads-carousel__step'),
     'relative',
     '[&:not([aria-selected=true])]:underline [&:not([aria-selected=true])]:decoration-1',
     '[&:not([aria-selected=true])]:underline-offset-3',
@@ -176,7 +154,6 @@ export const styles = {
     focusHalo,
   ),
   pageNav: cn(
-    styleHook('dads-carousel__page-nav'),
     'relative m-0 flex shrink-0 items-center justify-end gap-x-3 p-0',
     '@min-[64rem]/dads-carousel-wide:hidden',
     '[&>button]:relative [&>button]:flex [&>button]:w-6 [&>button]:items-center [&>button]:justify-center',
@@ -192,18 +169,16 @@ export const styles = {
     'dads-child-button-focus:outline-offset-2',
     'dads-child-button-focus:[box-shadow:0_0_0_0.125rem_var(--color-primitive-yellow-300)]',
     '[&>span]:[text-box-edge:cap_alphabetic] [&>span]:[text-box-trim:trim-both]',
-    String.raw`[.dads-carousel:has(.dads-carousel\_\_others[open])_&]:hidden`,
+    '[[data-layout]:has(details[open])_&]:hidden',
   ),
   tabPanels: cn(
-    styleHook('dads-carousel__tab-panels'),
     'hidden',
-    String.raw`@min-[64rem]/dads-carousel-wide:[.dads-carousel:not(:has(.dads-carousel\_\_others[open]))_&]:block`,
+    '@min-[64rem]/dads-carousel-wide:[[data-layout]:not(:has(details[open]))_&]:block',
   ),
   plainSlide: cn(
-    styleHook('dads-carousel__plain-slide'),
-    String.raw`@min-[64rem]/dads-carousel-wide:[.dads-carousel:not(:has(.dads-carousel\_\_others[open]))_&]:hidden`,
+    '@min-[64rem]/dads-carousel-wide:[[data-layout]:not(:has(details[open]))_&]:hidden',
   ),
-  tabPanel: cn(styleHook('dads-carousel__tab-panel'), fixedFocusRing),
+  tabPanel: fixedFocusRing,
 };
 
 export const parts = {

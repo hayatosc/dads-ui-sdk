@@ -9,7 +9,7 @@ test('step navigation describes progress without making future steps actionable'
   await expect(steps).toContainText('全3ステップ中、現在は2ステップ目');
   const current = steps.locator('[aria-current="step"]');
   await expect(current).toContainText('窓口の確認');
-  await expect(current.locator('.dads-step-navigation__number')).toHaveCSS('height', '44px');
+  await expect(current.locator('span:has(+ span):nth-child(2)')).toHaveCSS('height', '44px');
   await expect(steps.getByRole('link')).toHaveCount(1);
   await page.keyboard.press('Tab');
   await expect(steps.getByRole('link', { name: /完了.*書類の準備/ })).toBeFocused();

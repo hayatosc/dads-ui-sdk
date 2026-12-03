@@ -1,20 +1,14 @@
-import {
-  styleHook,
-  mediumActionDimensions,
-  trackedFont,
-  defineVariants,
-  focusHalo,
-} from './presets.styles';
+import { mediumActionDimensions, trackedFont, defineVariants, focusHalo } from './presets.styles';
 import { cn } from 'cn';
 
 export const base = cn(
-  styleHook('dads-button', 'box-border flex w-fit max-w-full items-center justify-center gap-x-1'),
+  'dads-component-defaults',
+  'box-border flex w-fit max-w-full items-center justify-center gap-x-1',
   trackedFont,
   'font-bold underline-offset-3',
   'focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-dads-black focus-visible:outline-solid',
   focusHalo,
   'disabled:cursor-default aria-disabled:cursor-default',
-  String.raw`[&_.dads-button\_\_icon]:shrink-0`,
 );
 
 export const variants = {

@@ -1,11 +1,10 @@
-import { styleHook, bodyTypography } from './presets.styles';
+import { bodyTypography } from './presets.styles';
 import { cn } from 'cn';
 
 export const styles = {
-  root: styleHook('dads-image', 'm-0 w-fit data-full-width:w-full'),
+  root: 'm-0 w-fit dads-component-defaults data-full-width:w-full',
   imageArea: cn(
-    styleHook('dads-image__image-area'),
-    '[.dads-image[data-full-width]_&_img]:w-full',
+    '[figure[data-full-width]_&_img]:w-full',
     'block',
     'data-bordered:[outline:1px_solid_var(--color-neutral-solid-gray-420)] data-bordered:-outline-offset-1',
     '[&:any-link]:[outline:1px_solid_var(--color-primitive-blue-900)] [&:any-link]:-outline-offset-1',
@@ -17,7 +16,6 @@ export const styles = {
     '[&_img]:block [&_img]:h-auto [&_img]:max-w-full',
   ),
   caption: cn(
-    styleHook('dads-image__caption'),
     'mx-0 mt-2 mb-10 px-6 py-2 text-dads-gray-700 contain-[inline-size]',
     bodyTypography,
     'data-[style=dashed]:border data-[style=dashed]:border-dashed',

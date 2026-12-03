@@ -1,23 +1,18 @@
 /* Adapted from DADS HTML snippets (MIT); see dads-snippets-MIT.txt and dads-tokens-MIT.txt. */
-@layer base {
-  :where([class^='dads-'], [class*=' dads-']) {
-    --spacing: var(--dads-space);
-    --radius-md: var(--dads-radius-sm);
-    --radius-lg: var(--dads-radius-md);
-    --radius-xl: calc(var(--dads-radius-md) * 1.5);
-    --radius-2xl: calc(var(--dads-radius-md) * 2);
-  }
-  :where([class^='dads-'], [class*=' dads-']) :where(a:any-link) {
+@utility dads-component-defaults {
+  --spacing: var(--dads-space);
+  --radius-md: var(--dads-radius-sm);
+  --radius-lg: var(--dads-radius-md);
+  --radius-xl: calc(var(--dads-radius-md) * 1.5);
+  --radius-2xl: calc(var(--dads-radius-md) * 2);
+
+  :where(& a:any-link) {
     color: var(--color-primitive-blue-1000);
     text-decoration: underline;
     text-underline-offset: 0.1875rem;
   }
-  :where(
-    [class^='dads-'],
-    [class*=' dads-'],
-    [class^='dads-'] *,
-    [class*=' dads-'] *
-  ):focus-visible {
+
+  :where(&:focus-visible, & *:focus-visible) {
     outline: 0.25rem solid var(--color-neutral-black);
     outline-offset: 0.125rem;
     box-shadow: 0 0 0 0.125rem var(--color-primitive-yellow-300);
@@ -171,7 +166,7 @@
 
 @custom-variant dads-hover-switch-mode {
   @media (hover: hover) {
-    .dads-switch-mode:hover & {
+    span:has(> button[role='switch']):hover & {
       @slot;
     }
   }
@@ -211,7 +206,7 @@
 
 @custom-variant dads-forced-switch-hover {
   @media (forced-colors: active) {
-    .dads-switch-mode:hover & {
+    span:has(> button[role='switch']):hover & {
       @slot;
     }
   }
@@ -356,7 +351,7 @@
     > :is(thead, tbody)
     > tr
     > :first-child
-    > .dads-checkbox:only-child:has(> .dads-checkbox__label:empty) {
+    > label:only-child:has(> span > input[type='checkbox']):has(> span + span:empty) {
     @slot;
   }
 }
@@ -365,7 +360,9 @@
   &[data-selectable]
     > :is(thead, tbody)
     > tr
-    > :first-child:has(> .dads-checkbox:only-child > .dads-checkbox__label:empty) {
+    > :first-child:has(> label:only-child > span > input[type='checkbox']):has(
+      > label:only-child > span + span:empty
+    ) {
     @slot;
   }
 }
@@ -388,7 +385,7 @@
 
 @custom-variant dads-carousel-wide-others-open {
   @container dads-carousel-wide (width >= 64rem) {
-    .dads-carousel:has(.dads-carousel__others[open]) & {
+    [data-layout='responsive']:has(details[open]) & {
       @slot;
     }
   }

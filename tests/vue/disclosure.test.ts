@@ -73,7 +73,7 @@ test('Disclosure takes defaultOpen once and preserves native details attributes 
   expect(details).toHaveAttribute('id', 'course-details');
   expect(details).toHaveAttribute('name', 'course');
   expect(details).toHaveAttribute('data-course', 'spring');
-  expect(details).toHaveClass('dads-disclosure', 'mb-4', 'mt-4');
+  expect(details).toHaveClass('mb-4', 'mt-4');
   expect(summary).toHaveAccessibleName('申込方法');
   await expect.element(input).toBeVisible();
   expect(details.querySelector('a')).toBeNull();

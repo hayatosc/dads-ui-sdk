@@ -1,9 +1,8 @@
-import { styleHook } from './presets.styles';
 import { cn } from 'cn';
 
 export const styles = {
   root: cn(
-    styleHook('dads-chip-tag'),
+    'dads-component-defaults',
     'inline-flex min-h-8 max-w-full items-center justify-center gap-1 border border-solid px-3 py-1',
     'rounded-full border-dads-key-900 bg-dads-key-50 text-dads-key-900',
     'font-dads [font-size:inherit] leading-[inherit] [font-weight:inherit]',

@@ -1,4 +1,4 @@
-import { styleHook, bodyTypography } from './presets.styles';
+import { bodyTypography } from './presets.styles';
 import { cn } from 'cn';
 
 export type StepState = keyof typeof numberStates;
@@ -13,7 +13,6 @@ const badgeStyles = {
     other: 'forced-colors:[&_path]:fill-[CanvasText]',
   },
   visibleLabel: cn(
-    styleHook('dads-step-navigation__state-label'),
     'absolute -inset-x-full top-[calc(100%+0.5rem)] mx-auto h-[1.2em] w-[4em]',
     'bg-dads-white text-center text-sm/[1.2] font-normal tracking-normal',
   ),
@@ -137,14 +136,9 @@ const numberStates = {
 };
 
 const parts = {
-  stateIcon: cn(
-    styleHook('dads-step-navigation__state-icon'),
-    'absolute',
-    'rounded-full bg-dads-white',
-    '[&>svg]:block [&>svg]:max-w-none',
-  ),
+  stateIcon: cn('absolute', 'rounded-full bg-dads-white', '[&>svg]:block [&>svg]:max-w-none'),
   header: cn(
-    styleHook('dads-step-navigation__header', 'group/step'),
+    'group/step',
     'block',
     'border-0 bg-transparent',
     'p-0',
@@ -153,7 +147,7 @@ const parts = {
     'text-pretty',
   ),
   root: cn(
-    styleHook('dads-step-navigation'),
+    'dads-component-defaults',
     'isolate',
     bodyTypography,
     'wrap-anywhere',
@@ -162,19 +156,14 @@ const parts = {
   p: 'sr-only',
   ol: 'm-0 flex list-none p-0',
   number: cn(
-    styleHook('dads-step-navigation__number'),
     'relative grid w-fit place-content-center',
     'rounded-full border-current bg-dads-white',
     'px-0.5 pb-0.5',
     'font-bold tracking-[0.02em]',
     '[text-decoration-thickness:inherit] [text-decoration:inherit]',
   ),
-  title: styleHook(
-    'dads-step-navigation__title',
-    'block font-bold tracking-[0.02em] [text-decoration-thickness:inherit]',
-  ),
+  title: 'block font-bold tracking-[0.02em] [text-decoration-thickness:inherit]',
   step: cn(
-    styleHook('dads-step-navigation__step'),
     'relative box-border',
     'before:absolute before:-z-1 after:absolute after:-z-1 first:before:hidden last:after:hidden',
   ),
@@ -182,5 +171,5 @@ const parts = {
     'underline decoration-1 underline-offset-3',
     'hover:decoration-3 focus-visible:shadow-none focus-visible:outline-none',
   ),
-  description: styleHook('dads-step-navigation__description', 'mx-0 mb-0'),
+  description: 'mx-0 mb-0',
 };

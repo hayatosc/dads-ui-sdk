@@ -4,7 +4,7 @@
   "sortPackageJson": false,
   "sortTailwindcss": {
     "stylesheet": "app/shared/styles/catalogue.css",
-    "functions": ["cn", "styleHook", "defineVariants"]
+    "functions": ["cn", "defineVariants"]
   },
   "ignorePatterns": ["packages/tokens/variables.css", "packages/styles/tailwind.css", "licenses/**"]
 }

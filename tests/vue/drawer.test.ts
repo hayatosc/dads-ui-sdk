@@ -125,7 +125,7 @@ test('Drawer fits narrow viewports, keeps the body scrollable, and supports left
     width: 288,
     height: 640,
   });
-  const body = element.querySelector('.dads-drawer__body');
+  const body = element.querySelector(':scope > div:last-child');
   if (!body) throw new Error('Expected a drawer body');
   expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
   body.scrollTop = body.scrollHeight;

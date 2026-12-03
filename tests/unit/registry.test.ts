@@ -55,6 +55,7 @@ await test('installed DADS utilities and variants coexist with consumer definiti
     }
     const built = (await compile(sheet)).build([
       ...candidates,
+      'dads-component-defaults',
       'dads-content-empty',
       'dads-enabled-hover:underline',
       'dads-tab-idle-hover:underline',
@@ -67,6 +68,8 @@ await test('installed DADS utilities and variants coexist with consumer definiti
         previous.toString(),
       );
     }
+    assert.match(built, /\.dads-component-defaults\s*\{\s*--spacing: var\(--dads-space\);/u);
+    assert.doesNotMatch(built, /\[class[*^]=['"] ?dads-/u);
     assert.match(built, /\.dads-content-empty\s*\{\s*content: '';/u);
     assert.match(built, /\.dads-enabled-hover\\:underline/u);
     assert.match(built, /\.dads-tab-idle-hover\\:underline/u);
@@ -690,11 +693,7 @@ await test('Vue MegaMenu installs its public parts with the SDK bindings and the
     'mega-menu.styles.ts',
     'mega-menu.vue',
   ]);
-  assert.deepEqual(menu.registryDependencies, [
-    '@dads-vue/dads-theme',
-    '@dads-vue/style-presets',
-    '@dads-vue/typed-attrs',
-  ]);
+  assert.deepEqual(menu.registryDependencies, ['@dads-vue/dads-theme', '@dads-vue/typed-attrs']);
   assert.deepEqual(menu.dependencies, [
     `@ui-sdk/core@${vuePackage.dependencies['@ui-sdk/core']}`,
     `@ui-sdk/vue@${vuePackage.dependencies['@ui-sdk/vue']}`,
@@ -836,7 +835,6 @@ await test('the Vue MobileMenu installs both navigation parts and composes the D
     '@dads-vue/drawer',
     '@dads-vue/hamburger-menu-button',
     '@dads-vue/menu-list',
-    '@dads-vue/style-presets',
   ]);
   assert.deepEqual(menu.dependencies, []);
 });
@@ -967,7 +965,6 @@ await test('Vue FileUpload resolves the Button-owned recipe', () => {
     '@dads-vue/button',
     '@dads-vue/checkbox',
     '@dads-vue/dads-theme',
-    '@dads-vue/style-presets',
     '@dads-vue/typed-attrs',
   ]);
   assert.deepEqual(button.files.map(({ path }) => path).sort(), [

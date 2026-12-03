@@ -1,4 +1,4 @@
-import { choiceFocus, choiceValidity, styleHook } from './presets.styles';
+import { choiceFocus, choiceValidity } from './presets.styles';
 import { cn } from 'cn';
 
 export function checkboxClasses(size: keyof typeof sizes, invalid: boolean, className?: string) {
@@ -44,22 +44,14 @@ const sizes = {
 };
 
 const parts = {
-  root: styleHook(
-    'dads-checkbox',
-    'flex w-fit items-baseline has-[>span:last-child:not(:empty)]:py-2',
-  ),
+  root: 'flex w-fit items-baseline dads-component-defaults has-[>span:last-child:not(:empty)]:py-2',
   checkbox: cn(
-    styleHook('dads-checkbox__checkbox'),
     'relative flex shrink-0 items-center justify-center',
     'rounded-[12.5%]',
     'hover:has-[input:enabled:not(:focus):not([aria-disabled=true]):hover]:bg-dads-gray-420',
   ),
-  label: styleHook(
-    'dads-checkbox__label',
-    'font-dads font-normal tracking-normal text-dads-gray-800',
-  ),
+  label: 'font-dads font-normal tracking-normal text-dads-gray-800',
   input: cn(
-    styleHook('dads-checkbox__input'),
     'm-0 box-border size-3/4',
     'appearance-none rounded-[calc(100%/9)] bg-dads-white bg-clip-padding',
   ),

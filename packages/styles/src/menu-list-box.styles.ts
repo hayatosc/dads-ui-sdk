@@ -1,14 +1,13 @@
 import { cn } from 'cn';
-import { yellowFocusRing, styleHook, hoverText, trackedFont } from './presets.styles';
+import { yellowFocusRing, hoverText, trackedFont } from './presets.styles';
 
 export const styles = {
   root: cn(
-    styleHook('dads-menu-list-box'),
+    'dads-component-defaults',
     'relative block w-fit text-base leading-[1.2] font-normal text-dads-gray-900',
     trackedFont,
   ),
   opener: cn(
-    styleHook('dads-menu-list-box__opener'),
     'box-border flex items-center rounded-lg border-0 bg-transparent py-1',
     'font-[inherit] [font-size:inherit] [font-weight:inherit] text-dads-gray-900',
     'leading-[inherit] tracking-[inherit] [font-style:inherit]',
@@ -25,20 +24,14 @@ export const styles = {
     'data-[style=filled]:focus-visible:bg-dads-gray-50',
   ),
   iconOpener: cn(
-    styleHook('dads-menu-list-box__opener'),
     'flex size-11 cursor-pointer items-center justify-center',
     'rounded-sm bg-transparent text-dads-gray-900',
     'focus-visible:bg-dads-yellow-300',
   ),
-  openerIcon: styleHook('dads-menu-list-box__opener-icon', 'size-5 shrink-0'),
+  openerIcon: 'size-5 shrink-0',
   soleIcon: 'size-6 shrink-0',
-  openerArrow: cn(
-    styleHook('dads-menu-list-box__opener-arrow'),
-    'mt-1 size-4 shrink-0',
-    '[[aria-expanded=true]>&]:transform-[rotate(180deg)]',
-  ),
+  openerArrow: cn('mt-1 size-4 shrink-0', '[[aria-expanded=true]>&]:transform-[rotate(180deg)]'),
   popup: cn(
-    styleHook('dads-menu-list-box__popup'),
     'box-border max-h-[min(var(--available-height,100dvh),calc((16+44*6.5)/16*1rem))] w-max',
     'max-w-[calc(100vw-1rem)] overflow-y-auto',
     'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] border',
