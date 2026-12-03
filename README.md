@@ -2,7 +2,7 @@
 
 Source-owned Tailwind CSS 4 components for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/). Both React 19 (`shadcn`) and Vue 3.5 (`shadcn-vue`) provide [all 47 non-deprecated guide entries](packages/core/catalog.json). Both copy the relevant component, Tailwind recipe and any shared model into your application. You edit those files directly; the workspace packages are not runtime dependencies of your app.
 
-This is an **unofficial** implementation of DADS β 2.18.3, not a Digital Agency product or an accessibility certification. The [four-layer workspace](docs/architecture.md) keeps tokens, styles and DADS behavior independent of React and Vue. Coordinated interactions use [Vercel UI SDK](https://ui-sdk.dev/docs); native controls retain their browser behavior.
+This is an **unofficial** implementation of DADS β 2.18.3, not a Digital Agency product or an accessibility certification. The four-layer workspace keeps tokens, styles and DADS behavior independent of React and Vue. Coordinated interactions use [Vercel UI SDK](https://ui-sdk.dev/docs); native controls retain their browser behavior.
 
 ## 1. Serve the registry
 
@@ -35,7 +35,7 @@ In the **application** (not this checkout):
 nlx shadcn@4.23.1 add @dads/button
 ```
 
-The CLI copies `button.tsx`, its `button.styles.ts` recipe, the shared `dads-theme.css` and the notices into `dads/` under your configured UI directory. The CLI adds the DADS token bindings, custom variants, and utilities to the Tailwind stylesheet configured in `components.json`; it does not reset your palette. If you are upgrading a recipe that uses older custom variants or utilities, see the [class migration table](docs/tailwind-utility-migration.md). Edit the TSX for markup or the adjacent recipe for Tailwind utilities. For example, if the UI alias is `@/components/ui` and `@` maps to `src`, the destination is `src/components/ui/dads/`. A single button adds just [`cn`](https://github.com/shadcn-ui/cn) to an existing React app, not the UI SDK or other components. `nlx shadcn@4.23.1 add @dads/tab` also installs the matching UI SDK packages. Each item's `registryDependencies` resolves its shared files. The DADS-deprecated Bottom Navigation and Scroll Top Button are not distributed. If you installed them previously, the copied source in your application is not removed automatically.
+The CLI copies `button.tsx`, its `button.styles.ts` recipe, the shared `dads-theme.css` and the notices into `dads/` under your configured UI directory. The CLI adds the DADS token bindings, custom variants, and utilities to the Tailwind stylesheet configured in `components.json`; it does not reset your palette. Edit the TSX for markup or the adjacent recipe for Tailwind utilities. For example, if the UI alias is `@/components/ui` and `@` maps to `src`, the destination is `src/components/ui/dads/`. A single button adds just [`cn`](https://github.com/shadcn-ui/cn) to an existing React app, not the UI SDK or other components. `nlx shadcn@4.23.1 add @dads/tab` also installs the matching UI SDK packages. Each item's `registryDependencies` resolves its shared files. The DADS-deprecated Bottom Navigation and Scroll Top Button are not distributed. If you installed them previously, the copied source in your application is not removed automatically.
 
 In the app's global stylesheet, establish the cascade order **before** importing Tailwind. The installed TSX imports the shared tokens. `shadcn add` adds the `@theme inline` bindings to the stylesheet configured in `components.json`, enabling utilities such as `bg-dads-key-900` and `font-dads`. `font-dads` is `"Noto Sans JP", sans-serif`. Load that face in the document; the installed stylesheet names the family and does not download it. The [typography guide](https://design.digital.go.jp/dads/foundations/typography/) uses a variable `Noto Sans JP` stylesheet with `display=swap`. Standard spacing and radius utilities such as `px-4` and `rounded-lg` follow the DADS tokens inside each component. Keep those bindings when editing the file. Import the global stylesheet once from the app entry and keep both the installed component and its `.styles.ts` file within Tailwind's source scan.
 
@@ -127,7 +127,7 @@ The default medium button has a blue fill (`#0017c1`), an 8px radius and 16px in
 
 For a one-off change, pass Tailwind utilities to the component: `<Button className="px-8 rounded-none">保存</Button>`. The button calls `cn(base, variants[variant], sizes[size], className)` so the caller's `px-8` replaces its default `px-4`; no `!important` or CSS override is needed. To change the default across your app, edit the `md` entry of `sizes` in the installed `button.styles.ts` (for example `min-w-24` → `min-w-28`). Both adapters use this same recipe.
 
-For a structural change, edit the installed TSX directly. For example, keep the opening attributes of the self-closing native `<button>` in `Button` and replace its final `/>` with `><span aria-hidden="true">✓ </span>{props.children}</button>`. This preserves `type`, `disabled`, the accessible name and existing event props; test with both a keyboard and pointer. The source registry and other applications are unchanged. Compare screenshots of the [standard](docs/images/standard.png) and [locally edited](docs/images/local.png) app. Review diffs before re-adding or overwriting locally edited files. Retain all installed license notices when redistributing.
+For a structural change, edit the installed TSX directly. For example, keep the opening attributes of the self-closing native `<button>` in `Button` and replace its final `/>` with `><span aria-hidden="true">✓ </span>{props.children}</button>`. This preserves `type`, `disabled`, the accessible name and existing event props; test with both a keyboard and pointer. The source registry and other applications are unchanged. Review diffs before re-adding or overwriting locally edited files. Retain all installed license notices when redistributing.
 
 ## Run the checks
 
@@ -142,7 +142,7 @@ Install Chromium once with `na exec playwright install chromium` (or set `CHROME
 
 ## Developer references
 
-- [DADS contracts](packages/core/catalog.json) · [upstream sources](packages/core/sources.json) · [framework boundary and next-adapter recipe](docs/architecture.md)
-- [App tools and optional WebMCP](docs/agent-tools.md) · [TypeScript conventions](.agents/skills/typescript-best-practices/SKILL.md)
-- [Verification workflow](.agents/skills/verify-registry/SKILL.md) · [official specimen comparisons](docs/reference-comparisons.md)
+- [DADS contracts](packages/core/catalog.json) · [upstream sources](packages/core/sources.json)
+- [TypeScript conventions](.agents/skills/typescript-best-practices/SKILL.md)
+- [Verification workflow](.agents/skills/verify-registry/SKILL.md)
 - [Project license](LICENSE) · [upstream licenses and attributions](licenses/NOTICE.md)
