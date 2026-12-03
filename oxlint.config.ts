@@ -168,11 +168,9 @@ const config = defineConfig({
   ignorePatterns: [
     '**/node_modules/**',
     'dist/**',
-    '.pi/**',
     '.artifacts/**',
     'test-results/**',
     'playwright-report/**',
-    'tests/fixtures/tailwind-probes/**',
   ],
 });
 
