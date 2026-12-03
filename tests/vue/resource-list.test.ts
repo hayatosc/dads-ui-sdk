@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
 import ResourceList, { ResourceListItem } from '@dads-ui/vue/resource-list';
-import ResourceListExample from '../../vue/examples/resource-list.vue';
+import ResourceListExample from '../../app/vue/examples/resource-list.vue';
 
 test('ResourceList exposes real whole and inline links with the requested heading level', async () => {
   const view = await render(ResourceListExample);

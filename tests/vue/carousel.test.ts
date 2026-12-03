@@ -7,7 +7,7 @@ import Carousel, {
   CarouselSlidePanel,
   type CarouselSlide,
 } from '@dads-ui/vue/carousel';
-import CarouselExample from '../../vue/examples/carousel.vue';
+import CarouselExample from '../../app/vue/examples/carousel.vue';
 import { expectIgnoredAlternateArrow } from '../alternate-arrow';
 
 const alts = ['港に浮かぶヨット', '川に架かる赤い橋', '水平線に並ぶ緑の島'];

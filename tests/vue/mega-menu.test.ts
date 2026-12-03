@@ -7,7 +7,7 @@ import MegaMenu, {
   MegaMenuLink,
   MegaMenuSection,
 } from '@dads-ui/vue/mega-menu';
-import MegaMenuExample from '../../vue/examples/mega-menu.vue';
+import MegaMenuExample from '../../app/vue/examples/mega-menu.vue';
 
 const navigationName = '手続メニュー';
 

@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import Blockquote from '@dads-ui/vue/blockquote';
-import BlockquoteExample from '../../vue/examples/blockquote.vue';
+import BlockquoteExample from '../../app/vue/examples/blockquote.vue';
 
 test('Blockquote example keeps the visible attribution and its link outside the quotation', async () => {
   const view = await render(BlockquoteExample);

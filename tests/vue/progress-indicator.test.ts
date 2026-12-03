@@ -4,7 +4,7 @@ import { cdp } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { nextTick } from 'vue';
 import ProgressIndicator from '@dads-ui/vue/progress-indicator';
-import ProgressIndicatorExample from '../../vue/examples/progress-indicator.vue';
+import ProgressIndicatorExample from '../../app/vue/examples/progress-indicator.vue';
 
 const label = '資料の準備中';
 const barSelector = '.dads-progress-indicator__bar';

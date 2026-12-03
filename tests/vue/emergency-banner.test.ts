@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import EmergencyBanner from '@dads-ui/vue/emergency-banner';
-import EmergencyBannerExample from '../../vue/examples/emergency-banner.vue';
+import EmergencyBannerExample from '../../app/vue/examples/emergency-banner.vue';
 
 test('EmergencyBanner example puts explicit urgency before the message and gives focus to the real destination', async () => {
   const view = await render(EmergencyBannerExample);

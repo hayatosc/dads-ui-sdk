@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h, ref } from 'vue';
 import Image, { ImageArea, ImageCaption } from '@dads-ui/vue/image';
-import ImageExample from '../../vue/examples/image.vue';
+import ImageExample from '../../app/vue/examples/image.vue';
 
 const decorationSrc = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="12"><rect width="24" height="12"/></svg>')}`;
 

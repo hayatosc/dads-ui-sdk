@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
-import HorizontalMenuExample from '../../vue/examples/horizontal-menu.vue';
+import HorizontalMenuExample from '../../app/vue/examples/horizontal-menu.vue';
 
 const items = [
   { label: 'Service contact information', href: '#contact' },

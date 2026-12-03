@@ -5,6 +5,7 @@ import { createTabsController } from '@ui-sdk/core/tabs';
 import { Input } from '@ui-sdk/react/input';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs';
 import { createAgentBridge } from '@dads-ui/react/agent-bridge';
+import { cn } from 'cn';
 
 const id = 'public-guide';
 const values = ['overview', 'hours'] as const;
@@ -12,9 +13,12 @@ type GuideTab = (typeof values)[number];
 type GuideBridge = ReturnType<typeof createAgentBridge<GuideTab>>;
 const readRequest = JSON.stringify({ id, action: 'read' });
 const selectRequest = JSON.stringify({ id, action: 'select', value: 'hours' });
-const tabStyle =
-  'border border-[var(--color-neutral-solid-gray-420)] px-4 py-3 aria-selected:font-bold aria-selected:border-t-4 aria-selected:border-t-[var(--color-key-900)]';
-const buttonStyle = 'min-h-11 rounded-[var(--dads-radius-md)] border px-3';
+const tabClass = cn(
+  'px-4 py-3',
+  'border border-dads-gray-420',
+  'aria-selected:border-t-4 aria-selected:border-t-dads-key-900 aria-selected:font-bold',
+);
+const buttonClass = 'min-h-11 rounded-(--dads-radius-md) border px-3';
 
 function BrowserRegistration({ bridge }: { bridge: GuideBridge }) {
   const [status, setStatus] = useState('未登録');
@@ -33,7 +37,7 @@ function BrowserRegistration({ bridge }: { bridge: GuideBridge }) {
 
   return (
     <>
-      <button className={buttonStyle} type="button" onClick={publish}>
+      <button className={buttonClass} type="button" onClick={publish}>
         ブラウザーにも公開
       </button>
       <p>ブラウザーへの公開：{status}</p>
@@ -103,10 +107,10 @@ export default function AgentBridgeExample() {
       {mounted && (
         <Tabs controller={tabs} defaultValue="overview">
           <TabsList aria-label="窓口案内" className="flex flex-wrap">
-            <TabsTab className={tabStyle} value="overview">
+            <TabsTab className={tabClass} value="overview">
               概要
             </TabsTab>
-            <TabsTab className={tabStyle} value="hours" disabled={disabled}>
+            <TabsTab className={tabClass} value="hours" disabled={disabled}>
               受付時間
             </TabsTab>
           </TabsList>
@@ -122,7 +126,7 @@ export default function AgentBridgeExample() {
         非公開のメモ <Input className="border px-2 py-1" />
       </label>
       {!bridge ? (
-        <button className={buttonStyle} type="button" onClick={start}>
+        <button className={buttonClass} type="button" onClick={start}>
           アプリ内連携を開始
         </button>
       ) : (
@@ -130,11 +134,11 @@ export default function AgentBridgeExample() {
           <fieldset className="grid min-w-0 gap-2 border p-3">
             <legend>アプリ内から試す</legend>
             <div className="flex flex-wrap gap-2">
-              <button className={buttonStyle} type="button" onClick={() => setRequest(readRequest)}>
+              <button className={buttonClass} type="button" onClick={() => setRequest(readRequest)}>
                 読み取り例を入力
               </button>
               <button
-                className={buttonStyle}
+                className={buttonClass}
                 type="button"
                 onClick={() => setRequest(selectRequest)}
               >
@@ -150,7 +154,7 @@ export default function AgentBridgeExample() {
                 onChange={(event) => setRequest(event.target.value)}
               />
             </label>
-            <button className={buttonStyle} type="button" onClick={execute}>
+            <button className={buttonClass} type="button" onClick={execute}>
               要求を実行
             </button>
             <output aria-label="公開された結果" className="break-all">
@@ -159,7 +163,7 @@ export default function AgentBridgeExample() {
           </fieldset>
           <BrowserRegistration bridge={bridge} />
           <button
-            className={buttonStyle}
+            className={buttonClass}
             type="button"
             onClick={() => {
               bridge.dispose();

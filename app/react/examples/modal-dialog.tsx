@@ -2,9 +2,13 @@
 
 import { useId, useState } from 'react';
 import { ModalDialog } from '@dads-ui/react/modal-dialog';
+import { cn } from 'cn';
 
-const secondary =
-  'min-h-11 rounded-[var(--dads-radius-md)] border border-current px-4 font-bold text-[var(--color-key-800)]';
+const secondaryClass = cn(
+  'min-h-11 px-4',
+  'rounded-(--dads-radius-md) border border-current',
+  'font-bold text-(--color-key-800)',
+);
 
 export default function ModalDialogExample() {
   const [open, setOpen] = useState(false);
@@ -23,7 +27,7 @@ export default function ModalDialogExample() {
       </label>
       <button
         type="button"
-        className={secondary}
+        className={secondaryClass}
         aria-controls={id}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
@@ -38,7 +42,7 @@ export default function ModalDialogExample() {
         actions={
           draft.length > 0 && (
             <div className="flex flex-wrap justify-end gap-3">
-              <button type="button" className={secondary} onClick={() => setOpen(false)}>
+              <button type="button" className={secondaryClass} onClick={() => setOpen(false)}>
                 キャンセル
               </button>
               <button

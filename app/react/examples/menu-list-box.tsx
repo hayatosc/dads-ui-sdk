@@ -20,7 +20,9 @@ export default function MenuListBoxExample() {
       </MenuListBox>
       <section id="reading-guide">
         <h2 className="font-bold">利用案内</h2>
-        <p className={large ? 'text-2xl' : 'text-base'}>窓口で申請書をご提出ください。</p>
+        <p data-large={large || undefined} className="text-base data-large:text-2xl">
+          窓口で申請書をご提出ください。
+        </p>
       </section>
     </div>
   );

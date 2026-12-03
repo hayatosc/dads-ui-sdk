@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
 import LanguageSelector from '@dads-ui/vue/language-selector';
-import LanguageSelectorExample from '../../vue/examples/language-selector.vue';
+import LanguageSelectorExample from '../../app/vue/examples/language-selector.vue';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '#guide-ja' },

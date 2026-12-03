@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import HeaderContainer from '@dads-ui/vue/header-container';
-import HeaderContainerExample from '../../vue/examples/header-container.vue';
+import HeaderContainerExample from '../../app/vue/examples/header-container.vue';
 
 const navigationName = '主な手続';
 

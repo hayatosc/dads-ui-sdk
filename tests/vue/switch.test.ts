@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { h, nextTick, ref } from 'vue';
 import { render } from 'vitest-browser-vue';
 import Switch, { SwitchMode } from '@dads-ui/vue/switch';
-import Example from '../../vue/examples/switch.vue';
+import Example from '../../app/vue/examples/switch.vue';
 import { fieldName } from './field-name';
 
 function nativeForm(element: Element) {

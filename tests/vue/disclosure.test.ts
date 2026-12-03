@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
 import Disclosure from '@dads-ui/vue/disclosure';
-import DisclosureExample from '../../vue/examples/disclosure.vue';
+import DisclosureExample from '../../app/vue/examples/disclosure.vue';
 
 test('Disclosure uses native keyboard toggling, skips closed content and returns focus to its summary', async () => {
   const view = await render(

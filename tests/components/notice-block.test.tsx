@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import NoticeBlockExample from '../../examples/notice-block';
+import NoticeBlockExample from '../../app/react/examples/notice-block';
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 
 test('relates supplemental examples to the field and discloses extra guidance', async () => {

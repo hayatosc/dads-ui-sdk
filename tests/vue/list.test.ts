@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import List from '@dads-ui/vue/list';
-import ListExample from '../../vue/examples/list.vue';
+import ListExample from '../../app/vue/examples/list.vue';
 
 test('List keeps native nesting, bullets and fixed numbers in the catalogue example', async () => {
   const view = await render(ListExample);

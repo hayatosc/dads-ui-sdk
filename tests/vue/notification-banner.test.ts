@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h, shallowRef } from 'vue';
 import NotificationBanner, { NotificationBannerStatus } from '@dads-ui/vue/notification-banner';
-import NotificationBannerExample from '../../vue/examples/notification-banner.vue';
+import NotificationBannerExample from '../../app/vue/examples/notification-banner.vue';
 
 const noticeKey = 'dads-example:counter-hours:2026-09';
 

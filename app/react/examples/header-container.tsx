@@ -3,9 +3,13 @@
 import { useState } from 'react';
 import { MobileMenu } from '@dads-ui/react/mobile-menu';
 import { HeaderContainer } from '@dads-ui/react/header-container';
+import { cn } from 'cn';
 
-const navigationLink =
-  'inline-flex min-h-11 items-center px-3 font-bold text-[var(--color-neutral-solid-gray-900)] no-underline hover:bg-[var(--color-neutral-solid-gray-50)] hover:underline md:min-h-16 md:px-5';
+const navigationLinkClass = cn(
+  'inline-flex min-h-11 items-center px-3 md:min-h-16 md:px-5',
+  'font-bold text-dads-gray-900 no-underline',
+  'hover:bg-dads-gray-50 hover:underline',
+);
 
 export default function HeaderContainerExample() {
   const [variant, setVariant] = useState('standard');
@@ -46,12 +50,12 @@ export default function HeaderContainerExample() {
           <nav aria-label="主な手続">
             <ul className="flex flex-col md:flex-row">
               <li>
-                <a className={navigationLink} href="#city-moving">
+                <a className={navigationLinkClass} href="#city-moving">
                   引っ越し
                 </a>
               </li>
               <li>
-                <a className={navigationLink} href="#city-family">
+                <a className={navigationLinkClass} href="#city-family">
                   子育て
                 </a>
               </li>

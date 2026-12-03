@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import DadsTab from '@dads-ui/vue/tab';
-import TabExample from '../../vue/examples/tab.vue';
+import TabExample from '../../app/vue/examples/tab.vue';
 
 const items = [
   { value: 'overview', label: 'Overview' },

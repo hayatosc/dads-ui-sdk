@@ -65,11 +65,11 @@ await test('Vue UI registry entries match the explicit exports and catalogue exa
       form.some((dep) => dep.name === `@dads-ui/vue/${id}`),
       id,
     );
-  const examples = readdirSync('vue/examples')
+  const examples = readdirSync('app/vue/examples')
     .filter((name) => name.endsWith('.vue'))
     .map((name) => {
       const id = basename(name, '.vue');
-      const path = `vue/examples/${name}`;
+      const path = `app/vue/examples/${name}`;
       assert.ok(
         sourceImports(path, text(path)).some((dep) => dep.name === `@dads-ui/vue/${id}`),
         id,

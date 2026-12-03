@@ -4,7 +4,7 @@
   "jsPlugins": ["eslint-plugin-better-tailwindcss"],
   "settings": {
     "better-tailwindcss": {
-      "entryPoint": "app/style.css"
+      "entryPoint": "app/shared/styles/catalogue.css"
     }
   },
   "categories": { "correctness": "error" },

@@ -3,7 +3,7 @@
   "singleQuote": true,
   "sortPackageJson": false,
   "sortTailwindcss": {
-    "stylesheet": "app/style.css",
+    "stylesheet": "app/shared/styles/catalogue.css",
     "functions": ["cn"]
   },
   "ignorePatterns": ["packages/tokens/variables.css", "packages/styles/tailwind.css", "licenses/**"]

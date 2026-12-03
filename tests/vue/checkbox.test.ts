@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { defineComponent, h, nextTick, ref, shallowRef, toRaw } from 'vue';
 import { render } from 'vitest-browser-vue';
 import Checkbox, { CheckboxGroup } from '@dads-ui/vue/checkbox';
-import Example from '../../vue/examples/checkbox.vue';
+import Example from '../../app/vue/examples/checkbox.vue';
 import CheckboxModel from './CheckboxModel.vue';
 
 function nativeInput(element: Element) {

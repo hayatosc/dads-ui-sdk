@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
 import Textarea from '@dads-ui/vue/textarea';
-import Example from '../../vue/examples/textarea.vue';
+import Example from '../../app/vue/examples/textarea.vue';
 import TextareaForm from './TextareaForm.vue';
 import { fieldName } from './field-name';
 

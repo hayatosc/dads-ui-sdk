@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 
 const roots = process.argv.slice(2);
-const files = roots.length > 0 ? roots : vueFiles(['packages/vue/src', 'vue']);
+const files = roots.length > 0 ? roots : vueFiles(['packages/vue/src', 'app/vue']);
 
 type ClassLiteral = { line: number; value: string };
 type Token = { kind: 'string' | 'ident' | 'punct'; value: string; line: number };

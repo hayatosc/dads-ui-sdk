@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigation';
-import StepNavigationExample from '../../vue/examples/step-navigation.vue';
+import StepNavigationExample from '../../app/vue/examples/step-navigation.vue';
 
 function stepNumber(step: Element) {
   const number = step.querySelector('.dads-step-navigation__number');

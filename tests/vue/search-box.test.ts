@@ -3,7 +3,7 @@ import { commands, page, userEvent } from 'vitest/browser';
 import { createApp, createSSRApp, defineComponent, h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
 import SearchBox from '@dads-ui/vue/search-box';
-import Example from '../../vue/examples/search-box.vue';
+import Example from '../../app/vue/examples/search-box.vue';
 import SearchBoxFormOwners from './SearchBoxFormOwners.vue';
 import SearchBoxScopeOptions from './SearchBoxScopeOptions.vue';
 import { createSearchBoxScopeApp, type SearchBoxSSRScope } from './search-box.ssr';

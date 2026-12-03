@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { DescriptionList, DescriptionListItem } from '@dads-ui/react/description-list';
-import DescriptionListExample from '../../examples/description-list';
+import DescriptionListExample from '../../app/react/examples/description-list';
 
 test('groups each bullet term with its own definition and indents their text equally', async () => {
   const screen = await render(<DescriptionListExample />);

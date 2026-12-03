@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import ListExample from '../../examples/list';
+import ListExample from '../../app/react/examples/list';
 
 test('nests the numbered items inside their bullet parent and retains copyable fixed markers', async () => {
   const screen = await render(<ListExample />);

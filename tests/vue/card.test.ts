@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
 import Card, { CardContent, CardTitle } from '@dads-ui/vue/card';
-import CardExample from '../../vue/examples/card.vue';
+import CardExample from '../../app/vue/examples/card.vue';
 
 test('Card groups its subject and gives each destination one native keyboard stop', async () => {
   const view = await render(CardExample);

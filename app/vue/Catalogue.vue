@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { defineAsyncComponent, shallowRef, type Component } from 'vue';
+import { cn } from 'cn';
 import DadsButton, { ButtonLink as DadsButtonLink } from '@dads-ui/vue/button';
 import DadsCombobox from '@dads-ui/vue/combobox';
-import catalog from '../packages/core/catalog.json';
+import catalog from '@dads-ui/core/catalog.json';
+
+const mastClass = cn(
+  'mx-auto flex max-w-4xl flex-wrap items-center justify-between',
+  'min-h-16 gap-x-5 px-6 py-3',
+);
 
 const modules = import.meta.glob<{ default: Component }>('./examples/*.vue');
 const examples = catalog.components.flatMap(({ id, label }) => {
@@ -21,9 +27,7 @@ const savedOffice = shallowRef<string | null>(null);
 
 <template>
   <header class="border-t-6 border-b border-t-dads-key-900 border-b-dads-gray-200">
-    <div
-      class="mx-auto flex min-h-16 max-w-4xl flex-wrap items-center justify-between gap-x-5 px-6 py-3"
-    >
+    <div :class="mastClass">
       <strong>DADS 部品帳 <small class="font-normal">非公式</small></strong>
       <a class="text-dads-key-900 underline underline-offset-4" href="/">React の部品一覧へ</a>
     </div>
@@ -33,8 +37,8 @@ const savedOffice = shallowRef<string | null>(null);
   </div>
   <!-- The carousel needs 64rem of content width after the 3rem of horizontal padding. -->
   <main
-    class="mx-auto px-6 py-10 text-dads-gray-900 sm:py-16"
-    :class="selected?.id === 'carousel' ? 'max-w-[67rem]' : 'max-w-4xl'"
+    class="mx-auto max-w-4xl px-6 py-10 text-dads-gray-900 data-wide:max-w-268 sm:py-16"
+    :data-wide="selected?.id === 'carousel' || undefined"
   >
     <p class="font-mono text-xs font-bold tracking-widest text-dads-key-900">
       COMPONENT FIELD GUIDE / VUE

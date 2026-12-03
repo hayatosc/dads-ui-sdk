@@ -16,7 +16,7 @@ export default function ResourceListExample() {
           headingAs="h3"
           href="#procedure"
           interaction="whole"
-          label="ガイド"
+          label={<span className={String.raw`in-[.dads-resource-list\_\_label]:m-8`}>ガイド</span>}
         >
           転入時の手順を確認できます。
         </ResourceListItem>
