@@ -5,6 +5,22 @@ import { defineComponent, h, ref } from 'vue';
 import ResourceList, { ResourceListItem } from '@dads-ui/vue/resource-list';
 import ResourceListExample from '../../app/vue/examples/resource-list.vue';
 
+test('ResourceList resets a caller margin on the label slot', async () => {
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h(ResourceList, { 'aria-label': 'Guides' }, () =>
+          h(
+            ResourceListItem,
+            { title: 'Procedure', href: '#procedure', interaction: 'whole' },
+            { label: () => h('span', { class: 'm-8' }, 'Guide') },
+          ),
+        ),
+    ),
+  );
+  await expect.element(view.getByText('Guide')).toHaveStyle({ marginTop: '0px' });
+});
+
 test('ResourceList exposes real whole and inline links with the requested heading level', async () => {
   const view = await render(ResourceListExample);
   const list = view.getByRole('list', { name: '資料一覧' });

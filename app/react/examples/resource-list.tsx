@@ -16,7 +16,7 @@ export default function ResourceListExample() {
           headingAs="h3"
           href="#procedure"
           interaction="whole"
-          label={<span className="in-data-interaction:m-8">ガイド</span>}
+          label="ガイド"
         >
           転入時の手順を確認できます。
         </ResourceListItem>
