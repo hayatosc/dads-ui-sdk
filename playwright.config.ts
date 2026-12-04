@@ -16,8 +16,12 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: `bun run build --mode e2e --outDir .artifacts/browser-site && bun run vite preview --outDir .artifacts/browser-site --host 127.0.0.1 --port ${port} --strictPort`,
-    url: baseURL,
+    command: `node ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --port ${port} --ip 127.0.0.1 --inspector-port 0 --log-level error --show-interactive-dev-session=false`,
+    cwd: './apps/docs',
+    url: `${baseURL}/r/registry.json`,
+    stdout: 'pipe',
+    stderr: 'pipe',
+    timeout: 60_000,
     reuseExistingServer: false,
   },
 });

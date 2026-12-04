@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
-const url = '/?component=agent-bridge';
+const url = '/preview/react/agent-bridge';
 const name = 'dads_public_tab';
 const id = 'public-guide';
 const sentinel = 'UNLISTED-MEMO-714';
