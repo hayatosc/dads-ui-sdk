@@ -1,6 +1,6 @@
 ---
 title: "プログレスインジケーター"
-description: "判明している進捗を 0〜100 の正確な値で表し、画面表示の丸めと支援技術への値・バー幅を混同しません。進捗不明の待機状態も区別します。"
+description: "データ読み込みやアップロードなど、処理が進行中であることを利用者に伝えます。進捗率が分かる場合は割合を示し、不明な場合は待機中であることを表します。"
 componentId: "progress-indicator"
 group: "display"
 guideUrl: "https://design.digital.go.jp/dads/components/progress-indicator/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/progress-indicator/"
 
 <InstallCommand id="progress-indicator" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 進捗不明（indeterminate）のときは名前付き progressbar から aria-valuenow を外す
-- 99.6% のとき表示が 100% に丸められても、aria-valuenow とバー幅は 99.6 を保ち、完了通知は処理終了時に行う
-- 小数値、0 と 100 の境界、不明状態からの遷移、視差効果低減時の表示を確認する
+- 処理の完了目安が計算できるときは進捗率を表示し、待ち時間が読めないときは不確定表示を使います
+- 一瞬で終わる処理には表示せず、利用者が待機を認識する必要がある処理に使います
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：プログレスインジケーター](https://design.digital.go.jp/dads/components/progress-indicator/)

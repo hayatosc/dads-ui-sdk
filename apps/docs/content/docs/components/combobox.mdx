@@ -1,6 +1,6 @@
 ---
 title: "コンボボックス"
-description: "限られた候補から選べるポップアップ付き入力です。自由入力の補完と、候補からの選択専用を区別できます。"
+description: "候補リストからの絞り込み選択や、入力内容に応じた候補提示を行います。都道府県や窓口名など選択肢が多い入力欄で目的の項目を素早く探せます。"
 componentId: "combobox"
 group: "forms"
 guideUrl: "https://design.digital.go.jp/dads/components/combobox/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/combobox/"
 
 <InstallCommand id="combobox" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 文字入力で候補を絞り込み、リストの開閉状態を確認できる
-- 矢印キーと Enter キーで選択し、Escape キーで閉じられる
-- 選択補助では候補外の入力を弾き、入力補助では自由入力を保持する
+- 選択肢が多くセレクトボックスでは探しにくい場面で使います
+- 候補の中から必ず選ばせる「選択支援」と、自由入力を許す「入力支援」を用途に合わせて選びます
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：コンボボックス](https://design.digital.go.jp/dads/components/combobox/)

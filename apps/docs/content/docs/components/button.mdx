@@ -1,6 +1,6 @@
 ---
 title: "ボタン"
-description: "操作の実行にはネイティブのボタン、画面遷移にはリンクを使います。優先度や無効・ホバー・押下・フォーカスの各状態を明確に区別します。"
+description: "送信や保存などのアクション実行や、次の手続きへの画面遷移のきっかけとして使います。重要度に応じて塗りボタン・アウトライン・テキストの 3 種類を使い分けます。"
 componentId: "button"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/button/"
@@ -12,14 +12,12 @@ guideUrl: "https://design.digital.go.jp/dads/components/button/"
 
 <InstallCommand id="button" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- Enter キーまたは Space キーで実行でき、通常操作のボタンは親フォームを誤送信しない
-- 無効状態のボタンは操作を実行できない
-- 既定テーマでキーカラー、フォーカス枠、タップ領域が確保されている
+- 最も優先度の高い主アクションに塗りボタン（solid-fill）、補助操作にアウトライン（outline）やテキスト（text）を使います
+- 1 画面に塗りボタンを並べすぎると優先順位がぼやけるため、主アクションを絞って配置します
+- ラベルは「保存する」「次へ進む」のように、押した結果が具体的に分かる動詞にします
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：ボタン](https://design.digital.go.jp/dads/components/button/)

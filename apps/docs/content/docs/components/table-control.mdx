@@ -1,6 +1,6 @@
 ---
 title: "テーブルコントロール"
-description: "データテーブルの外側に名前付きの操作群をまとめ、行の絞り込み、リセット、ページ切替を行います。"
+description: "データテーブルの上下に配置し、表示行の絞り込み、検索条件のリセット、ページ切り替えなどの操作をまとめます。"
 componentId: "table-control"
 group: "forms"
 guideUrl: "https://design.digital.go.jp/dads/components/table-control/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/table-control/"
 
 <InstallCommand id="table-control" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 絞り込み操作で表示行と件数表示が連動して変わる
-- リセット操作で絞り込み前の結果に戻る
-- 並び替えや行選択はテーブル本体に置き、離れた無名コントロールにしない
+- 件数が多いテーブルで、利用者が条件を絞って必要な行へすぐたどり着けるようにします
+- 絞り込み後の表示件数を明示し、1 クリックで初期状態に戻せるようにします
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：テーブルコントロール](https://design.digital.go.jp/dads/components/table-control/)

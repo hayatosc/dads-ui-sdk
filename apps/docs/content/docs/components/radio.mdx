@@ -1,6 +1,6 @@
 ---
 title: "ラジオボタン"
-description: "同じ name 属性でまとめたラベル付きラジオボタンから、1 つだけ排他的に選択します。"
+description: "複数の選択肢の中から 1 つだけを選ぶフォーム項目です。選択肢をすべて並べて比較しながら選ばせたい場面に向いています。"
 componentId: "radio"
 group: "forms"
 guideUrl: "https://design.digital.go.jp/dads/components/radio/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/radio/"
 
 <InstallCommand id="radio" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 矢印キーで同一グループ内の選択を切り替えられる
-- 送信される値が選択中の 1 項目と一致する
-- 無効な選択肢は選べない
+- 選択肢が 2〜5 個程度で、全候補を一覧で見せたいときに使います
+- 選択肢が多い場合はセレクトボックスやコンボボックス、複数選択にはチェックボックスを使います
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：ラジオボタン](https://design.digital.go.jp/dads/components/radio/)

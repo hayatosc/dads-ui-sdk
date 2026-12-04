@@ -1,6 +1,6 @@
 ---
 title: "テキストエリア"
-description: "複数行の自由入力を受け付けるラベル付きテキストエリアです。補足説明やエラー表示と関連付けます。"
+description: "お問い合わせ内容や理由説明など、複数行にわたる自由記述を入力するためのフォーム項目です。文字数制限や補足説明も添えられます。"
 componentId: "textarea"
 group: "forms"
 guideUrl: "https://design.digital.go.jp/dads/components/textarea/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/textarea/"
 
 <InstallCommand id="textarea" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 改行とネイティブフォームの値がそのまま保持される
-- エラーが色だけでなくテキストで判別できる
-- 無効状態の入力欄は編集できない
+- 想定される入力量に見合った十分な高さ（行数）をあらかじめ確保します
+- 氏名やメールアドレスなど 1 行で収まる項目にはインプットテキストを使います
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：テキストエリア](https://design.digital.go.jp/dads/components/textarea/)

@@ -1,6 +1,6 @@
 ---
 title: "パンくずナビゲーション"
-description: "上位階層のリンク列の中で、現在表示しているページの位置を示します。"
+description: "サイト内の階層構造における現在のページ位置を示し、上位カテゴリへすぐ戻れるようにします。"
 componentId: "breadcrumb"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/breadcrumb/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/breadcrumb/"
 
 <InstallCommand id="breadcrumb" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 上位階層の各項目が実際の遷移先へリンクしている
-- 現在のページが視覚的にもプログラム上も判別できる
-- 区切り記号は装飾扱いとし、余計なリンクにしない
+- 3 階層以上の構造を持つサイトや、検索経由で深いページに直接訪れやすいページに配置します
+- 上位階層のラベルは遷移先ページのタイトルと一致させ、現在ページはリンクにしません
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：パンくずナビゲーション](https://design.digital.go.jp/dads/components/breadcrumb/)

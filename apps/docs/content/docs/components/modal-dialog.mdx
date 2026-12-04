@@ -1,6 +1,6 @@
 ---
 title: "モーダルダイアログ"
-description: "ネイティブのモーダルダイアログを使い、タイトル付けとフォーカス移動・復帰を確実に制御します。"
+description: "背面の操作を一時的に止めて、削除の確認や重要な入力など、利用者の判断を確実に仰ぎたいときに表示するダイアログです。"
 componentId: "modal-dialog"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/modal-dialog/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/modal-dialog/"
 
 <InstallCommand id="modal-dialog" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 開いている間はダイアログ内にフォーカスが留まる
-- Escape キーまたは閉じるボタンでダイアログを閉じられる
-- 閉じたあと、開いた元の要素へフォーカスが戻る
+- 利用者のボタン押下など明確なきっかけで開き、ページ読み込み直後に突然表示しないようにします
+- タイトルと本文だけで判断できる情報量にとどめ、複雑な長文手続きは別ページに分けます
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：モーダルダイアログ](https://design.digital.go.jp/dads/components/modal-dialog/)

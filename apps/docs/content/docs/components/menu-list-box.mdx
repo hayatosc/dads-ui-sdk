@@ -1,6 +1,6 @@
 ---
 title: "メニューリストボックス"
-description: "ラベル付きの開閉ボタンからメニュー項目群を表示し、閉じている項目はフォーカス順から外します。"
+description: "ラベル付きボタンから開閉するドロップダウンメニューです。並び替えや追加操作、ページ内の補助リンク群をコンパクトにまとめます。"
 componentId: "menu-list-box"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/menu-list-box/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/menu-list-box/"
 
 <InstallCommand id="menu-list-box" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- クリックで先頭項目（唯一の tabindex=0）にフォーカスし、下キーで次項目へ移り、Enter で実行して閉じたあとボタンへ戻る
-- 下・上キーで先頭または末尾項目を開き、矢印キー移動・Escape 解除・通常リンク遷移ができる
-- 開閉状態が伝わり、無効な項目は実行されない
+- 画面スペースを抑えつつ、関連する操作や遷移先をまとめて提示したいときに使います
+- フォームの選択肢を選ぶ用途にはセレクトボックスを使います
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：メニューリストボックス](https://design.digital.go.jp/dads/components/menu-list-box/)

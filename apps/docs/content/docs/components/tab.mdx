@@ -1,6 +1,6 @@
 ---
 title: "タブ"
-description: "通常 Tab 順のサービスタブ（既定）、矢印キー操作のアプリケーションタブ、ページ遷移用リンクタブの 3 方式に対応します。"
+description: "同じ領域の中で関連するコンテンツを切り替え表示します。概要・使い方・コードなど、同じ主題の異なる切り口を整理したいときに使います。"
 componentId: "tab"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/tab/"
@@ -12,15 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/tab/"
 
 <InstallCommand id="tab" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- サービスタブは Tab で各リンクへ移動でき、Enter で aria-current を付与して対象パネルを表示し、パネル見出しへフォーカスする
-- アプリケーションタブは Tab でグループへ 1 回だけ入り、矢印キーでフォーカス移動（自動または手動切替）できる
-- 選択中のアプリケーションタブが表示パネルの名前になり、無効なタブは実行できない
-- リンクタブは実 URL と現在ページの aria-current=page を持ち、Enter やブラウザの戻る操作で通常の画面遷移を行う
+- タブの数は 2〜5 個程度に絞り、短いラベルで 1 行に収まるようにします
+- 複数のタブの内容を同時に見比べる必要がある場合は、タブに分けず縦に並べて配置します
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：タブ](https://design.digital.go.jp/dads/components/tab/)

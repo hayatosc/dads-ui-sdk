@@ -1,6 +1,6 @@
 ---
 title: "ランゲージセレクター"
-description: "現在の言語と各言語へのリンクを提示します。Enter や Space でフォーカスを保ったまま開閉し、開いている間だけ矢印キーで移動できます。"
+description: "多言語対応サイトで、利用者が表示言語を切り替えるためのメニューです。現在の言語と選択可能な言語一覧を分かりやすく提示します。"
 componentId: "language-selector"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/language-selector/"
@@ -12,15 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/language-selector/"
 
 <InstallCommand id="language-selector" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 閉じている間の上下キーは開閉ボタンにフォーカスを保ち、ブラウザ標準のスクロールを妨げない
-- 開いている間に開閉ボタンで下・上キーを押すと先頭・末尾のリンクへ移り、矢印キーで循環、Home・End で両端へ移動できる
-- Escape キーで閉じて開閉ボタンへフォーカスを戻し、Tab キーは読み上げ順にリンクをたどる
-- 現在の言語、各言語の表記、遷移先が判別でき、リンク実行で対象ページへ移動する
+- 各言語名は英語や日本語に統一せず、その言語自身の表記（例：日本語、English）で示します
+- ヘッダーなどの見つけやすい位置に一貫して配置します
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：ランゲージセレクター](https://design.digital.go.jp/dads/components/language-selector/)

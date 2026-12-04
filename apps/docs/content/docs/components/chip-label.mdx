@@ -1,6 +1,6 @@
 ---
 title: "チップラベル"
-description: "カテゴリや状態をテキストと任意のアイコンで示します。ボタンのような操作要素としては使いません。"
+description: "「受付中」「必須」「完了」などの状態やカテゴリを短いキーワードで示します。一覧やテーブルの各行のステータスをひと目で分類したいときに使います。"
 componentId: "chip-label"
 group: "display"
 guideUrl: "https://design.digital.go.jp/dads/components/chip-label/"
@@ -12,13 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/chip-label/"
 
 <InstallCommand id="chip-label" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 色だけに頼らずテキストで状態が伝わる
-- ラベル自体に不要な Tab フォーカス順が追加されない
+- 色だけで状態を区別せず、ラベルのテキストだけで意味が伝わるようにします
+- クリックして操作する要素ではないため、ボタンや削除可能なタグと混同しないようにします
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：チップラベル](https://design.digital.go.jp/dads/components/chip-label/)

@@ -1,6 +1,6 @@
 ---
 title: "ドロワー"
-description: "画面端からパネルを開き、モーダルかどうかに応じてフォーカスを適切に管理します。"
+description: "画面の左右端からスライドして開くパネルです。モバイルメニューや絞り込み条件など、必要なときだけ呼び出す領域を収めます。"
 componentId: "drawer"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/drawer/"
@@ -12,14 +12,11 @@ guideUrl: "https://design.digital.go.jp/dads/components/drawer/"
 
 <InstallCommand id="drawer" />
 
-## 振る舞い・アクセシビリティ検証
+## 使い分け・ポイント
 
-- 開いているドロワーと閉じるボタンが明確に判別できる
-- Escape キーで閉じ、元の操作要素へフォーカスが戻る
-- モーダル表示中は背面コンテンツを操作できない
+- 画面幅が限られるモバイル表示のメニューや、一時的な補助パネルとして使います
+- 重要な確認や警告を促す場面では、モーダルダイアログを使います
 
-## 公式リファレンス
-
-デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+## 公式ガイドライン
 
 - [デジタル庁デザインシステム：ドロワー](https://design.digital.go.jp/dads/components/drawer/)
