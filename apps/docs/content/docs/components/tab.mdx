@@ -1,0 +1,26 @@
+---
+title: "タブ"
+description: "Offer three patterns: service links in the native Tab order (default), an application tablist with arrow-key selection, and ordinary links between pages."
+componentId: "tab"
+group: "interaction"
+guideUrl: "https://design.digital.go.jp/dads/components/tab/"
+---
+
+<ComponentShowcase id="tab" label="タブ" />
+
+## インストール
+
+<InstallCommand id="tab" />
+
+## 振る舞い・アクセシビリティ検証
+
+- Tab to each service link without selecting it; Enter sets aria-current, reveals its target panel and focuses its heading one level below the section
+- Application Tab enters the group once; arrow navigation moves focus, with selection following automatically or only after manual activation
+- The selected application tab labels its single visible panel; a disabled tab cannot be activated
+- Page links have real destinations and aria-current=page on the current page; Enter and browser Back navigate without switching local panels
+
+## 公式リファレンス
+
+デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+
+- [デジタル庁デザインシステム：タブ](https://design.digital.go.jp/dads/components/tab/)

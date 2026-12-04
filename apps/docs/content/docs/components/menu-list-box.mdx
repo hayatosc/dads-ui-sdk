@@ -1,0 +1,25 @@
+---
+title: "メニューリストボックス"
+description: "A labelled opener reveals a collection of menu items; keep closed items out of the focus order."
+componentId: "menu-list-box"
+group: "interaction"
+guideUrl: "https://design.digital.go.jp/dads/components/menu-list-box/"
+---
+
+<ComponentShowcase id="menu-list-box" label="メニューリストボックス" />
+
+## インストール
+
+<InstallCommand id="menu-list-box" />
+
+## 振る舞い・アクセシビリティ検証
+
+- Click focuses the first item, the only item with tabindex=0; Down moves to the second and Enter executes it, closes and restores the opener
+- Open with Down or Up at the first or last item; navigate, dismiss with Escape and follow native links
+- Communicate open/closed state and keep disabled commands from executing
+
+## 公式リファレンス
+
+デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+
+- [デジタル庁デザインシステム：メニューリストボックス](https://design.digital.go.jp/dads/components/menu-list-box/)

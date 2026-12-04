@@ -1,0 +1,258 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, relative, resolve } from 'node:path';
+import { cloudflare } from '@cloudflare/vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+import viteReact from '@vitejs/plugin-react';
+import vue from '@vitejs/plugin-vue';
+import mdx from 'fumadocs-mdx/vite';
+import { codeToHtml } from 'shiki';
+import { defineConfig, type Plugin } from 'vite';
+import { buildRegistry } from '../../scripts/registry.ts';
+
+const docsRoot = import.meta.dirname;
+const examplesRoot = resolve(docsRoot, 'src/examples');
+const contentDir = resolve(docsRoot, 'content/docs');
+const isStaticExport = process.env.DOCS_PRERENDER !== '0';
+
+const VIRTUAL_EXAMPLE_META_ID = 'virtual:dads-example-meta';
+const RESOLVED_VIRTUAL_EXAMPLE_META_ID = `\0${VIRTUAL_EXAMPLE_META_ID}`;
+
+function collectDocPaths(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  const urls: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = resolve(dir, entry.name);
+    if (entry.isDirectory()) {
+      urls.push(...collectDocPaths(full));
+    } else if (entry.isFile() && /\.(mdx|md)$/.test(entry.name)) {
+      const rel = relative(contentDir, full).replace(/\\/g, '/').replace(/\.(mdx|md)$/, '');
+      if (rel === 'index') urls.push('/docs');
+      else if (rel.endsWith('/index')) urls.push(`/docs/${rel.slice(0, -'/index'.length)}`);
+      else urls.push(`/docs/${rel}`);
+    }
+  }
+  return urls.sort();
+}
+
+function registryFiles(): Map<string, string> {
+  const files = new Map<string, string>();
+  for (const framework of ['react', 'vue'] as const) {
+    const dir = framework === 'react' ? 'r' : 'r/vue';
+    const { index, items } = buildRegistry(framework);
+    files.set(`${dir}/registry.json`, JSON.stringify(index));
+    for (const item of items) {
+      files.set(`${dir}/${item.name}.json`, JSON.stringify(item));
+    }
+  }
+  return files;
+}
+
+interface ExampleSource {
+  react?: { code: string; previewPath: string };
+  vue?: { code: string; previewPath: string };
+}
+
+function collectExampleIds(): string[] {
+  const reactDir = resolve(examplesRoot, 'react');
+  const vueDir = resolve(examplesRoot, 'vue');
+  const ids = new Set<string>();
+  if (existsSync(reactDir)) {
+    for (const file of readdirSync(reactDir)) {
+      if (file.endsWith('.tsx')) ids.add(basename(file, '.tsx'));
+    }
+  }
+  if (existsSync(vueDir)) {
+    for (const file of readdirSync(vueDir)) {
+      if (file.endsWith('.vue') && file !== 'Catalogue.vue') ids.add(basename(file, '.vue'));
+    }
+  }
+  return [...ids].sort();
+}
+
+function readExampleSource(id: string): ExampleSource | null {
+  if (!/^[a-z0-9-]+$/.test(id)) return null;
+  const reactFile = resolve(examplesRoot, 'react', `${id}.tsx`);
+  const vueFile = resolve(examplesRoot, 'vue', `${id}.vue`);
+  const source: ExampleSource = {};
+
+  if (existsSync(reactFile)) {
+    source.react = {
+      code: readFileSync(reactFile, 'utf8'),
+      previewPath: `/preview/react/${id}`,
+    };
+  }
+  if (existsSync(vueFile)) {
+    source.vue = {
+      code: readFileSync(vueFile, 'utf8'),
+      previewPath: `/preview/vue/${id}`,
+    };
+  } else if (id === 'combobox' || id === 'button') {
+    const vueCatalogue = resolve(examplesRoot, 'vue/Catalogue.vue');
+    if (existsSync(vueCatalogue)) {
+      source.vue = {
+        code: readFileSync(vueCatalogue, 'utf8'),
+        previewPath: `/preview/vue/${id}`,
+      };
+    }
+  }
+
+  return source.react || source.vue ? source : null;
+}
+
+function buildExampleMeta(): Record<string, { react?: { previewPath: string }; vue?: { previewPath: string } }> {
+  const meta: Record<string, { react?: { previewPath: string }; vue?: { previewPath: string } }> = {};
+  for (const id of collectExampleIds()) {
+    const source = readExampleSource(id);
+    if (!source) continue;
+    const entry: { react?: { previewPath: string }; vue?: { previewPath: string } } = {};
+    if (source.react) entry.react = { previewPath: source.react.previewPath };
+    if (source.vue) entry.vue = { previewPath: source.vue.previewPath };
+    meta[id] = entry;
+  }
+  return meta;
+}
+
+async function renderExampleJson(id: string): Promise<string | null> {
+  const source = readExampleSource(id);
+  if (!source) return null;
+  const payload: {
+    react?: { code: string; html: string; previewPath: string };
+    vue?: { code: string; html: string; previewPath: string };
+  } = {};
+
+  if (source.react) {
+    payload.react = {
+      code: source.react.code,
+      html: await codeToHtml(source.react.code.trimEnd(), { lang: 'tsx', theme: 'github-light' }),
+      previewPath: source.react.previewPath,
+    };
+  }
+  if (source.vue) {
+    payload.vue = {
+      code: source.vue.code,
+      html: await codeToHtml(source.vue.code.trimEnd(), { lang: 'vue', theme: 'github-light' }),
+      previewPath: source.vue.previewPath,
+    };
+  }
+  return JSON.stringify(payload);
+}
+
+function dadsDocsPlugin(): Plugin {
+  return {
+    name: 'dads-docs-assets',
+    resolveId(id) {
+      if (id === VIRTUAL_EXAMPLE_META_ID) return RESOLVED_VIRTUAL_EXAMPLE_META_ID;
+      return undefined;
+    },
+    load(id) {
+      if (id === RESOLVED_VIRTUAL_EXAMPLE_META_ID) {
+        return `export default ${JSON.stringify(buildExampleMeta())};`;
+      }
+      return undefined;
+    },
+    configureServer(server) {
+      let cachedRegistry: Map<string, string> | undefined;
+      const cachedExamples = new Map<string, string>();
+
+      server.watcher.on('all', (_event, filePath) => {
+        if (/\/(packages|licenses)\//.test(filePath)) cachedRegistry = undefined;
+        if (/\/src\/examples\//.test(filePath)) cachedExamples.clear();
+      });
+
+      server.middlewares.use('/r', (req, res) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          res.writeHead(404).end();
+          return;
+        }
+        const json = (cachedRegistry ??= registryFiles()).get(`r${req.url?.split('?')[0]}`);
+        res.writeHead(json ? 200 : 404, {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache',
+        });
+        res.end(json ?? 'null');
+      });
+
+      server.middlewares.use('/examples', async (req, res) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          res.writeHead(404).end();
+          return;
+        }
+        const pathname = req.url?.split('?')[0] ?? '';
+        const match = /^\/([a-z0-9-]+)\.json$/.exec(pathname);
+        if (!match?.[1]) {
+          res.writeHead(404).end('null');
+          return;
+        }
+        const id = match[1];
+        let json = cachedExamples.get(id);
+        if (!json) {
+          const rendered = await renderExampleJson(id);
+          if (!rendered) {
+            res.writeHead(404).end('null');
+            return;
+          }
+          json = rendered;
+          cachedExamples.set(id, json);
+        }
+        res.writeHead(200, {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache',
+        });
+        res.end(json);
+      });
+    },
+    async generateBundle() {
+      if (this.environment?.name !== 'client') return;
+      for (const [fileName, source] of registryFiles()) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
+      for (const id of collectExampleIds()) {
+        const json = await renderExampleJson(id);
+        if (json) {
+          this.emitFile({ type: 'asset', fileName: `examples/${id}.json`, source: json });
+        }
+      }
+    },
+  };
+}
+
+const prerenderPages = [
+  { path: '/' },
+  ...collectDocPaths(contentDir).map((path) => ({ path })),
+];
+
+export default defineConfig({
+  root: docsRoot,
+  resolve: {
+    alias: {
+      '@': resolve(docsRoot, 'src'),
+    },
+  },
+  server: {
+    host: '127.0.0.1',
+    port: 4322,
+    strictPort: true,
+  },
+  plugins: [
+    dadsDocsPlugin(),
+    mdx(await import('./source.config.ts')),
+    tailwindcss(),
+    cloudflare({
+      viteEnvironment: { name: 'ssr' },
+    }),
+    tanstackStart({
+      prerender: isStaticExport
+        ? {
+            enabled: true,
+            autoSubfolderIndex: true,
+            crawlLinks: false,
+            failOnError: true,
+          }
+        : undefined,
+      pages: isStaticExport ? prerenderPages : undefined,
+    }),
+    viteReact(),
+    vue(),
+  ],
+});

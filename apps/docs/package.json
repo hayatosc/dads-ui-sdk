@@ -1,0 +1,44 @@
+{
+  "name": "@dads-ui/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run vite dev",
+    "build": "bun run vite build",
+    "preview": "bun run vite preview --host 127.0.0.1 --port 4322 --strictPort",
+    "deploy": "bun run build && bun run wrangler deploy",
+    "typecheck": "tsrs --fast --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dads-ui/core": "workspace:*",
+    "@dads-ui/react": "workspace:*",
+    "@dads-ui/styles": "workspace:*",
+    "@dads-ui/tokens": "workspace:*",
+    "@dads-ui/vue": "workspace:*",
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-start": "^1.170.0",
+    "cn": "0.5.2",
+    "fumadocs-core": "^16.19.9",
+    "fumadocs-mdx": "^15.6.5",
+    "lucide-react": "^1.87.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "^4.6.0",
+    "vue": "3.5.46",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.71.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitejs/plugin-vue": "6.0.11",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.8",
+    "wrangler": "^4.170.0"
+  }
+}

@@ -20,7 +20,8 @@
     "packages/react/src",
     "packages/styles/src",
     "packages/core/src",
-    "app/react",
+    "apps/docs/src/examples/react",
+    "apps/docs/src/lib/catalogue-cn.ts",
     "tests",
     "scripts",
     "*.config.ts"

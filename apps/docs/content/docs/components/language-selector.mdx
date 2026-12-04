@@ -1,0 +1,26 @@
+---
+title: "ランゲージセレクター"
+description: "Expose the current language and named native links. Enter or Space toggles the list without moving focus off the opener; arrows navigate only while open."
+componentId: "language-selector"
+group: "interaction"
+guideUrl: "https://design.digital.go.jp/dads/components/language-selector/"
+---
+
+<ComponentShowcase id="language-selector" label="ランゲージセレクター" />
+
+## インストール
+
+<InstallCommand id="language-selector" />
+
+## 振る舞い・アクセシビリティ検証
+
+- Closed Up/Down keep the opener focused and do not prevent the browser default
+- While open, Down/Up on the opener enter the first/last link; arrows wrap and Home/End move to the extremes
+- Escape closes and restores opener focus; Tab follows the links in reading order
+- Identify the current language, visible autonyms and target languages; native link activation follows its destination
+
+## 公式リファレンス
+
+デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+
+- [デジタル庁デザインシステム：ランゲージセレクター](https://design.digital.go.jp/dads/components/language-selector/)

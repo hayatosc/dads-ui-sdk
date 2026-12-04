@@ -9,8 +9,7 @@
   },
   "include": [
     "src/**/*.vue",
-    "../../app/vue/**/*.ts",
-    "../../app/vue/**/*.vue",
+    "../../apps/docs/src/examples/vue/**/*.vue",
     "../../tests/vue/**/*.ts",
     "../../tests/vue/**/*.vue"
   ],

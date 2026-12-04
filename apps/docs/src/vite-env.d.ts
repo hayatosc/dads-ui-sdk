@@ -1,0 +1,19 @@
+declare module 'virtual:dads-example-meta' {
+  export interface FrameworkMeta {
+    previewPath: string;
+  }
+
+  export interface ExampleMeta {
+    react?: FrameworkMeta;
+    vue?: FrameworkMeta;
+  }
+
+  const exampleMeta: Record<string, ExampleMeta>;
+  export default exampleMeta;
+}
+
+declare module '*.vue' {
+  import type { Component } from 'vue';
+  const component: Component;
+  export default component;
+}

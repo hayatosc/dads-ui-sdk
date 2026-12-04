@@ -1,0 +1,27 @@
+---
+title: "ファイルアップロード／ドロップエリア"
+description: "Keep a labelled native file chooser, removable file rows and client-side count, total, type and individual size limits. Expand the drop target to the window only when selected."
+componentId: "file-upload"
+group: "forms"
+guideUrl: "https://design.digital.go.jp/dads/components/file-upload/"
+---
+
+<ComponentShowcase id="file-upload" label="ファイルアップロード／ドロップエリア" />
+
+## インストール
+
+<InstallCommand id="file-upload" />
+
+## 振る舞い・アクセシビリティ検証
+
+- Choose files by keyboard and receive the same selection from a drop
+- Keep good and invalid files from a mixed batch, identify errors on each affected row and remove just that file
+- Enforce count and total size across batches, accept exact limits and recover after removal
+- Toggle whole-window drops, announce the active drop area and never consume non-file content
+- Restore the next remove button or the chooser after removal; submit the remaining native files
+
+## 公式リファレンス
+
+デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+
+- [デジタル庁デザインシステム：ファイルアップロード／ドロップエリア](https://design.digital.go.jp/dads/components/file-upload/)

@@ -1,0 +1,85 @@
+@layer ui-sdk, theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@dads-ui/styles/theme.css';
+@import '@dads-ui/styles/tailwind.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source '../../../../packages';
+@source '../';
+@source '../../content';
+
+@theme inline {
+  --default-font-family: var(--font-family-sans);
+  --default-mono-font-family: var(--font-family-mono);
+}
+
+@layer base {
+  html {
+    font-size-adjust: from-font;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-neutral-white);
+    color: var(--color-neutral-solid-gray-900);
+    font-family: var(--font-family-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  blockquote,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+.dads-docs-code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 3.25rem 1rem 1.25rem;
+  font-family: var(--font-family-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  background-color: var(--color-neutral-solid-gray-50) !important;
+  border-radius: 0.5rem;
+}
+
+.dads-docs-code pre code {
+  font-family: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+.dads-docs-copy-status {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.dads-docs-copy-status[data-visible='true'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dads-docs-copy-status {
+    transition: opacity 80ms linear;
+  }
+}

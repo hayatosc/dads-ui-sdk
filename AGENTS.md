@@ -8,12 +8,12 @@ Unofficial source-owned DADS component registry for React and Vue (Tailwind CSS 
 - `packages/styles` — Tailwind recipes (framework-agnostic)
 - `packages/core` — DADS catalog, contracts, and portable logic (framework-agnostic)
 - `packages/react` / `packages/vue` — Framework components
-- `app/` — React and Vue catalogues and examples
+- `apps/docs` — Official catalogue, documentation site, and embedded React/Vue previews (TanStack Start, Fumadocs Core/MDX, Cloudflare Workers)
 
 ## Commands
 
-- `nr dev` — Start the catalogue and local registry server
-- `nr build` — Build catalogues and registries to `dist/`
+- `nr dev` — Start the unified documentation and preview server (`apps/docs`)
+- `nr build` — Build the SSG catalogue, embedded previews, and registries for Cloudflare Workers
 - `nr fmt` — Format files with oxfmt
 - `nr check` — Type-check and lint
 - `nr test` — Run unit and component tests

@@ -92,7 +92,7 @@ await test('each supported DADS entry has an installable React component, exampl
   );
   for (const { id, behavior, verify } of catalog.components) {
     assert.ok(behavior.length > 20 && verify.length > 1, id);
-    assert.ok(text(`app/react/examples/${id}.tsx`).includes(`@dads-ui/react/${id}`));
+    assert.ok(text(`apps/docs/src/examples/react/${id}.tsx`).includes(`@dads-ui/react/${id}`));
     assert.ok(
       existsSync(`tests/browser/${id}.spec.ts`) || existsSync(`tests/components/${id}.test.tsx`),
       id,
@@ -113,17 +113,20 @@ await test('Vue UI registry entries match the explicit exports and catalogue exa
     .sort();
   assert.deepEqual(exportedIds, ids);
   const formIds = ['button', 'combobox'];
-  const form = sourceImports('app/vue/Catalogue.vue', text('app/vue/Catalogue.vue'));
+  const form = sourceImports(
+    'apps/docs/src/examples/vue/Catalogue.vue',
+    text('apps/docs/src/examples/vue/Catalogue.vue'),
+  );
   for (const id of formIds)
     assert.ok(
       form.some((dep) => dep.name === `@dads-ui/vue/${id}`),
       id,
     );
-  const examples = readdirSync('app/vue/examples')
-    .filter((name) => name.endsWith('.vue'))
+  const examples = readdirSync('apps/docs/src/examples/vue')
+    .filter((name) => name.endsWith('.vue') && name !== 'Catalogue.vue')
     .map((name) => {
       const id = basename(name, '.vue');
-      const path = `app/vue/examples/${name}`;
+      const path = `apps/docs/src/examples/vue/${name}`;
       assert.ok(
         sourceImports(path, text(path)).some((dep) => dep.name === `@dads-ui/vue/${id}`),
         id,

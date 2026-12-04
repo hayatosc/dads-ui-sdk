@@ -1,0 +1,101 @@
+import { Button } from '@dads-ui/react/button';
+import { AlertCircle, Check, Copy } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+
+let lastAnnouncedMessage = '';
+
+function legacyCopy(text: string): boolean {
+  const previousFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+export interface CopyButtonProps {
+  text: string | (() => string);
+  subject?: string;
+  className?: string;
+}
+
+export function CopyButton({ text, subject = 'コード', className }: CopyButtonProps) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [announcement, setAnnouncement] = useState('');
+  const timerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function handleCopy() {
+    const resolved = (typeof text === 'function' ? text() : text).trim();
+    if (!resolved) return;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(resolved);
+      ok = true;
+    } catch {
+      ok = legacyCopy(resolved);
+    }
+
+    if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+    setStatus('idle');
+    setAnnouncement('');
+
+    let nextMessage = ok ? 'コピーしました' : 'コピーできませんでした';
+    if (nextMessage === lastAnnouncedMessage) {
+      nextMessage += '\u00A0';
+    }
+    lastAnnouncedMessage = nextMessage;
+
+    setStatus(ok ? 'copied' : 'failed');
+    window.requestAnimationFrame(() => setAnnouncement(nextMessage));
+    timerRef.current = window.setTimeout(() => {
+      setStatus('idle');
+      setAnnouncement('');
+    }, 2000);
+  }
+
+  return (
+    <span className="relative inline-flex items-center gap-2">
+      <Button
+        variant="outline"
+        size="xs"
+        data-copied={status === 'copied' ? '' : undefined}
+        data-failed={status === 'failed' ? '' : undefined}
+        className={`min-h-8 min-w-8 gap-1.5 bg-dads-white px-2.5 ${className ?? ''}`}
+        onClick={handleCopy}
+      >
+        {status === 'copied' ? (
+          <Check className="size-3.5" aria-hidden="true" />
+        ) : status === 'failed' ? (
+          <AlertCircle className="size-3.5" aria-hidden="true" />
+        ) : (
+          <Copy className="size-3.5" aria-hidden="true" />
+        )}
+        <span className="text-xs font-normal">
+          {status === 'copied' ? '完了' : status === 'failed' ? '失敗' : 'コピー'}
+          <span className="sr-only">（{subject}）</span>
+        </span>
+      </Button>
+      <span
+        role="status"
+        data-visible={status !== 'idle' ? 'true' : 'false'}
+        className="dads-docs-copy-status sr-only"
+      >
+        {announcement}
+      </span>
+    </span>
+  );
+}

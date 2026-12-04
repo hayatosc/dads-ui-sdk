@@ -12,7 +12,7 @@ await test(
     const react = mkdtempSync(join('packages/react/src', 'tailwind-probe-'));
     const vue = mkdtempSync(join('packages/vue/src', 'tailwind-probe-'));
     const styles = mkdtempSync(join('packages/styles/src', 'tailwind-probe-'));
-    const catalogue = mkdtempSync(join('app/react', 'tailwind-probe-'));
+    const catalogue = mkdtempSync(join('apps/docs/src/examples/react', 'tailwind-probe-'));
     try {
       const candidate =
         'font-catalogue-mono before:dads-content-empty dads-tab-idle-hover:underline dads-forced-disabled-control:border-[GrayText]';

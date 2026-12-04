@@ -1,2 +1,11 @@
 packages:
   - 'packages/*'
+  - 'apps/*'
+allowBuilds:
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@cloudflare/vite-plugin@1.71.0'
+  - fumadocs-core@16.19.9
+  - fumadocs-mdx@15.6.5
+  - lucide-react@1.87.0

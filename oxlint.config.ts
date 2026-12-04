@@ -18,7 +18,7 @@ const config = defineConfig({
   ],
   settings: {
     'better-tailwindcss': {
-      entryPoint: 'app/shared/styles/catalogue.css',
+      entryPoint: 'apps/docs/src/styles/preview/catalogue.css',
       selectors: {
         extends: [
           {

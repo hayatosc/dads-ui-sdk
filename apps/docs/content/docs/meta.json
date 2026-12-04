@@ -1,0 +1,10 @@
+{
+  "title": "ドキュメント",
+  "pages": [
+    "---ガイド---",
+    "index",
+    "installation",
+    "tokens",
+    "components"
+  ]
+}

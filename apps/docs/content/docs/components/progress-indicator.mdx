@@ -1,0 +1,25 @@
+---
+title: "プログレスインジケーター"
+description: "Represent known progress with its exact finite value clamped to 0–100. Round only the visible percentage, not the accessible value or the fill. Distinguish an unknown wait from zero or completion."
+componentId: "progress-indicator"
+group: "display"
+guideUrl: "https://design.digital.go.jp/dads/components/progress-indicator/"
+---
+
+<ComponentShowcase id="progress-indicator" label="プログレスインジケーター" />
+
+## インストール
+
+<InstallCommand id="progress-indicator" />
+
+## 振る舞い・アクセシビリティ検証
+
+- Expose a named progressbar without aria-valuenow when indeterminate
+- At 99.6, expose 99.6 and render a 99.6% fill even if the printed label is 100%; reserve the completion announcement for the end of the task
+- Check fractional values, both bounds, indeterminate transitions and reduced motion
+
+## 公式リファレンス
+
+デジタル庁デザインシステム（DADS β 2.18.3）の仕様に基づいています。
+
+- [デジタル庁デザインシステム：プログレスインジケーター](https://design.digital.go.jp/dads/components/progress-indicator/)

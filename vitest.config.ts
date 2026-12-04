@@ -35,12 +35,22 @@ export default defineConfig({
   },
   test: {
     include: ['tests/components/*.test.tsx', 'tests/vue/*.test.ts'],
-    setupFiles: ['./app/shared/styles/catalogue.css'],
+    setupFiles: ['./apps/docs/src/styles/preview/catalogue.css'],
     maxWorkers: 3,
     browser: {
       enabled: true,
       headless: true,
       commands: {
+        async emulateMedia(
+          { page },
+          options: {
+            reducedMotion?: 'reduce' | 'no-preference' | null;
+            forcedColors?: 'active' | 'none' | null;
+            colorScheme?: 'light' | 'dark' | 'no-preference' | null;
+          },
+        ) {
+          await page.emulateMedia(options);
+        },
         async renderSearchBox(
           { project },
           modelValue: string | null,

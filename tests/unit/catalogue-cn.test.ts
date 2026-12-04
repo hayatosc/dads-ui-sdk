@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cn } from '../../app/react/lib/cn';
+import { cn } from '../../apps/docs/src/lib/catalogue-cn';
 
 await test('catalogue font tokens merge only within their CSS property', () => {
   assert.equal(cn('font-catalogue-display', 'font-normal'), 'font-normal');

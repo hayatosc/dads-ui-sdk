@@ -8,3 +8,6 @@ playwright-report/
 .env
 .env.*
 !.env.example
+apps/docs/.source/
+apps/docs/.wrangler/
+apps/docs/src/routeTree.gen.ts

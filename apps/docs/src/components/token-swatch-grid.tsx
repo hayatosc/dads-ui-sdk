@@ -1,0 +1,48 @@
+import tokens from '../../../../packages/tokens/tokens.json';
+
+const FAMILIES = [
+  { prefix: 'color-primitive-blue-', title: 'Blue（キーカラー）' },
+  { prefix: 'color-primitive-light-blue-', title: 'Light Blue' },
+  { prefix: 'color-neutral-solid-gray-', title: 'Solid Gray' },
+  { prefix: 'color-primitive-red-', title: 'Red（エラー・警告）' },
+  { prefix: 'color-primitive-green-', title: 'Green（成功）' },
+  { prefix: 'color-primitive-yellow-', title: 'Yellow（フォーカス・注意）' },
+] as const;
+
+const tokenEntries = Object.entries(tokens as Record<string, { value: string }>);
+
+export function TokenSwatchGrid() {
+  return (
+    <div className="my-6 space-y-8">
+      {FAMILIES.map(({ prefix, title }) => {
+        const swatches = tokenEntries.filter(([key]) => key.startsWith(prefix));
+        if (swatches.length === 0) return null;
+        return (
+          <section key={prefix} className="space-y-3">
+            <h3 className="m-0 text-base font-bold text-dads-gray-900">{title}</h3>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
+              {swatches.map(([key, entry]) => {
+                const step = key.slice(prefix.length);
+                return (
+                  <div
+                    key={key}
+                    className="overflow-hidden rounded-md border border-dads-gray-300 bg-dads-white"
+                  >
+                    <div
+                      className="h-12 w-full border-b border-dads-gray-200"
+                      style={{ backgroundColor: entry.value }}
+                    />
+                    <div className="px-2.5 py-2">
+                      <div className="font-mono text-xs font-bold text-dads-gray-900">{step}</div>
+                      <div className="font-mono text-xs text-dads-gray-700">{entry.value}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

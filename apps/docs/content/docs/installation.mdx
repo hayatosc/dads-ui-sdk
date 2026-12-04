@@ -1,0 +1,47 @@
+---
+title: インストール
+description: shadcn / shadcn-vue CLI を使って React または Vue プロジェクトに DADS コンポーネントを取り込む手順です。
+---
+
+このレジストリは `shadcn`（React）および `shadcn-vue`（Vue）のカスタムレジストリ仕様に対応しています。
+
+## 前提条件
+
+- **Tailwind CSS v4** が導入された React 19 または Vue 3 プロジェクト
+- レジストリ JSON（`/r/registry.json` または `/r/vue/registry.json`）へアクセスできる環境
+
+## 1. テーマと基本トークンの導入
+
+コンポーネントを追加すると `dads-theme`（トークン・ユーティリティ）およびライセンス表記が依存関係として自動的に取り込まれます。単体で先に取り込むこともできます。
+
+<InstallCommand id="dads-theme" />
+
+## 2. コンポーネントの追加
+
+必要なコンポーネントを指定して取り込みます。例えばボタンを追加する場合は次のコマンドを実行します。
+
+<InstallCommand id="button" />
+
+## 3. コンポーネントの利用
+
+取り込んだファイルはプロジェクト内のソースコードとして直接インポートして利用できます。
+
+```tsx
+import { Button } from '@/components/ui/dads/button';
+
+export function SubmitArea() {
+  return (
+    <div className="flex gap-3">
+      <Button variant="solid-fill">申請を送信</Button>
+      <Button variant="outline">下書きを保存</Button>
+    </div>
+  );
+}
+```
+
+## レジストリエンドポイント
+
+| フレームワーク | レジストリ一覧 JSON | 個別アイテム JSON |
+| :--- | :--- | :--- |
+| React | `/r/registry.json` | `/r/<component>.json` |
+| Vue | `/r/vue/registry.json` | `/r/vue/<component>.json` |

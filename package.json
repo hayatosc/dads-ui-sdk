@@ -8,14 +8,14 @@
     "bun": ">=1.4.5"
   },
   "scripts": {
-    "dev": "bun run vite",
-    "build": "bun run vite build",
+    "dev": "bun run --cwd apps/docs dev",
+    "build": "bun run --cwd apps/docs build",
     "tokens": "bun scripts/tokens.ts",
     "fmt": "oxfmt",
-    "check": "tsrs --fast --noEmit && tsrs --fast --noEmit -p tsconfig.portable.json && bun run --cwd packages/vue typecheck && bun run lint",
-    "lint": "TSRS_FAST=1 oxlint-vize -c oxlint.config.ts --deny-warnings --format stylish app packages scripts tests vue *.ts",
+    "check": "tsrs --fast --noEmit && tsrs --fast --noEmit -p tsconfig.portable.json && bun run --cwd packages/vue typecheck && bun run --cwd apps/docs typecheck && bun run lint",
+    "lint": "TSRS_FAST=1 oxlint-vize -c oxlint.config.ts --deny-warnings --format stylish apps/docs/src/examples packages scripts tests *.ts",
     "test": "bun test && bun run vitest run",
-    "test:e2e": "bun run playwright test"
+    "test:e2e": "bun run build && bun run playwright test"
   },
   "dependencies": {
     "@dads-ui/core": "workspace:*",

@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { registryItemSchema, registrySchema } from '@shadcn/registry/schema';
 import { parse as parseSfc } from '@vue/compiler-sfc';
 import { parseSync } from 'vite';
@@ -8,7 +8,8 @@ import catalog from '../packages/core/catalog.json' with { type: 'json' };
 import { tailwindCss, theme, variablesCss } from './tokens.ts';
 import { tailwindDirectives } from './registry-theme.ts';
 
-const read = (path: string) => readFileSync(path, 'utf8');
+const repoRoot = resolve(import.meta.dirname, '..');
+const read = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8');
 const stem = (path: string) => basename(path).replace(/\..*$/, '');
 const versions = new Map(Object.entries(manifest.dependencies));
 const guides = new Map(catalog.components.map((component) => [component.id, component]));
@@ -111,7 +112,7 @@ export function buildRegistry(framework: 'react' | 'vue') {
   const react = framework === 'react';
   const namespace = react ? 'dads' : 'dads-vue';
   const dir = `packages/${framework}/src`;
-  const files = new Set(readdirSync(dir).sort());
+  const files = new Set(readdirSync(resolve(repoRoot, dir)).sort());
   const file = (path: string, content: string) =>
     react
       ? { path, content, type: 'registry:file', target: `@ui/dads/${basename(path)}` }
@@ -139,7 +140,7 @@ export function buildRegistry(framework: 'react' | 'vue') {
     registryItemSchema.parse(result);
     return result;
   }
-  const licenses = readdirSync('licenses')
+  const licenses = readdirSync(resolve(repoRoot, 'licenses'))
     .sort()
     .map((name) => file(`licenses/${name}`, read(`licenses/${name}`)));
   if (licenses.some(({ content }) => content.includes('*/')))
