@@ -38,7 +38,7 @@ export default function MenuListBoxDemo() {
               disabled
               onSelect={() => setSelectedAction('取り下げ')}
             >
-              申請を取り下げる（無効）
+              申請を取り下げる
             </MenuListBoxItem>
           </MenuListBox>
 
@@ -70,38 +70,7 @@ export default function MenuListBoxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ・太字・無効状態</h2>
-        <div className="flex flex-wrap items-center gap-4">
-          <MenuListBox label="コンパクト" size="sm" appearance="outlined">
-            <MenuListBoxItem value="sort-newest" onSelect={() => setSelectedAction('新着順')}>
-              新着順
-            </MenuListBoxItem>
-            <MenuListBoxItem value="sort-oldest" onSelect={() => setSelectedAction('古い順')}>
-              古い順
-            </MenuListBoxItem>
-          </MenuListBox>
-
-          <MenuListBox label="標準・太字" size="md" appearance="outlined" fontWeight="bold">
-            <MenuListBoxItem value="csv" onSelect={() => setSelectedAction('CSV出力')}>
-              CSV形式で出力
-            </MenuListBoxItem>
-            <MenuListBoxItem value="pdf" onSelect={() => setSelectedAction('PDF出力')}>
-              PDF形式で出力
-            </MenuListBoxItem>
-          </MenuListBox>
-
-          <MenuListBox label="操作不可" appearance="outlined" disabled>
-            <MenuListBoxItem value="none" onSelect={() => setSelectedAction('なし')}>
-              項目なし
-            </MenuListBoxItem>
-          </MenuListBox>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">
-          アイコン付き・アイコンのみ・右揃え
-        </h2>
+        <h2 className="text-base font-bold text-dads-gray-800">アイコン付き・無効状態</h2>
         <div className="flex flex-wrap items-center gap-4">
           <MenuListBox label="手続き一覧" appearance="outlined" icon={listIcon}>
             <MenuListBoxItem value="residence" href="#residence">
@@ -124,6 +93,12 @@ export default function MenuListBoxDemo() {
             </MenuListBoxItem>
             <MenuListBoxItem value="delete" onSelect={() => setSelectedAction('下書きを削除')}>
               下書きを削除
+            </MenuListBoxItem>
+          </MenuListBox>
+
+          <MenuListBox label="操作不可" appearance="outlined" disabled>
+            <MenuListBoxItem value="none" onSelect={() => setSelectedAction('なし')}>
+              項目なし
             </MenuListBoxItem>
           </MenuListBox>
         </div>

@@ -5,7 +5,7 @@ import InputText from '@dads-ui/vue/input-text';
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
       <div class="max-w-md space-y-4">
         <InputText label="氏名" block-size="lg" name="name-lg" autocomplete="name" />
         <InputText label="フリガナ" block-size="md" name="kana-md" />
@@ -14,8 +14,8 @@ import InputText from '@dads-ui/vue/input-text';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ラベル・必須・サポートテキスト</h2>
-      <div class="max-w-md space-y-4">
+      <h2 class="text-base font-bold text-dads-gray-800">ラベル・補足テキスト付き</h2>
+      <div class="max-w-md">
         <InputText
           label="メールアドレス"
           type="email"
@@ -23,13 +23,6 @@ import InputText from '@dads-ui/vue/input-text';
           required
           autocomplete="email"
           support-text="申請完了の通知を受け取るメールアドレスを入力してください。例：taro@example.go.jp"
-        />
-        <InputText
-          label="電話番号"
-          type="tel"
-          name="tel"
-          autocomplete="tel"
-          support-text="日中連絡の取れる電話番号を半角数字で入力してください。例：03-1234-5678"
         />
       </div>
     </section>
@@ -49,8 +42,8 @@ import InputText from '@dads-ui/vue/input-text';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">読み取り専用</h2>
-      <div class="max-w-md">
+      <h2 class="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+      <div class="max-w-md space-y-4">
         <InputText
           label="受付番号"
           name="receipt-id"
@@ -58,12 +51,6 @@ import InputText from '@dads-ui/vue/input-text';
           default-value="APP-2026-004821"
           support-text="自動採番された番号のため編集できません。"
         />
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">無効状態</h2>
-      <div class="max-w-md space-y-4">
         <InputText
           label="所属自治体"
           name="municipality-disabled"

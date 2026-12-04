@@ -4,7 +4,7 @@ export default function InputTextDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
         <div className="max-w-md space-y-4">
           <InputText label="氏名" blockSize="lg" name="name-lg" autoComplete="name" />
           <InputText label="フリガナ" blockSize="md" name="kana-md" />
@@ -13,8 +13,8 @@ export default function InputTextDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ラベル・必須・サポートテキスト</h2>
-        <div className="max-w-md space-y-4">
+        <h2 className="text-base font-bold text-dads-gray-800">ラベル・補足テキスト付き</h2>
+        <div className="max-w-md">
           <InputText
             label="メールアドレス"
             type="email"
@@ -22,13 +22,6 @@ export default function InputTextDemo() {
             required
             autoComplete="email"
             supportText="申請完了の通知を受け取るメールアドレスを入力してください。例：taro@example.go.jp"
-          />
-          <InputText
-            label="電話番号"
-            type="tel"
-            name="tel"
-            autoComplete="tel"
-            supportText="日中連絡の取れる電話番号を半角数字で入力してください。例：03-1234-5678"
           />
         </div>
       </section>
@@ -48,8 +41,8 @@ export default function InputTextDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">読み取り専用</h2>
-        <div className="max-w-md">
+        <h2 className="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+        <div className="max-w-md space-y-4">
           <InputText
             label="受付番号"
             name="receipt-id"
@@ -57,12 +50,6 @@ export default function InputTextDemo() {
             defaultValue="APP-2026-004821"
             supportText="自動採番された番号のため編集できません。"
           />
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">無効状態</h2>
-        <div className="max-w-md space-y-4">
           <InputText
             label="所属自治体"
             name="municipality-disabled"

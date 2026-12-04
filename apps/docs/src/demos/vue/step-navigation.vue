@@ -28,54 +28,12 @@ const basicSteps: readonly NavigationStep[] = [
   },
 ];
 
-const linkSteps: readonly NavigationStep[] = [
-  {
-    id: 'applicant',
-    title: '申請者情報',
-    description: '連絡先と現住所を入力します。',
-    state: 'completed',
-    href: '#step-applicant',
-  },
-  {
-    id: 'documents',
-    title: '必要書類の添付',
-    description: '確認書類をアップロードします。',
-    state: 'editing',
-    href: '#step-documents',
-  },
-  {
-    id: 'review',
-    title: '内容確認',
-    description: '申請内容を確認します。',
-    href: '#step-review',
-  },
-  {
-    id: 'done',
-    title: '受付完了',
-    description: '手続きの完了画面を表示します。',
-  },
-];
-
-const numberOnlySteps: readonly NavigationStep[] = [
-  { id: 'step-1', state: 'completed' },
-  { id: 'step-2', state: 'completed' },
-  { id: 'step-3', state: 'reached' },
-  { id: 'step-4' },
-  { id: 'step-5' },
-];
-
-const allStateSteps: readonly NavigationStep[] = [
+const stateSteps: readonly NavigationStep[] = [
   {
     id: 'completed',
     title: '完了',
     description: '入力・確認が完了したステップです。',
     state: 'completed',
-  },
-  {
-    id: 'skipped',
-    title: 'スキップ',
-    description: '対象外のため省略されたステップです。',
-    state: 'skipped',
   },
   {
     id: 'editing',
@@ -106,18 +64,8 @@ const allStateSteps: readonly NavigationStep[] = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本・横方向</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">横方向</h2>
       <StepNavigation label="オンライン申請の進捗" :steps="basicSteps" current-id="confirm" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">スモールサイズ</h2>
-      <StepNavigation
-        label="オンライン申請の進捗（小）"
-        size="small"
-        :steps="basicSteps"
-        current-id="confirm"
-      />
     </section>
 
     <section class="space-y-3">
@@ -131,21 +79,11 @@ const allStateSteps: readonly NavigationStep[] = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンク付きナビゲーション</h2>
-      <StepNavigation label="移動可能な申請ステップ" :steps="linkSteps" current-id="documents" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">番号のみ</h2>
-      <StepNavigation label="番号のみのステップ表示" :steps="numberOnlySteps" current-id="step-3" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">すべてのステップ状態</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">各ステップの状態</h2>
       <StepNavigation
-        label="全ステップ状態一覧"
+        label="ステップの状態一覧"
         orientation="vertical"
-        :steps="allStateSteps"
+        :steps="stateSteps"
         current-id="reached"
       />
     </section>

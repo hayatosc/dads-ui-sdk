@@ -12,67 +12,49 @@ const sortOrderOptions = [
   { label: '更新順', value: 'updated' },
 ] as const;
 
-const visibilityOptions = [
-  { label: '非公開', value: 'private' },
-  { label: '公開', value: 'public' },
-] as const;
-
 const emailNotify = shallowRef(true);
 const smsNotify = shallowRef(false);
 const electronicDelivery = shallowRef(false);
 const displayMode = shallowRef('normal');
 const sortOrder = shallowRef('newest');
-const visibility = shallowRef('private');
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">オン／オフスイッチ</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">オン／オフ</h2>
       <div class="space-y-4">
-        <Switch
-          v-model="emailNotify"
-          label="メールでの申請状況通知"
-          support-text="審査状況が更新された際にメールでお知らせします。"
-        />
-        <Switch
-          v-model="smsNotify"
-          label="SMSでのリマインド通知"
-          support-text="来庁予約日の前日にSMSで通知します。"
-        />
+        <Switch v-model="emailNotify" label="メールでの申請状況通知" />
+        <Switch v-model="smsNotify" label="SMSでのリマインド通知" />
+        <Switch label="メンテナンス通知" disabled />
       </div>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">必須・エラー状態</h2>
-      <Switch
-        v-model="electronicDelivery"
-        label="電子交付の受け取り設定"
-        required
-        :error-text="
-          electronicDelivery
-            ? undefined
-            : 'オンライン手続きを完了するには設定をオンにしてください。'
-        "
-      />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">読み取り専用・無効状態</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">ラベル・補足テキスト付き</h2>
       <div class="space-y-4">
+        <Switch
+          v-model="electronicDelivery"
+          label="電子交付の受け取り設定"
+          support-text="審査完了後にマイナポータルへ通知書を交付します。"
+          required
+          :error-text="
+            electronicDelivery
+              ? undefined
+              : 'オンライン手続きを完了するには設定をオンにしてください。'
+          "
+        />
         <Switch
           label="二段階認証"
           support-text="セキュリティポリシーにより常時有効です。"
           default-checked
           readonly
         />
-        <Switch label="メンテナンス通知（無効・オフ）" disabled />
-        <Switch label="システム重要通知（無効・オン）" default-checked disabled />
       </div>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">モード切替スイッチ</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">モード切替</h2>
       <div class="space-y-4">
         <SwitchMode
           v-model="displayMode"
@@ -86,13 +68,6 @@ const visibility = shallowRef('private');
           label="一覧の並び順"
           name="sort-order"
           :options="sortOrderOptions"
-        />
-        <SwitchMode
-          v-model="visibility"
-          label="公開範囲（無効）"
-          name="visibility"
-          :options="visibilityOptions"
-          disabled
         />
       </div>
     </section>

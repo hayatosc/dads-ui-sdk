@@ -6,7 +6,6 @@ import { ChipTag } from '@dads-ui/react/chip-tag';
 
 const initialFilters = ['東京都', 'オンライン申請可', 'マイナンバーカード対応', '手数料無料'];
 const initialCategories = ['住民票・戸籍', '子育て支援', '防災情報'];
-const initialCustomLabels = ['2026年度', 'PDF形式'];
 
 function TagIcon() {
   return (
@@ -25,12 +24,11 @@ function TagIcon() {
 export default function ChipTagDemo() {
   const [filters, setFilters] = useState(initialFilters);
   const [categories, setCategories] = useState(initialCategories);
-  const [customLabels, setCustomLabels] = useState(initialCustomLabels);
 
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本（絞り込み条件の解除）</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">削除可能なタグ</h2>
         <div className="flex flex-wrap items-center gap-3">
           {filters.map((item) => (
             <ChipTag
@@ -49,7 +47,7 @@ export default function ChipTagDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アイコン付き</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">アイコン付きタグ</h2>
         <div className="flex flex-wrap items-center gap-3">
           {categories.map((item) => (
             <ChipTag
@@ -62,26 +60,6 @@ export default function ChipTagDemo() {
           ))}
           {categories.length < initialCategories.length && (
             <Button variant="text" size="sm" onClick={() => setCategories(initialCategories)}>
-              条件を元に戻す
-            </Button>
-          )}
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">カスタム解除ラベル</h2>
-        <div className="flex flex-wrap items-center gap-3">
-          {customLabels.map((item) => (
-            <ChipTag
-              key={item}
-              removeLabel={`絞り込み条件「${item}」を解除`}
-              onRemove={() => setCustomLabels((prev) => prev.filter((v) => v !== item))}
-            >
-              {item}
-            </ChipTag>
-          ))}
-          {customLabels.length < initialCustomLabels.length && (
-            <Button variant="text" size="sm" onClick={() => setCustomLabels(initialCustomLabels)}>
               条件を元に戻す
             </Button>
           )}

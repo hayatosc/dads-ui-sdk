@@ -68,51 +68,6 @@ export default function MenuListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">スモールサイズ</h2>
-        <div className="grid gap-4">
-          <nav aria-label="スモール標準メニュー">
-            <MenuList>
-              <li>
-                <MenuListLink variant="standard" size="small" href="#sm-1" aria-current="page">
-                  申請の概要
-                </MenuListLink>
-              </li>
-              <li>
-                <MenuListLink variant="standard" size="small" href="#sm-2">
-                  必要な書類
-                </MenuListLink>
-              </li>
-              <li>
-                <MenuListLink variant="standard" size="small" href="#sm-3">
-                  手数料と納期
-                </MenuListLink>
-              </li>
-            </MenuList>
-          </nav>
-
-          <nav aria-label="スモールボックスメニュー">
-            <MenuList>
-              <li>
-                <MenuListLink variant="box" size="small" href="#sm-box-1" aria-current="page">
-                  申請の概要
-                </MenuListLink>
-              </li>
-              <li>
-                <MenuListLink variant="box" size="small" href="#sm-box-2">
-                  必要な書類
-                </MenuListLink>
-              </li>
-              <li>
-                <MenuListLink variant="box" size="small" href="#sm-box-3">
-                  手数料と納期
-                </MenuListLink>
-              </li>
-            </MenuList>
-          </nav>
-        </div>
-      </section>
-
-      <section className="space-y-3">
         <h2 className="text-base font-bold text-dads-gray-800">階層メニュー</h2>
         <nav aria-label="階層手続きメニュー">
           <MenuList>

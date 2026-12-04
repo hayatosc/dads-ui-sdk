@@ -21,7 +21,7 @@ const selectedAction = shallowRef('未選択');
             入力ガイドを見る
           </MenuListBoxItem>
           <MenuListBoxItem value="withdraw" disabled @select="selectedAction = '取り下げ'">
-            申請を取り下げる（無効）
+            申請を取り下げる
           </MenuListBoxItem>
         </MenuListBox>
 
@@ -49,34 +49,7 @@ const selectedAction = shallowRef('未選択');
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ・太字・無効状態</h2>
-      <div class="flex flex-wrap items-center gap-4">
-        <MenuListBox label="コンパクト" size="sm" appearance="outlined">
-          <MenuListBoxItem value="sort-newest" @select="selectedAction = '新着順'">
-            新着順
-          </MenuListBoxItem>
-          <MenuListBoxItem value="sort-oldest" @select="selectedAction = '古い順'">
-            古い順
-          </MenuListBoxItem>
-        </MenuListBox>
-
-        <MenuListBox label="標準・太字" size="md" appearance="outlined" font-weight="bold">
-          <MenuListBoxItem value="csv" @select="selectedAction = 'CSV出力'">
-            CSV形式で出力
-          </MenuListBoxItem>
-          <MenuListBoxItem value="pdf" @select="selectedAction = 'PDF出力'">
-            PDF形式で出力
-          </MenuListBoxItem>
-        </MenuListBox>
-
-        <MenuListBox label="操作不可" appearance="outlined" disabled>
-          <MenuListBoxItem value="none" @select="selectedAction = 'なし'">項目なし</MenuListBoxItem>
-        </MenuListBox>
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アイコン付き・アイコンのみ・右揃え</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">アイコン付き・無効状態</h2>
       <div class="flex flex-wrap items-center gap-4">
         <MenuListBox label="手続き一覧" appearance="outlined">
           <template #icon>
@@ -104,6 +77,10 @@ const selectedAction = shallowRef('未選択');
           <MenuListBoxItem value="delete" @select="selectedAction = '下書きを削除'">
             下書きを削除
           </MenuListBoxItem>
+        </MenuListBox>
+
+        <MenuListBox label="操作不可" appearance="outlined" disabled>
+          <MenuListBoxItem value="none" @select="selectedAction = 'なし'">項目なし</MenuListBoxItem>
         </MenuListBox>
       </div>
     </section>

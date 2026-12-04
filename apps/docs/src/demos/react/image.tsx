@@ -12,9 +12,7 @@ export default function ImageDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">
-          基本（枠線あり・破線キャプション）
-        </h2>
+        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
         <Image>
           <ImageArea>
             <img
@@ -29,17 +27,7 @@ export default function ImageDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">枠線なし</h2>
-        <Image>
-          <ImageArea bordered={false}>
-            <img src={flowDiagram} alt="窓口手続きの案内イメージ" width={480} height={240} />
-          </ImageArea>
-          <ImageCaption>図 2：枠線なしでの画像表示例</ImageCaption>
-        </Image>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンク付き画像</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">枠線なし・リンク付き</h2>
         <Image>
           <ImageAreaLink href="#diagram-detail">
             <img
@@ -49,7 +37,7 @@ export default function ImageDemo() {
               height={240}
             />
           </ImageAreaLink>
-          <ImageCaption>図 3：クリックで詳細図へ遷移するリンク付き画像</ImageCaption>
+          <ImageCaption>図 2：クリックで詳細図へ遷移するリンク付き画像</ImageCaption>
         </Image>
       </section>
 
@@ -59,48 +47,8 @@ export default function ImageDemo() {
           <ImageArea>
             <img src={wideMap} alt="市役所本庁舎および周辺窓口の配置図" width={640} height={240} />
           </ImageArea>
-          <ImageCaption>図 4：コンテナ幅に合わせて広がる全幅表示</ImageCaption>
+          <ImageCaption captionStyle="solid">図 3：コンテナ幅に合わせて広がる全幅表示</ImageCaption>
         </Image>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">キャプションなし</h2>
-        <Image>
-          <ImageArea>
-            <img src={flowDiagram} alt="キャプションを省略した構成図" width={480} height={240} />
-          </ImageArea>
-        </Image>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">
-          キャプションスタイル（実線・枠線なし）
-        </h2>
-        <div className="space-y-6">
-          <Image>
-            <ImageArea>
-              <img
-                src={flowDiagram}
-                alt="実線キャプション付きの申請フロー図"
-                width={480}
-                height={240}
-              />
-            </ImageArea>
-            <ImageCaption captionStyle="solid">図 5：実線枠のキャプション</ImageCaption>
-          </Image>
-
-          <Image>
-            <ImageArea>
-              <img
-                src={flowDiagram}
-                alt="枠線なしキャプション付きの申請フロー図"
-                width={480}
-                height={240}
-              />
-            </ImageArea>
-            <ImageCaption captionStyle="none">図 6：枠線なしのキャプション</ImageCaption>
-          </Image>
-        </div>
       </section>
     </div>
   );

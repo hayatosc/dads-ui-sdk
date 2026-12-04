@@ -5,17 +5,16 @@ import { Radio, RadioGroup } from '@dads-ui/react/radio';
 
 export default function RadioDemo() {
   const [sizeChoice, setSizeChoice] = useState('md');
-  const [applicantType, setApplicantType] = useState('individual');
   const [method, setMethod] = useState('mail');
 
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
         <div className="flex flex-wrap items-center gap-6">
           <Radio
             size="sm"
-            label="Small"
+            label="小サイズ"
             name="radio-size"
             value="sm"
             checked={sizeChoice === 'sm'}
@@ -23,7 +22,7 @@ export default function RadioDemo() {
           />
           <Radio
             size="md"
-            label="Medium"
+            label="中サイズ"
             name="radio-size"
             value="md"
             checked={sizeChoice === 'md'}
@@ -31,7 +30,7 @@ export default function RadioDemo() {
           />
           <Radio
             size="lg"
-            label="Large"
+            label="大サイズ"
             name="radio-size"
             value="lg"
             checked={sizeChoice === 'lg'}
@@ -41,27 +40,7 @@ export default function RadioDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">単体</h2>
-        <div className="flex flex-wrap items-center gap-6">
-          <Radio
-            label="個人として申請する"
-            name="applicant-type"
-            value="individual"
-            checked={applicantType === 'individual'}
-            onChange={() => setApplicantType('individual')}
-          />
-          <Radio
-            label="法人として申請する"
-            name="applicant-type"
-            value="corporation"
-            checked={applicantType === 'corporation'}
-            onChange={() => setApplicantType('corporation')}
-          />
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">グループ（縦並び）</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">選択肢グループ</h2>
         <RadioGroup
           label="証明書の受け取り方法"
           supportText="ご希望の受け取り方法を 1 つ選択してください。"
@@ -113,14 +92,14 @@ export default function RadioDemo() {
           supportText="現在はクレジットカード決済のみ利用可能です。"
         >
           <Radio
-            label="クレジットカード決済（選択済み・変更不可）"
+            label="クレジットカード決済"
             name="payment-disabled"
             value="card"
             defaultChecked
             aria-disabled="true"
           />
           <Radio
-            label="窓口での現金納付（受付停止中）"
+            label="窓口での現金納付"
             name="payment-disabled"
             value="cash"
             aria-disabled="true"

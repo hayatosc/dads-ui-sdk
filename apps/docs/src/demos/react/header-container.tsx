@@ -28,6 +28,12 @@ const horizontalItems = [
   { href: '#disaster', label: '防災・安全' },
 ];
 
+const slimItems = [
+  { href: '#apply', label: '申請一覧' },
+  { href: '#status', label: '審査状況' },
+  { href: '#guide', label: 'ご利用案内' },
+];
+
 const mobileItems = [
   { id: 'home', href: '#home', label: 'ホーム' },
   {
@@ -68,27 +74,8 @@ export default function HeaderContainerDemo() {
           utilities={<LanguageSelector currentLocale="ja" languages={languages} />}
           mobileNavigation={<MobileMenu label="申請メニュー" items={mobileItems} mode="inline" />}
         >
-          <HorizontalMenu
-            label="申請メニュー"
-            items={[
-              { href: '#apply', label: '申請一覧' },
-              { href: '#status', label: '審査状況' },
-              { href: '#guide', label: 'ご利用案内' },
-            ]}
-            currentHref="#apply"
-          />
+          <HorizontalMenu label="申請メニュー" items={slimItems} currentHref="#apply" />
         </HeaderContainer>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">
-          シンプル構成（ブランド・ユーティリティ）
-        </h2>
-        <HeaderContainer
-          layout="slim"
-          brand={<a href="#home">市民窓口ガイド</a>}
-          utilities={<UtilityLink href="#contact">お問い合わせ</UtilityLink>}
-        />
       </section>
     </div>
   );

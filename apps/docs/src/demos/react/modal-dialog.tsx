@@ -17,22 +17,16 @@ const termsParagraphs = [
 
 export default function ModalDialogDemo() {
   const [outerOpen, setOuterOpen] = useState(false);
-  const [innerOnlyOpen, setInnerOnlyOpen] = useState(false);
-  const [innerActionsOpen, setInnerActionsOpen] = useState(false);
-  const [noActionsOpen, setNoActionsOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
 
   const outerId = useId();
-  const innerOnlyId = useId();
-  const innerActionsId = useId();
-  const noActionsId = useId();
+  const innerId = useId();
 
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">
-          基本（外側スクロール・アクションあり）
-        </h2>
+        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button
             variant="outline"
@@ -70,60 +64,35 @@ export default function ModalDialogDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">内側スクロール（アクションなし）</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">内部スクロール</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button
             variant="outline"
-            aria-controls={innerOnlyId}
+            aria-controls={innerId}
             aria-haspopup="dialog"
-            onClick={() => setInnerOnlyOpen(true)}
-          >
-            利用規約を表示する
-          </Button>
-        </div>
-        <ModalDialog
-          id={innerOnlyId}
-          title="電子申請サービス利用規約"
-          scroll="inner"
-          open={innerOnlyOpen}
-          onOpenChange={setInnerOnlyOpen}
-        >
-          {termsParagraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </ModalDialog>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">内側スクロール（アクションあり）</h2>
-        <div className="flex flex-wrap items-center gap-4">
-          <Button
-            variant="outline"
-            aria-controls={innerActionsId}
-            aria-haspopup="dialog"
-            onClick={() => setInnerActionsOpen(true)}
+            onClick={() => setInnerOpen(true)}
           >
             利用同意を確認する
           </Button>
         </div>
         <ModalDialog
-          id={innerActionsId}
+          id={innerId}
           title="電子申請の利用に関する同意"
           scroll="inner"
-          open={innerActionsOpen}
-          onOpenChange={setInnerActionsOpen}
+          open={innerOpen}
+          onOpenChange={setInnerOpen}
           actions={
             <div className="flex flex-wrap items-center gap-4">
               <Button
                 variant="solid-fill"
                 onClick={() => {
                   setStatusMessage('利用規約に同意しました。');
-                  setInnerActionsOpen(false);
+                  setInnerOpen(false);
                 }}
               >
                 同意して進む
               </Button>
-              <Button variant="outline" onClick={() => setInnerActionsOpen(false)}>
+              <Button variant="outline" onClick={() => setInnerOpen(false)}>
                 閉じる
               </Button>
             </div>
@@ -132,29 +101,6 @@ export default function ModalDialogDemo() {
           {termsParagraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
-        </ModalDialog>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アクションなし（補足情報）</h2>
-        <div className="flex flex-wrap items-center gap-4">
-          <Button
-            variant="outline"
-            aria-controls={noActionsId}
-            aria-haspopup="dialog"
-            onClick={() => setNoActionsOpen(true)}
-          >
-            メンテナンス予定を見る
-          </Button>
-        </div>
-        <ModalDialog
-          id={noActionsId}
-          title="システムメンテナンスのお知らせ"
-          open={noActionsOpen}
-          onOpenChange={setNoActionsOpen}
-        >
-          <p>毎週日曜日の午前2時から午前5時まで、定期保守のためオンライン申請を一時停止します。</p>
-          <p>メンテナンス開始前に入力途中の内容を保存のうえ、作業終了後に再開してください。</p>
         </ModalDialog>
       </section>
 

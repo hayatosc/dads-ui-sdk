@@ -20,16 +20,12 @@ const erroredDocuments: readonly ExistingUpload[] = [
     errors: ['ファイルサイズは5MB以下にしてください。'],
   },
 ];
-
-const lockedDocuments: readonly ExistingUpload[] = [
-  { id: 'locked-1', name: '提出済み申請書.pdf', size: 512000 },
-];
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本（ドロップエリア拡大可能）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">ドロップエリア付き</h2>
       <FileUpload
         label="添付書類"
         description="PDF・JPEG・PNG形式、5件まで（1件5MB以下、合計10MB以下）。"
@@ -59,44 +55,6 @@ const lockedDocuments: readonly ExistingUpload[] = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ドロップエリアなし</h2>
-      <FileUpload
-        label="本人確認書類"
-        description="「ファイルを選択」ボタンからファイルを選んでください。"
-        accept=".pdf,.jpg,.jpeg,.png"
-        name="no-drop-area"
-        multiple
-        drop-area="none"
-      />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ドロップエリア拡大なし</h2>
-      <FileUpload
-        label="補足資料"
-        description="枠内へのドラッグ＆ドロップまたはボタンから選択できます。"
-        accept=".pdf,.docx,.xlsx"
-        name="local-drop-area"
-        multiple
-        drop-area="local"
-      />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">単一ファイル選択（必須）</h2>
-      <FileUpload
-        label="顔写真データ"
-        description="JPEGまたはPNG形式で1件のみ選択できます（2MB以下）。"
-        accept=".jpg,.jpeg,.png"
-        :max-file-bytes="2 * 1024 ** 2"
-        name="portrait"
-        :multiple="false"
-        required
-        drop-area="local"
-      />
-    </section>
-
-    <section class="space-y-3">
       <h2 class="text-base font-bold text-dads-gray-800">エラー状態</h2>
       <FileUpload
         label="審査用添付書類"
@@ -107,17 +65,6 @@ const lockedDocuments: readonly ExistingUpload[] = [
         name="errored-documents"
         multiple
         :default-existing-files="erroredDocuments"
-      />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">無効状態</h2>
-      <FileUpload
-        label="添付書類（受付終了）"
-        description="申請受付期間外のため、ファイルの追加・解除はできません。"
-        name="disabled-documents"
-        disabled
-        :default-existing-files="lockedDocuments"
       />
     </section>
   </div>

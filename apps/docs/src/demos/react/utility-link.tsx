@@ -28,29 +28,24 @@ export default function UtilityLinkDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">基本・外部リンク</h2>
         <div className="flex flex-wrap items-center gap-4">
           <UtilityLink href="#contact">お問い合わせ</UtilityLink>
+          <UtilityLink href="#sitemap">サイトマップ</UtilityLink>
+          <UtilityLink href="https://design.digital.go.jp/dads/" target="_blank" rel="noreferrer">
+            デジタル庁デザインシステム
+          </UtilityLink>
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">先頭アイコン付き</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">アイコン付き</h2>
         <div className="flex flex-wrap items-center gap-4">
           <UtilityLink href="#faq" leadIcon={<HelpIcon />}>
             よくある質問
           </UtilityLink>
           <UtilityLink href="#inquiry" leadIcon={<MailIcon />}>
             ご意見・ご要望
-          </UtilityLink>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">外部リンク（新規タブで開く）</h2>
-        <div className="flex flex-wrap items-center gap-4">
-          <UtilityLink href="https://design.digital.go.jp/dads/" target="_blank" rel="noreferrer">
-            デジタル庁デザインシステム
           </UtilityLink>
           <UtilityLink
             href="https://www.digital.go.jp/"
@@ -59,23 +54,6 @@ export default function UtilityLinkDemo() {
             leadIcon={<GlobeIcon />}
           >
             デジタル庁ウェブサイト
-          </UtilityLink>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">複数リンクの配置</h2>
-        <div className="flex flex-wrap items-center gap-4">
-          <UtilityLink href="#sitemap">サイトマップ</UtilityLink>
-          <UtilityLink href="#accessibility">アクセシビリティ方針</UtilityLink>
-          <UtilityLink href="#faq-list" leadIcon={<HelpIcon />}>
-            よくある質問
-          </UtilityLink>
-          <UtilityLink href="#contact-desk" leadIcon={<MailIcon />}>
-            お問い合わせ
-          </UtilityLink>
-          <UtilityLink href="https://design.digital.go.jp/dads/" target="_blank" rel="noreferrer">
-            外部ポータル
           </UtilityLink>
         </div>
       </section>

@@ -16,27 +16,29 @@ const basicStatus = shallowRef('');
 const detailQuery = shallowRef('');
 const detailStatus = shallowRef('');
 
+function readField(data: FormData, name: string) {
+  const value = data.get(name);
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 function onBasicSubmit(event: SubmitEvent) {
   if (!(event.currentTarget instanceof HTMLFormElement)) return;
   const data = new FormData(event.currentTarget);
-  const rawQuery = data.get('q');
-  const keyword = typeof rawQuery === 'string' ? rawQuery.trim() : '';
-  const rawScope = data.get('scope');
-  const scope = typeof rawScope === 'string' ? rawScope : '';
+  const keyword = readField(data, 'q');
+  const scope = readField(data, 'scope');
   const scopeLabel = scopeOptions.find((option) => option.value === scope)?.label ?? 'すべて';
   basicStatus.value = keyword
-    ? `「${keyword}」（対象：${scopeLabel}）で検索しました。`
+    ? `「${keyword}」を対象「${scopeLabel}」で検索しました。`
     : '検索キーワードを入力してください。';
 }
 
 function onDetailSubmit(event: SubmitEvent) {
   if (!(event.currentTarget instanceof HTMLFormElement)) return;
   const data = new FormData(event.currentTarget);
-  const rawQuery = data.get('q');
-  const keyword = typeof rawQuery === 'string' ? rawQuery.trim() : '';
+  const keyword = readField(data, 'q');
   const onlineOnly = data.has('onlineOnly');
   detailStatus.value = keyword
-    ? `「${keyword}」${onlineOnly ? '（オンライン申請可能のみ）' : ''}で検索しました。`
+    ? `「${keyword}」${onlineOnly ? 'をオンライン申請可能のみで' : 'で'}検索しました。`
     : '検索キーワードを入力してください。';
 }
 
@@ -54,7 +56,7 @@ function onDetailReset() {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本（検索対象セレクト付き）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">範囲選択付き</h2>
       <div class="space-y-3">
         <SearchBox
           aria-label="サイト内検索"
@@ -81,7 +83,7 @@ function onDetailReset() {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">詳細検索・よくある検索キーワード付き</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">詳細検索・ショートカット付き</h2>
       <div class="space-y-3">
         <SearchBox
           v-model="detailQuery"
@@ -115,37 +117,13 @@ function onDetailReset() {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">検索対象セレクトなし</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">シンプル検索</h2>
       <SearchBox
         aria-label="法令・規定の検索"
         label="法令・規定を検索"
         support-text="法令名または条文のキーワードを入力してください。"
         @submit.prevent
       />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
-      <div class="space-y-4">
-        <SearchBox
-          aria-label="キーワード検索（大）"
-          label="キーワード検索"
-          block-size="lg"
-          @submit.prevent
-        />
-        <SearchBox
-          aria-label="キーワード検索（中）"
-          label="キーワード検索"
-          block-size="md"
-          @submit.prevent
-        />
-        <SearchBox
-          aria-label="キーワード検索（小）"
-          label="キーワード検索"
-          block-size="sm"
-          @submit.prevent
-        />
-      </div>
     </section>
   </div>
 </template>

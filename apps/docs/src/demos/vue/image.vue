@@ -13,7 +13,7 @@ const wideMap = `data:image/svg+xml,${encodeURIComponent(
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本（枠線あり・破線キャプション）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
       <DadsImage>
         <ImageArea>
           <img
@@ -28,22 +28,12 @@ const wideMap = `data:image/svg+xml,${encodeURIComponent(
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">枠線なし</h2>
-      <DadsImage>
-        <ImageArea :bordered="false">
-          <img :src="flowDiagram" alt="窓口手続きの案内イメージ" width="480" height="240" />
-        </ImageArea>
-        <ImageCaption>図 2：枠線なしでの画像表示例</ImageCaption>
-      </DadsImage>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンク付き画像</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">枠線なし・リンク付き</h2>
       <DadsImage>
         <ImageAreaLink href="#diagram-detail">
           <img :src="flowDiagram" alt="オンライン申請手順の拡大図を開く" width="480" height="240" />
         </ImageAreaLink>
-        <ImageCaption>図 3：クリックで詳細図へ遷移するリンク付き画像</ImageCaption>
+        <ImageCaption>図 2：クリックで詳細図へ遷移するリンク付き画像</ImageCaption>
       </DadsImage>
     </section>
 
@@ -53,46 +43,8 @@ const wideMap = `data:image/svg+xml,${encodeURIComponent(
         <ImageArea>
           <img :src="wideMap" alt="市役所本庁舎および周辺窓口の配置図" width="640" height="240" />
         </ImageArea>
-        <ImageCaption>図 4：コンテナ幅に合わせて広がる全幅表示</ImageCaption>
+        <ImageCaption caption-style="solid">図 3：コンテナ幅に合わせて広がる全幅表示</ImageCaption>
       </DadsImage>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">キャプションなし</h2>
-      <DadsImage>
-        <ImageArea>
-          <img :src="flowDiagram" alt="キャプションを省略した構成図" width="480" height="240" />
-        </ImageArea>
-      </DadsImage>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">キャプションスタイル（実線・枠線なし）</h2>
-      <div class="space-y-6">
-        <DadsImage>
-          <ImageArea>
-            <img
-              :src="flowDiagram"
-              alt="実線キャプション付きの申請フロー図"
-              width="480"
-              height="240"
-            />
-          </ImageArea>
-          <ImageCaption caption-style="solid"> 図 5：実線枠のキャプション </ImageCaption>
-        </DadsImage>
-
-        <DadsImage>
-          <ImageArea>
-            <img
-              :src="flowDiagram"
-              alt="枠線なしキャプション付きの申請フロー図"
-              width="480"
-              height="240"
-            />
-          </ImageArea>
-          <ImageCaption caption-style="none"> 図 6：枠線なしのキャプション </ImageCaption>
-        </DadsImage>
-      </div>
     </section>
   </div>
 </template>

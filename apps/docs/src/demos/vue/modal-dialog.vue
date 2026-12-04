@@ -15,15 +15,11 @@ const termsParagraphs = [
 ];
 
 const outerOpen = shallowRef(false);
-const innerOnlyOpen = shallowRef(false);
-const innerActionsOpen = shallowRef(false);
-const noActionsOpen = shallowRef(false);
+const innerOpen = shallowRef(false);
 const statusMessage = shallowRef('');
 
 const outerId = useId();
-const innerOnlyId = useId();
-const innerActionsId = useId();
-const noActionsId = useId();
+const innerId = useId();
 
 function confirmDelete() {
   statusMessage.value = '申請の下書きを削除しました。';
@@ -32,14 +28,14 @@ function confirmDelete() {
 
 function confirmAgree() {
   statusMessage.value = '利用規約に同意しました。';
-  innerActionsOpen.value = false;
+  innerOpen.value = false;
 }
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本（外側スクロール・アクションあり）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton
           variant="outline"
@@ -63,63 +59,26 @@ function confirmAgree() {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">内側スクロール（アクションなし）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">内部スクロール</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton
           variant="outline"
-          :aria-controls="innerOnlyId"
+          :aria-controls="innerId"
           aria-haspopup="dialog"
-          @click="innerOnlyOpen = true"
-        >
-          利用規約を表示する
-        </DadsButton>
-      </div>
-      <ModalDialog :id="innerOnlyId" v-model:open="innerOnlyOpen" scroll="inner">
-        <template #title>電子申請サービス利用規約</template>
-        <p v-for="(paragraph, index) in termsParagraphs" :key="index">{{ paragraph }}</p>
-      </ModalDialog>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">内側スクロール（アクションあり）</h2>
-      <div class="flex flex-wrap items-center gap-4">
-        <DadsButton
-          variant="outline"
-          :aria-controls="innerActionsId"
-          aria-haspopup="dialog"
-          @click="innerActionsOpen = true"
+          @click="innerOpen = true"
         >
           利用同意を確認する
         </DadsButton>
       </div>
-      <ModalDialog :id="innerActionsId" v-model:open="innerActionsOpen" scroll="inner">
+      <ModalDialog :id="innerId" v-model:open="innerOpen" scroll="inner">
         <template #title>電子申請の利用に関する同意</template>
         <p v-for="(paragraph, index) in termsParagraphs" :key="index">{{ paragraph }}</p>
         <template #actions>
           <div class="flex flex-wrap items-center gap-4">
             <DadsButton variant="solid-fill" @click="confirmAgree">同意して進む</DadsButton>
-            <DadsButton variant="outline" @click="innerActionsOpen = false">閉じる</DadsButton>
+            <DadsButton variant="outline" @click="innerOpen = false">閉じる</DadsButton>
           </div>
         </template>
-      </ModalDialog>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アクションなし（補足情報）</h2>
-      <div class="flex flex-wrap items-center gap-4">
-        <DadsButton
-          variant="outline"
-          :aria-controls="noActionsId"
-          aria-haspopup="dialog"
-          @click="noActionsOpen = true"
-        >
-          メンテナンス予定を見る
-        </DadsButton>
-      </div>
-      <ModalDialog :id="noActionsId" v-model:open="noActionsOpen">
-        <template #title>システムメンテナンスのお知らせ</template>
-        <p>毎週日曜日の午前2時から午前5時まで、定期保守のためオンライン申請を一時停止します。</p>
-        <p>メンテナンス開始前に入力途中の内容を保存のうえ、作業終了後に再開してください。</p>
       </ModalDialog>
     </section>
 

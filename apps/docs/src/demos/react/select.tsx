@@ -1,15 +1,10 @@
-'use client';
-
-import { useState } from 'react';
 import { Select } from '@dads-ui/react/select';
 
 export default function SelectDemo() {
-  const [municipality, setMunicipality] = useState('');
-
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
+        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
         <div className="max-w-sm space-y-4">
           <Select label="申請区分" blockSize="lg" name="select-lg" defaultValue="new">
             <option value="new">新規申請</option>
@@ -25,27 +20,6 @@ export default function SelectDemo() {
             <option value="10">10件</option>
             <option value="20">20件</option>
             <option value="50">50件</option>
-          </Select>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ラベル・必須・サポートテキスト</h2>
-        <div className="max-w-sm">
-          <Select
-            label="申請先自治体"
-            name="municipality"
-            required
-            supportText="現在お住まいの自治体を選択してください。"
-            value={municipality}
-            onChange={(event) => setMunicipality(event.currentTarget.value)}
-          >
-            <option value="">選択してください</option>
-            <option value="chiyoda">東京都千代田区</option>
-            <option value="chuo">東京都中央区</option>
-            <option value="minato">東京都港区</option>
-            <option value="shinjuku">東京都新宿区</option>
-            <option value="shibuya">東京都渋谷区</option>
           </Select>
         </div>
       </section>

@@ -5,11 +5,9 @@ import ChipTag from '@dads-ui/vue/chip-tag';
 
 const initialFilters = ['東京都', 'オンライン申請可', 'マイナンバーカード対応', '手数料無料'];
 const initialCategories = ['住民票・戸籍', '子育て支援', '防災情報'];
-const initialCustomLabels = ['2026年度', 'PDF形式'];
 
 const filters = shallowRef([...initialFilters]);
 const categories = shallowRef([...initialCategories]);
-const customLabels = shallowRef([...initialCustomLabels]);
 
 function removeFilter(item: string) {
   filters.value = filters.value.filter((v) => v !== item);
@@ -18,16 +16,12 @@ function removeFilter(item: string) {
 function removeCategory(item: string) {
   categories.value = categories.value.filter((v) => v !== item);
 }
-
-function removeCustomLabel(item: string) {
-  customLabels.value = customLabels.value.filter((v) => v !== item);
-}
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本（絞り込み条件の解除）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">削除可能なタグ</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipTag v-for="item in filters" :key="item" :label="item" @remove="removeFilter(item)" />
         <DadsButton
@@ -42,7 +36,7 @@ function removeCustomLabel(item: string) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アイコン付き</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">アイコン付きタグ</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipTag
           v-for="item in categories"
@@ -67,27 +61,6 @@ function removeCustomLabel(item: string) {
           variant="text"
           size="sm"
           @click="categories = [...initialCategories]"
-        >
-          条件を元に戻す
-        </DadsButton>
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">カスタム解除ラベル</h2>
-      <div class="flex flex-wrap items-center gap-3">
-        <ChipTag
-          v-for="item in customLabels"
-          :key="item"
-          :label="item"
-          :remove-label="`絞り込み条件「${item}」を解除`"
-          @remove="removeCustomLabel(item)"
-        />
-        <DadsButton
-          v-if="customLabels.length < initialCustomLabels.length"
-          variant="text"
-          size="sm"
-          @click="customLabels = [...initialCustomLabels]"
         >
           条件を元に戻す
         </DadsButton>

@@ -69,51 +69,6 @@ const linkedSlides: readonly CarouselSlide[] = [
   },
 ];
 
-const containerUnlinkedSlides: readonly CarouselSlide[] = [
-  {
-    id: 'facility-lobby',
-    alt: '本庁舎1階 総合案内ロビー',
-    width: 696,
-    height: 232,
-    src: buildSlideSvg(
-      696,
-      232,
-      '#f2f2f2',
-      '#0017c1',
-      '本庁舎1階 総合案内ロビー',
-      '手続きの案内と受付番号の発券を行っています',
-    ),
-  },
-  {
-    id: 'facility-counter',
-    alt: '市民課・戸籍住民窓口エリア',
-    width: 696,
-    height: 232,
-    src: buildSlideSvg(
-      696,
-      232,
-      '#e8f1fe',
-      '#00118f',
-      '市民課・戸籍住民窓口',
-      '住民票・印鑑登録・転出入届の窓口です',
-    ),
-  },
-  {
-    id: 'facility-consultation',
-    alt: '多目的相談室と授乳室',
-    width: 696,
-    height: 232,
-    src: buildSlideSvg(
-      696,
-      232,
-      '#e6f5ec',
-      '#197a4b',
-      '相談室・キッズスペース',
-      'プライバシーに配慮した個室相談スペースを備えています',
-    ),
-  },
-];
-
 const keyVisualSlides: readonly CarouselSlide[] = [
   {
     id: 'kv-mynumber',
@@ -158,49 +113,18 @@ const keyVisualSlides: readonly CarouselSlide[] = [
     ),
   },
 ];
-
-const singleKeyVisualSlide: readonly CarouselSlide[] = [
-  {
-    id: 'kv-single',
-    alt: '令和8年度 市民サービス総合ポータルリニューアルのご案内',
-    width: 696,
-    height: 200,
-    src: buildSlideSvg(
-      696,
-      200,
-      '#e8f1fe',
-      '#0017c1',
-      '市民サービス総合ポータル',
-      '暮らしの手続きと行政情報をひとつの窓口で案内します',
-    ),
-  },
-];
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">コンテナ型・複数スライド（リンクあり）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">コンテナ型</h2>
       <DadsCarousel heading="お知らせ特集" heading-as="h3" :slides="linkedSlides" />
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">コンテナ型・複数スライド（リンクなし）</h2>
-      <DadsCarousel heading="庁舎の施設案内" heading-as="h3" :slides="containerUnlinkedSlides" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">
-        キービジュアル型・複数スライド（リンクなし）
-      </h2>
+      <h2 class="text-base font-bold text-dads-gray-800">キービジュアル型</h2>
       <DadsCarousel label="主要な行政施策の案内" :slides="keyVisualSlides" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">
-        キービジュアル型・単一スライド（リンクなし）
-      </h2>
-      <DadsCarousel label="市民サービス総合ポータルのご案内" :slides="singleKeyVisualSlide" />
     </section>
   </div>
 </template>

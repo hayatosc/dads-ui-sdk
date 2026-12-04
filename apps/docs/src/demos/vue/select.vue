@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { shallowRef } from 'vue';
 import Select from '@dads-ui/vue/select';
-
-const municipality = shallowRef('');
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
       <div class="max-w-sm space-y-4">
         <Select label="申請区分" block-size="lg" name="select-lg" default-value="new">
           <option value="new">新規申請</option>
@@ -24,26 +21,6 @@ const municipality = shallowRef('');
           <option value="10">10件</option>
           <option value="20">20件</option>
           <option value="50">50件</option>
-        </Select>
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ラベル・必須・サポートテキスト</h2>
-      <div class="max-w-sm">
-        <Select
-          v-model="municipality"
-          label="申請先自治体"
-          name="municipality"
-          required
-          support-text="現在お住まいの自治体を選択してください。"
-        >
-          <option value="">選択してください</option>
-          <option value="chiyoda">東京都千代田区</option>
-          <option value="chuo">東京都中央区</option>
-          <option value="minato">東京都港区</option>
-          <option value="shinjuku">東京都新宿区</option>
-          <option value="shibuya">東京都渋谷区</option>
         </Select>
       </div>
     </section>

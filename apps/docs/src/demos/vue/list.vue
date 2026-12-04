@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import List from '@dads-ui/vue/list';
-
-const spacings = [0, 4, 8, 12] as const;
 </script>
 
 <template>
@@ -16,7 +14,7 @@ const spacings = [0, 4, 8, 12] as const;
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">番号付きリスト</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">番号付き</h2>
       <List marker="number">
         <li>
           <span>1.</span>
@@ -34,56 +32,15 @@ const spacings = [0, 4, 8, 12] as const;
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">カスタムマーカー形式</h2>
-      <div class="space-y-4">
-        <List marker="number">
-          <li>
-            <span>(1)</span>
-            申請日時点で市内に住民登録があること
-          </li>
-          <li>
-            <span>(2)</span>
-            世帯全員の市税に滞納がないこと
-          </li>
-          <li>
-            <span>(3)</span>
-            対象期間内に所定の申請書を提出していること
-          </li>
-        </List>
-
-        <List marker="number">
-          <li>
-            <span>※1</span>
-            郵送による申請の場合は、消印有効として取り扱います。
-          </li>
-          <li>
-            <span>※2</span>
-            不備がある場合は、担当者から電話またはメールでご連絡します。
-          </li>
-        </List>
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンク付き番号リスト</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">カスタムマーカー</h2>
       <List marker="number">
         <li>
-          <a href="#step-prepare">
-            <span>1.</span>
-            必要書類と事前準備の確認
-          </a>
+          <span>※1</span>
+          郵送による申請の場合は、消印有効として取り扱います。
         </li>
         <li>
-          <a href="#step-apply">
-            <span>2.</span>
-            電子申請フォームからの申し込み
-          </a>
-        </li>
-        <li>
-          <a href="#step-receive">
-            <span>3.</span>
-            審査結果の確認と証明書の受け取り
-          </a>
+          <span>※2</span>
+          不備がある場合は、担当者から電話またはメールでご連絡します。
         </li>
       </List>
     </section>
@@ -112,20 +69,6 @@ const spacings = [0, 4, 8, 12] as const;
         </li>
         <li>手数料（現金またはキャッシュレス決済に対応しています）</li>
       </List>
-    </section>
-
-    <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">行間バリエーション</h2>
-      <div class="space-y-4">
-        <div v-for="spacing in spacings" :key="spacing" class="space-y-1">
-          <h3 class="text-sm font-bold text-dads-gray-700">spacing={{ spacing }}</h3>
-          <List :spacing="spacing">
-            <li>住民票の写しの交付申請</li>
-            <li>戸籍全部事項証明書の交付申請</li>
-            <li>課税・非課税証明書の交付申請</li>
-          </List>
-        </div>
-      </div>
     </section>
   </div>
 </template>

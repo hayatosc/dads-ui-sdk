@@ -92,19 +92,5 @@ const mobileItems = [
         </template>
       </HeaderContainer>
     </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">
-        シンプル構成（ブランド・ユーティリティ）
-      </h2>
-      <HeaderContainer layout="slim">
-        <template #brand>
-          <a href="#home">市民窓口ガイド</a>
-        </template>
-        <template #utilities>
-          <UtilityLink href="#contact">お問い合わせ</UtilityLink>
-        </template>
-      </HeaderContainer>
-    </section>
   </div>
 </template>

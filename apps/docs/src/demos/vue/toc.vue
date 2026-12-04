@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import DadsToc, { type TocItem } from '@dads-ui/vue/toc';
 
-const flatItems: readonly TocItem[] = [
-  { targetId: 'flat-overview', label: '制度の概要' },
-  { targetId: 'flat-eligibility', label: '対象となる方' },
-  { targetId: 'flat-procedure', label: '申請の手順' },
-  { targetId: 'flat-contact', label: 'お問い合わせ先' },
-];
-
 const nestedItems: readonly TocItem[] = [
   {
     targetId: 'nested-application',
@@ -35,19 +28,6 @@ const nestedItems: readonly TocItem[] = [
   { targetId: 'nested-faq', label: '3. よくある質問' },
 ];
 
-const solidBorderItems: readonly TocItem[] = [
-  {
-    targetId: 'solid-move',
-    label: '転入・転出の手続き',
-    items: [
-      { targetId: 'solid-within', label: '市外からの転入届' },
-      { targetId: 'solid-out', label: '市外への転出届' },
-    ],
-  },
-  { targetId: 'solid-hours', label: '窓口の受付時間' },
-  { targetId: 'solid-access', label: '庁舎へのアクセス' },
-];
-
 const dottedBorderItems: readonly TocItem[] = [
   {
     targetId: 'dotted-support',
@@ -64,18 +44,8 @@ const dottedBorderItems: readonly TocItem[] = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本（フラット・枠線なし）</h2>
-      <DadsToc heading="このページの目次" level="h3" :items="flatItems" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">入れ子構造（階層付き）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">入れ子構成</h2>
       <DadsToc heading="手続きガイドの目次" level="h3" :items="nestedItems" />
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">実線枠</h2>
-      <DadsToc heading="申請案内の目次" level="h3" border="solid" :items="solidBorderItems" />
     </section>
 
     <section class="space-y-3">

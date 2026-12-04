@@ -3,41 +3,22 @@ import { shallowRef } from 'vue';
 import Radio, { RadioGroup } from '@dads-ui/vue/radio';
 
 const sizeChoice = shallowRef('md');
-const applicantType = shallowRef('individual');
 const method = shallowRef('mail');
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ一覧</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
       <div class="flex flex-wrap items-center gap-6">
-        <Radio v-model="sizeChoice" size="sm" label="Small" name="radio-size" value="sm" />
-        <Radio v-model="sizeChoice" size="md" label="Medium" name="radio-size" value="md" />
-        <Radio v-model="sizeChoice" size="lg" label="Large" name="radio-size" value="lg" />
+        <Radio v-model="sizeChoice" size="sm" label="小サイズ" name="radio-size" value="sm" />
+        <Radio v-model="sizeChoice" size="md" label="中サイズ" name="radio-size" value="md" />
+        <Radio v-model="sizeChoice" size="lg" label="大サイズ" name="radio-size" value="lg" />
       </div>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">単体</h2>
-      <div class="flex flex-wrap items-center gap-6">
-        <Radio
-          v-model="applicantType"
-          label="個人として申請する"
-          name="applicant-type"
-          value="individual"
-        />
-        <Radio
-          v-model="applicantType"
-          label="法人として申請する"
-          name="applicant-type"
-          value="corporation"
-        />
-      </div>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">グループ（縦並び）</h2>
+      <h2 class="text-base font-bold text-dads-gray-800">選択肢グループ</h2>
       <RadioGroup
         label="証明書の受け取り方法"
         support-text="ご希望の受け取り方法を 1 つ選択してください。"
@@ -76,18 +57,13 @@ const method = shallowRef('mail');
         support-text="現在はクレジットカード決済のみ利用可能です。"
       >
         <Radio
-          label="クレジットカード決済（選択済み・変更不可）"
+          label="クレジットカード決済"
           name="payment-disabled"
           value="card"
           default-checked
           aria-disabled="true"
         />
-        <Radio
-          label="窓口での現金納付（受付停止中）"
-          name="payment-disabled"
-          value="cash"
-          aria-disabled="true"
-        />
+        <Radio label="窓口での現金納付" name="payment-disabled" value="cash" aria-disabled="true" />
         <Radio label="収入証紙による納付" name="payment-disabled" value="stamp" disabled />
       </RadioGroup>
     </section>
