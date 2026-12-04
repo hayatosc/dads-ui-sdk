@@ -1,9 +1,13 @@
 import { ChipLabel } from '@dads-ui/react/chip-label';
+import { MenuList, MenuListButton } from '@dads-ui/react/menu-list';
 import { ModalDialog } from '@dads-ui/react/modal-dialog';
+import { NoticeBlock } from '@dads-ui/react/notice-block';
+import { SearchBox } from '@dads-ui/react/search-box';
 import { useNavigate } from '@tanstack/react-router';
-import { Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getSearchEntries, type SearchIndexEntry } from '../lib/docs-data';
+
+const QUICK_KEYWORDS = ['ボタン', 'テーブル', 'ダイアログ', 'トークン'] as const;
 
 export interface SearchDialogProps {
   open: boolean;
@@ -73,37 +77,48 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       onOpenChange={onOpenChange}
       title="ドキュメントとコンポーネントを検索"
       scroll="inner"
-      className="w-[min(40rem,100%-2rem)]"
+      className="[&>div]:w-[min(40rem,100%)]"
     >
       <div className="space-y-4">
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-dads-gray-600"
-            aria-hidden="true"
-          />
-          <input
-            ref={inputRef}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="例：ボタン、button、テーブル、トークン"
-            aria-label="検索キーワード"
-            className="w-full rounded-md border border-dads-gray-600 bg-dads-white py-2.5 pr-3 pl-9 text-base text-dads-gray-900 focus-visible:dads-focus-outline focus-visible:dads-focus-halo"
-          />
-        </div>
+        <SearchBox
+          aria-label="サイト内検索"
+          label="検索キーワード"
+          size="md"
+          submitLabel="検索"
+          query={{
+            ref: inputRef,
+            value: query,
+            onChange: (event) => setQuery(event.target.value),
+            placeholder: '例：ボタン、button、テーブル、トークン',
+          }}
+          {...(query.trim().length === 0
+            ? {
+                shortcuts: {
+                  label: 'よく検索される語',
+                  keywords: QUICK_KEYWORDS,
+                  onSelect: (keyword: string) => setQuery(keyword),
+                },
+              }
+            : {})}
+          onSubmit={(event) => {
+            event.preventDefault();
+            const first = results[0];
+            if (first) selectResult(first.url);
+          }}
+        />
 
         <p role="status" className="m-0 font-mono text-xs text-dads-gray-700">
           {loaded ? `${results.length} 件表示` : '検索インデックスを読み込み中…'}
         </p>
 
         {results.length > 0 ? (
-          <ul className="m-0 max-h-80 list-none divide-y divide-dads-gray-200 overflow-y-auto rounded-md border border-dads-gray-300 p-0">
+          <MenuList className="max-h-80 divide-y divide-dads-gray-200 overflow-y-auto rounded-lg border border-dads-gray-300">
             {results.map((item) => (
               <li key={item.url}>
-                <button
-                  type="button"
+                <MenuListButton
+                  variant="box"
                   onClick={() => selectResult(item.url)}
-                  className="flex w-full flex-col items-start gap-1 bg-dads-white px-4 py-3 text-left transition-colors hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo"
+                  className="flex-col items-start gap-1 py-3"
                 >
                   <div className="flex w-full items-center justify-between gap-2">
                     <span className="font-bold text-dads-gray-900">{item.title}</span>
@@ -111,18 +126,20 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                       {item.category}
                     </ChipLabel>
                   </div>
-                  <span className="line-clamp-1 text-xs text-dads-gray-700">
+                  <span className="line-clamp-1 text-xs font-normal text-dads-gray-700">
                     {item.description}
                   </span>
-                </button>
+                </MenuListButton>
               </li>
             ))}
-          </ul>
+          </MenuList>
         ) : (
           loaded && (
-            <p className="rounded-md border border-dads-gray-200 bg-dads-gray-50 p-4 text-sm text-dads-gray-700">
-              一致するページが見つかりませんでした。コンポーネント名または英語 ID で試してください。
-            </p>
+            <NoticeBlock color="gray" variant="border-rounded">
+              <p className="m-0 text-sm text-dads-gray-700">
+                一致するページが見つかりませんでした。コンポーネント名または英語 ID で試してください。
+              </p>
+            </NoticeBlock>
           )
         )}
       </div>

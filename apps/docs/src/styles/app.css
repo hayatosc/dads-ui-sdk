@@ -51,6 +51,16 @@
   }
 }
 
+.dads-docs-toc nav {
+  font-size: 0.875rem;
+}
+
+.dads-docs-toc a[aria-current='location'] {
+  color: var(--color-key-1000);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
 .dads-docs-code pre {
   margin: 0;
   overflow-x: auto;

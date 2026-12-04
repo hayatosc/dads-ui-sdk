@@ -1,3 +1,4 @@
+import { Heading } from '@dads-ui/react/heading';
 import tokens from '../../../../packages/tokens/tokens.json';
 
 const FAMILIES = [
@@ -19,7 +20,9 @@ export function TokenSwatchGrid() {
         if (swatches.length === 0) return null;
         return (
           <section key={prefix} className="space-y-3">
-            <h3 className="m-0 text-base font-bold text-dads-gray-900">{title}</h3>
+            <Heading level="h3" size={16} className="m-0 text-dads-gray-900">
+              {title}
+            </Heading>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
               {swatches.map(([key, entry]) => {
                 const step = key.slice(prefix.length);

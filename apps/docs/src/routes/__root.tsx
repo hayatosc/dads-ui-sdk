@@ -1,5 +1,4 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
-import { TanstackProvider } from 'fumadocs-core/framework/tanstack';
 import type { ReactNode } from 'react';
 import appCss from '../styles/app.css?url';
 
@@ -33,9 +32,7 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
-      <TanstackProvider>
-        <Outlet />
-      </TanstackProvider>
+      <Outlet />
     </RootDocument>
   );
 }

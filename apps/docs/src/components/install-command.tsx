@@ -70,14 +70,16 @@ export function InstallCommand({ id }: InstallCommandProps) {
             value: pm,
             label: pm,
             panel: (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-dads-gray-50 px-3.5 py-2.5">
+              <div className="flex flex-col items-stretch justify-between gap-2.5 rounded-md bg-dads-gray-50 px-3.5 py-2.5 sm:flex-row sm:items-center sm:gap-3">
                 <pre
                   tabIndex={0}
                   className="m-0 min-w-0 flex-1 overflow-x-auto font-mono text-sm text-dads-gray-900 focus-visible:dads-focus-outline focus-visible:dads-focus-halo"
                 >
                   <code>{command}</code>
                 </pre>
-                <CopyButton text={command} subject={`${pm} のインストールコマンド`} />
+                <div className="flex justify-end">
+                  <CopyButton text={command} subject={`${pm} のインストールコマンド`} />
+                </div>
               </div>
             ),
           };

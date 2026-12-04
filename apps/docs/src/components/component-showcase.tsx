@@ -1,7 +1,9 @@
-import { Button, ButtonLink } from '@dads-ui/react/button';
+import { Button } from '@dads-ui/react/button';
 import { ChipLabel } from '@dads-ui/react/chip-label';
+import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { Tab } from '@dads-ui/react/tab';
-import { ExternalLink, Monitor, Smartphone, Tablet } from 'lucide-react';
+import { UtilityLink } from '@dads-ui/react/utility-link';
+import { Monitor, Smartphone, Tablet } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import exampleMeta from 'virtual:dads-example-meta';
 import { isTrustedSameOrigin } from '../lib/origin';
@@ -91,9 +93,11 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
 
   if (!activeMeta) {
     return (
-      <div className="my-6 rounded-lg border border-dads-gray-300 bg-dads-gray-50 p-6 text-sm text-dads-gray-700">
-        このコンポーネントの使用例はまだ登録されていません。
-      </div>
+      <NoticeBlock color="gray" variant="border-rounded" className="my-6">
+        <p className="m-0 text-sm text-dads-gray-700">
+          このコンポーネントの使用例はまだ登録されていません。
+        </p>
+      </NoticeBlock>
     );
   }
 
@@ -135,17 +139,14 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
             <span>320px</span>
           </Button>
         </div>
-        <ButtonLink
-          variant="text"
-          size="xs"
+        <UtilityLink
           href={standaloneUrl}
           target="_blank"
           rel="noreferrer"
-          className="gap-1 text-xs"
+          className="text-xs"
         >
-          <span>単体ページで開く</span>
-          <ExternalLink className="size-3.5" aria-hidden="true" />
-        </ButtonLink>
+          単体ページで開く
+        </UtilityLink>
       </div>
       <div className="mt-3 flex justify-center overflow-x-auto rounded-md bg-dads-gray-50 p-3 sm:p-4">
         <div
