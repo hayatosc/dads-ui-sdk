@@ -17,7 +17,7 @@ function CodeBlock(props: ComponentPropsWithoutRef<'pre'>) {
   const preRef = useRef<HTMLPreElement>(null);
 
   return (
-    <div className="dads-docs-code relative my-4 overflow-hidden rounded-lg border border-dads-gray-300 bg-dads-gray-50">
+    <div className="dads-docs-code relative my-4 overflow-hidden rounded-md border border-dads-gray-200 bg-dads-gray-50">
       <div className="absolute top-2 right-2 z-10">
         <CopyButton text={() => preRef.current?.innerText ?? ''} subject="コードブロック" />
       </div>
@@ -32,8 +32,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       <Heading
         level="h2"
         size={24}
-        rule={2}
-        className={`mt-10 mb-4 text-dads-gray-900 ${className}`}
+        className={`mt-10 mb-3 text-dads-gray-900 ${className}`}
         {...props}
       />
     ),
@@ -93,7 +92,9 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
         className={`my-3 list-decimal space-y-1.5 ps-6 text-dads-gray-900 ${className}`}
       />
     ),
-    li: ({ className = '', ...props }) => <li {...props} className={`leading-relaxed ${className}`} />,
+    li: ({ className = '', ...props }) => (
+      <li {...props} className={`leading-relaxed ${className}`} />
+    ),
     hr: () => <Divider color="solid-gray-420" className="my-8" />,
     blockquote: ({ children }) => <Blockquote className="my-4">{children}</Blockquote>,
     table: ({ className = '', ...props }) => (

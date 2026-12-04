@@ -1,4 +1,3 @@
-import { Button } from '@dads-ui/react/button';
 import { AlertCircle, Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -69,12 +68,11 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
 
   return (
     <span className="relative inline-flex items-center gap-2">
-      <Button
-        variant="outline"
-        size="xs"
+      <button
+        type="button"
         data-copied={status === 'copied' ? '' : undefined}
         data-failed={status === 'failed' ? '' : undefined}
-        className={`min-h-8 min-w-8 gap-1.5 bg-dads-white px-2.5 ${className ?? ''}`}
+        className={`inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-dads-gray-300 bg-dads-white px-2.5 text-xs font-normal text-dads-gray-800 transition-colors hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo ${className ?? ''}`}
         onClick={handleCopy}
       >
         {status === 'copied' ? (
@@ -84,11 +82,11 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
         ) : (
           <Copy className="size-3.5" aria-hidden="true" />
         )}
-        <span className="text-xs font-normal">
+        <span>
           {status === 'copied' ? '完了' : status === 'failed' ? '失敗' : 'コピー'}
           <span className="sr-only">（{subject}）</span>
         </span>
-      </Button>
+      </button>
       <span
         role="status"
         data-visible={status !== 'idle' ? 'true' : 'false'}

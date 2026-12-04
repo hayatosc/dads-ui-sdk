@@ -1,9 +1,5 @@
-import { Button } from '@dads-ui/react/button';
-import { ChipLabel } from '@dads-ui/react/chip-label';
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { Tab } from '@dads-ui/react/tab';
-import { UtilityLink } from '@dads-ui/react/utility-link';
-import { Monitor, Smartphone, Tablet } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import exampleMeta from 'virtual:dads-example-meta';
 import { isTrustedSameOrigin } from '../lib/origin';
@@ -21,13 +17,7 @@ interface ExampleBundle {
 }
 
 type Framework = 'react' | 'vue';
-type ViewportPreset = 'full' | 'tablet' | 'mobile';
-
-const VIEWPORT_WIDTHS: Record<ViewportPreset, string> = {
-  full: '100%',
-  tablet: '768px',
-  mobile: '320px',
-};
+type ViewMode = 'preview' | 'code';
 
 export interface ComponentShowcaseProps {
   id: string;
@@ -40,7 +30,7 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
   const hasVue = Boolean(meta?.vue);
 
   const [framework, setFramework] = useState<Framework>(hasReact ? 'react' : 'vue');
-  const [viewport, setViewport] = useState<ViewportPreset>('full');
+  const [viewMode, setViewMode] = useState<ViewMode>('preview');
   const [height, setHeight] = useState<number>(320);
   const [codeBundle, setCodeBundle] = useState<ExampleBundle | null>(null);
   const [codeError, setCodeError] = useState(false);
@@ -48,6 +38,11 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
 
   const activeMeta = framework === 'vue' && meta?.vue ? meta.vue : meta?.react;
   const activeCode = framework === 'vue' && codeBundle?.vue ? codeBundle.vue : codeBundle?.react;
+
+  useEffect(() => {
+    setFramework(hasReact ? 'react' : 'vue');
+    setViewMode('preview');
+  }, [id, hasReact]);
 
   useEffect(() => {
     setHeight(320);
@@ -84,7 +79,7 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
       if (Reflect.get(data, 'type') !== 'dads-preview-height') return;
       const rawHeight = Reflect.get(data, 'height');
       if (typeof rawHeight !== 'number' || !Number.isFinite(rawHeight)) return;
-      const clamped = Math.max(220, Math.min(1100, Math.ceil(rawHeight) + 16));
+      const clamped = Math.max(120, Math.min(1100, Math.ceil(rawHeight) + 8));
       setHeight(clamped);
     }
     window.addEventListener('message', handleMessage);
@@ -101,76 +96,24 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
     );
   }
 
-  const previewUrl = activeMeta.previewPath;
-  const standaloneUrl = previewUrl;
-
   const previewPanel = (
-    <div className="overflow-hidden rounded-md bg-dads-white">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dads-gray-200 pb-3">
-        <div className="flex items-center gap-1.5" role="group" aria-label="表示幅の切り替え">
-          <Button
-            variant={viewport === 'full' ? 'solid-fill' : 'outline'}
-            size="xs"
-            aria-pressed={viewport === 'full'}
-            className="gap-1 px-2.5"
-            onClick={() => setViewport('full')}
-          >
-            <Monitor className="size-3.5" aria-hidden="true" />
-            <span>100%</span>
-          </Button>
-          <Button
-            variant={viewport === 'tablet' ? 'solid-fill' : 'outline'}
-            size="xs"
-            aria-pressed={viewport === 'tablet'}
-            className="gap-1 px-2.5"
-            onClick={() => setViewport('tablet')}
-          >
-            <Tablet className="size-3.5" aria-hidden="true" />
-            <span>768px</span>
-          </Button>
-          <Button
-            variant={viewport === 'mobile' ? 'solid-fill' : 'outline'}
-            size="xs"
-            aria-pressed={viewport === 'mobile'}
-            className="gap-1 px-2.5"
-            onClick={() => setViewport('mobile')}
-          >
-            <Smartphone className="size-3.5" aria-hidden="true" />
-            <span>320px</span>
-          </Button>
-        </div>
-        <UtilityLink
-          href={standaloneUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-xs"
-        >
-          単体ページで開く
-        </UtilityLink>
-      </div>
-      <div className="mt-3 flex justify-center overflow-x-auto rounded-md bg-dads-gray-50 p-3 sm:p-4">
-        <div
-          className="w-full overflow-hidden rounded-md border border-dads-gray-200 bg-dads-white transition-[max-width] duration-150"
-          style={{ maxWidth: VIEWPORT_WIDTHS[viewport] }}
-        >
-          <iframe
-            ref={iframeRef}
-            key={`${id}-${framework}`}
-            src={previewUrl}
-            title={`${label}（${framework === 'react' ? 'React' : 'Vue'}）のライブプレビュー`}
-            className="block w-full border-0 bg-dads-white"
-            style={{ height: `${height}px` }}
-            loading="lazy"
-          />
-        </div>
-      </div>
+    <div className="overflow-hidden bg-dads-white">
+      <iframe
+        ref={iframeRef}
+        key={`${id}-${framework}`}
+        src={activeMeta.previewPath}
+        title={`${label}（${framework === 'react' ? 'React' : 'Vue'}）のライブプレビュー`}
+        className="block w-full border-0 bg-dads-white"
+        style={{ height: `${height}px` }}
+        loading="lazy"
+      />
     </div>
   );
 
   const codePanel = (
-    <div className="relative overflow-hidden rounded-md border border-dads-gray-200 bg-dads-gray-50">
-      <div className="flex items-center justify-between border-b border-dads-gray-200 bg-dads-white px-4 py-2">
-        <span className="font-mono text-xs text-dads-gray-700">
+    <div className="min-w-0 overflow-hidden bg-dads-gray-50">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dads-gray-200 bg-dads-white px-3 py-2">
+        <span className="truncate font-mono text-xs text-dads-gray-700">
           {framework === 'react' ? `examples/${id}.tsx` : `examples/${id}.vue`}
         </span>
         {activeCode && <CopyButton text={activeCode.code} subject={`${label} のコード`} />}
@@ -191,41 +134,52 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
   );
 
   return (
-    <section aria-label={`${label} のプレビューとコード`} className="my-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2" role="group" aria-label="フレームワーク切り替え">
+    <section aria-label={`${label} のプレビューとコード`} className="my-6 space-y-3">
+      {(hasReact || hasVue) && (
+        <div
+          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-dads-gray-200 bg-dads-gray-50 p-1"
+          role="group"
+          aria-label="フレームワーク切り替え"
+        >
           {hasReact && (
-            <Button
-              variant={framework === 'react' ? 'solid-fill' : 'outline'}
-              size="sm"
+            <button
+              type="button"
               aria-pressed={framework === 'react'}
               onClick={() => setFramework('react')}
+              className={`min-h-9 rounded-md border px-3.5 text-sm transition-colors focus-visible:dads-focus-outline focus-visible:dads-focus-halo ${
+                framework === 'react'
+                  ? 'border-dads-gray-300 bg-dads-white font-bold text-dads-gray-900'
+                  : 'border-transparent bg-transparent font-normal text-dads-gray-700 hover:text-dads-gray-900'
+              }`}
             >
               React
-            </Button>
+            </button>
           )}
           {hasVue && (
-            <Button
-              variant={framework === 'vue' ? 'solid-fill' : 'outline'}
-              size="sm"
+            <button
+              type="button"
               aria-pressed={framework === 'vue'}
               onClick={() => setFramework('vue')}
+              className={`min-h-9 rounded-md border px-3.5 text-sm transition-colors focus-visible:dads-focus-outline focus-visible:dads-focus-halo ${
+                framework === 'vue'
+                  ? 'border-dads-gray-300 bg-dads-white font-bold text-dads-gray-900'
+                  : 'border-transparent bg-transparent font-normal text-dads-gray-700 hover:text-dads-gray-900'
+              }`}
             >
               Vue
-            </Button>
+            </button>
           )}
         </div>
-        <div className="flex items-center gap-2">
-          <ChipLabel variant="outlined" color="gray">
-            iframe 隔離プレビュー
-          </ChipLabel>
-        </div>
-      </div>
+      )}
 
       <Tab
         mode="application"
         label={`${label} の表示モード`}
-        defaultValue="preview"
+        value={viewMode}
+        onValueChange={(next) => {
+          if (next === 'preview' || next === 'code') setViewMode(next);
+        }}
+        className="dads-docs-tabs"
         items={[
           { value: 'preview', label: 'プレビュー', panel: previewPanel },
           { value: 'code', label: 'コード', panel: codePanel },

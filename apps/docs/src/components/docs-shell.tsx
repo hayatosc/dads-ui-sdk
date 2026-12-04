@@ -1,6 +1,4 @@
 import { Breadcrumb } from '@dads-ui/react/breadcrumb';
-import { Button } from '@dads-ui/react/button';
-import { ChipLabel } from '@dads-ui/react/chip-label';
 import { Divider } from '@dads-ui/react/divider';
 import { Drawer } from '@dads-ui/react/drawer';
 import { HamburgerMenuButton } from '@dads-ui/react/hamburger-menu-button';
@@ -117,13 +115,11 @@ function SidebarTree({
   const groups = groupBySeparator(nodes);
 
   return (
-    <div className="space-y-4">
+    <div className="dads-docs-sidebar space-y-4">
       {groups.map((group, groupIndex) => (
         <div key={`group-${group.label ?? 'root'}-${String(groupIndex)}`} className="space-y-1">
           {group.label && (
-            <p className="m-0 px-3 pt-1 pb-1 text-xs font-bold tracking-wider text-dads-gray-600">
-              {group.label}
-            </p>
+            <p className="m-0 px-3 pt-1 pb-1 text-xs font-bold text-dads-gray-600">{group.label}</p>
           )}
           <MenuList className="space-y-0.5">
             {group.nodes.map((node, index) => {
@@ -164,8 +160,7 @@ function SidebarTree({
                   {hasGroupedChildren ? (
                     <MenuList indent={0} className="space-y-0.5">
                       {subGroups.map((sub, subIndex) => {
-                        const expanded =
-                          defaultExpandAll || containsUrl(sub.nodes, currentUrl);
+                        const expanded = defaultExpandAll || containsUrl(sub.nodes, currentUrl);
                         if (!sub.label) {
                           return sub.nodes.map((child) =>
                             child.kind === 'page' ? (
@@ -228,7 +223,13 @@ function SidebarTree({
   );
 }
 
-function DocsToc({ items }: { items: readonly TOCItemType[] }) {
+function DocsToc({
+  items,
+  border,
+}: {
+  items: readonly TOCItemType[];
+  border?: 'solid' | 'dotted';
+}) {
   const tocItems = useMemo(() => buildDadsTocItems(items), [items]);
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
@@ -283,7 +284,13 @@ function DocsToc({ items }: { items: readonly TOCItemType[] }) {
 
   return (
     <div ref={containerRef} className="dads-docs-toc">
-      <Toc items={tocItems} heading="このページの目次" level="h2" className="w-full text-sm" />
+      <Toc
+        items={tocItems}
+        heading="このページの目次"
+        level="h2"
+        {...(border ? { border } : {})}
+        className="w-full text-sm"
+      />
     </div>
   );
 }
@@ -301,7 +308,7 @@ export function SiteHeader({
   const mobileNavigation = (
     <div className="space-y-4">
       <nav aria-label="モバイル主要ナビゲーション">
-        <MenuList>
+        <MenuList className="dads-docs-sidebar">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <MenuListLink
@@ -319,7 +326,7 @@ export function SiteHeader({
       {sidebarNodes && sidebarNodes.length > 0 && (
         <>
           <Divider color="solid-gray-420" />
-          <div className="max-h-[60dvh] overflow-y-auto pe-1">
+          <div className="max-h-[55dvh] overflow-y-auto pe-1">
             <SidebarTree
               nodes={sidebarNodes}
               currentUrl={currentUrl ?? '/docs'}
@@ -333,50 +340,44 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="sticky top-0 z-30 border-t-3 border-b border-t-dads-key-900 border-b-dads-gray-300 bg-dads-white/95 backdrop-blur-xs">
+      <div className="sticky top-0 z-30 border-b border-dads-gray-200 bg-dads-white">
         <HeaderContainer
           layout="slim"
-          className="mx-auto min-h-16 max-w-360 border-b-0 bg-transparent px-4 sm:px-6"
+          className="mx-auto min-h-14 max-w-360 border-b-0 bg-transparent px-4 sm:px-6 md:min-h-16"
           brand={
             <Link
               to="/"
-              className="flex items-center gap-2.5 text-dads-gray-900 no-underline focus-visible:dads-focus-outline focus-visible:dads-focus-halo"
+              className="flex items-baseline gap-2 text-dads-gray-900 no-underline focus-visible:dads-focus-outline focus-visible:dads-focus-halo"
             >
-              <span
-                aria-hidden="true"
-                className="inline-flex size-7 shrink-0 items-center justify-center rounded bg-dads-key-900 font-mono text-xs font-bold text-dads-white"
-              >
-                DA
-              </span>
               <span className="text-base font-bold tracking-tight whitespace-nowrap">DADS UI</span>
-              <span className="hidden text-xs text-dads-gray-600 xl:inline">非公式レジストリ</span>
+              <span className="hidden text-xs font-normal text-dads-gray-600 lg:inline">
+                β {catalog.version}
+              </span>
             </Link>
           }
           persistentItems={
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2 border-dads-gray-400 bg-dads-gray-50 px-2.5 font-normal text-dads-gray-700 md:hidden"
+            <button
+              type="button"
               onClick={() => setSearchOpen(true)}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo md:hidden"
             >
               <Search className="size-4" aria-hidden="true" />
-              <span className="sr-only">検索を開く</span>
-            </Button>
+              <span>検索</span>
+            </button>
           }
           utilities={
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                variant="outline"
-                size="sm"
-                className="hidden gap-2 border-dads-gray-400 bg-dads-gray-50 px-3 font-normal text-dads-gray-700 md:inline-flex"
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
                 onClick={() => setSearchOpen(true)}
+                className="hidden min-h-10 items-center gap-2 rounded-md border border-dads-gray-300 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo md:inline-flex"
               >
-                <Search className="size-4" aria-hidden="true" />
-                <span>検索…</span>
-                <kbd className="rounded border border-dads-gray-300 bg-dads-white px-1.5 py-0.5 font-mono text-xs text-dads-gray-600">
+                <Search className="size-4 text-dads-gray-600" aria-hidden="true" />
+                <span>検索</span>
+                <kbd className="rounded border border-dads-gray-200 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-xs text-dads-gray-600">
                   ⌘K
                 </kbd>
-              </Button>
+              </button>
               <UtilityLink
                 href={catalog.guide}
                 target="_blank"
@@ -404,10 +405,10 @@ export function SiteHeader({
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-dads-gray-300 bg-dads-gray-50">
-      <div className="mx-auto flex max-w-360 flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-dads-gray-700 sm:px-6">
+    <footer className="mt-16 border-t border-dads-gray-200 bg-dads-white">
+      <div className="mx-auto flex max-w-360 flex-col gap-4 px-5 py-8 text-sm text-dads-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
         <p className="m-0">
-          DADS UI 非公式レジストリ（DADS β {catalog.version} 準拠 / React 19・Vue 3・Tailwind CSS 4）
+          DADS UI 非公式レジストリ（DADS β {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <UtilityLink href="/r/registry.json" className="text-sm">
@@ -416,12 +417,7 @@ export function SiteFooter() {
           <UtilityLink href="/r/vue/registry.json" className="text-sm">
             Vue レジストリ JSON
           </UtilityLink>
-          <UtilityLink
-            href={catalog.guide}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm"
-          >
+          <UtilityLink href={catalog.guide} target="_blank" rel="noreferrer" className="text-sm">
             デジタル庁デザインシステム公式
           </UtilityLink>
         </div>
@@ -474,18 +470,18 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
         </div>
       </Drawer>
 
-      <div className="mx-auto grid w-full max-w-360 flex-1 grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_15rem]">
+      <div className="mx-auto grid w-full max-w-360 flex-1 grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_14rem]">
         <aside
           aria-label="サイドバーナビゲーション"
           className="hidden border-e border-dads-gray-200 lg:block"
         >
-          <div className="sticky top-17.5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto px-3 py-6">
+          <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-3 py-6">
             <SidebarTree nodes={page.sidebar} currentUrl={page.url} defaultExpandAll />
           </div>
         </aside>
 
-        <main id="docs-main" className="min-w-0 px-4 py-8 sm:px-8 lg:px-12">
-          <article className="mx-auto max-w-3xl">
+        <main id="docs-main" className="min-w-0 px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+          <article className="mx-auto max-w-[42rem]">
             <div className="mb-4 hidden md:flex lg:hidden">
               <HamburgerMenuButton
                 expanded={drawerOpen}
@@ -501,22 +497,21 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
               </div>
             )}
 
-            <header className="mb-8 space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Heading level="h1" size={32} className="m-0 text-dads-gray-900">
-                  {page.title}
-                </Heading>
-                {page.group && (
-                  <ChipLabel variant="outlined" color="blue">
-                    {GROUP_LABELS[page.group]}
-                  </ChipLabel>
-                )}
-                {page.componentId && (
-                  <code className="rounded bg-dads-gray-100 px-2 py-0.5 font-mono text-xs text-dads-gray-700">
-                    {page.componentId}
-                  </code>
-                )}
-              </div>
+            <header className="mb-6 space-y-2.5 sm:mb-8">
+              {(page.group || page.componentId) && (
+                <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-dads-gray-600">
+                  {page.group && <span>{GROUP_LABELS[page.group]}</span>}
+                  {page.group && page.componentId && <span aria-hidden="true">/</span>}
+                  {page.componentId && <code className="font-mono">{page.componentId}</code>}
+                </p>
+              )}
+              <Heading
+                level="h1"
+                size={32}
+                className="m-0 text-[1.75rem] text-dads-gray-900 sm:text-[2rem]"
+              >
+                {page.title}
+              </Heading>
               {page.description && (
                 <p className="m-0 max-w-[68ch] text-base leading-relaxed text-dads-gray-700">
                   {page.description}
@@ -524,7 +519,11 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
               )}
             </header>
 
-            <Divider color="solid-gray-420" className="my-6" />
+            {toc.length > 0 && (
+              <div className="mb-6 xl:hidden">
+                <DocsToc items={toc} border="dotted" />
+              </div>
+            )}
 
             <div className="space-y-6">{children}</div>
 
@@ -533,7 +532,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
                 <Divider color="solid-gray-420" className="mt-12 mb-6" />
                 <PageNavigation
                   label="前後のページ"
-                  variant="outline"
+                  variant="text"
                   page={pagePosition.current}
                   pageCount={pagePosition.total}
                   previousLabel={page.previous ? `前へ：${page.previous.name}` : '前のページ'}
@@ -551,7 +550,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
         </main>
 
         <aside aria-label="目次" className="hidden xl:block">
-          <div className="sticky top-17.5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto px-4 py-8">
+          <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-4 py-8">
             <DocsToc items={toc} />
           </div>
         </aside>

@@ -235,6 +235,7 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 4322,
     strictPort: true,
+    allowedHosts: true,
   },
   plugins: [
     dadsDocsPlugin(),

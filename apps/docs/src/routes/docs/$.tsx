@@ -5,6 +5,8 @@ import { DocsShell } from '../../components/docs-shell';
 import { getMDXComponents } from '../../components/mdx-components';
 import { getDocPage, type SerializedDocPage } from '../../lib/docs-data';
 
+const mdxComponents = getMDXComponents();
+
 const clientLoader = browserCollections.docs.createClientLoader({
   id: 'dads-docs',
   component(loaded, props: { page: SerializedDocPage }) {
@@ -12,7 +14,7 @@ const clientLoader = browserCollections.docs.createClientLoader({
     return (
       <ComponentDirectoryContext.Provider value={props.page.components}>
         <DocsShell page={props.page} toc={loaded.toc}>
-          <MDX components={getMDXComponents()} />
+          <MDX components={mdxComponents} />
         </DocsShell>
       </ComponentDirectoryContext.Provider>
     );

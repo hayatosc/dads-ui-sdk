@@ -17,7 +17,7 @@
   html {
     font-size-adjust: from-font;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -29,10 +29,11 @@
   body {
     margin: 0;
     background-color: var(--color-neutral-white);
-    color: var(--color-neutral-solid-gray-900);
+    color: var(--color-neutral-solid-gray-800);
     font-family: var(--font-family-sans);
     font-size: 1rem;
     line-height: 1.7;
+    letter-spacing: 0.02em;
   }
 
   h1,
@@ -49,6 +50,39 @@
   li {
     text-wrap: pretty;
   }
+
+  button:not(:disabled):not([aria-disabled='true']),
+  [role='tab']:not(:disabled):not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+/* Keep interactive tab panels clean and neutral (white background, gray borders). */
+.dads-docs-tabs [role='tab'] {
+  cursor: pointer;
+}
+
+.dads-docs-tabs [role='tab'] > span {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+}
+
+.dads-docs-tabs [role='tabpanel'] {
+  padding: 1rem;
+  border-color: var(--color-neutral-solid-gray-300);
+}
+
+/* Subtle neutral sidebar active state instead of heavy blue fills. */
+.dads-docs-sidebar [data-current],
+.dads-docs-sidebar a[aria-current='page'] {
+  background-color: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: 700;
+}
+
+.dads-docs-sidebar :is(a, button):has(+ * [data-current]) {
+  background-color: transparent;
+  color: var(--color-neutral-solid-gray-900);
 }
 
 .dads-docs-toc nav {
@@ -56,18 +90,20 @@
 }
 
 .dads-docs-toc a[aria-current='location'] {
-  color: var(--color-key-1000);
+  color: var(--color-neutral-solid-gray-900);
   font-weight: 700;
   text-decoration-thickness: 2px;
 }
 
 .dads-docs-code pre {
   margin: 0;
+  max-width: 100%;
   overflow-x: auto;
-  padding: 1rem 3.25rem 1rem 1.25rem;
+  padding: 0.875rem 3.5rem 0.875rem 1rem;
   font-family: var(--font-family-mono);
   font-size: 0.875rem;
-  line-height: 1.65;
+  line-height: 1.7;
+  letter-spacing: 0;
   background-color: var(--color-neutral-solid-gray-50) !important;
   border-radius: 0.5rem;
 }

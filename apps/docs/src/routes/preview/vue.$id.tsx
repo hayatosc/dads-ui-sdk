@@ -10,6 +10,7 @@ export const Route = createFileRoute('/preview/vue/$id')({
 
 function VuePreviewPage() {
   const { id } = Route.useParams();
+  const rootRef = useRef<HTMLDivElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
   const [missing, setMissing] = useState(false);
@@ -55,22 +56,29 @@ function VuePreviewPage() {
 
   useEffect(() => {
     if (window.parent === window) return;
+    const root = rootRef.current;
+    if (!root) return;
     const notify = () => {
-      const height = Math.ceil(document.documentElement.scrollHeight);
+      const height = Math.ceil(root.getBoundingClientRect().height);
+      if (height <= 0) return;
       window.parent.postMessage(
         { type: 'dads-preview-height', framework: 'vue', component: id, height },
         window.location.origin,
       );
     };
-    const observer = new ResizeObserver(notify);
-    observer.observe(document.documentElement);
-    observer.observe(document.body);
+    const resizeObserver = new ResizeObserver(notify);
+    resizeObserver.observe(root);
+    const mutationObserver = new MutationObserver(notify);
+    mutationObserver.observe(root, { childList: true, subtree: true, attributes: true });
     notify();
-    return () => observer.disconnect();
+    return () => {
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+    };
   }, [id]);
 
   return (
-    <div className="min-h-dvh bg-dads-white text-dads-black">
+    <div ref={rootRef} className="bg-dads-white text-dads-black">
       {id === 'breadcrumb' && <div ref={trailRef} className="px-6 pt-6" />}
       <main className="p-6 leading-[normal]">
         <h1 className="sr-only">{id} の Vue プレビュー</h1>

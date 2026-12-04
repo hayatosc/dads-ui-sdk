@@ -1,6 +1,5 @@
 import { Button } from '@dads-ui/react/button';
 import { Card, CardContent, CardLink, CardTitle } from '@dads-ui/react/card';
-import { ChipLabel } from '@dads-ui/react/chip-label';
 import { Heading } from '@dads-ui/react/heading';
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { SearchBox } from '@dads-ui/react/search-box';
@@ -39,7 +38,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
 
   return (
     <div className="my-6 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dads-gray-300 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dads-gray-200 pb-6">
         <div className="w-full max-w-lg">
           <SearchBox
             aria-label="コンポーネントの絞り込み"
@@ -54,7 +53,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
             onSubmit={(event) => event.preventDefault()}
           />
         </div>
-        <p role="status" className="m-0 font-mono text-xs text-dads-gray-700">
+        <p role="status" className="m-0 font-mono text-xs text-dads-gray-600">
           {matches.length} 件 / 全 {components.length} 件
         </p>
       </div>
@@ -76,7 +75,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
           if (groupItems.length === 0) return null;
           return (
             <section key={groupId} aria-labelledby={`dir-${groupId}`} className="space-y-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-baseline gap-2.5">
                 <Heading
                   level={headingLevel}
                   size={20}
@@ -85,14 +84,12 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
                 >
                   {groupLabel}
                 </Heading>
-                <ChipLabel variant="outlined" color="gray">
-                  {`${groupItems.length} 件`}
-                </ChipLabel>
+                <span className="text-xs text-dads-gray-600">{groupItems.length} 件</span>
               </div>
               <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
                 {groupItems.map((item) => (
                   <li key={item.id} className="flex">
-                    <Card className="h-full max-w-none transition-colors hover:border-dads-key-900">
+                    <Card className="h-full max-w-none border-dads-gray-300 transition-colors hover:border-dads-gray-600">
                       <CardLink
                         href={`/docs/components/${item.id}`}
                         className="flex h-full flex-col gap-1.5 pb-5"
