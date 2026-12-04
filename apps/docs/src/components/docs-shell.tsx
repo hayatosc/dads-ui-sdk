@@ -115,11 +115,11 @@ function SidebarTree({
   const groups = groupBySeparator(nodes);
 
   return (
-    <div className="dads-docs-sidebar space-y-4">
+    <div className="space-y-4">
       {groups.map((group, groupIndex) => (
         <div key={`group-${group.label ?? 'root'}-${String(groupIndex)}`} className="space-y-1">
           {group.label && (
-            <p className="m-0 px-3 pt-1 pb-1 text-xs font-bold text-dads-gray-600">{group.label}</p>
+            <p className="m-0 px-3 py-1 text-sm font-bold text-dads-gray-600">{group.label}</p>
           )}
           <MenuList className="space-y-0.5">
             {group.nodes.map((node, index) => {
@@ -153,7 +153,7 @@ function SidebarTree({
                       {node.name}
                     </MenuListLink>
                   ) : (
-                    <div className="px-3 py-1.5 text-xs font-bold text-dads-gray-700">
+                    <div className="px-3 py-1.5 text-sm font-bold text-dads-gray-700">
                       {node.name}
                     </div>
                   )}
@@ -183,7 +183,6 @@ function SidebarTree({
                             label={sub.label}
                             size="small"
                             defaultExpanded={expanded}
-                            className="font-bold text-dads-gray-800"
                           >
                             {sub.nodes.map((child) =>
                               child.kind === 'page' ? (
@@ -204,7 +203,7 @@ function SidebarTree({
                       })}
                     </MenuList>
                   ) : (
-                    <div className="ms-2 border-s border-dads-gray-200 ps-1">
+                    <div className="ms-2 border-s border-dads-gray-420 ps-1">
                       <SidebarTree
                         nodes={node.children}
                         currentUrl={currentUrl}
@@ -283,13 +282,13 @@ function DocsToc({
   if (tocItems.length === 0) return null;
 
   return (
-    <div ref={containerRef} className="dads-docs-toc">
+    <div ref={containerRef}>
       <Toc
         items={tocItems}
         heading="このページの目次"
         level="h2"
         {...(border ? { border } : {})}
-        className="w-full text-sm"
+        className="w-full"
       />
     </div>
   );
@@ -308,7 +307,7 @@ export function SiteHeader({
   const mobileNavigation = (
     <div className="space-y-4">
       <nav aria-label="モバイル主要ナビゲーション">
-        <MenuList className="dads-docs-sidebar">
+        <MenuList>
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <MenuListLink
@@ -340,17 +339,17 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="sticky top-0 z-30 border-b border-dads-gray-200 bg-dads-white">
+      <div className="sticky top-0 z-30 border-b border-dads-gray-420 bg-dads-white">
         <HeaderContainer
           layout="slim"
           className="mx-auto min-h-14 max-w-360 border-b-0 bg-transparent px-4 sm:px-6 md:min-h-16"
           brand={
             <Link
               to="/"
-              className="flex items-baseline gap-2 text-dads-gray-900 no-underline focus-visible:dads-focus-outline focus-visible:dads-focus-halo"
+              className="flex items-baseline gap-2 text-dads-gray-900 no-underline focus-visible:rounded-sm focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2"
             >
               <span className="text-base font-bold tracking-tight whitespace-nowrap">DADS UI</span>
-              <span className="hidden text-xs font-normal text-dads-gray-600 lg:inline">
+              <span className="hidden text-sm font-normal text-dads-gray-600 lg:inline">
                 β {catalog.version}
               </span>
             </Link>
@@ -359,7 +358,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo md:hidden"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:hidden"
             >
               <Search className="size-4" aria-hidden="true" />
               <span>検索</span>
@@ -370,11 +369,11 @@ export function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden min-h-10 items-center gap-2 rounded-md border border-dads-gray-300 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo md:inline-flex"
+                className="hidden min-h-10 items-center gap-2 rounded-md border border-dads-gray-420 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
               >
                 <Search className="size-4 text-dads-gray-600" aria-hidden="true" />
                 <span>検索</span>
-                <kbd className="rounded border border-dads-gray-200 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-xs text-dads-gray-600">
+                <kbd className="rounded-sm border border-dads-gray-420 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-sm/none text-dads-gray-700">
                   ⌘K
                 </kbd>
               </button>
@@ -405,7 +404,7 @@ export function SiteHeader({
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-dads-gray-200 bg-dads-white">
+    <footer className="mt-16 border-t border-dads-gray-420 bg-dads-white">
       <div className="mx-auto flex max-w-360 flex-col gap-4 px-5 py-8 text-sm text-dads-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
         <p className="m-0">
           DADS UI 非公式レジストリ（DADS β {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
@@ -443,10 +442,10 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
   const pagePosition = page.pagePosition;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-dads-white text-dads-gray-900">
+    <div className="flex min-h-dvh flex-col bg-dads-white dads-component-defaults text-dads-gray-800">
       <a
         href="#docs-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-dads-white focus:px-4 focus:py-2 focus:font-bold focus:text-dads-key-900 focus:dads-focus-outline focus:dads-focus-halo"
+        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
       >
         本文へ移動
       </a>
@@ -473,15 +472,15 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
       <div className="mx-auto grid w-full max-w-360 flex-1 grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_14rem]">
         <aside
           aria-label="サイドバーナビゲーション"
-          className="hidden border-e border-dads-gray-200 lg:block"
+          className="hidden border-e border-dads-gray-420 lg:block"
         >
           <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-3 py-6">
             <SidebarTree nodes={page.sidebar} currentUrl={page.url} defaultExpandAll />
           </div>
         </aside>
 
-        <main id="docs-main" className="min-w-0 px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
-          <article className="mx-auto max-w-[42rem]">
+        <main id="docs-main" className="min-w-0 px-5 py-6 sm:p-8 lg:px-10">
+          <article className="mx-auto max-w-2xl">
             <div className="mb-4 hidden md:flex lg:hidden">
               <HamburgerMenuButton
                 expanded={drawerOpen}
@@ -499,21 +498,17 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
 
             <header className="mb-6 space-y-2.5 sm:mb-8">
               {(page.group || page.componentId) && (
-                <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-dads-gray-600">
+                <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-dads-gray-600">
                   {page.group && <span>{GROUP_LABELS[page.group]}</span>}
                   {page.group && page.componentId && <span aria-hidden="true">/</span>}
                   {page.componentId && <code className="font-mono">{page.componentId}</code>}
                 </p>
               )}
-              <Heading
-                level="h1"
-                size={32}
-                className="m-0 text-[1.75rem] text-dads-gray-900 sm:text-[2rem]"
-              >
+              <Heading level="h1" size={32}>
                 {page.title}
               </Heading>
               {page.description && (
-                <p className="m-0 max-w-[68ch] text-base leading-relaxed text-dads-gray-700">
+                <p className="m-0 max-w-[68ch] text-base/[1.7] text-dads-gray-700">
                   {page.description}
                 </p>
               )}

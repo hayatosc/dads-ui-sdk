@@ -46,6 +46,5 @@ export const Route = createFileRoute('/docs/$')({
 
 function DocPage() {
   const { page } = Route.useLoaderData();
-  const Content = clientLoader.getComponent(page.path);
-  return <Content page={page} />;
+  return clientLoader.useContent(page.path, { page });
 }

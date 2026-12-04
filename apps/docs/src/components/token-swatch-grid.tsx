@@ -29,15 +29,15 @@ export function TokenSwatchGrid() {
                 return (
                   <div
                     key={key}
-                    className="overflow-hidden rounded-md border border-dads-gray-300 bg-dads-white"
+                    className="overflow-hidden rounded-md border border-dads-gray-420 bg-dads-white"
                   >
                     <div
-                      className="h-12 w-full border-b border-dads-gray-200"
+                      className="h-12 w-full border-b border-dads-gray-420"
                       style={{ backgroundColor: entry.value }}
                     />
                     <div className="px-2.5 py-2">
-                      <div className="font-mono text-xs font-bold text-dads-gray-900">{step}</div>
-                      <div className="font-mono text-xs text-dads-gray-700">{entry.value}</div>
+                      <div className="font-mono text-sm font-bold text-dads-gray-900">{step}</div>
+                      <div className="font-mono text-sm text-dads-gray-700">{entry.value}</div>
                     </div>
                   </div>
                 );

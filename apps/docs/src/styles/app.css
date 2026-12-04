@@ -9,6 +9,8 @@
 @source '../../content';
 
 @theme inline {
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
   --default-font-family: var(--font-family-sans);
   --default-mono-font-family: var(--font-family-mono);
 }
@@ -50,82 +52,45 @@
   li {
     text-wrap: pretty;
   }
-
-  button:not(:disabled):not([aria-disabled='true']),
-  [role='tab']:not(:disabled):not([aria-disabled='true']) {
-    cursor: pointer;
-  }
 }
 
-/* Keep interactive tab panels clean and neutral (white background, gray borders). */
-.dads-docs-tabs [role='tab'] {
-  cursor: pointer;
-}
-
-.dads-docs-tabs [role='tab'] > span {
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-}
-
-.dads-docs-tabs [role='tabpanel'] {
-  padding: 1rem;
-  border-color: var(--color-neutral-solid-gray-300);
-}
-
-/* Subtle neutral sidebar active state instead of heavy blue fills. */
-.dads-docs-sidebar [data-current],
-.dads-docs-sidebar a[aria-current='page'] {
-  background-color: var(--color-neutral-solid-gray-50);
-  color: var(--color-neutral-solid-gray-900);
-  font-weight: 700;
-}
-
-.dads-docs-sidebar :is(a, button):has(+ * [data-current]) {
-  background-color: transparent;
-  color: var(--color-neutral-solid-gray-900);
-}
-
-.dads-docs-toc nav {
-  font-size: 0.875rem;
-}
-
-.dads-docs-toc a[aria-current='location'] {
-  color: var(--color-neutral-solid-gray-900);
-  font-weight: 700;
-  text-decoration-thickness: 2px;
-}
-
-.dads-docs-code pre {
+[data-docs-code] pre {
   margin: 0;
   max-width: 100%;
   overflow-x: auto;
   padding: 0.875rem 3.5rem 0.875rem 1rem;
   font-family: var(--font-family-mono);
   font-size: 0.875rem;
-  line-height: 1.7;
+  line-height: 1.5;
   letter-spacing: 0;
   background-color: var(--color-neutral-solid-gray-50) !important;
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
 }
 
-.dads-docs-code pre code {
+[data-docs-code] pre:focus-visible {
+  outline: 0.25rem solid var(--color-neutral-black);
+  outline-offset: -0.25rem;
+  box-shadow: inset 0 0 0 0.375rem var(--color-primitive-yellow-300);
+}
+
+[data-docs-code] pre code {
   font-family: inherit;
   background: transparent;
   padding: 0;
 }
 
-.dads-docs-copy-status {
+[data-docs-copy-status] {
   opacity: 0;
   pointer-events: none;
   transition: opacity 150ms ease;
 }
 
-.dads-docs-copy-status[data-visible='true'] {
+[data-docs-copy-status][data-visible='true'] {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dads-docs-copy-status {
+  [data-docs-copy-status] {
     transition: opacity 80ms linear;
   }
 }

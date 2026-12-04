@@ -24,7 +24,36 @@ export interface ComponentShowcaseProps {
   label: string;
 }
 
-export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
+function isFrameworkCode(value: unknown): value is FrameworkCode {
+  if (typeof value !== 'object' || value === null) return false;
+  return (
+    typeof Reflect.get(value, 'code') === 'string' &&
+    typeof Reflect.get(value, 'html') === 'string' &&
+    typeof Reflect.get(value, 'previewPath') === 'string'
+  );
+}
+
+function parseExampleBundle(value: unknown): ExampleBundle | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const react = Reflect.get(value, 'react');
+  const vue = Reflect.get(value, 'vue');
+  const bundle: ExampleBundle = {};
+  if (isFrameworkCode(react)) bundle.react = react;
+  if (isFrameworkCode(vue)) bundle.vue = vue;
+  return bundle;
+}
+
+const frameworkToggleActiveClass =
+  'min-h-9 rounded-md border border-dads-gray-420 bg-dads-white px-3.5 text-sm font-bold text-dads-gray-900 transition-colors focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+
+const frameworkToggleIdleClass =
+  'min-h-9 rounded-md border border-transparent bg-transparent px-3.5 text-sm font-normal text-dads-gray-700 transition-colors hover:text-dads-gray-900 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+
+export function ComponentShowcase(props: ComponentShowcaseProps) {
+  return <ComponentShowcaseBody key={props.id} {...props} />;
+}
+
+function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   const meta = exampleMeta[id];
   const hasReact = Boolean(meta?.react);
   const hasVue = Boolean(meta?.vue);
@@ -32,43 +61,56 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
   const [framework, setFramework] = useState<Framework>(hasReact ? 'react' : 'vue');
   const [viewMode, setViewMode] = useState<ViewMode>('preview');
   const [height, setHeight] = useState<number>(320);
-  const [codeBundle, setCodeBundle] = useState<ExampleBundle | null>(null);
-  const [codeError, setCodeError] = useState(false);
+  const [bundleState, setBundleState] = useState<{
+    bundle: ExampleBundle | null;
+    error: boolean;
+  }>({ bundle: null, error: false });
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const activeMeta = framework === 'vue' && meta?.vue ? meta.vue : meta?.react;
-  const activeCode = framework === 'vue' && codeBundle?.vue ? codeBundle.vue : codeBundle?.react;
-
-  useEffect(() => {
-    setFramework(hasReact ? 'react' : 'vue');
-    setViewMode('preview');
-  }, [id, hasReact]);
-
-  useEffect(() => {
-    setHeight(320);
-  }, [id, framework]);
+  const activeCode =
+    framework === 'vue' && bundleState.bundle?.vue
+      ? bundleState.bundle.vue
+      : bundleState.bundle?.react;
 
   useEffect(() => {
     let cancelled = false;
-    setCodeBundle(null);
-    setCodeError(false);
     fetch(`/examples/${id}.json`)
       .then((res) => {
         if (!res.ok) throw new Error(String(res.status));
         return res.json();
       })
       .then((data: unknown) => {
-        if (!cancelled && typeof data === 'object' && data !== null) {
-          setCodeBundle(data as ExampleBundle);
+        const parsed = parseExampleBundle(data);
+        if (!cancelled && parsed) {
+          setBundleState({ bundle: parsed, error: false });
         }
       })
       .catch(() => {
-        if (!cancelled) setCodeError(true);
+        if (!cancelled) setBundleState({ bundle: null, error: true });
       });
     return () => {
       cancelled = true;
     };
   }, [id]);
+
+  function updateHeight(rawHeight: number) {
+    if (!Number.isFinite(rawHeight) || rawHeight <= 0) return;
+    setHeight(Math.max(120, Math.ceil(rawHeight) + 8));
+  }
+
+  function syncIframeHeight() {
+    try {
+      const root = iframeRef.current?.contentDocument?.body.firstElementChild;
+      const measured =
+        root?.getBoundingClientRect().height ??
+        iframeRef.current?.contentDocument?.documentElement.scrollHeight ??
+        0;
+      if (measured > 0) updateHeight(measured);
+    } catch {
+      // Ignore cross-origin access; postMessage handles height updates.
+    }
+  }
 
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
@@ -78,13 +120,23 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
       if (typeof data !== 'object' || data === null) return;
       if (Reflect.get(data, 'type') !== 'dads-preview-height') return;
       const rawHeight = Reflect.get(data, 'height');
-      if (typeof rawHeight !== 'number' || !Number.isFinite(rawHeight)) return;
-      const clamped = Math.max(120, Math.min(1100, Math.ceil(rawHeight) + 8));
-      setHeight(clamped);
+      if (typeof rawHeight !== 'number') return;
+      updateHeight(rawHeight);
     }
     window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, []);
+    // Sync once after hydration in case the iframe already loaded and posted before listeners mounted.
+    const raf = window.requestAnimationFrame(syncIframeHeight);
+    return () => {
+      window.removeEventListener('message', handleMessage);
+      window.cancelAnimationFrame(raf);
+    };
+  }, [framework]);
+
+  function handleFrameworkChange(next: Framework) {
+    if (next === framework) return;
+    setFramework(next);
+    setHeight(320);
+  }
 
   if (!activeMeta) {
     return (
@@ -105,6 +157,7 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
         title={`${label}（${framework === 'react' ? 'React' : 'Vue'}）のライブプレビュー`}
         className="block w-full border-0 bg-dads-white"
         style={{ height: `${height}px` }}
+        onLoad={syncIframeHeight}
         loading="lazy"
       />
     </div>
@@ -112,18 +165,19 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
 
   const codePanel = (
     <div className="min-w-0 overflow-hidden bg-dads-gray-50">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dads-gray-200 bg-dads-white px-3 py-2">
-        <span className="truncate font-mono text-xs text-dads-gray-700">
-          {framework === 'react' ? `examples/${id}.tsx` : `examples/${id}.vue`}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dads-gray-420 bg-dads-white px-3 py-2">
+        <span className="truncate font-mono text-sm text-dads-gray-700">
+          {framework === 'react' ? `${id}.tsx` : `${id}.vue`}
         </span>
         {activeCode && <CopyButton text={activeCode.code} subject={`${label} のコード`} />}
       </div>
       {activeCode ? (
         <div
-          className="dads-docs-code max-h-120 overflow-auto"
+          data-docs-code=""
+          className="max-h-120 overflow-auto"
           dangerouslySetInnerHTML={{ __html: activeCode.html }}
         />
-      ) : codeError ? (
+      ) : bundleState.error ? (
         <p className="m-0 p-4 text-sm text-dads-gray-700">
           サンプルコードを読み込めませんでした。ページを再読み込みしてください。
         </p>
@@ -137,7 +191,7 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
     <section aria-label={`${label} のプレビューとコード`} className="my-6 space-y-3">
       {(hasReact || hasVue) && (
         <div
-          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-dads-gray-200 bg-dads-gray-50 p-1"
+          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-dads-gray-420 bg-dads-gray-50 p-1"
           role="group"
           aria-label="フレームワーク切り替え"
         >
@@ -145,12 +199,10 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
             <button
               type="button"
               aria-pressed={framework === 'react'}
-              onClick={() => setFramework('react')}
-              className={`min-h-9 rounded-md border px-3.5 text-sm transition-colors focus-visible:dads-focus-outline focus-visible:dads-focus-halo ${
-                framework === 'react'
-                  ? 'border-dads-gray-300 bg-dads-white font-bold text-dads-gray-900'
-                  : 'border-transparent bg-transparent font-normal text-dads-gray-700 hover:text-dads-gray-900'
-              }`}
+              onClick={() => handleFrameworkChange('react')}
+              className={
+                framework === 'react' ? frameworkToggleActiveClass : frameworkToggleIdleClass
+              }
             >
               React
             </button>
@@ -159,12 +211,10 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
             <button
               type="button"
               aria-pressed={framework === 'vue'}
-              onClick={() => setFramework('vue')}
-              className={`min-h-9 rounded-md border px-3.5 text-sm transition-colors focus-visible:dads-focus-outline focus-visible:dads-focus-halo ${
-                framework === 'vue'
-                  ? 'border-dads-gray-300 bg-dads-white font-bold text-dads-gray-900'
-                  : 'border-transparent bg-transparent font-normal text-dads-gray-700 hover:text-dads-gray-900'
-              }`}
+              onClick={() => handleFrameworkChange('vue')}
+              className={
+                framework === 'vue' ? frameworkToggleActiveClass : frameworkToggleIdleClass
+              }
             >
               Vue
             </button>
@@ -179,7 +229,6 @@ export function ComponentShowcase({ id, label }: ComponentShowcaseProps) {
         onValueChange={(next) => {
           if (next === 'preview' || next === 'code') setViewMode(next);
         }}
-        className="dads-docs-tabs"
         items={[
           { value: 'preview', label: 'プレビュー', panel: previewPanel },
           { value: 'code', label: 'コード', panel: codePanel },

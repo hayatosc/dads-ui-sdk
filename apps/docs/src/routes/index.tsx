@@ -19,10 +19,10 @@ export const Route = createFileRoute('/')({
 function HomePage() {
   const { components } = Route.useLoaderData();
   return (
-    <div className="flex min-h-dvh flex-col bg-dads-white text-dads-gray-900">
+    <div className="flex min-h-dvh flex-col bg-dads-white dads-component-defaults text-dads-gray-800">
       <a
         href="#home-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-dads-white focus:px-4 focus:py-2 focus:font-bold focus:text-dads-key-900 focus:dads-focus-outline focus:dads-focus-halo"
+        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
       >
         本文へ移動
       </a>
@@ -36,17 +36,13 @@ function HomePage() {
             Tailwind CSS 4）
           </p>
 
-          <Heading
-            level="h1"
-            size={36}
-            className="m-0 text-[1.75rem] leading-[1.35] text-dads-gray-900 sm:text-4xl"
-          >
+          <Heading level="h1" size={32} className="m-0 text-dads-gray-900">
             ソースコードごと取り込む
             <br />
             DADS コンポーネント
           </Heading>
 
-          <p className="m-0 max-w-[60ch] text-base leading-relaxed text-dads-gray-700">
+          <p className="m-0 max-w-[60ch] text-base/[1.7] text-dads-gray-700">
             必要なコンポーネントだけを選び、自分のリポジトリへコピーして使えます。React と Vue
             で共通のデザイントークンと Tailwind レシピを共有し、アクセシビリティまで検証しています。
           </p>
@@ -76,11 +72,11 @@ function HomePage() {
               level="h2"
               size={28}
               id="home-directory-heading"
-              className="m-0 text-2xl text-dads-gray-900 sm:text-[1.75rem]"
+              className="m-0 text-dads-gray-900"
             >
               コンポーネント一覧
             </Heading>
-            <p className="m-0 max-w-[65ch] text-sm text-dads-gray-700 sm:text-base">
+            <p className="m-0 max-w-[65ch] text-sm/[1.7] text-dads-gray-700 sm:text-base/[1.7]">
               全コンポーネントについて、React と Vue のライブプレビュー、ソースコード、CLI
               コマンド、アクセシビリティ検証項目を確認できます。
             </p>

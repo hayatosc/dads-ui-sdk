@@ -72,7 +72,7 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
         type="button"
         data-copied={status === 'copied' ? '' : undefined}
         data-failed={status === 'failed' ? '' : undefined}
-        className={`inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-dads-gray-300 bg-dads-white px-2.5 text-xs font-normal text-dads-gray-800 transition-colors hover:bg-dads-gray-50 focus-visible:dads-focus-outline focus-visible:dads-focus-halo ${className ?? ''}`}
+        className={`inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-md border border-dads-gray-420 bg-dads-white px-2.5 text-sm font-normal text-dads-gray-800 transition-colors hover:bg-dads-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 ${className ?? ''}`}
         onClick={handleCopy}
       >
         {status === 'copied' ? (
@@ -89,8 +89,9 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
       </button>
       <span
         role="status"
+        data-docs-copy-status=""
         data-visible={status !== 'idle' ? 'true' : 'false'}
-        className="dads-docs-copy-status sr-only"
+        className="sr-only"
       >
         {announcement}
       </span>

@@ -9,6 +9,98 @@ const colorValueBoundary = '[_(:,/]';
 const colorValueEnd = '(?=!important|[_\\],)/]|$)';
 const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${literalColorName})${colorValueEnd}|(?:${literalColorFunction})\\()`;
 
+const baseRestrictedPatterns = [
+  {
+    pattern: '\\[\\d+(?:\\.\\d+)?px\\]',
+  },
+  {
+    // CSS named colors exclude system colors used by forced-color styles.
+    pattern: literalColor,
+  },
+  {
+    pattern: '(?:^|:)!?(?:\\[--|dark:)',
+  },
+  {
+    pattern: '(?:^|:)!?(?:transition-all!?$|\\[(?i:transition):)',
+  },
+  {
+    pattern:
+      '(?:^|:)!?(?:transition-\\[|\\[(?i:transition-property):)_*(?i:initial|unset)_*(?:!important)?\\]!?$',
+  },
+  {
+    pattern:
+      '(?:^|:)!?(?:transition-\\[|transition-\\(|\\[(?i:transition-property):)_*(?:[^\\]]*,_*)?(?i:all)(?=[_,!\\]\\)])',
+  },
+  {
+    pattern: '(?:^|:)!?font-(?:\\[(?!inherit\\])|\\()',
+  },
+  {
+    pattern: '(?:^|:)!?\\[(?i:font(?:-weight|-family)?):(?!inherit\\])',
+  },
+  {
+    pattern: '(?:^|:)!?animate-(?:bounce|ping|pulse|spin)!?$',
+  },
+  {
+    pattern: '(?:^|:)!?z-\\[\\d+\\]!?$',
+  },
+  {
+    pattern: '(?:^|:)!?(?:min-|max-)?h-screen!?$',
+  },
+  {
+    pattern: '(?:^|:)!?backdrop-blur',
+  },
+  {
+    pattern:
+      '(?:^|:)!?(?:-?(?:ml|mr|pl|pr|left|right)-|text-(?:left|right)!?$|(?:border-[lr]|rounded-(?:[tb]?[lr]))(?:-|!?$)|inset-\\[)',
+  },
+];
+
+// DADS Foundations constraints enforced across apps/docs UI, routes, and demos:
+// - Minimum font size is 14px (text-sm); text-xs (12px) and arbitrary text-[...] sizes are forbidden.
+// - Font weights are strictly Normal (400) and Bold (700).
+// - Color utilities must use DADS tokens (dads-*), not default Tailwind palettes.
+// - Neutral text on white must meet 4.5:1 contrast (solid-gray-536 or darker).
+// - Neutral UI borders/dividers must meet 3:1 contrast (solid-gray-420 or darker).
+// - Corner shapes must use DADS radius scale, not arbitrary rounded-[...].
+// - Drop shadows must use DADS elevation utilities, not Tailwind shadow-* presets.
+const dadsFoundationsRestrictedPatterns = [
+  ...baseRestrictedPatterns,
+  {
+    pattern: '(?:^|:)!?text-xs(?:\\/|!?$)',
+    message: 'DADS Typography defines 14px (text-sm) as the minimum font size; do not use text-xs.',
+  },
+  {
+    pattern: '(?:^|:)!?text-\\[',
+    message: 'Use DADS typography scale or @dads-ui/react/heading sizes instead of arbitrary text-[...].',
+  },
+  {
+    pattern: '(?:^|:)!?font-(?:thin|extralight|light|medium|semibold|extrabold|black)!?$',
+    message: 'DADS Typography uses only font-normal (400) and font-bold (700).',
+  },
+  {
+    pattern:
+      '(?:^|:)!?(?:bg|text|border|divide|ring|outline|decoration|fill|stroke)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(?:-|\\/|$)',
+    message: 'Use DADS color tokens (*-dads-*) instead of default Tailwind color utilities.',
+  },
+  {
+    pattern: '(?:^|:)!?text-dads-gray-(?:50|100|200|300|400|420|500)(?:\\/|!?$)',
+    message: 'DADS Color requires solid-gray-536 or darker for text on white backgrounds (4.5:1+).',
+  },
+  {
+    pattern:
+      '(?:^|:)!?(?:border|divide)(?:-[bsetxys]|-[lr])?-dads-gray-(?:50|100|200|300|400)(?:\\/|!?$)',
+    message: 'DADS Color requires solid-gray-420 or darker for UI borders and dividers (3:1+).',
+  },
+  {
+    pattern: '(?:^|:)!?rounded-\\[',
+    message: 'Use DADS corner shape tokens (rounded-sm/md/lg/xl/2xl/full) instead of arbitrary rounded-[...].',
+  },
+  {
+    pattern: '(?:^|:)!?shadow-(?:2xs|xs|sm|md|lg|xl|2xl)(?:\\/|!?$)',
+    message: 'Use DADS elevation utilities (dads-elevation-1) instead of Tailwind shadow-* utilities.',
+  },
+];
+
 const config = defineConfig({
   plugins: ['typescript', 'react', 'vue'],
   jsPlugins: [
@@ -116,51 +208,7 @@ const config = defineConfig({
     'better-tailwindcss/no-restricted-classes': [
       'error',
       {
-        restrict: [
-          {
-            pattern: '\\[\\d+(?:\\.\\d+)?px\\]',
-          },
-          {
-            // CSS named colors exclude system colors used by forced-color styles.
-            pattern: literalColor,
-          },
-          {
-            pattern: '(?:^|:)!?(?:\\[--|dark:)',
-          },
-          {
-            pattern: '(?:^|:)!?(?:transition-all!?$|\\[(?i:transition):)',
-          },
-          {
-            pattern:
-              '(?:^|:)!?(?:transition-\\[|\\[(?i:transition-property):)_*(?i:initial|unset)_*(?:!important)?\\]!?$',
-          },
-          {
-            pattern:
-              '(?:^|:)!?(?:transition-\\[|transition-\\(|\\[(?i:transition-property):)_*(?:[^\\]]*,_*)?(?i:all)(?=[_,!\\]\\)])',
-          },
-          {
-            pattern: '(?:^|:)!?font-(?:\\[(?!inherit\\])|\\()',
-          },
-          {
-            pattern: '(?:^|:)!?\\[(?i:font(?:-weight|-family)?):(?!inherit\\])',
-          },
-          {
-            pattern: '(?:^|:)!?animate-(?:bounce|ping|pulse|spin)!?$',
-          },
-          {
-            pattern: '(?:^|:)!?z-\\[\\d+\\]!?$',
-          },
-          {
-            pattern: '(?:^|:)!?(?:min-|max-)?h-screen!?$',
-          },
-          {
-            pattern: '(?:^|:)!?backdrop-blur',
-          },
-          {
-            pattern:
-              '(?:^|:)!?(?:-?(?:ml|mr|pl|pr|left|right)-|text-(?:left|right)!?$|(?:border-[lr]|rounded-(?:[tb]?[lr]))(?:-|!?$)|inset-\\[)',
-          },
-        ],
+        restrict: baseRestrictedPatterns,
       },
     ],
     'vize/vue/require-v-for-key': 'error',
@@ -191,6 +239,36 @@ export default defineConfig({
         ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((plugin) => [
           `${plugin}no-unavailable-installed-classes`,
           ['error', { entryPoint: 'scripts/tailwind/installed.css' }],
+        ]),
+      ),
+    },
+    {
+      files: ['apps/docs/src/{components,routes,demos}/**'],
+      rules: Object.fromEntries(
+        ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((plugin) => [
+          `${plugin}no-restricted-classes`,
+          ['error', { restrict: dadsFoundationsRestrictedPatterns }],
+        ]),
+      ),
+    },
+    {
+      files: ['apps/docs/src/demos/**'],
+      rules: Object.fromEntries(
+        ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((plugin) => [
+          `${plugin}no-restricted-classes`,
+          [
+            'error',
+            {
+              restrict: [
+                ...dadsFoundationsRestrictedPatterns,
+                {
+                  pattern: '(?:^|:)!?m[xybtse]?-0!?$',
+                  message:
+                    'Do not add margin reset classes (m-0, etc.) in component demos; rely on DADS component default styles.',
+                },
+              ],
+            },
+          ],
         ]),
       ),
     },

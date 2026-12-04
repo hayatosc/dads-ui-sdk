@@ -18,10 +18,16 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
+  function handleOpenChange(nextOpen: boolean) {
+    if (!nextOpen) setQuery('');
+    onOpenChange(nextOpen);
+  }
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
+        if (open) setQuery('');
         onOpenChange(!open);
       }
     }
@@ -31,7 +37,6 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
   useEffect(() => {
     if (!open) return;
-    setQuery('');
     const raf = window.requestAnimationFrame(() => inputRef.current?.focus());
     if (!loaded) {
       getSearchEntries()
@@ -58,7 +63,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   }, [entries, query]);
 
   function selectResult(url: string) {
-    onOpenChange(false);
+    handleOpenChange(false);
     if (url === '/docs') {
       void navigate({ to: '/docs/$', params: { _splat: '' } });
     } else if (url.startsWith('/docs/')) {
@@ -71,7 +76,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   return (
     <ModalDialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
       title="サイト内検索"
       scroll="inner"
       className="[&>div]:w-[min(40rem,100%)]"
@@ -95,12 +100,12 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           }}
         />
 
-        <p role="status" className="m-0 font-mono text-xs text-dads-gray-600">
+        <p role="status" className="m-0 font-mono text-sm text-dads-gray-600">
           {loaded ? `${results.length} 件表示` : '検索インデックスを読み込み中…'}
         </p>
 
         {results.length > 0 ? (
-          <MenuList className="max-h-80 divide-y divide-dads-gray-200 overflow-y-auto rounded-md border border-dads-gray-300">
+          <MenuList className="max-h-80 divide-y divide-dads-gray-420 overflow-y-auto rounded-md border border-dads-gray-420">
             {results.map((item) => (
               <li key={item.url}>
                 <MenuListButton
@@ -110,9 +115,9 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                 >
                   <div className="flex w-full items-baseline justify-between gap-2">
                     <span className="font-bold text-dads-gray-900">{item.title}</span>
-                    <span className="shrink-0 text-xs text-dads-gray-600">{item.category}</span>
+                    <span className="shrink-0 text-sm text-dads-gray-600">{item.category}</span>
                   </div>
-                  <span className="line-clamp-1 text-xs font-normal text-dads-gray-700">
+                  <span className="line-clamp-1 text-sm font-normal text-dads-gray-700">
                     {item.description}
                   </span>
                 </MenuListButton>

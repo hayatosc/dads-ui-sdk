@@ -16,7 +16,7 @@ function getOriginApi(): OriginConstructorLike | null {
     'from' in candidate &&
     typeof Reflect.get(candidate, 'from') === 'function'
   ) {
-    return candidate as OriginConstructorLike;
+    return candidate;
   }
   return null;
 }

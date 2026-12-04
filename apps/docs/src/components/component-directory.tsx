@@ -38,7 +38,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
 
   return (
     <div className="my-6 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dads-gray-200 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dads-gray-420 pb-6">
         <div className="w-full max-w-lg">
           <SearchBox
             aria-label="コンポーネントの絞り込み"
@@ -53,7 +53,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
             onSubmit={(event) => event.preventDefault()}
           />
         </div>
-        <p role="status" className="m-0 font-mono text-xs text-dads-gray-600">
+        <p role="status" className="m-0 font-mono text-sm text-dads-gray-600">
           {matches.length} 件 / 全 {components.length} 件
         </p>
       </div>
@@ -84,28 +84,25 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
                 >
                   {groupLabel}
                 </Heading>
-                <span className="text-xs text-dads-gray-600">{groupItems.length} 件</span>
+                <span className="text-sm text-dads-gray-600">{groupItems.length} 件</span>
               </div>
               <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
                 {groupItems.map((item) => (
                   <li key={item.id} className="flex">
-                    <Card className="h-full max-w-none border-dads-gray-300 transition-colors hover:border-dads-gray-600">
-                      <CardLink
-                        href={`/docs/components/${item.id}`}
-                        className="flex h-full flex-col gap-1.5 pb-5"
-                      >
-                        <CardTitle level={cardTitleLevel} className="mx-5 mt-4 text-base">
-                          {item.label}
-                        </CardTitle>
-                        <CardContent className="gap-1.5 px-5 pb-0">
-                          <code className="block font-mono text-xs font-normal text-dads-gray-600">
+                    <Card className="h-full max-w-none">
+                      <CardLink href={`/docs/components/${item.id}`}>
+                        <CardTitle level={cardTitleLevel}>{item.label}</CardTitle>
+                      </CardLink>
+                      <CardContent>
+                        <div className="space-y-1.5">
+                          <code className="block font-mono text-sm font-normal text-dads-gray-600">
                             {item.id}
                           </code>
-                          <p className="m-0 line-clamp-2 text-xs leading-relaxed text-dads-gray-700">
+                          <p className="line-clamp-2 text-sm/normal text-dads-gray-700">
                             {item.description}
                           </p>
-                        </CardContent>
-                      </CardLink>
+                        </div>
+                      </CardContent>
                     </Card>
                   </li>
                 ))}

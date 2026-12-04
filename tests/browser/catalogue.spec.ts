@@ -32,7 +32,7 @@ for (const { id, href } of [
       } else if (id === 'preview-react-button') {
         await expect(page.getByRole('button', { name: '下書きを保存' })).toBeVisible();
       } else if (id === 'preview-vue-button') {
-        await expect(page.getByRole('button', { name: '窓口を保存' })).toBeVisible();
+        await expect(page.getByRole('button', { name: '申請を送信' })).toBeVisible();
       } else if (id === 'preview-vue-heading') {
         await expect(page.getByRole('region', { name: '市民講座のご案内' })).toBeVisible();
       } else if (id === 'preview-vue-table') {
@@ -54,6 +54,60 @@ for (const { id, href } of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );
+      if (id === 'home' || id.startsWith('docs-')) {
+        const foundationViolations = await page.evaluate(() => {
+          const violations: string[] = [];
+          const bodyStyle = getComputedStyle(document.body);
+          if (bodyStyle.fontSize !== '16px') {
+            violations.push(`body font-size expected 16px, got ${bodyStyle.fontSize}`);
+          }
+          if (Math.abs(parseFloat(bodyStyle.lineHeight) - 27.2) > 0.5) {
+            violations.push(`body line-height expected ~27.2px (1.7), got ${bodyStyle.lineHeight}`);
+          }
+          if (!/Noto Sans JP/.test(bodyStyle.fontFamily)) {
+            violations.push(`body font-family expected Noto Sans JP, got ${bodyStyle.fontFamily}`);
+          }
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          const seen = new Set<Element>();
+          let node = walker.nextNode();
+          while (node) {
+            if (node.nodeValue && node.nodeValue.trim()) {
+              const el = node.parentElement;
+              if (el && !seen.has(el)) {
+                seen.add(el);
+                const rect = el.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                const visible =
+                  (rect.width > 1 || rect.height > 1) &&
+                  cs.visibility !== 'hidden' &&
+                  cs.display !== 'none' &&
+                  cs.clipPath !== 'inset(50%)';
+                if (visible) {
+                  const fs = parseFloat(cs.fontSize);
+                  if (fs < 13.99) {
+                    violations.push(
+                      `font-size < 14px (${cs.fontSize}) on <${el.tagName.toLowerCase()}> "${node.nodeValue.trim().slice(0, 24)}"`,
+                    );
+                  }
+                  if (cs.fontWeight !== '400' && cs.fontWeight !== '700') {
+                    violations.push(
+                      `font-weight ${cs.fontWeight} (expected 400|700) on <${el.tagName.toLowerCase()}>`,
+                    );
+                  }
+                  if (!/Noto Sans (JP|Mono)/.test(cs.fontFamily)) {
+                    violations.push(
+                      `non-DADS font-family (${cs.fontFamily}) on <${el.tagName.toLowerCase()}>`,
+                    );
+                  }
+                }
+              }
+            }
+            node = walker.nextNode();
+          }
+          return violations;
+        });
+        expect(foundationViolations).toEqual([]);
+      }
       expect(errors).toEqual([]);
     });
   }
@@ -69,10 +123,10 @@ test('component page switches between React/Vue iframe previews, code tab, and s
   await expect(previewFrame.getByRole('button', { name: '下書きを保存' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Vue', exact: true }).click();
-  await expect(previewFrame.getByRole('button', { name: '窓口を保存' })).toBeVisible();
+  await expect(previewFrame.getByRole('button', { name: '申請を送信' })).toBeVisible();
 
   await page.getByRole('tab', { name: 'コード' }).click();
-  await expect(page.locator('.dads-docs-code pre').first()).toBeVisible();
+  await expect(page.locator('[data-docs-code] pre').first()).toBeVisible();
 
   await page.getByRole('button', { name: /検索/ }).click();
   await page.getByRole('searchbox', { name: '検索キーワード' }).fill('date-picker');
