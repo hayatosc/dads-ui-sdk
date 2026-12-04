@@ -225,8 +225,10 @@ const prerenderPages = [
 export default defineConfig({
   root: docsRoot,
   resolve: {
+    tsconfigPaths: true,
     alias: {
       '@': resolve(docsRoot, 'src'),
+      'fumadocs-mdx:collections': resolve(docsRoot, '.source'),
     },
   },
   server: {
