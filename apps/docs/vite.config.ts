@@ -11,6 +11,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { buildRegistry } from '../../scripts/registry.ts';
 
 const docsRoot = import.meta.dirname;
+const demosRoot = resolve(docsRoot, 'src/demos');
 const examplesRoot = resolve(docsRoot, 'src/examples');
 const contentDir = resolve(docsRoot, 'content/docs');
 const isStaticExport = process.env.DOCS_PRERENDER !== '0';
@@ -54,17 +55,19 @@ interface ExampleSource {
 }
 
 function collectExampleIds(): string[] {
-  const reactDir = resolve(examplesRoot, 'react');
-  const vueDir = resolve(examplesRoot, 'vue');
   const ids = new Set<string>();
-  if (existsSync(reactDir)) {
-    for (const file of readdirSync(reactDir)) {
-      if (file.endsWith('.tsx')) ids.add(basename(file, '.tsx'));
+  for (const base of [demosRoot, examplesRoot]) {
+    const reactDir = resolve(base, 'react');
+    const vueDir = resolve(base, 'vue');
+    if (existsSync(reactDir)) {
+      for (const file of readdirSync(reactDir)) {
+        if (file.endsWith('.tsx')) ids.add(basename(file, '.tsx'));
+      }
     }
-  }
-  if (existsSync(vueDir)) {
-    for (const file of readdirSync(vueDir)) {
-      if (file.endsWith('.vue') && file !== 'Catalogue.vue') ids.add(basename(file, '.vue'));
+    if (existsSync(vueDir)) {
+      for (const file of readdirSync(vueDir)) {
+        if (file.endsWith('.vue') && file !== 'Catalogue.vue') ids.add(basename(file, '.vue'));
+      }
     }
   }
   return [...ids].sort();
@@ -72,16 +75,20 @@ function collectExampleIds(): string[] {
 
 function readExampleSource(id: string): ExampleSource | null {
   if (!/^[a-z0-9-]+$/.test(id)) return null;
-  const reactFile = resolve(examplesRoot, 'react', `${id}.tsx`);
-  const vueFile = resolve(examplesRoot, 'vue', `${id}.vue`);
+  const reactDemo = resolve(demosRoot, 'react', `${id}.tsx`);
+  const reactFallback = resolve(examplesRoot, 'react', `${id}.tsx`);
+  const vueDemo = resolve(demosRoot, 'vue', `${id}.vue`);
+  const vueFallback = resolve(examplesRoot, 'vue', `${id}.vue`);
   const source: ExampleSource = {};
 
+  const reactFile = existsSync(reactDemo) ? reactDemo : reactFallback;
   if (existsSync(reactFile)) {
     source.react = {
       code: readFileSync(reactFile, 'utf8'),
       previewPath: `/preview/react/${id}`,
     };
   }
+  const vueFile = existsSync(vueDemo) ? vueDemo : vueFallback;
   if (existsSync(vueFile)) {
     source.vue = {
       code: readFileSync(vueFile, 'utf8'),
@@ -157,7 +164,7 @@ function dadsDocsPlugin(): Plugin {
 
       server.watcher.on('all', (_event, filePath) => {
         if (/\/(packages|licenses)\//.test(filePath)) cachedRegistry = undefined;
-        if (/\/src\/examples\//.test(filePath)) cachedExamples.clear();
+        if (/\/src\/(demos|examples)\//.test(filePath)) cachedExamples.clear();
       });
 
       server.middlewares.use('/r', (req, res) => {

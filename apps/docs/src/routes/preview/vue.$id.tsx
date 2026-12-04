@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import type { Component } from 'vue';
 
+const vueDemos = import.meta.glob<{ default: Component }>('../../demos/vue/*.vue');
 const vueExamples = import.meta.glob<{ default: Component }>('../../examples/vue/*.vue');
 
 export const Route = createFileRoute('/preview/vue/$id')({
@@ -12,20 +13,19 @@ function VuePreviewPage() {
   const { id } = Route.useParams();
   const rootRef = useRef<HTMLDivElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
-  const trailRef = useRef<HTMLDivElement>(null);
   const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     let disposed = false;
     let unmountMain: (() => void) | undefined;
-    let unmountTrail: (() => void) | undefined;
 
     async function mount() {
-      const targetKey =
+      const demoLoader = vueDemos[`../../demos/vue/${id}.vue`];
+      const fallbackKey =
         id === 'button' || id === 'combobox'
           ? '../../examples/vue/Catalogue.vue'
           : `../../examples/vue/${id}.vue`;
-      const loader = vueExamples[targetKey];
+      const loader = demoLoader ?? vueExamples[fallbackKey];
       if (!loader) {
         setMissing(true);
         return;
@@ -37,12 +37,6 @@ function VuePreviewPage() {
       const app = createApp(mod.default);
       app.mount(mountRef.current);
       unmountMain = () => app.unmount();
-
-      if (id === 'breadcrumb' && trailRef.current) {
-        const trailApp = createApp(mod.default, { trailOnly: true });
-        trailApp.mount(trailRef.current);
-        unmountTrail = () => trailApp.unmount();
-      }
     }
 
     void mount();
@@ -50,7 +44,6 @@ function VuePreviewPage() {
     return () => {
       disposed = true;
       unmountMain?.();
-      unmountTrail?.();
     };
   }, [id]);
 
@@ -78,9 +71,8 @@ function VuePreviewPage() {
   }, [id]);
 
   return (
-    <div ref={rootRef} className="bg-dads-white text-dads-black">
-      {id === 'breadcrumb' && <div ref={trailRef} className="px-6 pt-6" />}
-      <main className="p-6 leading-[normal]">
+    <div ref={rootRef} className="bg-dads-white">
+      <main className="p-6">
         <h1 className="sr-only">{id} の Vue プレビュー</h1>
         {missing ? (
           <p className="text-sm text-dads-gray-700">この部品の Vue 使用例はありません。</p>

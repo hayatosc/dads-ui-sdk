@@ -1,24 +1,23 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
+import { createElement, lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
 
+const reactDemos = import.meta.glob<{ default: ComponentType }>('../../demos/react/*.tsx');
 const reactExamples = import.meta.glob<{ default: ComponentType }>('../../examples/react/*.tsx');
-const BreadcrumbTrail = lazy(() =>
-  import('../../examples/react/breadcrumb').then(({ BreadcrumbTrail }) => ({
-    default: BreadcrumbTrail,
-  })),
-);
 
-const lazyCache = new Map<string, ComponentType>();
-
-function getExampleComponent(id: string): ComponentType | null {
-  const cached = lazyCache.get(id);
-  if (cached) return cached;
-  const loader = reactExamples[`../../examples/react/${id}.tsx`];
-  if (!loader) return null;
-  const Comp = lazy(loader);
-  lazyCache.set(id, Comp);
-  return Comp;
+function buildComponentMap(): Map<string, ComponentType> {
+  const map = new Map<string, ComponentType>();
+  for (const [path, loader] of Object.entries(reactExamples)) {
+    const id = path.slice('../../examples/react/'.length, -'.tsx'.length);
+    map.set(id, lazy(loader));
+  }
+  for (const [path, loader] of Object.entries(reactDemos)) {
+    const id = path.slice('../../demos/react/'.length, -'.tsx'.length);
+    map.set(id, lazy(loader));
+  }
+  return map;
 }
+
+const reactComponents = buildComponentMap();
 
 export const Route = createFileRoute('/preview/react/$id')({
   component: ReactPreviewPage,
@@ -26,7 +25,7 @@ export const Route = createFileRoute('/preview/react/$id')({
 
 function ReactPreviewPage() {
   const { id } = Route.useParams();
-  const Example = getExampleComponent(id);
+  const exampleComponent = reactComponents.get(id) ?? null;
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,17 +52,10 @@ function ReactPreviewPage() {
   }, [id]);
 
   return (
-    <div ref={rootRef} className="bg-dads-white text-dads-black">
-      {id === 'breadcrumb' && (
-        <div className="px-6 pt-6">
-          <Suspense fallback={null}>
-            <BreadcrumbTrail />
-          </Suspense>
-        </div>
-      )}
-      <main className="p-6 leading-[normal]">
+    <div ref={rootRef} className="bg-dads-white">
+      <main className="p-6">
         <h1 className="sr-only">{id} のプレビュー</h1>
-        {Example ? (
+        {exampleComponent ? (
           <Suspense
             fallback={
               <p data-example-loading="" aria-busy="true" className="text-sm text-dads-gray-700">
@@ -71,7 +63,7 @@ function ReactPreviewPage() {
               </p>
             }
           >
-            <Example />
+            {createElement(exampleComponent)}
           </Suspense>
         ) : (
           <p className="text-sm text-dads-gray-700">この部品の使用例はありません。</p>
