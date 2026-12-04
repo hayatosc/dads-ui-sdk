@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import DadsTab from '@dads-ui/vue/tab';
-import TabExample from '../../app/vue/examples/tab.vue';
+import TabExample from '../../apps/docs/src/examples/vue/tab.vue';
 
 const items = [
   { value: 'overview', label: 'Overview' },
@@ -274,4 +274,68 @@ test('Tab links mode renders native destinations and page-current state without 
   await expect.element(details).toHaveAttribute('aria-current', 'page');
   await expect.element(view.getByRole('tablist')).not.toBeInTheDocument();
   await expect.element(view.getByText('Panel for details')).not.toBeInTheDocument();
+});
+
+test('Vue tab example follows page links with Enter and restores the current page on Back', async () => {
+  const originalUrl = window.location.href;
+  const view = await render(TabExample);
+  const list = view.getByRole('list', { name: '案内ページ' });
+  const overview = list.getByRole('link', { name: '申請の概要' });
+  const documents = list.getByRole('link', { name: '必要書類' });
+  await expect.element(overview).toHaveAttribute('aria-current', 'page');
+
+  let navigatedHref: string | null = null;
+  const interceptNavigation = (event: MouseEvent) => {
+    if (event.defaultPrevented) return;
+    const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (anchor instanceof HTMLAnchorElement) {
+      event.preventDefault();
+      navigatedHref = anchor.getAttribute('href');
+      window.history.pushState(null, '', anchor.href);
+    }
+  };
+  window.addEventListener('click', interceptNavigation);
+  try {
+    const overviewEl = overview.element();
+    if (!(overviewEl instanceof HTMLElement)) throw new Error('Expected HTMLElement');
+    overviewEl.focus();
+    await userEvent.tab();
+    await expect.element(documents).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(navigatedHref).toBe('?component=tab&section=documents');
+    expect(window.location.search).toBe('?component=tab&section=documents');
+    await view.unmount();
+
+    const docsView = await render(TabExample);
+    const docsList = docsView.getByRole('list', { name: '案内ページ' });
+    await expect
+      .element(docsList.getByRole('link', { name: '必要書類' }))
+      .toHaveAttribute('aria-current', 'page');
+    await expect
+      .element(docsList.getByRole('link', { name: '申請の概要' }))
+      .not.toHaveAttribute('aria-current');
+    await expect.element(docsView.getByText('本人確認書類を用意してください。')).toBeVisible();
+    expect(
+      docsView.container.querySelectorAll('[data-mode="links"] [role="tabpanel"]'),
+    ).toHaveLength(0);
+
+    const popped = new Promise<void>((resolve) =>
+      window.addEventListener('popstate', () => resolve(), { once: true }),
+    );
+    window.history.back();
+    await popped;
+    await docsView.unmount();
+
+    const backView = await render(TabExample);
+    await expect
+      .element(
+        backView
+          .getByRole('list', { name: '案内ページ' })
+          .getByRole('link', { name: '申請の概要' }),
+      )
+      .toHaveAttribute('aria-current', 'page');
+  } finally {
+    window.removeEventListener('click', interceptNavigation);
+    window.history.replaceState(window.history.state, '', originalUrl);
+  }
 });

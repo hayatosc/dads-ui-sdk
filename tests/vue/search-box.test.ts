@@ -3,7 +3,7 @@ import { commands, page, userEvent } from 'vitest/browser';
 import { createApp, createSSRApp, defineComponent, h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
 import SearchBox from '@dads-ui/vue/search-box';
-import Example from '../../app/vue/examples/search-box.vue';
+import Example from '../../apps/docs/src/examples/vue/search-box.vue';
 import SearchBoxFormOwners from './SearchBoxFormOwners.vue';
 import SearchBoxScopeOptions from './SearchBoxScopeOptions.vue';
 import { createSearchBoxScopeApp, type SearchBoxSSRScope } from './search-box.ssr';
@@ -2075,4 +2075,44 @@ test('SearchBox synchronizes v-model with a native reset without overriding canc
   await expect.element(query).toHaveValue('Original');
   await expect.element(query).not.toHaveAttribute('aria-invalid');
   await expect.element(view.getByRole('checkbox', { name: 'Flag' })).not.toBeChecked();
+});
+
+test('SearchBox keyword shortcuts search without submitting or replacing the draft', async () => {
+  await page.viewport(320, 750);
+  try {
+    const view = await render(Example);
+    const form = view.getByRole('search', { name: '資料検索' });
+    const query = form.getByRole('searchbox', { name: '資料を検索' });
+    const scope = form.getByRole('combobox', { name: '検索対象' });
+    await query.fill('申請');
+    await scope.selectOptions('form');
+
+    const shortcuts = form.getByRole('list', { name: 'よくある検索' });
+    const forms = shortcuts.getByRole('button', { name: '申請書' });
+    const guides = shortcuts.getByRole('button', { name: '手引き' });
+    const resultTexts = () =>
+      view
+        .getByRole('region', { name: '検索結果' })
+        .getByRole('listitem')
+        .elements()
+        .map((item) => item.textContent);
+    form.getByRole('button', { name: '検索', exact: true }).element().focus();
+    await userEvent.tab();
+    await expect.element(forms).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(resultTexts).toEqual(['申請書様式', '旧申請書様式']);
+    await userEvent.tab();
+    await expect.element(guides).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect.poll(resultTexts).toEqual(['申請の手引き']);
+    await expect.element(guides).toHaveFocus();
+    await expect.element(query).toHaveValue('申請');
+    await expect.element(scope).toHaveValue('form');
+
+    query.element().focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(resultTexts).toEqual(['申請書様式', '旧申請書様式']);
+  } finally {
+    await page.viewport(1280, 900);
+  }
 });

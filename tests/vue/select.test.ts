@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { computed, h, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
 import Select from '@dads-ui/vue/select';
-import Example from '../../app/vue/examples/select.vue';
+import Example from '../../apps/docs/src/examples/vue/select.vue';
 import SelectForm from './SelectForm.vue';
 import SelectResetForm from './SelectResetForm.vue';
 import { fieldName } from './field-name';

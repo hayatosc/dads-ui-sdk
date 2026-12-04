@@ -2,6 +2,7 @@ import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Button, ButtonLink } from '@dads-ui/react/button';
+import ButtonExample from '../../apps/docs/src/examples/react/button';
 
 test('defaults to a non-submit button with the DADS medium appearance', async () => {
   const screen = await render(<Button>下書きを保存</Button>);
@@ -51,4 +52,45 @@ test('disabled ButtonLink exposes no destination and cannot activate', async () 
   await link.click({ force: true });
   expect(activate).not.toHaveBeenCalled();
   expect(location.href).toBe(originalURL);
+});
+
+test('native save actions, an aria-disabled submit and a keyboard link work together in the form', async () => {
+  const originalUrl = location.href;
+  try {
+    const screen = await render(<ButtonExample />);
+    const save = screen.getByRole('button', { name: '下書きを保存' });
+    const form = screen.container.querySelector('form');
+    if (!(form instanceof HTMLFormElement)) throw new Error('Expected a form element');
+    let submissions = 0;
+    form.addEventListener('submit', () => {
+      submissions++;
+    });
+    await userEvent.tab();
+    await expect.element(save).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(screen.getByRole('status')).toHaveTextContent('保存回数：1');
+    await userEvent.keyboard(' ');
+    await expect.element(screen.getByRole('status')).toHaveTextContent('保存回数：2');
+    await expect.element(save).toHaveStyle({ outlineWidth: '4px' });
+    const submit = screen.getByRole('button', { name: '申請を送信' });
+    await expect.element(submit).toHaveAttribute('aria-disabled', 'true');
+    await expect
+      .element(submit)
+      .toHaveAccessibleDescription('必要な項目をすべて入力すると送信できます。');
+    // DADS keeps the unavailable submit in the tab order and explains why it cannot be used.
+    await userEvent.tab();
+    await expect.element(submit).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await userEvent.tab();
+    const link = screen.getByRole('link', { name: '保存について' });
+    await expect.element(link).toHaveFocus();
+    await submit.click({ force: true });
+    expect(submissions).toBe(0);
+    link.element().focus();
+    await userEvent.keyboard('{Enter}');
+    expect(location.hash).toBe('#button-notes');
+  } finally {
+    history.replaceState(history.state, '', originalUrl);
+  }
 });

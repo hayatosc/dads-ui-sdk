@@ -3,6 +3,7 @@ import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import { Textarea } from '@dads-ui/react/textarea';
+import TextareaExample from '../../apps/docs/src/examples/react/textarea';
 
 function Note({
   label = 'メモ',
@@ -98,4 +99,36 @@ test('counter preserves a consumer custom error across renders and corrections',
   node.setCustomValidity('内容を確認してください。');
   await field.fill('123');
   expect(node.validationMessage).toBe('内容を確認してください。');
+});
+
+test('disabled textarea skips Tab and refuses a physical click and typing; only the enabled note is submitted', async () => {
+  const screen = await render(
+    <>
+      <TextareaExample />
+      <a href="#back">部品の一覧に戻る</a>
+    </>,
+  );
+  const enabled = screen.getByRole('textbox', { name: '問い合わせ内容（100文字以内）' });
+  const disabled = screen.getByRole('textbox', { name: /追加の連絡事項/ });
+  const original = '受付済み\n担当者が確認中です。';
+  await expect.element(disabled).toBeDisabled();
+  await expect.element(disabled).toHaveAccessibleName(/追加の連絡事項\s*無効/);
+  await expect.element(disabled).toHaveValue(original);
+  await expect.element(disabled).toHaveAccessibleDescription('追加受付の期間外です。');
+  await enabled.fill('転居\n届出');
+  await userEvent.tab();
+  await expect.element(screen.getByRole('link', { name: '部品の一覧に戻る' })).toHaveFocus();
+  expect(document.activeElement?.textContent ?? null).toBe('部品の一覧に戻る');
+  await disabled.click({ force: true });
+  await userEvent.keyboard('attempt{Backspace}');
+  await expect.element(disabled).not.toHaveFocus();
+  const node = disabled.element();
+  if (!(node instanceof HTMLTextAreaElement) || !node.form) {
+    throw new Error('Expected a native disabled textarea in a form');
+  }
+  expect(node.disabled).toBe(true);
+  expect(node.value).toBe(original);
+  const data = new FormData(node.form);
+  expect(data.get('note')).toBe('転居\n届出');
+  expect(data.has('followup')).toBe(false);
 });

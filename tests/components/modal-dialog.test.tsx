@@ -1,0 +1,55 @@
+import { expect, test } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { render } from 'vitest-browser-react';
+import ModalDialogExample from '../../apps/docs/src/examples/react/modal-dialog';
+
+test('confirmation is genuinely modal, with non-destructive Escape and a working action', async () => {
+  const screen = await render(<ModalDialogExample />);
+  const trigger = screen.getByRole('button', { name: '下書きを消去', exact: true });
+  const field = screen.getByRole('textbox', { name: '下書き' });
+  const root = document.documentElement;
+  const closedOverflow = getComputedStyle(root).overflow;
+  await field.fill('更新したメモ');
+  trigger.element().focus();
+  await userEvent.keyboard(' ');
+  const dialog = screen.getByRole('dialog', { name: '下書きを消去しますか？' });
+  const heading = dialog.getByRole('heading', { name: '下書きを消去しますか？' });
+  await expect.element(heading).toHaveFocus();
+  expect(dialog.element().matches(':modal')).toBe(true);
+  expect(getComputedStyle(root).overflow).toBe('clip');
+  expect(getComputedStyle(document.body).scrollbarGutter).toBe('stable');
+  const surface = dialog.element().querySelector(':scope > div');
+  if (!surface) throw new Error('Expected modal dialog surface');
+  expect(surface).toHaveStyle({ borderRadius: '8px' });
+  await expect.element(dialog.getByText('更新したメモ')).toBeVisible();
+  await userEvent.tab();
+  await expect.element(dialog.getByRole('button', { name: '閉じる' })).toHaveFocus();
+  await userEvent.tab();
+  const cancel = dialog.getByRole('button', { name: 'キャンセル' });
+  await expect.element(cancel).toHaveFocus();
+  field.element().focus();
+  await expect.element(cancel).toHaveFocus();
+  await userEvent.keyboard('{Escape}');
+  await expect.element(trigger).toHaveFocus();
+  expect(getComputedStyle(root).overflow).toBe(closedOverflow);
+  await expect.element(field).toHaveValue('更新したメモ');
+  await trigger.click();
+  await dialog.getByRole('button', { name: '消去する' }).click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.element(field).toHaveValue('');
+  await expect.element(trigger).toHaveFocus();
+});
+
+test('a false conditional action still leaves a pointer-operated dismissal', async () => {
+  const screen = await render(<ModalDialogExample />);
+  await screen.getByRole('textbox', { name: '下書き' }).fill('');
+  const trigger = screen.getByRole('button', { name: '下書きを消去', exact: true });
+  await trigger.click();
+  const dialog = screen.getByRole('dialog');
+  expect(dialog.getByRole('button', { name: '消去する' }).elements()).toHaveLength(0);
+  const close = dialog.getByRole('button', { name: '閉じる' });
+  await expect.element(close).toBeVisible();
+  await close.click();
+  await expect.element(dialog).not.toBeInTheDocument();
+  await expect.element(trigger).toHaveFocus();
+});

@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import UtilityLink from '@dads-ui/vue/utility-link';
-import UtilityLinkExample from '../../app/vue/examples/utility-link.vue';
+import UtilityLinkExample from '../../apps/docs/src/examples/vue/utility-link.vue';
 
 test('UtilityLink example distinguishes a local destination from a new-tab link', async () => {
   const view = await render(UtilityLinkExample);

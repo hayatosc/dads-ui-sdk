@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
 import List from '@dads-ui/vue/list';
-import ListExample from '../../app/vue/examples/list.vue';
+import ListExample from '../../apps/docs/src/examples/vue/list.vue';
 
 test('caller classes can replace the native marker default', async () => {
   const view = await render(List, {

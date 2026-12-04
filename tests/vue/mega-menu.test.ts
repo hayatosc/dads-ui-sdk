@@ -7,7 +7,7 @@ import MegaMenu, {
   MegaMenuLink,
   MegaMenuSection,
 } from '@dads-ui/vue/mega-menu';
-import MegaMenuExample from '../../app/vue/examples/mega-menu.vue';
+import MegaMenuExample from '../../apps/docs/src/examples/vue/mega-menu.vue';
 
 const navigationName = '手続メニュー';
 
@@ -186,5 +186,36 @@ test('MegaMenu example disposes wide and compact DOM and keeps the signed-in and
     expect(location.hash).toBe('#account');
   } finally {
     history.replaceState(history.state, '', originalUrl);
+  }
+});
+
+test('Vue MegaMenu uses a shared viewport anchored to the whole navigation list', async () => {
+  await page.viewport(1280, 1000);
+  try {
+    const view = await render(MegaMenuExample);
+    const nav = view.getByRole('navigation', { name: navigationName });
+    const trigger = nav.getByRole('button', { name: '窓口案内' });
+    const list = nav.element().querySelector('[data-slot="navigation-menu-list"]');
+    if (!list) throw new Error('Expected navigation menu list');
+    await expect.element(trigger).toHaveStyle({ minHeight: '64px' });
+    await trigger.click();
+    const viewport = nav.element().querySelector('[data-slot="navigation-menu-viewport"]');
+    if (!viewport) throw new Error('Expected navigation menu viewport');
+    expect(getComputedStyle(viewport).borderTopWidth).toBe('1px');
+    expect(getComputedStyle(viewport).overflowY).toBe('auto');
+    await expect
+      .element(nav.getByRole('link', { name: '窓口案内の概要' }))
+      .toHaveAttribute('href', '#visiting');
+    await expect
+      .poll(() => {
+        const panelBox = viewport.getBoundingClientRect();
+        const listBox = list.getBoundingClientRect();
+        return (
+          Math.abs(panelBox.x - listBox.x) <= 1 && Math.abs(panelBox.width - listBox.width) <= 1
+        );
+      })
+      .toBe(true);
+  } finally {
+    await page.viewport(1280, 900);
   }
 });

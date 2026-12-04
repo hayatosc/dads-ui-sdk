@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
 import PageNavigation from '@dads-ui/vue/page-navigation';
-import PageNavigationExample from '../../app/vue/examples/page-navigation.vue';
+import PageNavigationExample from '../../apps/docs/src/examples/vue/page-navigation.vue';
 
 const href = (page: number) => `?component=page-navigation&page=${page}`;
 

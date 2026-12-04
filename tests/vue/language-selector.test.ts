@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
 import LanguageSelector from '@dads-ui/vue/language-selector';
-import LanguageSelectorExample from '../../app/vue/examples/language-selector.vue';
+import LanguageSelectorExample from '../../apps/docs/src/examples/vue/language-selector.vue';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '#guide-ja' },
@@ -215,3 +215,44 @@ test.each([
     }
   },
 );
+
+test('the Vue language selector navigates to the English catalogue example', async () => {
+  const originalUrl = window.location.href;
+  const view = await render(LanguageSelectorExample);
+  const trigger = view.getByRole('button', { name: 'Language' });
+  const panel = view.getByRole('dialog', { name: 'Language' });
+  const english = panel.getByRole('link', { name: 'English' });
+
+  let navigatedHref: string | null = null;
+  const interceptNavigation = (event: MouseEvent) => {
+    if (event.defaultPrevented) return;
+    const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (anchor instanceof HTMLAnchorElement) {
+      event.preventDefault();
+      navigatedHref = anchor.getAttribute('href');
+      window.history.pushState(null, '', anchor.href);
+    }
+  };
+  window.addEventListener('click', interceptNavigation);
+  try {
+    await trigger.click();
+    await english.click();
+    expect(navigatedHref).toBe('?component=language-selector&lang=en');
+    expect(window.location.search).toBe('?component=language-selector&lang=en');
+    await view.unmount();
+
+    const reloaded = await render(LanguageSelectorExample);
+    const reloadedTrigger = reloaded.getByRole('button', { name: 'Language' });
+    const reloadedPanel = reloaded.getByRole('dialog', { name: 'Language' });
+    const reloadedEnglish = reloadedPanel.getByRole('link', { name: 'English' });
+    await expect
+      .element(reloaded.getByRole('heading', { level: 2, name: 'Visitor information' }))
+      .toHaveAttribute('lang', 'en');
+    await reloadedTrigger.click();
+    await expect.element(reloadedEnglish).toHaveAttribute('aria-current', 'true');
+    expect(reloadedPanel.element().querySelectorAll('[aria-current="true"]')).toHaveLength(1);
+  } finally {
+    window.removeEventListener('click', interceptNavigation);
+    window.history.replaceState(window.history.state, '', originalUrl);
+  }
+});

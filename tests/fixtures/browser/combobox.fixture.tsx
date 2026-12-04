@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Combobox } from '@dads-ui/react/combobox';
 
-const params = new URLSearchParams(location.search);
-const initial = params.get('default');
-
 export default function ComboboxForm() {
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('default');
   const [value, setValue] = useState(initial);
   const [options, setOptions] = useState(['A', 'B']);
   const [disabled, setDisabled] = useState(false);

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { List } from '@dads-ui/react/list';
-import ListExample from '../../app/react/examples/list';
+import ListExample from '../../apps/docs/src/examples/react/list';
 
 test('caller classes can replace the native marker default', async () => {
   const screen = await render(

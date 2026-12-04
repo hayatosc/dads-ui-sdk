@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
 import Toc, { type TocItem } from '@dads-ui/vue/toc';
-import TocExample from '../../app/vue/examples/toc.vue';
+import TocExample from '../../apps/docs/src/examples/vue/toc.vue';
 
 const headingName = 'このページの目次';
 

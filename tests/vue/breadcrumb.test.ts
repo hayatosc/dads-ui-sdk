@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
-import { defineComponent, h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import Breadcrumb from '@dads-ui/vue/breadcrumb';
-import BreadcrumbExample from '../../app/vue/examples/breadcrumb.vue';
+import BreadcrumbExample from '../../apps/docs/src/examples/vue/breadcrumb.vue';
 
 const home = { href: '#trail-home', label: '案内トップ' };
 const forms = { href: '#trail-forms', label: '手続き一覧' };
@@ -112,4 +112,54 @@ test('Breadcrumb supports a visible label, caller attrs, scoped content and a cu
   await expect.element(item).toHaveAttribute('aria-current', 'page');
   expect(item.element().querySelector('em')?.textContent).toBe(current);
   expect(nav.element().querySelector('svg')).toBeNull();
+});
+
+test('Vue breadcrumb marks the ancestor as current after following its link', async () => {
+  const originalUrl = location.href;
+  history.replaceState(history.state, '', '?component=breadcrumb');
+  try {
+    const view = await render(
+      defineComponent(() => {
+        const revision = ref(0);
+        return () =>
+          h(
+            'div',
+            {
+              onClick: (event: MouseEvent) => {
+                const link =
+                  event.target instanceof Element ? event.target.closest('a[href]') : null;
+                const href = link?.getAttribute('href');
+                if (!href?.startsWith('?')) return;
+                event.preventDefault();
+                history.replaceState(history.state, '', href);
+                revision.value++;
+              },
+            },
+            [
+              h(BreadcrumbExample, { key: `trail-${revision.value}`, trailOnly: true }),
+              h('main', [
+                h('h1', 'パンくずリスト'),
+                h(BreadcrumbExample, { key: `example-${revision.value}` }),
+              ]),
+            ],
+          );
+      }),
+    );
+    const trail = view.getByRole('navigation', { name: '現在位置', exact: true });
+    const main = view.getByRole('main');
+    expect(trail.element().querySelector('[aria-current="page"]')?.textContent).toBe('転居の届出');
+    expect(main.getByRole('navigation', { name: '現在位置' }).elements()).toHaveLength(0);
+    expect(
+      trail.element().compareDocumentPosition(main.element()) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0);
+    await expect.element(main.getByRole('heading', { level: 1 })).toBeVisible();
+    trail.getByRole('link', { name: '手続き一覧', exact: true }).element().focus();
+    await userEvent.keyboard('{Enter}');
+    expect(location.search).toBe('?component=breadcrumb&section=forms');
+    const current = trail.element().querySelectorAll('[aria-current="page"]');
+    expect(current).toHaveLength(1);
+    expect(current[0]?.textContent).toBe('手続き一覧');
+  } finally {
+    history.replaceState(history.state, '', originalUrl);
+  }
 });

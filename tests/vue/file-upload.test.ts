@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { createApp, h, KeepAlive, nextTick, shallowRef, Teleport } from 'vue';
 import { render } from 'vitest-browser-vue';
 import FileUpload from '@dads-ui/vue/file-upload';
-import Example from '../../app/vue/examples/file-upload.vue';
+import Example from '../../apps/docs/src/examples/vue/file-upload.vue';
 
 const pdf = (name: string, bytes = 1) =>
   new File([new Uint8Array(bytes)], name, { type: 'application/pdf' });

@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h, shallowRef } from 'vue';
 import HamburgerMenuButton from '@dads-ui/vue/hamburger-menu-button';
-import HamburgerMenuButtonExample from '../../app/vue/examples/hamburger-menu-button.vue';
+import HamburgerMenuButtonExample from '../../apps/docs/src/examples/vue/hamburger-menu-button.vue';
 
 test('HamburgerMenuButton names the available action and controls navigation with native keys', async () => {
   const view = await render(HamburgerMenuButtonExample);

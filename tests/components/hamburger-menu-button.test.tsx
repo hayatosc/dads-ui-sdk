@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import HamburgerMenuButtonExample from '../../app/react/examples/hamburger-menu-button';
+import HamburgerMenuButtonExample from '../../apps/docs/src/examples/react/hamburger-menu-button';
 
 test('the labelled hamburger toggles the controlled navigation using native button keys', async () => {
   const screen = await render(<HamburgerMenuButtonExample />);

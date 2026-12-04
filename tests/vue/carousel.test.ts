@@ -7,7 +7,7 @@ import Carousel, {
   CarouselSlidePanel,
   type CarouselSlide,
 } from '@dads-ui/vue/carousel';
-import CarouselExample from '../../app/vue/examples/carousel.vue';
+import CarouselExample from '../../apps/docs/src/examples/vue/carousel.vue';
 import { expectIgnoredAlternateArrow } from '../alternate-arrow';
 
 const alts = ['港に浮かぶヨット', '川に架かる赤い橋', '水平線に並ぶ緑の島'];
@@ -245,4 +245,43 @@ test('Carousel narrow layout uses its custom heading level and preserves selecti
   await view.rerender({ slides: [one, three] });
   await expect.element(carousel.getByRole('status')).toHaveTextContent('スライド1 / 2：One');
   await expect.element(carousel.getByRole('img')).toHaveAccessibleName('One');
+});
+
+test('Vue carousel example has room for wide navigation on desktop', async () => {
+  await page.viewport(1280, 900);
+  try {
+    const view = await render(CarouselExample);
+    const carousel = view.getByRole('region', { name: '海辺の風景' });
+    const tabs = carousel.getByRole('tablist', { name: 'スライド選択' });
+    await expect.element(tabs).toBeVisible();
+    expect(tabs.getByRole('tab').elements()).toHaveLength(3);
+    await expect.element(carousel.getByRole('tabpanel', { name: 'スライド1' })).toBeVisible();
+    await expect
+      .element(carousel.getByRole('button', { name: '次のスライド', exact: true }))
+      .toBeVisible();
+    await expect
+      .element(carousel.getByRole('button', { name: '前のスライド', exact: true }))
+      .not.toBeInTheDocument();
+  } finally {
+    await page.viewport(1280, 900);
+  }
+});
+
+test('Vue carousel example shows paging without horizontal overflow on a phone', async () => {
+  await page.viewport(320, 740);
+  try {
+    const view = await render(CarouselExample);
+    const carousel = view.getByRole('region', { name: '海辺の風景' });
+    await expect
+      .element(carousel.getByRole('button', { name: '前のスライド', exact: true }))
+      .toBeVisible();
+    await expect
+      .element(carousel.getByRole('button', { name: '次のスライド', exact: true }))
+      .toBeVisible();
+    await expect.element(carousel.getByRole('tablist')).not.toBeInTheDocument();
+    expect(carousel.element().scrollWidth).toBeLessThanOrEqual(carousel.element().clientWidth);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+  } finally {
+    await page.viewport(1280, 900);
+  }
 });

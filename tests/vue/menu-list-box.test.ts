@@ -5,7 +5,7 @@ import { h, shallowRef } from 'vue';
 import { MenuSub, MenuSubContent, MenuSubTrigger } from '@ui-sdk/vue/menu';
 import MenuList, { MenuListButton } from '@dads-ui/vue/menu-list';
 import MenuListBox, { MenuListBoxItem } from '@dads-ui/vue/menu-list-box';
-import MenuListBoxExample from '../../app/vue/examples/menu-list-box.vue';
+import MenuListBoxExample from '../../apps/docs/src/examples/vue/menu-list-box.vue';
 
 test('MenuListBox click puts only the active item in the tab order and selection restores focus', async () => {
   const view = await render(MenuListBoxExample);

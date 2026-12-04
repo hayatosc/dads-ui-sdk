@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
-import { h } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigation';
-import StepNavigationExample from '../../app/vue/examples/step-navigation.vue';
+import StepNavigationExample from '../../apps/docs/src/examples/vue/step-navigation.vue';
 
 function stepNumber(step: Element) {
   const number = step.querySelector('span:has(+ span):nth-child(2)');
@@ -153,4 +153,54 @@ test('StepNavigation example keeps its destinations and current step across resp
   await expect.element(nav).toHaveAttribute('data-orientation', 'vertical');
   await expect.element(current).toHaveAttribute('aria-current', 'step');
   await expect.element(completed).toBeVisible();
+});
+
+test('Vue step navigation restores progress from the step destination', async () => {
+  const originalUrl = location.href;
+  history.replaceState(history.state, '', '?component=step-navigation');
+  try {
+    const view = await render(
+      defineComponent(() => {
+        const revision = ref(0);
+        return () =>
+          h(
+            'div',
+            {
+              onClick: (event: MouseEvent) => {
+                const link =
+                  event.target instanceof Element ? event.target.closest('a[href]') : null;
+                const href = link?.getAttribute('href');
+                if (!href?.startsWith('?')) return;
+                event.preventDefault();
+                history.replaceState(history.state, '', href);
+                revision.value++;
+              },
+            },
+            [h(StepNavigationExample, { key: revision.value })],
+          );
+      }),
+    );
+    const steps = view.getByRole('navigation', { name: '来庁の準備' });
+    expect(steps.element().querySelector('li[aria-current="step"]')?.textContent).toContain(
+      '窓口の確認',
+    );
+
+    await steps.getByRole('link', { name: /完了.*書類の準備/ }).click();
+    expect(location.search).toBe('?component=step-navigation&step=documents');
+    const first = view.getByRole('region', { name: '来庁の準備' });
+    await expect.element(first).toBeVisible();
+    expect(first.element().querySelector('li[aria-current="step"]')?.textContent).toContain(
+      '書類の準備',
+    );
+    expect(first.getByRole('link').elements()).toHaveLength(0);
+
+    await view.getByRole('link', { name: '次へ：窓口の確認', exact: true }).click();
+    expect(location.search).toBe('?component=step-navigation&step=office');
+    await expect.element(steps).toBeVisible();
+    expect(steps.element().querySelector('li[aria-current="step"]')?.textContent).toContain(
+      '窓口の確認',
+    );
+  } finally {
+    history.replaceState(history.state, '', originalUrl);
+  }
 });

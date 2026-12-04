@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h, shallowRef } from 'vue';
 import NotificationBanner, { NotificationBannerStatus } from '@dads-ui/vue/notification-banner';
-import NotificationBannerExample from '../../app/vue/examples/notification-banner.vue';
+import NotificationBannerExample from '../../apps/docs/src/examples/vue/notification-banner.vue';
 
 const noticeKey = 'dads-example:counter-hours:2026-09';
 
@@ -214,4 +214,51 @@ test('NotificationBannerStatus updates a pre-mounted alert without changing focu
   await expect.element(alert).toHaveTextContent('セッションが切断されました。');
   expect(alert.element()).toBe(node);
   await expect.element(check).toHaveFocus();
+});
+
+test('NotificationBanner keeps the action palette local and above normal stylesheet declarations', async () => {
+  localStorage.removeItem(noticeKey);
+  const styles: HTMLStyleElement[] = [];
+  const addStyle = (content: string) => {
+    const tag = document.createElement('style');
+    tag.textContent = content;
+    document.head.append(tag);
+    styles.push(tag);
+  };
+  try {
+    const view = await render(NotificationBannerExample);
+    const link = view.getByRole('link', { name: '新しい受付時間を確認する' });
+    // Move the pointer outside the stretched-link banner so a leftover hover from an earlier test does not trigger :hover.
+    await view.getByRole('heading', { name: '新しい受付時間' }).hover();
+    await expect.element(link).toHaveStyle({ backgroundColor: 'rgb(0, 23, 193)' });
+    addStyle('section[data-style][aria-labelledby] > div:has(> a) { --color-key-900: red; }');
+    await expect.element(link).toHaveStyle({ backgroundColor: 'rgb(0, 23, 193)' });
+    addStyle('section[data-style][aria-labelledby] { --color-primitive-blue-900: green; }');
+    await expect.element(link).toHaveStyle({ backgroundColor: 'rgb(0, 128, 0)' });
+  } finally {
+    for (const tag of styles) tag.remove();
+    localStorage.removeItem(noticeKey);
+  }
+});
+
+test('NotificationBanner preserves physical heading margins in vertical writing', async () => {
+  localStorage.removeItem(noticeKey);
+  const tag = document.createElement('style');
+  tag.textContent =
+    '@layer components { section[data-style][aria-labelledby] > :is(h2, h3, h4, h5, h6) { writing-mode: vertical-rl; margin: 12px; } }';
+  try {
+    const view = await render(NotificationBannerExample);
+    const heading = view.getByRole('heading', { name: /受付時間を変更します/ });
+    await expect.element(heading).toBeVisible();
+    document.head.append(tag);
+    await expect.element(heading).toHaveStyle({
+      marginTop: '0px',
+      marginBottom: '0px',
+      marginLeft: '12px',
+      marginRight: '12px',
+    });
+  } finally {
+    tag.remove();
+    localStorage.removeItem(noticeKey);
+  }
 });
