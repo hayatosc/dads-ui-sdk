@@ -1,6 +1,6 @@
 ---
 title: "プログレスインジケーター"
-description: "Represent known progress with its exact finite value clamped to 0–100. Round only the visible percentage, not the accessible value or the fill. Distinguish an unknown wait from zero or completion."
+description: "判明している進捗を 0〜100 の正確な値で表し、画面表示の丸めと支援技術への値・バー幅を混同しません。進捗不明の待機状態も区別します。"
 componentId: "progress-indicator"
 group: "display"
 guideUrl: "https://design.digital.go.jp/dads/components/progress-indicator/"
@@ -14,9 +14,9 @@ guideUrl: "https://design.digital.go.jp/dads/components/progress-indicator/"
 
 ## 振る舞い・アクセシビリティ検証
 
-- Expose a named progressbar without aria-valuenow when indeterminate
-- At 99.6, expose 99.6 and render a 99.6% fill even if the printed label is 100%; reserve the completion announcement for the end of the task
-- Check fractional values, both bounds, indeterminate transitions and reduced motion
+- 進捗不明（indeterminate）のときは名前付き progressbar から aria-valuenow を外す
+- 99.6% のとき表示が 100% に丸められても、aria-valuenow とバー幅は 99.6 を保ち、完了通知は処理終了時に行う
+- 小数値、0 と 100 の境界、不明状態からの遷移、視差効果低減時の表示を確認する
 
 ## 公式リファレンス
 

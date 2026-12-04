@@ -1,6 +1,6 @@
 ---
 title: "タブ"
-description: "Offer three patterns: service links in the native Tab order (default), an application tablist with arrow-key selection, and ordinary links between pages."
+description: "通常 Tab 順のサービスタブ（既定）、矢印キー操作のアプリケーションタブ、ページ遷移用リンクタブの 3 方式に対応します。"
 componentId: "tab"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/tab/"
@@ -14,10 +14,10 @@ guideUrl: "https://design.digital.go.jp/dads/components/tab/"
 
 ## 振る舞い・アクセシビリティ検証
 
-- Tab to each service link without selecting it; Enter sets aria-current, reveals its target panel and focuses its heading one level below the section
-- Application Tab enters the group once; arrow navigation moves focus, with selection following automatically or only after manual activation
-- The selected application tab labels its single visible panel; a disabled tab cannot be activated
-- Page links have real destinations and aria-current=page on the current page; Enter and browser Back navigate without switching local panels
+- サービスタブは Tab で各リンクへ移動でき、Enter で aria-current を付与して対象パネルを表示し、パネル見出しへフォーカスする
+- アプリケーションタブは Tab でグループへ 1 回だけ入り、矢印キーでフォーカス移動（自動または手動切替）できる
+- 選択中のアプリケーションタブが表示パネルの名前になり、無効なタブは実行できない
+- リンクタブは実 URL と現在ページの aria-current=page を持ち、Enter やブラウザの戻る操作で通常の画面遷移を行う
 
 ## 公式リファレンス
 

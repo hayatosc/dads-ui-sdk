@@ -1,6 +1,6 @@
 ---
 title: "メニューリストボックス"
-description: "A labelled opener reveals a collection of menu items; keep closed items out of the focus order."
+description: "ラベル付きの開閉ボタンからメニュー項目群を表示し、閉じている項目はフォーカス順から外します。"
 componentId: "menu-list-box"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/menu-list-box/"
@@ -14,9 +14,9 @@ guideUrl: "https://design.digital.go.jp/dads/components/menu-list-box/"
 
 ## 振る舞い・アクセシビリティ検証
 
-- Click focuses the first item, the only item with tabindex=0; Down moves to the second and Enter executes it, closes and restores the opener
-- Open with Down or Up at the first or last item; navigate, dismiss with Escape and follow native links
-- Communicate open/closed state and keep disabled commands from executing
+- クリックで先頭項目（唯一の tabindex=0）にフォーカスし、下キーで次項目へ移り、Enter で実行して閉じたあとボタンへ戻る
+- 下・上キーで先頭または末尾項目を開き、矢印キー移動・Escape 解除・通常リンク遷移ができる
+- 開閉状態が伝わり、無効な項目は実行されない
 
 ## 公式リファレンス
 

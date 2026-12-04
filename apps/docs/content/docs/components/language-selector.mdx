@@ -1,6 +1,6 @@
 ---
 title: "ランゲージセレクター"
-description: "Expose the current language and named native links. Enter or Space toggles the list without moving focus off the opener; arrows navigate only while open."
+description: "現在の言語と各言語へのリンクを提示します。Enter や Space でフォーカスを保ったまま開閉し、開いている間だけ矢印キーで移動できます。"
 componentId: "language-selector"
 group: "interaction"
 guideUrl: "https://design.digital.go.jp/dads/components/language-selector/"
@@ -14,10 +14,10 @@ guideUrl: "https://design.digital.go.jp/dads/components/language-selector/"
 
 ## 振る舞い・アクセシビリティ検証
 
-- Closed Up/Down keep the opener focused and do not prevent the browser default
-- While open, Down/Up on the opener enter the first/last link; arrows wrap and Home/End move to the extremes
-- Escape closes and restores opener focus; Tab follows the links in reading order
-- Identify the current language, visible autonyms and target languages; native link activation follows its destination
+- 閉じている間の上下キーは開閉ボタンにフォーカスを保ち、ブラウザ標準のスクロールを妨げない
+- 開いている間に開閉ボタンで下・上キーを押すと先頭・末尾のリンクへ移り、矢印キーで循環、Home・End で両端へ移動できる
+- Escape キーで閉じて開閉ボタンへフォーカスを戻し、Tab キーは読み上げ順にリンクをたどる
+- 現在の言語、各言語の表記、遷移先が判別でき、リンク実行で対象ページへ移動する
 
 ## 公式リファレンス
 

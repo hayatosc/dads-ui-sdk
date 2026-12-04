@@ -1,6 +1,6 @@
 ---
 title: "日付ピッカー／カレンダー"
-description: "Provide consolidated and separated direct date input, an optional popup and a standalone calendar. Without explicit bounds the calendar spans from the previous local anniversary up to, but not including, the next. Today selects the local date; Clear removes the selection."
+description: "1 枠または分割枠での直接入力に加え、ポップアップや単体カレンダーで日付を選べます。範囲未指定時は前後 1 年の範囲を表示し、「今日」で当日選択、「クリア」で選択解除します。"
 componentId: "date-picker"
 group: "forms"
 guideUrl: "https://design.digital.go.jp/dads/components/date-picker/"
@@ -14,15 +14,15 @@ guideUrl: "https://design.digital.go.jp/dads/components/date-picker/"
 
 ## 振る舞い・アクセシビリティ検証
 
-- Choose a date using a keyboard and observe the input value
-- Navigate across a month boundary
-- Reject or explain invalid dates
-- Dismiss and return focus
-- In the standalone grid, use the keyboard to select Today from another month and Clear to return to no selection
-- Do not select Today outside an explicit date range or when disabled
-- In the popup, compare year options and selection immediately before, on and after each default boundary; an explicit max remains inclusive
-- Open a year/month draft with no day at that month or the nearest allowed month; do not select or submit a day until the user chooses it
-- Submit valid direct input in either layout without rendering a calendar trigger or applying the implicit navigation range
+- キーボードで日付を選び、入力欄に反映されることを確認できる
+- 月をまたいでカレンダーを移動できる
+- 不正な日付は拒否するか理由を説明する
+- ポップアップを閉じたあと元の要素へフォーカスが戻る
+- 単体カレンダーでは別月からキーボードで「今日」を選び、「クリア」で未選択に戻せる
+- 指定範囲外や無効状態では「今日」を選べない
+- ポップアップの年選択で既定境界の前後を正しく扱い、明示的な上限日も選択できる
+- 年・月だけ入力済みの状態で開いたときは該当月または許容範囲の最も近い月を表示し、利用者が選ぶまで日を確定しない
+- カレンダーボタンを出さない直接入力構成でも、妥当な日付をそのまま送信できる
 
 ## 公式リファレンス
 
