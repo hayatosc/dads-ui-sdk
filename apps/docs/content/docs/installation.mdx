@@ -1,30 +1,30 @@
 ---
 title: インストール
-description: shadcn / shadcn-vue CLI を使って React または Vue プロジェクトに DADS コンポーネントを取り込む手順です。
+description: shadcn または shadcn-vue の CLI を使い、React・Vue プロジェクトへ DADS コンポーネントを取り込む手順です。
 ---
 
-このレジストリは `shadcn`（React）および `shadcn-vue`（Vue）のカスタムレジストリ仕様に対応しています。
+このレジストリは `shadcn`（React）と `shadcn-vue`（Vue）のカスタムレジストリ仕様に対応しています。
 
 ## 前提条件
 
-- **Tailwind CSS v4** が導入された React 19 または Vue 3 プロジェクト
+- Tailwind CSS v4 を導入した React 19 または Vue 3 プロジェクト
 - レジストリ JSON（`/r/registry.json` または `/r/vue/registry.json`）へアクセスできる環境
 
 ## 1. テーマと基本トークンの導入
 
-コンポーネントを追加すると `dads-theme`（トークン・ユーティリティ）およびライセンス表記が依存関係として自動的に取り込まれます。単体で先に取り込むこともできます。
+コンポーネントを追加すると、`dads-theme`（トークンとユーティリティ）とライセンス表記が依存関係として自動で取り込まれます。先に単体で導入することもできます。
 
 <InstallCommand id="dads-theme" />
 
 ## 2. コンポーネントの追加
 
-必要なコンポーネントを指定して取り込みます。例えばボタンを追加する場合は次のコマンドを実行します。
+必要なコンポーネントを指定して取り込みます。たとえばボタンを追加する場合は、次のコマンドを実行します。
 
 <InstallCommand id="button" />
 
-## 3. コンポーネントの利用
+## 3. コンポーネントの使い方
 
-取り込んだファイルはプロジェクト内のソースコードとして直接インポートして利用できます。
+取り込んだファイルは、プロジェクト内のソースコードとしてそのままインポートできます。
 
 ```tsx
 import { Button } from '@/components/ui/dads/button';
