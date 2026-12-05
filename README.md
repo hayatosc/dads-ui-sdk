@@ -30,7 +30,7 @@ nr test:dads
 
 `init` detects the framework, writes `dads.json`, installs the theme, wires it into your global stylesheet after `@import 'tailwindcss';` with the cascade order `@layer ui-sdk, theme, base, components, utilities;`, and adds a browser-mode `vitest.config.ts` plus a `test:dads` script.
 
-`add` copies each component into its own directory under `src/components/dads/`, with its contract test, and installs dependencies at exact versions. If a requested component's files were edited locally, nothing is written unless you confirm or pass `--overwrite`; edited files of dependencies are kept.
+`add` copies each component into its own directory under `src/components/dads/`, with its contract test, and installs dependencies at exact versions. Styles and logic that several components share in this repository are bundled into each component's directory, trimmed to what it uses, so editing that code in one component leaves the others unchanged. If a requested component's files were edited locally, nothing is written unless you confirm or pass `--overwrite`; edited files of dependencies are kept.
 
 The registry serves only the latest version. Run `bun scripts/registry.ts <dir>` to write it to a local directory, which `--registry` also accepts.
 

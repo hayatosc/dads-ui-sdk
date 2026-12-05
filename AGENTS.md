@@ -26,5 +26,6 @@ Unofficial source-owned DADS component registry for React and Vue (Tailwind CSS 
 - Keep `packages/tokens`, `packages/styles`, and `packages/core` free of React and Vue dependencies.
 - Never add workspace-only dependencies to installed registry source.
 - Import another item only through its index (`../<item>`). Only contract tests may import `@dads-ui/testing`.
+- Shared code in `packages/styles`, `packages/core`, and the adapters' `field-parts`, `typed-attrs`, and `details-state` is bundled into each item that uses it (`scripts/registry-bundle.ts`); keep its modules to plain top-level declarations.
 - Do not weaken or suppress type/lint checks.
 - Write repository documentation and code comments in English.

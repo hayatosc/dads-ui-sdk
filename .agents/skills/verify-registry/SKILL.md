@@ -73,7 +73,7 @@ What this layer validates:
   - Generated CSS reproduces `packages/tokens/tokens.json` while preserving live CSS custom property alias references.
   - Installed DADS utilities and custom variants coexist with consumer Tailwind definitions without colliding or resetting consumer namespaces.
 - **Registry graph & packaging invariants**:
-  - Both React and Vue registries form complete, acyclic dependency graphs with matching pinned third-party dependencies, identical editable recipes/models across adapters, verbatim license notices from `licenses/`, and zero workspace-only dependency leaks.
+  - Both React and Vue registries form complete, acyclic dependency graphs with matching pinned third-party dependencies, every declaration of the editable recipes/models in both adapters, shared code bundled into each item rather than installed as a shared item, installed items that type-check on their own (`tests/unit/registry-typecheck.test.ts`), verbatim license notices from `licenses/`, and zero workspace-only dependency leaks.
 - **Component logic & real-browser rendering**:
   - Portable interaction models (`tests/unit/*.model.test.ts`) and mounted React (`tests/components/`) and Vue (`tests/vue/`) specs run in headless Chromium via Vitest Browser Mode.
 
