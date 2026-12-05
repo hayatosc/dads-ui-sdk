@@ -11,8 +11,8 @@ export async function detectPackageManager(cwd: string): Promise<Agent> {
 }
 
 // Registry items pin exact versions; keep them exact instead of widening to a caret range.
-const saveFlags: Partial<Record<Agent, { exact: string; dev: string }>> = {
-  npm: { exact: '-E', dev: '-D' },
+const saveFlags: Partial<Record<Agent, { exact: string; dev: string; quiet?: string[] }>> = {
+  npm: { exact: '-E', dev: '-D', quiet: ['--no-audit', '--no-fund'] },
   pnpm: { exact: '-E', dev: '-D' },
   'pnpm@6': { exact: '-E', dev: '-D' },
   yarn: { exact: '-E', dev: '-D' },
@@ -23,7 +23,13 @@ const saveFlags: Partial<Record<Agent, { exact: string; dev: string }>> = {
 export function installCommand(agent: Agent, specs: readonly string[], dev: boolean) {
   const flags = saveFlags[agent];
   const command =
-    flags && resolveCommand(agent, 'add', [flags.exact, ...(dev ? [flags.dev] : []), ...specs]);
+    flags &&
+    resolveCommand(agent, 'add', [
+      flags.exact,
+      ...(dev ? [flags.dev] : []),
+      ...(flags.quiet ?? []),
+      ...specs,
+    ]);
   if (!command)
     throw new Error(`dads cannot install packages with ${agent}. Install: ${specs.join(' ')}`);
   return command;
@@ -51,15 +57,37 @@ export function missingPackages(cwd: string, specs: Iterable<string>) {
   return [...new Set(specs)].filter((spec) => !listed.has(packageName(spec))).sort();
 }
 
-export function installPackages(cwd: string, agent: Agent, specs: readonly string[], dev: boolean) {
-  if (!specs.length) return;
-  const { command, args } = installCommand(agent, specs, dev);
-  const result = spawnSync(command, args, {
-    cwd,
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-  });
-  if (result.error) throw result.error;
-  if (result.status !== 0)
-    throw new Error(`${command} ${args.join(' ')} exited with ${result.status}`);
+export interface PackageSet {
+  runtime: readonly string[];
+  dev: readonly string[];
+}
+
+/**
+ * Installs runtime packages, then dev packages. A failure names the commands still to run,
+ * because the files that need the packages are already in place.
+ */
+export function installPackages(cwd: string, agent: Agent, { runtime, dev }: PackageSet) {
+  const commands = [
+    ...(runtime.length ? [installCommand(agent, runtime, false)] : []),
+    ...(dev.length ? [installCommand(agent, dev, true)] : []),
+  ];
+  for (const [step, { command, args }] of commands.entries()) {
+    // Windows resolves package manager shims (npm.cmd) only through a shell; specs are validated.
+    const result = spawnSync(command, args, {
+      cwd,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    });
+    if (result.error || result.status !== 0) {
+      const reason = result.error ? result.error.message : `exit code ${result.status}`;
+      const remaining = commands
+        .slice(step)
+        .map((rest) => `  ${[rest.command, ...rest.args].join(' ')}`)
+        .join('\n');
+      throw new Error(
+        `Installing packages failed (${reason}). The files are in place; finish with:\n${remaining}`,
+        { cause: result.error },
+      );
+    }
+  }
 }

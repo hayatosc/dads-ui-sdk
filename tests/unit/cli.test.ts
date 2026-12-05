@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -195,8 +204,165 @@ await test('init records the framework, installs the theme and wires the stylesh
       dependencies: { vue: '*' },
       scripts: { 'test:dads': 'vitest run src/components/dads' },
     });
-    await assert.rejects(init({ cwd, registry, install: false, log: quiet }), /already exists/);
+    await assert.rejects(
+      init({ cwd, registry, install: false, log: quiet }),
+      /already exists; rerun with --force/,
+    );
   } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('an interrupted init leaves no dads.json and can simply run again', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+  const partial = mkdtempSync(join(tmpdir(), 'dads-partial-'));
+  try {
+    cpSync(registry, partial, { recursive: true });
+    rmSync(join(partial, 'react/dads-testing.json'));
+    writeFileSync(
+      join(cwd, 'package.json'),
+      JSON.stringify({ name: 'app', dependencies: { react: '*' } }),
+    );
+    await assert.rejects(
+      init({ cwd, registry: partial, install: false, log: quiet }),
+      /dads-testing\.json/,
+    );
+    assert.equal(existsSync(join(cwd, 'dads.json')), false);
+    assert.equal(existsSync(join(cwd, 'src')), false, 'nothing is copied when a download fails');
+    await assert.rejects(
+      init({ cwd, registry, css: 'src/missing.css', install: false, log: quiet }),
+      /src\/missing\.css does not exist/,
+    );
+
+    await init({ cwd, registry, install: false, log: quiet });
+    assert.ok(existsSync(join(cwd, 'dads.json')));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+    rmSync(partial, { recursive: true, force: true });
+  }
+});
+
+await test('a forced init keeps dads.json values and the edited theme', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+  try {
+    writeFileSync(
+      join(cwd, 'package.json'),
+      JSON.stringify({ name: 'app', dependencies: { vue: '*' } }),
+    );
+    await init({ cwd, registry, components: 'src/ui', install: false, log: quiet });
+    const tokens = join(cwd, 'src/ui/dads-theme/tokens.css');
+    writeFileSync(tokens, ':root { --color-primitive-blue-900: #0017c1; }\n');
+
+    let asked = false;
+    await assert.rejects(
+      init({
+        cwd,
+        registry,
+        install: false,
+        log: quiet,
+        confirmReplaceConfig: async () => ((asked = true), false),
+      }),
+      /--force/,
+    );
+    assert.ok(asked);
+    await init({ cwd, registry, force: true, install: false, log: quiet });
+    assert.equal(JSON.parse(readFileSync(join(cwd, 'dads.json'), 'utf8')).components, 'src/ui');
+    assert.equal(readFileSync(tokens, 'utf8'), ':root { --color-primitive-blue-900: #0017c1; }\n');
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('unknown component names fail before any download and suggest close names', async () => {
+  const cwd = project('react');
+  try {
+    await assert.rejects(
+      add({ cwd, names: ['buton', 'checkbox'], install: false, log: quiet }),
+      /buton \(did you mean button\?\)/,
+    );
+    assert.equal(existsSync(join(cwd, 'src')), false);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('a dry run reports the plan without writing files', async () => {
+  const cwd = project('vue');
+  const lines: string[] = [];
+  try {
+    const result = await add({
+      cwd,
+      names: ['button'],
+      dryRun: true,
+      log: (line) => lines.push(line),
+    });
+    assert.equal(existsSync(join(cwd, 'src')), false);
+    assert.deepEqual(result.written, []);
+    assert.ok(lines.some((line) => line.startsWith('Would create')));
+    assert.ok(lines.some((line) => line.includes('cn@0.5.2')));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('remote registry failures name the URL and the cause', async () => {
+  const server = createServer((request, response) => {
+    const path = request.url ?? '/';
+    if (path.startsWith('/ok/')) {
+      const file = join(registry, path.slice('/ok/'.length));
+      if (existsSync(file)) {
+        response.writeHead(200, { 'content-type': 'application/json' });
+        response.end(readFileSync(file));
+        return;
+      }
+    }
+    if (path.startsWith('/private/')) response.writeHead(401).end();
+    else if (path.startsWith('/html/')) response.writeHead(200).end('<!doctype html>');
+    else response.writeHead(404).end();
+  });
+  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+  const address = server.address();
+  assert.ok(address !== null && typeof address === 'object');
+  const { port } = address;
+  const cwd = project('react');
+  try {
+    const at = (base: string) => {
+      writeFileSync(
+        join(cwd, 'dads.json'),
+        JSON.stringify({ framework: 'react', registry: `http://127.0.0.1:${port}/${base}` }),
+      );
+      return add({ cwd, names: ['button'], install: false, log: quiet });
+    };
+    await assert.rejects(
+      at('missing'),
+      /answered 404 Not Found for http:\S+\/react\/registry\.json/,
+    );
+    await assert.rejects(at('private'), /refused \S+ \(401\)/);
+    await assert.rejects(at('html'), /did not return JSON/);
+    const result = await at('ok');
+    assert.equal(result.items[0], 'button');
+    server.closeAllConnections();
+    server.close();
+    await assert.rejects(at('ok'), /Could not reach the registry/);
+  } finally {
+    server.close();
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('a failed package install names the commands left to run', async () => {
+  const cwd = project('react');
+  const path = process.env.PATH;
+  try {
+    writeFileSync(join(cwd, 'package-lock.json'), '{}');
+    process.env.PATH = '';
+    await assert.rejects(
+      add({ cwd, names: ['button'], log: quiet }),
+      /The files are in place; finish with:\n {2}npm i -E --no-audit --no-fund cn@0\.5\.2\n {2}npm i -E -D/,
+    );
+    assert.ok(existsSync(join(cwd, 'src/components/dads/button/button.tsx')));
+  } finally {
+    process.env.PATH = path;
     rmSync(cwd, { recursive: true, force: true });
   }
 });
@@ -255,7 +421,7 @@ await test('packages install at exact versions with each package manager', () =>
     const { command, args: rest } = installCommand(...args);
     return [command, ...rest].join(' ');
   };
-  assert.equal(line('npm', ['cn@0.5.2'], false), 'npm i -E cn@0.5.2');
+  assert.equal(line('npm', ['cn@0.5.2'], false), 'npm i -E --no-audit --no-fund cn@0.5.2');
   assert.equal(line('pnpm', ['vitest@5.1.2'], true), 'pnpm add -E -D vitest@5.1.2');
   assert.equal(line('yarn@berry', ['vitest@5.1.2'], true), 'yarn add -E -D vitest@5.1.2');
   assert.equal(line('bun', ['vitest@5.1.2'], true), 'bun add --exact --dev vitest@5.1.2');

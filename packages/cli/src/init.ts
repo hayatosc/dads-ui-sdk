@@ -1,16 +1,16 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
-import { add } from './add.ts';
+import { copyItems } from './add.ts';
 import {
   configFile,
   defaultComponentsDir,
   defaultRegistry,
+  readConfig,
   writeConfig,
   type DadsConfig,
 } from './config.ts';
 import { resolveCommand } from 'package-manager-detector';
 import { detectPackageManager, installPackages, missingPackages } from './package-manager.ts';
-import { registryClient } from './registry-client.ts';
 import type { Framework } from './schema.ts';
 
 export interface InitOptions {
@@ -20,6 +20,10 @@ export interface InitOptions {
   components?: string;
   css?: string;
   install?: boolean;
+  /** Sets up again over an existing dads.json, keeping its values unless overridden. */
+  force?: boolean;
+  /** Asked when dads.json exists and `force` is unset. */
+  confirmReplaceConfig?: () => Promise<boolean>;
   log?: (message: string) => void;
 }
 
@@ -115,47 +119,74 @@ ${indent(test, 4)}
 `;
 }
 
+/** An invalid previous dads.json is replaced wholesale rather than blocking a forced setup. */
+function previousConfig(cwd: string) {
+  try {
+    return readConfig(cwd);
+  } catch {
+    return undefined;
+  }
+}
+
 export async function init({
   cwd,
-  framework = detectFramework(cwd),
-  registry = defaultRegistry,
-  components = defaultComponentsDir,
+  framework,
+  registry,
+  components,
   css,
   install = true,
+  force = false,
+  confirmReplaceConfig,
   log = console.log,
 }: InitOptions) {
-  if (existsSync(join(cwd, configFile)))
-    throw new Error(`${configFile} already exists; edit it or remove it to start over`);
-  const config: DadsConfig = { framework, registry, components };
-  const index = await registryClient(registry, framework, cwd).index();
-  writeConfig(cwd, config);
-  log(`  wrote ${configFile}`);
+  if (!existsSync(cwd)) throw new Error(`${cwd} does not exist`);
+  readManifest(cwd);
+  let previous: DadsConfig | undefined;
+  if (existsSync(join(cwd, configFile))) {
+    if (!force && !(await confirmReplaceConfig?.()))
+      throw new Error(`${configFile} already exists; rerun with --force to set up again`);
+    previous = previousConfig(cwd);
+  }
+  if (css !== undefined && !existsSync(join(cwd, css))) throw new Error(`${css} does not exist`);
+  const config: DadsConfig = {
+    framework: framework ?? previous?.framework ?? detectFramework(cwd),
+    registry: registry ?? previous?.registry ?? defaultRegistry,
+    components: components ?? previous?.components ?? defaultComponentsDir,
+  };
 
-  await add({ cwd, names: ['dads-theme', 'dads-testing'], install: false, log });
+  const copied = await copyItems({
+    cwd,
+    config,
+    names: ['dads-theme', 'dads-testing'],
+    requested: false,
+    log,
+  });
 
   const stylesheet = css ?? cssCandidates.find((path) => existsSync(join(cwd, path)));
-  const theme = posix(join(components, 'dads-theme', 'dads-theme.css'));
+  const theme = posix(join(config.components, 'dads-theme', 'dads-theme.css'));
   if (stylesheet) {
     const path = join(cwd, stylesheet);
     let specifier = posix(relative(dirname(path), join(cwd, theme)));
     if (!specifier.startsWith('.')) specifier = `./${specifier}`;
-    const wired = wireStylesheet(readFileSync(path, 'utf8'), `@import '${specifier}';`);
-    if (wired) {
+    const current = readFileSync(path, 'utf8');
+    const wired = wireStylesheet(current, `@import '${specifier}';`);
+    if (wired === current) log(`${stylesheet} already imports the DADS theme.`);
+    else if (wired) {
       writeFileSync(path, wired);
-      log(`  imported the DADS theme in ${stylesheet}`);
+      log(`Imported the DADS theme in ${stylesheet}.`);
     } else
-      log(`  ${stylesheet} has no \`@import 'tailwindcss';\`; import ${theme} after it yourself`);
-  } else log(`  import ${theme} after \`@import 'tailwindcss';\` in your global stylesheet`);
+      log(`${stylesheet} has no \`@import 'tailwindcss';\`; import ${theme} after it yourself.`);
+  } else log(`Import ${theme} after \`@import 'tailwindcss';\` in your global stylesheet.`);
 
   const existingVitest = ['vitest.config.ts', 'vitest.config.mts', 'vitest.config.js'].find(
     (file) => existsSync(join(cwd, file)),
   );
-  const include = `${posix(components)}/**/*.test.{ts,tsx}`;
+  const include = `${posix(config.components)}/**/*.test.{ts,tsx}`;
   if (existingVitest) {
     log(
-      `  ${existingVitest} exists; enable browser mode with Playwright and include '${include}'${
+      `${existingVitest} exists; enable browser mode with Playwright and include '${include}'${
         stylesheet ? ` with setupFiles ['./${stylesheet}']` : ''
-      }`,
+      }.`,
     );
   } else {
     const viteConfig = [
@@ -165,7 +196,7 @@ export async function init({
       'vite.config.mjs',
     ].find((file) => existsSync(join(cwd, file)));
     writeFileSync(join(cwd, 'vitest.config.ts'), vitestConfig(viteConfig, include, stylesheet));
-    log('  wrote vitest.config.ts (browser mode, Chromium)');
+    log('Wrote vitest.config.ts (browser mode, Chromium).');
   }
 
   const manifest = readManifest(cwd);
@@ -176,15 +207,27 @@ export async function init({
   if (!('test:dads' in scripts)) {
     writeFileSync(
       join(cwd, 'package.json'),
-      `${JSON.stringify({ ...manifest, scripts: { ...scripts, 'test:dads': `vitest run ${posix(components)}` } }, null, 2)}\n`,
+      `${JSON.stringify({ ...manifest, scripts: { ...scripts, 'test:dads': `vitest run ${posix(config.components)}` } }, null, 2)}\n`,
     );
-    log('  added the test:dads script');
+    log('Added the test:dads script.');
   }
 
-  const dev = missingPackages(cwd, index.devDependencies);
+  // Written last so that an interrupted setup can simply be run again.
+  writeConfig(cwd, config);
+  log(`Wrote ${configFile}.`);
+
+  const packages = {
+    runtime: copied.runtime,
+    dev: missingPackages(cwd, [...copied.index.devDependencies, ...copied.dev]).filter(
+      (spec) => !copied.runtime.includes(spec),
+    ),
+  };
   const agent = await detectPackageManager(cwd);
-  if (install) installPackages(cwd, agent, dev, true);
-  else if (dev.length) log(`Install these dev packages yourself:\n  ${dev.join('\n  ')}`);
+  if (install) installPackages(cwd, agent, packages);
+  else if (packages.runtime.length || packages.dev.length)
+    log(
+      `Install these packages yourself:\n  ${[...packages.runtime, ...packages.dev.map((spec) => `${spec} (dev)`)].join('\n  ')}`,
+    );
   const browser = resolveCommand(agent, 'execute-local', ['playwright', 'install', 'chromium']);
   log(
     `Next: install the test browser with \`${browser ? [browser.command, ...browser.args].join(' ') : 'npx playwright install chromium'}\`, then \`dads add button\`.`,

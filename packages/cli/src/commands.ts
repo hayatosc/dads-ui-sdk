@@ -1,25 +1,28 @@
 import { cli, define } from 'gunshi';
+import { resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import manifest from '../package.json' with { type: 'json' };
 import { add } from './add.ts';
 import { init } from './init.ts';
 import { frameworks } from './schema.ts';
 
-async function confirm(paths: readonly string[]) {
-  if (!process.stdin.isTTY) return false;
+/** Answers no without asking when nobody can answer, such as in CI. */
+async function confirm(question: string) {
+  if (!process.stdin.isTTY || !process.stdout.isTTY) return false;
   const prompt = createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await prompt.question(
-      `These files differ from the registry:\n${paths.map((path) => `  ${path}`).join('\n')}\nOverwrite them? (y/N) `,
-    );
-    return /^y(?:es)?$/i.test(answer.trim());
+    return /^y(?:es)?$/i.test((await prompt.question(`${question} (y/N) `)).trim());
   } finally {
     prompt.close();
   }
 }
 
 const shared = {
-  cwd: { type: 'string', description: 'Project root (default: the current directory)' },
+  cwd: {
+    type: 'string',
+    short: 'c',
+    description: 'Project root (default: the current directory)',
+  },
   install: {
     type: 'boolean',
     negatable: true,
@@ -43,12 +46,19 @@ const initCommand = define({
       description: 'Directory that receives one directory per component',
     },
     css: { type: 'string', description: 'Global stylesheet that imports Tailwind CSS' },
+    force: {
+      type: 'boolean',
+      short: 'f',
+      description: 'Set up again over an existing dads.json without asking',
+    },
     ...shared,
   },
   run: async ({ values }) => {
     await init({
-      cwd: values.cwd ?? process.cwd(),
+      cwd: resolve(values.cwd ?? '.'),
       install: values.install,
+      force: values.force ?? false,
+      confirmReplaceConfig: () => confirm('dads.json already exists. Set up again?'),
       ...(values.framework && { framework: values.framework }),
       ...(values.registry && { registry: values.registry }),
       ...(values.components && { components: values.components }),
@@ -69,17 +79,26 @@ const addCommand = define({
     },
     overwrite: {
       type: 'boolean',
+      short: 'o',
       description: 'Replace edited files of the requested components without asking',
+    },
+    'dry-run': {
+      type: 'boolean',
+      description: 'Show what would change without writing files or installing packages',
     },
     ...shared,
   },
   run: async ({ values }) => {
     await add({
-      cwd: values.cwd ?? process.cwd(),
+      cwd: resolve(values.cwd ?? '.'),
       names: values.names,
       overwrite: values.overwrite ?? false,
+      dryRun: values['dry-run'] ?? false,
       install: values.install,
-      confirmOverwrite: confirm,
+      confirmOverwrite: (paths) =>
+        confirm(
+          `These files differ from the registry:\n${paths.map((path) => `  ${path}`).join('\n')}\nOverwrite them?`,
+        ),
     });
   },
 });

@@ -33,8 +33,14 @@ export function parseConfig(value: unknown): DadsConfig {
 
 export function readConfig(cwd: string): DadsConfig {
   const path = join(cwd, configFile);
-  if (!existsSync(path)) throw new Error(`${configFile} not found. Run \`dads init\` first.`);
-  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  if (!existsSync(path))
+    throw new Error(`${configFile} not found in ${cwd}. Run \`dads init\` first.`);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(path, 'utf8'));
+  } catch (error) {
+    throw new Error(`${configFile} is not valid JSON`, { cause: error });
+  }
   return parseConfig(parsed);
 }
 
