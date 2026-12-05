@@ -13,6 +13,8 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
+    // TypeScript 7.1 rejects gunshi's declarations (`keyof T` vs `Record<keyof T, unknown>`), which 6 and 7.0 accept.
+    "skipLibCheck": true,
     "noEmit": true,
     "types": ["node", "vite/client"]
   },

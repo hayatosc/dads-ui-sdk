@@ -376,7 +376,11 @@ importers:
         specifier: ^4.170.0
         version: 4.170.0(@types/node@24.19.4)(vitest@5.1.2)
 
-  packages/cli: {}
+  packages/cli:
+    dependencies:
+      gunshi:
+        specifier: 0.37.3
+        version: 0.37.3
 
   packages/core:
     dependencies:
@@ -2785,6 +2789,10 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  gunshi@0.37.3:
+    resolution: {integrity: sha512-uwm23bguqDcleEetknuQnF5okLcgmQPM3iv4aWVHTPDbiSs9shh02F079NCY0mWkrIRjHqNhgmzW6k0FCXhy1g==}
+    engines: {node: '>= 22'}
 
   has-flag@4.0.0:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
@@ -5839,6 +5847,8 @@ snapshots:
   gopd@1.2.0: {}
 
   graceful-fs@4.2.12: {}
+
+  gunshi@0.37.3: {}
 
   has-flag@4.0.0: {}
 

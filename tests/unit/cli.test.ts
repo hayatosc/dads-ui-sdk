@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { add } from '../../packages/cli/src/add';
+import { runCli } from '../../packages/cli/src/commands';
 import { init, wireStylesheet } from '../../packages/cli/src/init';
 import { planInstall, writePlan } from '../../packages/cli/src/install';
 import { parseRegistryItem } from '../../packages/cli/src/schema';
@@ -206,4 +207,20 @@ await test('stylesheet wiring is idempotent and needs a Tailwind import', () => 
   );
   assert.equal(wireStylesheet(once ?? '', theme), once);
   assert.equal(wireStylesheet('body {}\n', theme), undefined);
+});
+
+await test('the command line maps add arguments and rejects a missing component name', async () => {
+  const cwd = project('vue');
+  const log = console.log;
+  console.log = quiet;
+  try {
+    await runCli(['add', 'button', 'checkbox', '--no-install', '--cwd', cwd]);
+    for (const path of ['button/Button.vue', 'checkbox/Checkbox.vue'])
+      assert.ok(existsSync(join(cwd, 'src/components/dads', path)), path);
+    await assert.rejects(runCli(['add', '--cwd', cwd]), AggregateError);
+    await assert.rejects(runCli(['init', '--framework', 'svelte', '--cwd', cwd]), AggregateError);
+  } finally {
+    console.log = log;
+    rmSync(cwd, { recursive: true, force: true });
+  }
 });
