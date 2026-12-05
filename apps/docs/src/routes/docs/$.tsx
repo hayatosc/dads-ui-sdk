@@ -32,9 +32,7 @@ export const Route = createFileRoute('/docs/$')({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: loaderData
-          ? `${loaderData.page.title} | DADS UI`
-          : 'ドキュメント | DADS UI',
+        title: loaderData ? `${loaderData.page.title} | DADS UI` : 'ドキュメント | DADS UI',
       },
       ...(loaderData?.page.description
         ? [{ name: 'description', content: loaderData.page.description }]

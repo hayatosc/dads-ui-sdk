@@ -39,8 +39,5 @@ export const menuListStyles = {
     '[&:has(+*_[data-current]):focus-visible]:bg-dads-key-50',
   ),
   label: 'dads-text-box-trim',
-  endIcon: cn(
-    'ms-auto -me-1 shrink-0',
-    '[button[data-expanded]_&]:transform-[rotate(180deg)]',
-  ),
+  endIcon: cn('ms-auto -me-1 shrink-0', '[button[data-expanded]_&]:transform-[rotate(180deg)]'),
 };

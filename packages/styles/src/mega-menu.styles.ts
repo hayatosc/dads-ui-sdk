@@ -9,11 +9,7 @@ export const styles = {
     'border-solid border-dads-gray-420 bg-dads-white',
     '[box-shadow:0_0.25rem_0.5rem_var(--color-neutral-opacity-gray-100)]',
   ),
-  list: cn(
-    'm-0 flex flex-wrap items-stretch p-0',
-    'list-none',
-    'dads-rule-420',
-  ),
+  list: cn('m-0 flex flex-wrap items-stretch p-0', 'list-none', 'dads-rule-420'),
   item: cn(
     'relative inline-flex min-h-16 items-center gap-1 border-0 bg-transparent px-5 py-4',
     'text-inherit no-underline',
