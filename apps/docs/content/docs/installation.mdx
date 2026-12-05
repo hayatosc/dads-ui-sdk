@@ -1,33 +1,69 @@
 ---
 title: インストール
-description: shadcn または shadcn-vue の CLI を使い、React・Vue プロジェクトへ DADS コンポーネントを取り込む手順です。
+description: dads CLI を使い、React・Vue プロジェクトへ DADS コンポーネントを契約テストごと取り込む手順です。
 ---
 
-このレジストリは `shadcn`（React）と `shadcn-vue`（Vue）のカスタムレジストリ仕様に対応しています。
+`dads` CLI は、コンポーネントのソースコードと、DADS とアクセシビリティの要件を確かめるブラウザテストを同じディレクトリへコピーします。取り込んだテストはプロジェクト内で Vitest のブラウザモードで実行でき、コンポーネントを編集しても要件を守れているかを確認できます。
 
 ## 前提条件
 
-- Tailwind CSS v4 を導入した React 19 または Vue 3 プロジェクト
-- レジストリ JSON（`/r/registry.json` または `/r/vue/registry.json`）へアクセスできる環境
+- Tailwind CSS v4 を導入した React 19 または Vue 3 の Vite プロジェクト
+- Node.js 20 以上
 
-## 1. テーマと基本トークンの導入
+## 1. プロジェクトの初期化
 
-コンポーネントを追加すると、`dads-theme`（トークンとユーティリティ）とライセンス表記が依存関係として自動で取り込まれます。先に単体で導入することもできます。
+アプリのルートで次のコマンドを実行します。
 
-<InstallCommand id="dads-theme" />
+<InstallCommand init />
+
+`init` は次の作業を行います。
+
+- `package.json` から React か Vue かを判定し、`dads.json` に記録します（`--framework` で明示もできます）
+- `dads-theme`（トークンとユーティリティ）、ライセンス表記、テスト用ヘルパーを `src/components/dads/` に取り込みます
+- グローバルスタイルシートの `@import 'tailwindcss';` の直後にテーマを読み込み、先頭にカスケードレイヤーの順序を追加します
+- `vitest.config.ts`（ブラウザモード、Chromium）と `test:dads` スクリプトを追加し、テストに必要なパッケージを固定バージョンで導入します
+
+最後に、テスト用ブラウザを導入します。
+
+```sh
+npx playwright install chromium
+```
 
 ## 2. コンポーネントの追加
 
-必要なコンポーネントを指定して取り込みます。たとえばボタンを追加する場合は、次のコマンドを実行します。
+必要なコンポーネントを指定して取り込みます。依存するアイテムも一緒に取り込まれます。
 
 <InstallCommand id="button" />
 
-## 3. コンポーネントの使い方
+コンポーネントは 1 つにつき 1 ディレクトリへ、テストファイルと一緒に保存されます。
 
-取り込んだファイルは、プロジェクト内のソースコードとしてそのままインポートできます。
+```txt
+src/components/dads/
+├── button/
+│   ├── button.tsx        # Vue では Button.vue など
+│   ├── button.styles.ts
+│   ├── button.test.tsx   # DADS 契約テスト
+│   └── index.ts
+├── dads-theme/
+└── dads-testing/
+```
+
+手元で編集したファイルと内容が異なる場合、指定したコンポーネントは何も書き込まずに中断します。上書きするときは確認に答えるか `--overwrite` を付けます。依存アイテムで編集済みのファイルはそのまま残します。
+
+## 3. 契約テストの実行
+
+```sh
+npm run test:dads
+```
+
+コントラスト比、ポインターターゲットの大きさ、キーボード操作、フォーカス表示など、コンポーネントごとに DADS が求める挙動を実ブラウザで確認します。
+
+## 4. コンポーネントの使い方
+
+取り込んだディレクトリの `index.ts` からインポートします。
 
 ```tsx
-import { Button } from '@/components/ui/dads/button';
+import { Button } from '@/components/dads/button';
 
 export function SubmitArea() {
   return (
@@ -41,7 +77,9 @@ export function SubmitArea() {
 
 ## レジストリエンドポイント
 
-| フレームワーク | レジストリ一覧 JSON | 個別アイテム JSON |
-| :--- | :--- | :--- |
-| React | `/r/registry.json` | `/r/<component>.json` |
-| Vue | `/r/vue/registry.json` | `/r/vue/<component>.json` |
+レジストリは常に最新版だけを配信します。
+
+| フレームワーク | レジストリ一覧 JSON      | 個別アイテム JSON           |
+| :------------- | :----------------------- | :-------------------------- |
+| React          | `/r/react/registry.json` | `/r/react/<component>.json` |
+| Vue            | `/r/vue/registry.json`   | `/r/vue/<component>.json`   |

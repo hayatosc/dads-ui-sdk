@@ -86,7 +86,10 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     hr: () => <Divider color="solid-gray-420" className="my-8" />,
     blockquote: ({ children }) => <Blockquote className="my-4">{children}</Blockquote>,
     table: ({ className = '', ...props }) => (
-      <div className="my-5 overflow-x-auto">
+      <div
+        tabIndex={0}
+        className="my-5 overflow-x-auto focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2"
+      >
         <Table size="dense" cellBorder="bottom" className={`w-full ${className}`} {...props} />
       </div>
     ),

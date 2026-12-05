@@ -1,6 +1,6 @@
 # DADS UI Registry
 
-Unofficial source-owned Tailwind CSS 4 component registry for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/), supporting React (`shadcn`) and Vue (`shadcn-vue`).
+Unofficial source-owned Tailwind CSS 4 component registry for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/), for React and Vue. The `dads` CLI copies each component into your app together with browser tests that check its DADS and accessibility contract.
 
 ## Development
 
@@ -13,62 +13,26 @@ nr dev
 
 - React catalogue: `http://127.0.0.1:4321/`
 - Vue catalogue: `http://127.0.0.1:4321/vue/`
-- Registries: `/r/registry.json` (React), `/r/vue/registry.json` (Vue)
+- Registries: `/r/react/registry.json`, `/r/vue/registry.json`
 
 Run `nr build` to output static catalogues and registries to `dist/`.
 
 ## Install
 
-### React
-
-Add the registry to your app's `components.json`:
-
-```json
-{
-  "registries": {
-    "@dads": "http://127.0.0.1:4321/r/{name}.json"
-  }
-}
-```
-
-Install components:
+In a Vite app with Tailwind CSS 4 (React 19 or Vue 3):
 
 ```sh
-nlx shadcn add @dads/button
+nlx @dads-ui/cli init --registry http://127.0.0.1:4321/r
+nlx playwright install chromium
+nlx @dads-ui/cli add button
+nr test:dads
 ```
 
-In your global stylesheet, set the cascade order before importing Tailwind:
+`init` detects the framework, writes `dads.json`, installs the theme, wires it into your global stylesheet after `@import 'tailwindcss';` with the cascade order `@layer ui-sdk, theme, base, components, utilities;`, and adds a browser-mode `vitest.config.ts` plus a `test:dads` script.
 
-```css
-@layer ui-sdk, theme, base, components, utilities;
-@import 'tailwindcss';
-```
+`add` copies each component into its own directory under `src/components/dads/`, with its contract test, and installs dependencies at exact versions. If a requested component's files were edited locally, nothing is written unless you confirm or pass `--overwrite`; edited files of dependencies are kept.
 
-### Vue
-
-Add the registry to your app's `components.json`:
-
-```json
-{
-  "registries": {
-    "@dads-vue": "http://127.0.0.1:4321/r/vue/{name}.json"
-  }
-}
-```
-
-Install components:
-
-```sh
-nlx shadcn-vue add @dads-vue/button
-```
-
-Import Tailwind and the installed theme stylesheet in your global CSS:
-
-```css
-@layer ui-sdk, theme, base, components, utilities;
-@import 'tailwindcss';
-@import './ui/dads-theme.css';
-```
+The registry serves only the latest version. Run `bun scripts/registry.ts <dir>` to write it to a local directory, which `--registry` also accepts.
 
 ## Scripts
 
