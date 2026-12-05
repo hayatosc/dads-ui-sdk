@@ -40,13 +40,21 @@ await test('installed DADS utilities and variants coexist with consumer definiti
   for (const framework of ['react', 'vue'] as const) {
     const theme = buildRegistry(framework).items.find((item) => item.name === 'dads-theme');
     assert.ok(theme);
-    const source = theme.files.find((file) => file.path === 'dads-theme.css');
-    assert.ok(source?.content);
-    const css = parse(source.content);
+    const file = (path: string) => theme.files.find((entry) => entry.path === path)?.content;
+    const css = parse(file('dads-theme.css') ?? '');
+    const imports: string[] = [];
     css.walkAtRules('import', (rule) => {
-      assert.equal(rule.params, "'../notices/dads-notices.css'");
-      rule.remove();
+      imports.push(rule.params);
+      const local = /^'\.\/([\w-]+\.css)'( layer\(base\))?$/u.exec(rule.params);
+      const content = local?.[1] && file(local[1]);
+      if (content) rule.replaceWith(parse(local[2] ? `@layer base {${content}}` : content));
+      else rule.remove();
     });
+    assert.deepEqual(imports, [
+      "'../notices/dads-notices.css'",
+      "'./tokens.css' layer(base)",
+      "'./tailwind.css'",
+    ]);
     const sheet = `${css.toString()}\n${consumer}`;
     const built = (await compile(sheet)).build([
       ...candidates,
@@ -257,8 +265,15 @@ await test('both registries install complete, acyclic graphs with the theme and 
       assert.ok(legal?.includes(text(`licenses/${name}`)), name);
   }
   for (const { items } of [react, vue]) {
-    const theme = items.find((item) => item.name === 'dads-theme')?.files[0]?.content ?? '';
-    const inline = /@theme inline \{([^}]*)\}/u.exec(theme)?.[1] ?? '';
+    const theme =
+      items
+        .find((item) => item.name === 'dads-theme')
+        ?.files.map(({ content }) => content)
+        .join('\n') ?? '';
+    const bindings = items
+      .find((item) => item.name === 'dads-theme')
+      ?.files.find(({ path }) => path === 'tailwind.css')?.content;
+    const inline = /@theme inline \{([^}]*)\}/u.exec(bindings ?? '')?.[1] ?? '';
     assert.match(inline, /--color-dads-key-900: var\(--color-key-900\);/u);
     assert.doesNotMatch(inline, /catalogue|\*/u);
     assert.match(theme, /@custom-variant dads-tab-idle-hover \{/u);

@@ -571,7 +571,21 @@ export function buildRegistry(framework: Framework): {
   const notices = licenseTexts
     .map(({ name, content }) => `/*! licenses/${name}\n${content}*/\n`)
     .join('\n');
-  const theme = `@import '../notices/dads-notices.css';\n${tailwindCss}\n@layer base {${tokensCss}}\n${read('packages/styles/dads-theme.css')}`;
+  const tokensVersion = manifest.dependencies['@digital-go-jp/design-tokens'];
+  const themeFiles = [
+    {
+      path: 'dads-theme.css',
+      content: `@import '../notices/dads-notices.css';\n@import './tokens.css' layer(base);\n@import './tailwind.css';\n\n${read('packages/styles/dads-theme.css')}`,
+    },
+    {
+      path: 'tokens.css',
+      content: `/* DADS design tokens from @digital-go-jp/design-tokens ${tokensVersion} (MIT). Edit them to restyle every component. */\n${tokensCss}`,
+    },
+    {
+      path: 'tailwind.css',
+      content: `/* Tailwind names for the DADS tokens, such as bg-dads-key-900. */\n${tailwindCss}`,
+    },
+  ].map((file) => ({ ...file, role: 'source' as const }));
 
   const shared = sharedModules(framework);
   const items: RegistryItem[] = [
@@ -598,7 +612,7 @@ export function buildRegistry(framework: Framework): {
       registryDependencies: ['notices'],
       dependencies: [],
       devDependencies: [],
-      files: [{ path: 'dads-theme.css', role: 'source', content: theme }],
+      files: themeFiles,
     }),
     buildItem(framework, shared, sharedLib('dads-testing', testingSource, ['notices'])),
   ];

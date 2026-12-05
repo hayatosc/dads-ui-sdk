@@ -45,6 +45,8 @@ await test('add writes the component, its contract test and its dependencies per
         `button/${testFile}`,
         'button/index.ts',
         'dads-theme/dads-theme.css',
+        'dads-theme/tailwind.css',
+        'dads-theme/tokens.css',
         'dads-testing/dads-testing.ts',
         'notices/dads-notices.css',
       ])
