@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
+import { HorizontalMenu } from '@dads-ui/vue/horizontal-menu';
 import HorizontalMenuExample from '../../apps/docs/src/examples/vue/horizontal-menu.vue';
 
 const items = [

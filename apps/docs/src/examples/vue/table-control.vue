@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import DadsTableControl, {
+import {
+  TableControl as DadsTableControl,
   TableControlPageSize,
   TableControlPagination,
   TableControlSearch,

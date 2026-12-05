@@ -3,7 +3,7 @@ import { userEvent } from 'vitest/browser';
 import { createApp, createSSRApp, h, nextTick, shallowRef, vModelText, withDirectives } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { render } from 'vitest-browser-vue';
-import InputText from '@dads-ui/vue/input-text';
+import { InputText } from '@dads-ui/vue/input-text';
 import Example from '../../apps/docs/src/examples/vue/input-text.vue';
 import InputTextExternalForm from './InputTextExternalForm.vue';
 import InputTextForm from './InputTextForm.vue';

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Breadcrumb from '@dads-ui/vue/breadcrumb';
+import { Breadcrumb } from '@dads-ui/vue/breadcrumb';
 
 const ancestors = [
   { href: '#home', label: 'ホーム' },

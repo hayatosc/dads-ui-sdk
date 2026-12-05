@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Select from '@dads-ui/vue/select';
+import { Select } from '@dads-ui/vue/select';
 </script>
 
 <template>

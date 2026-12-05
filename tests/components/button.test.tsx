@@ -1,7 +1,7 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import { Button, ButtonLink } from '@dads-ui/react/button';
+import { Button } from '@dads-ui/react/button';
 import ButtonExample from '../../apps/docs/src/examples/react/button';
 
 test('defaults to a non-submit button with the DADS medium appearance', async () => {
@@ -32,26 +32,6 @@ test('caller utilities replace conflicting defaults and preserve the rest of the
   });
   expect(button.element().classList.contains('px-4')).toBe(false);
   expect(button.element().classList.contains('rounded-lg')).toBe(false);
-});
-
-test('disabled ButtonLink exposes no destination and cannot activate', async () => {
-  const activate = vi.fn();
-  const screen = await render(
-    <ButtonLink href="#preview" aria-disabled="true" onClick={activate}>
-      保存してプレビュー
-    </ButtonLink>,
-  );
-  const link = screen.getByRole('link', { name: '保存してプレビュー' });
-  await expect.element(link).toHaveAttribute('aria-disabled', 'true');
-  await expect.element(link).not.toHaveAttribute('href');
-  expect(link.element()).toHaveProperty('href', '');
-  const originalURL = location.href;
-  link.element().focus();
-  await expect.element(link).toHaveFocus();
-  await userEvent.keyboard('{Enter}');
-  await link.click({ force: true });
-  expect(activate).not.toHaveBeenCalled();
-  expect(location.href).toBe(originalURL);
 });
 
 test('native save actions, an aria-disabled submit and a keyboard link work together in the form', async () => {

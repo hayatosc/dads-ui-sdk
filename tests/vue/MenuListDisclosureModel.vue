@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import MenuList, { MenuListDisclosure } from '@dads-ui/vue/menu-list';
+import { MenuList, MenuListDisclosure } from '@dads-ui/vue/menu-list';
 
 const expanded = ref(false);
 </script>

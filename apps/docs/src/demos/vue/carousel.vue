@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsCarousel, { type CarouselSlide } from '@dads-ui/vue/carousel';
+import { Carousel as DadsCarousel, type CarouselSlide } from '@dads-ui/vue/carousel';
 
 function buildSlideSvg(
   width: number,

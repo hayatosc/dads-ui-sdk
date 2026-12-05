@@ -18,6 +18,8 @@
   },
   "include": [
     "packages/react/src",
+    "packages/cli/src",
+    "packages/testing/src",
     "packages/styles/src",
     "packages/core/src",
     "apps/docs/src/examples/react",

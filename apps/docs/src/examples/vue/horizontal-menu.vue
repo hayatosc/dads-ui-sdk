@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
+import { HorizontalMenu } from '@dads-ui/vue/horizontal-menu';
 
 const home = { label: '利用案内', href: '?component=horizontal-menu', iconSlot: 'home-icon' };
 const forms = { label: '申請書の一覧', href: '?component=horizontal-menu&section=forms' };

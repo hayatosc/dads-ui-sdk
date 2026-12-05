@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import Button from '@dads-ui/vue/button';
-import NotificationBanner from '@dads-ui/vue/notification-banner';
+import { Button } from '@dads-ui/vue/button';
+import { NotificationBanner } from '@dads-ui/vue/notification-banner';
 
 const dismissed = ref(false);
 </script>

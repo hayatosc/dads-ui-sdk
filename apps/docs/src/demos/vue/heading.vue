@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Heading from '@dads-ui/vue/heading';
+import { Heading } from '@dads-ui/vue/heading';
 
 const headingSizes = [36, 32, 24, 20, 16] as const;
 </script>

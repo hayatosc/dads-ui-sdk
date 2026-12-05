@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import DatePicker from '@dads-ui/vue/date-picker';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { DatePicker } from '@dads-ui/vue/date-picker';
 
 const validationMessage = shallowRef('');
 

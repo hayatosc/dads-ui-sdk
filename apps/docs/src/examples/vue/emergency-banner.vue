@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import EmergencyBanner from '@dads-ui/vue/emergency-banner';
+import { EmergencyBanner } from '@dads-ui/vue/emergency-banner';
 </script>
 
 <template>

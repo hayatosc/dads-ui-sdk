@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsDisclosure from '@dads-ui/vue/disclosure';
+import { Disclosure as DadsDisclosure } from '@dads-ui/vue/disclosure';
 </script>
 
 <template>

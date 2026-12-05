@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useId } from 'vue';
-import ChipLabel from '@dads-ui/vue/chip-label';
-import NoticeBlock from '@dads-ui/vue/notice-block';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
+import { NoticeBlock } from '@dads-ui/vue/notice-block';
 
 const titleId = useId();
 const phoneId = useId();

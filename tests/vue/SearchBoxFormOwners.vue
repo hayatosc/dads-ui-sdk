@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue';
-import SearchBox from '@dads-ui/vue/search-box';
+import { SearchBox } from '@dads-ui/vue/search-box';
 
 const props = defineProps<{
   externalQuery?: boolean;

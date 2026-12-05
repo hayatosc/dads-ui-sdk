@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import Switch, { SwitchMode } from '@dads-ui/vue/switch';
+import { Switch, SwitchMode } from '@dads-ui/vue/switch';
 
 const furigana = ref(false);
 const mode = ref('short');

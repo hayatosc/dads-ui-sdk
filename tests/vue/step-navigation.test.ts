@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
-import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigation';
+import { StepNavigation, type NavigationStep } from '@dads-ui/vue/step-navigation';
 import StepNavigationExample from '../../apps/docs/src/examples/vue/step-navigation.vue';
 
 function stepNumber(step: Element) {

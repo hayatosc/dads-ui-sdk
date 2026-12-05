@@ -1,0 +1,22 @@
+{
+  "name": "@dads-ui/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Copies DADS components and their contract tests into your app.",
+  "type": "module",
+  "bin": {
+    "dads": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --target node --outfile dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

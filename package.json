@@ -33,7 +33,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
-    "@shadcn/registry": "0.2.2",
     "@tailwindcss/vite": "4.3.5",
     "@types/color-name": "2.0.0",
     "@types/node": "24.19.4",

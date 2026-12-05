@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Blockquote from '@dads-ui/vue/blockquote';
-import List from '@dads-ui/vue/list';
+import { Blockquote } from '@dads-ui/vue/blockquote';
+import { List } from '@dads-ui/vue/list';
 
 const constitutionUrl = 'https://laws.e-gov.go.jp/law/321CONSTITUTION';
 </script>

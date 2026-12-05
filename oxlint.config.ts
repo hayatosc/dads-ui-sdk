@@ -71,7 +71,8 @@ const dadsFoundationsRestrictedPatterns = [
   },
   {
     pattern: '(?:^|:)!?text-\\[',
-    message: 'Use DADS typography scale or @dads-ui/react/heading sizes instead of arbitrary text-[...].',
+    message:
+      'Use DADS typography scale or @dads-ui/react/heading sizes instead of arbitrary text-[...].',
   },
   {
     pattern: '(?:^|:)!?font-(?:thin|extralight|light|medium|semibold|extrabold|black)!?$',
@@ -93,11 +94,13 @@ const dadsFoundationsRestrictedPatterns = [
   },
   {
     pattern: '(?:^|:)!?rounded-\\[',
-    message: 'Use DADS corner shape tokens (rounded-sm/md/lg/xl/2xl/full) instead of arbitrary rounded-[...].',
+    message:
+      'Use DADS corner shape tokens (rounded-sm/md/lg/xl/2xl/full) instead of arbitrary rounded-[...].',
   },
   {
     pattern: '(?:^|:)!?shadow-(?:2xs|xs|sm|md|lg|xl|2xl)(?:\\/|!?$)',
-    message: 'Use DADS elevation utilities (dads-elevation-1) instead of Tailwind shadow-* utilities.',
+    message:
+      'Use DADS elevation utilities (dads-elevation-1) instead of Tailwind shadow-* utilities.',
   },
 ];
 
@@ -241,6 +244,24 @@ export default defineConfig({
           ['error', { entryPoint: 'scripts/tailwind/installed.css' }],
         ]),
       ),
+    },
+    {
+      // Each item directory is an install unit; other items are reached only through their index.
+      files: ['packages/{react,vue}/src/**'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              {
+                regex: '^\\.\\./(?:\\.\\.(?:/|$)|[^/]+/)',
+                message:
+                  'Import another item through its index (../<item>), not its internal files.',
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       files: ['apps/docs/src/{components,routes,demos}/**'],

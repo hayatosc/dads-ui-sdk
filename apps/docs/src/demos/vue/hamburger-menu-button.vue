@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef, useId } from 'vue';
-import HamburgerMenuButton from '@dads-ui/vue/hamburger-menu-button';
+import { HamburgerMenuButton } from '@dads-ui/vue/hamburger-menu-button';
 
 const textExpanded = shallowRef(false);
 const iconExpanded = shallowRef(false);

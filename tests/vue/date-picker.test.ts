@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
-import DatePicker, { Calendar } from '@dads-ui/vue/date-picker';
+import { DatePicker, Calendar } from '@dads-ui/vue/date-picker';
 import Example from '../../apps/docs/src/examples/vue/date-picker.vue';
 import DatePickerReadonly from './DatePickerReadonly.vue';
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue';
-import DadsCheckbox from '@dads-ui/vue/checkbox';
-import DadsTable, { TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
+import { Checkbox as DadsCheckbox } from '@dads-ui/vue/checkbox';
+import { Table as DadsTable, TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
 
 const receptionDesks = [
   { id: 'center', name: '市民センター', morning: 12, afternoon: 15 },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DescriptionList, { DescriptionListItem } from '@dads-ui/vue/description-list';
+import { DescriptionList, DescriptionListItem } from '@dads-ui/vue/description-list';
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PageNavigation from '@dads-ui/vue/page-navigation';
+import { PageNavigation } from '@dads-ui/vue/page-navigation';
 
 const topics = ['必要書類について', '受付時間について', '会場について'];
 const number = Number(new URLSearchParams(globalThis.location?.search).get('page'));

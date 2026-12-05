@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue';
-import NotificationBanner, { NotificationBannerStatus } from '@dads-ui/vue/notification-banner';
+import { NotificationBanner, NotificationBannerStatus } from '@dads-ui/vue/notification-banner';
 
 const noticeKey = 'dads-example:counter-hours:2026-09';
 const dismissed = shallowRef(false);

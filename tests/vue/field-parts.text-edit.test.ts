@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { defineComponent, h, nextTick, shallowRef, withDirectives } from 'vue';
 import { render } from 'vitest-browser-vue';
-import { useNativeTextEdit } from '../../packages/vue/src/field-parts.text-edit';
+import { useNativeTextEdit } from '../../packages/vue/src/field-parts/field-parts.text-edit';
 
 const NativeTextEditField = defineComponent({
   props: { modelValue: String, defaultValue: String, trim: Boolean },

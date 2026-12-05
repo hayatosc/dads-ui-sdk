@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { defineComponent, h, nextTick, ref, shallowRef, toRaw } from 'vue';
 import { render } from 'vitest-browser-vue';
-import Checkbox, { CheckboxGroup } from '@dads-ui/vue/checkbox';
+import { Checkbox, CheckboxGroup } from '@dads-ui/vue/checkbox';
 import Example from '../../apps/docs/src/examples/vue/checkbox.vue';
 import CheckboxModel from './CheckboxModel.vue';
 

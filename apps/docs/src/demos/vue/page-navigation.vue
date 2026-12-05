@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import PageNavigation from '@dads-ui/vue/page-navigation';
+import { PageNavigation } from '@dads-ui/vue/page-navigation';
 
 const textPage = shallowRef(2);
 const outlinePage = shallowRef(5);

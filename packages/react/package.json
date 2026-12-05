@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./agent-bridge": "./src/agent-bridge.ts",
-    "./*": "./src/*.tsx"
+    "./*": "./src/*/index.ts"
   },
   "dependencies": {
     "@dads-ui/styles": "workspace:*",
@@ -17,5 +16,8 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@dads-ui/testing": "workspace:*"
   }
 }

@@ -1,18 +1,27 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { registryItemSchema, registrySchema } from '@shadcn/registry/schema';
 import { parse as parseSfc } from '@vue/compiler-sfc';
 import { parseSync } from 'vite';
 import manifest from '../package.json' with { type: 'json' };
 import catalog from '../packages/core/catalog.json' with { type: 'json' };
-import { tailwindCss, theme, variablesCss } from './tokens.ts';
-import { tailwindDirectives } from './registry-theme.ts';
+import {
+  parseRegistryIndex,
+  parseRegistryItem,
+  type FileRole,
+  type Framework,
+  type RegistryIndex,
+  type RegistryItem,
+} from '../packages/cli/src/schema.ts';
+import { tailwindCss, variablesCss } from './tokens.ts';
 
 const repoRoot = resolve(import.meta.dirname, '..');
 const read = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8');
-const stem = (path: string) => basename(path).replace(/\..*$/, '');
-const versions = new Map(Object.entries(manifest.dependencies));
+const runtimePins = new Map(Object.entries(manifest.dependencies));
+const testPins = new Map([...runtimePins, ...Object.entries(manifest.devDependencies)]);
 const guides = new Map(catalog.components.map((component) => [component.id, component]));
+const frameworkPackages = new Set(['react', 'react-dom', 'vue']);
+
+export const registryName = 'dads';
 
 export function sourceImports(path: string, content: string) {
   function scan(filename: string, source: string, offset: number) {
@@ -38,35 +47,52 @@ export function sourceImports(path: string, content: string) {
     .sort((a, b) => a.start - b.start);
 }
 
-const ariaDisabledItem = 'aria-disabled';
-const ariaDisabledSource = `packages/core/src/${ariaDisabledItem}.ts`;
-const stylePresetsItem = 'style-presets';
-const stylePresetsSource = 'packages/styles/src/presets.styles.ts';
+/** Role of a file inside an item directory, from its name. */
+export function fileRole(name: string): FileRole {
+  if (/\.test\.tsx?$/.test(name)) return 'test';
+  if (/\.fixture\.(?:tsx?|vue)$/.test(name)) return 'fixture';
+  return 'source';
+}
 
-type RegistryImport =
-  | { kind: 'sibling'; path: string; specifier?: string }
+const ariaDisabledSource = 'packages/core/src/aria-disabled.ts';
+const dadsCnSource = 'packages/styles/src/dads-cn.ts';
+const stylePresetsSource = 'packages/styles/src/presets.styles.ts';
+const testingSource = 'packages/testing/src/dads-testing.ts';
+
+type Resolution =
+  | { kind: 'local' }
+  | { kind: 'copy'; path: string; specifier: string }
   | { kind: 'item'; id: string; specifier?: string }
-  | { kind: 'packages'; dependencies: readonly string[] };
+  | { kind: 'package'; dependencies: readonly string[] };
 
 function resolveImport(
-  framework: 'react' | 'vue',
-  adapterDir: string,
-  adapterFiles: ReadonlySet<string>,
-  owner: string,
+  framework: Framework,
+  itemDir: string,
   path: string,
+  role: FileRole,
   name: string,
-): RegistryImport {
+): Resolution {
   if (name === '@dads-ui/styles/theme.css')
-    return { kind: 'item', id: 'dads-theme', specifier: './dads-theme.css' };
+    return { kind: 'item', id: 'dads-theme', specifier: '../dads-theme/dads-theme.css' };
   if (name === '@dads-ui/styles/dads-cn')
-    return { kind: 'item', id: 'dads-cn', specifier: './dads-cn' };
+    return { kind: 'item', id: 'dads-cn', specifier: '../dads-cn' };
+  if (name === '@dads-ui/testing') {
+    if (role === 'source') throw Error(`${path}: only tests may import ${name}`);
+    return { kind: 'item', id: 'dads-testing', specifier: '../dads-testing' };
+  }
   if (
-    name === `@dads-ui/core/${ariaDisabledItem}` ||
-    (dirname(path) === dirname(ariaDisabledSource) && name === `./${ariaDisabledItem}`)
+    name === '@dads-ui/core/aria-disabled' ||
+    (path !== ariaDisabledSource &&
+      dirname(path) === dirname(ariaDisabledSource) &&
+      name === './aria-disabled')
   )
-    return { kind: 'item', id: ariaDisabledItem, specifier: `./${ariaDisabledItem}` };
-  if (dirname(path) === dirname(stylePresetsSource) && name === './presets.styles')
-    return { kind: 'item', id: stylePresetsItem };
+    return { kind: 'item', id: 'aria-disabled', specifier: '../aria-disabled' };
+  if (
+    path !== stylePresetsSource &&
+    dirname(path) === dirname(stylePresetsSource) &&
+    name === './presets.styles'
+  )
+    return { kind: 'item', id: 'style-presets', specifier: '../style-presets' };
   if (name.startsWith('@dads-ui/')) {
     const [, layer, key] = name.split('/');
     if (
@@ -76,179 +102,215 @@ function resolveImport(
       name !== `@dads-ui/${layer}/${key}`
     )
       throw Error(`${path}: unsupported workspace import ${name}`);
-    const sibling = layer === 'styles' ? `${key}.styles` : key;
-    return {
-      kind: 'sibling',
-      path: `packages/${layer}/src/${sibling}.ts`,
-      specifier: `./${sibling}`,
-    };
+    const file = layer === 'styles' ? `${key}.styles` : key;
+    return { kind: 'copy', path: `packages/${layer}/src/${file}.ts`, specifier: `./${file}` };
   }
+  if (name === '.' && dirname(path) === itemDir) return { kind: 'local' };
   if (name.startsWith('./')) {
     const target = name.slice(2);
-    if (dirname(path) !== adapterDir)
-      return { kind: 'sibling', path: `${dirname(path)}/${target}.ts` };
-    const file = [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].find((candidate) =>
-      adapterFiles.has(candidate),
+    if (dirname(path) !== itemDir) {
+      if (target.includes('/')) throw Error(`${path}: nested import ${name}`);
+      return { kind: 'copy', path: `${dirname(path)}/${target}.ts`, specifier: name };
+    }
+    const exists = [target, `${target}.ts`, `${target}.tsx`, `${target}.vue`].some((candidate) =>
+      existsSync(resolve(repoRoot, itemDir, candidate)),
     );
-    if (!file) throw Error(`${path}: unresolved ${name}`);
-    const id = stem(file);
-    return id === owner ? { kind: 'sibling', path: `${adapterDir}/${file}` } : { kind: 'item', id };
+    if (!exists) throw Error(`${path}: unresolved ${name}`);
+    return { kind: 'local' };
+  }
+  if (name.startsWith('../')) {
+    const id = name.slice(3);
+    if (!/^[a-z][a-z0-9-]*$/.test(id))
+      throw Error(`${path}: import ${name} must name an item directory, not its files`);
+    if (!existsSync(resolve(repoRoot, `packages/${framework}/src/${id}/index.ts`)))
+      throw Error(`${path}: unresolved item ${name}`);
+    return { kind: 'item', id };
   }
   const pkg = name
     .split('/')
     .slice(0, name.startsWith('@') ? 2 : 1)
     .join('/');
-  if (pkg === 'react' || pkg === 'react-dom' || pkg === 'vue')
-    return { kind: 'packages', dependencies: [] };
-  const version = versions.get(pkg);
+  if (frameworkPackages.has(pkg)) return { kind: 'package', dependencies: [] };
+  const version = (role === 'source' ? runtimePins : testPins).get(pkg);
   if (!version) throw Error(`${path}: unpinned dependency ${pkg}`);
   const dependencies = [`${pkg}@${version}`];
   if (pkg === `@ui-sdk/${framework}`)
     dependencies.push(`@ui-sdk/core@${manifest.dependencies['@ui-sdk/core']}`);
-  return { kind: 'packages', dependencies };
+  return { kind: 'package', dependencies };
 }
 
-export function buildRegistry(framework: 'react' | 'vue') {
-  const react = framework === 'react';
-  const namespace = react ? 'dads' : 'dads-vue';
-  const dir = `packages/${framework}/src`;
-  const files = new Set(readdirSync(resolve(repoRoot, dir)).sort());
-  const file = (path: string, content: string) =>
-    react
-      ? { path, content, type: 'registry:file', target: `@ui/dads/${basename(path)}` }
-      : { path: basename(path), content, type: 'registry:ui' };
-  function item(
-    name: string,
-    description: string,
-    payload: ReturnType<typeof file>[],
-    deps: Iterable<string> = [],
-    packages: Iterable<string> = [],
-    theme?: { variables: Record<string, string>; css: ReturnType<typeof tailwindDirectives> },
-  ) {
-    const guide = guides.get(name);
-    const result = {
-      $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-      name,
-      type: guide ? 'registry:ui' : 'registry:lib',
-      title: guide?.label ?? name,
-      description,
-      files: payload,
-      registryDependencies: [...deps].sort().map((id) => `@${namespace}/${id}`),
-      dependencies: [...packages].sort(),
-      ...(theme && { cssVars: { theme: theme.variables }, css: theme.css }),
-    };
-    registryItemSchema.parse(result);
-    return result;
-  }
-  const licenses = readdirSync(resolve(repoRoot, 'licenses'))
-    .sort()
-    .map((name) => file(`licenses/${name}`, read(`licenses/${name}`)));
-  if (licenses.some(({ content }) => content.includes('*/')))
-    throw Error('License text cannot be embedded in a CSS comment');
-  const notices = react
-    ? licenses
-    : [
-        file(
-          'dads-notices.css',
-          licenses.map(({ path, content }) => `/*! ${path}\n${content}*/\n`).join('\n'),
-        ),
-      ];
-  const themePath = 'packages/styles/dads-theme.css';
-  const themeSheet = read(themePath);
-  const sheet = `@layer base {${variablesCss}}\n${themeSheet}`;
-  const css = react ? sheet : `@import './dads-notices.css';\n${tailwindCss}\n${sheet}`;
-  const items = [
-    item(
-      ariaDisabledItem,
-      'Shared interpretation of the ARIA disabled attribute.',
-      [file(ariaDisabledSource, read(ariaDisabledSource))],
-      ['notices'],
-    ),
-    item(
-      'dads-cn',
-      'Installed class merger. Custom focus halos share the shadow group with shadow-none.',
-      [file('packages/styles/src/dads-cn.ts', read('packages/styles/src/dads-cn.ts'))],
-      [],
-      [`cn@${manifest.dependencies.cn}`],
-    ),
-    item(
-      stylePresetsItem,
-      'Shared DADS hooks and utility presets.',
-      [
-        file(
-          stylePresetsSource,
-          read(stylePresetsSource).replaceAll("from '@dads-ui/styles/dads-cn'", "from './dads-cn'"),
-        ),
-      ],
-      ['dads-theme', 'dads-cn'],
-    ),
-    item(
-      'notices',
-      'Third-party notices and permissions. Keep these with redistributed source.',
-      notices,
-    ),
-    item(
-      'dads-theme',
-      'Locally editable DADS design tokens and Tailwind utilities.',
-      [file(themePath, css)],
-      ['notices'],
-      [],
-      react ? { variables: theme, css: tailwindDirectives(themeSheet) } : undefined,
-    ),
-  ];
-  const groups = new Map<string, string[]>();
-  for (const filename of files) {
-    const id = stem(filename);
-    const entries = groups.get(id);
-    if (entries) entries.push(filename);
-    else groups.set(id, [filename]);
-  }
-  for (const [id, entries] of groups) {
-    const sources = new Set(entries.map((path) => `${dir}/${path}`));
-    const links = new Set([react ? 'notices' : 'dads-theme']);
-    const packages = new Set<string>();
-    const payload = [];
-    for (const path of sources) {
-      let content = read(path);
-      for (const { name, start, end } of sourceImports(path, content).reverse()) {
-        const dependency = resolveImport(framework, dir, files, id, path, name);
-        switch (dependency.kind) {
-          case 'sibling':
-            sources.add(dependency.path);
-            break;
-          case 'item':
-            links.add(dependency.id);
-            break;
-          case 'packages':
-            for (const pkg of dependency.dependencies) packages.add(pkg);
-            break;
-        }
-        if ('specifier' in dependency && dependency.specifier)
-          content = `${content.slice(0, start)}'${dependency.specifier}'${content.slice(end)}`;
+interface ItemSource {
+  name: string;
+  /** Directory whose own relative imports stay local. */
+  dir: string;
+  /** Repository path → installed file name. */
+  files: Map<string, string>;
+  /** Extra installed files with fixed content. */
+  extra?: { path: string; content: string }[];
+  links?: string[];
+}
+
+function buildItem(framework: Framework, source: ItemSource): RegistryItem {
+  const links = new Set(source.links ?? []);
+  const dependencies = new Set<string>();
+  const devDependencies = new Set<string>();
+  const queue = [...source.files];
+  const copied = new Map(source.files);
+  const files: RegistryItem['files'] = [];
+  for (let index = 0; index < queue.length; index++) {
+    const [path, installed] = queue[index]!;
+    const role = fileRole(installed);
+    let content = read(path);
+    for (const { name, start, end } of sourceImports(path, content).reverse()) {
+      const resolution = resolveImport(framework, source.dir, path, role, name);
+      switch (resolution.kind) {
+        case 'local':
+          continue;
+        case 'copy':
+          if (!copied.has(resolution.path)) {
+            if (!existsSync(resolve(repoRoot, resolution.path)))
+              throw Error(`${path}: unresolved ${name}`);
+            const target = basename(resolution.path);
+            copied.set(resolution.path, target);
+            queue.push([resolution.path, target]);
+          }
+          break;
+        case 'item':
+          if (resolution.id !== source.name) links.add(resolution.id);
+          break;
+        case 'package':
+          for (const pkg of resolution.dependencies)
+            (role === 'source' ? dependencies : devDependencies).add(pkg);
+          continue;
       }
-      payload.push(file(path, content));
+      if ('specifier' in resolution && resolution.specifier)
+        content = `${content.slice(0, start)}'${resolution.specifier}'${content.slice(end)}`;
     }
-    if (links.has('dads-theme')) links.delete('notices');
-    items.push(
-      item(
-        id,
-        guides.get(id)?.behavior ?? `Shared ${id} support for the ${framework} adapter.`,
-        payload,
-        links,
-        packages,
-      ),
-    );
+    files.push({ path: installed, role, content });
   }
+  for (const file of source.extra ?? []) files.push({ ...file, role: 'source' });
+  files.sort((a, b) => a.path.localeCompare(b.path, 'en'));
+  for (const pkg of dependencies) devDependencies.delete(pkg);
+  if (links.has('dads-theme')) links.delete('notices');
+  const guide = guides.get(source.name);
+  return parseRegistryItem({
+    name: source.name,
+    framework,
+    kind: guide ? 'component' : 'lib',
+    title: guide?.label ?? source.name,
+    description: guide?.behavior ?? `Shared ${source.name} support for the ${framework} adapter.`,
+    registryDependencies: [...links].sort(),
+    dependencies: [...dependencies].sort(),
+    devDependencies: [...devDependencies].sort(),
+    files,
+  });
+}
+
+function sharedLib(name: string, path: string, links: string[]): ItemSource {
+  const file = basename(path);
+  return {
+    name,
+    // A shared module is copied out of its layer, so its relative imports are copied with it.
+    dir: `${name}:copied`,
+    files: new Map([[path, file]]),
+    extra: [{ path: 'index.ts', content: `export * from './${file.replace(/\.ts$/, '')}';\n` }],
+    links,
+  };
+}
+
+export function buildRegistry(framework: Framework): {
+  index: RegistryIndex;
+  items: RegistryItem[];
+} {
+  const licenses = readdirSync(resolve(repoRoot, 'licenses')).sort();
+  const licenseTexts = licenses.map((name) => ({ name, content: read(`licenses/${name}`) }));
+  if (licenseTexts.some(({ content }) => content.includes('*/')))
+    throw Error('License text cannot be embedded in a CSS comment');
+  const notices = licenseTexts
+    .map(({ name, content }) => `/*! licenses/${name}\n${content}*/\n`)
+    .join('\n');
+  const theme = `@import '../notices/dads-notices.css';\n${tailwindCss}\n@layer base {${variablesCss}}\n${read('packages/styles/dads-theme.css')}`;
+
+  const items: RegistryItem[] = [
+    parseRegistryItem({
+      name: 'notices',
+      framework,
+      kind: 'lib',
+      title: 'notices',
+      description: 'Third-party notices and permissions. Keep these with redistributed source.',
+      registryDependencies: [],
+      dependencies: [],
+      devDependencies: [],
+      files: [
+        ...licenseTexts.map(({ name, content }) => ({ path: name, role: 'source', content })),
+        { path: 'dads-notices.css', role: 'source', content: notices },
+      ],
+    }),
+    parseRegistryItem({
+      name: 'dads-theme',
+      framework,
+      kind: 'lib',
+      title: 'dads-theme',
+      description: 'Locally editable DADS design tokens and Tailwind utilities.',
+      registryDependencies: ['notices'],
+      dependencies: [],
+      devDependencies: [],
+      files: [{ path: 'dads-theme.css', role: 'source', content: theme }],
+    }),
+    buildItem(framework, sharedLib('aria-disabled', ariaDisabledSource, ['notices'])),
+    buildItem(framework, sharedLib('dads-cn', dadsCnSource, ['notices'])),
+    buildItem(framework, sharedLib('style-presets', stylePresetsSource, ['dads-theme'])),
+    buildItem(framework, sharedLib('dads-testing', testingSource, ['notices'])),
+  ];
+
+  const dir = `packages/${framework}/src`;
+  for (const id of readdirSync(resolve(repoRoot, dir)).sort()) {
+    const itemDir = `${dir}/${id}`;
+    if (!statSync(resolve(repoRoot, itemDir)).isDirectory())
+      throw Error(`${itemDir}: sources must live in an item directory`);
+    if (!existsSync(resolve(repoRoot, itemDir, 'index.ts')))
+      throw Error(`${itemDir}: missing index.ts`);
+    const files = new Map<string, string>();
+    for (const entry of readdirSync(resolve(repoRoot, itemDir), { withFileTypes: true })) {
+      if (!entry.isFile())
+        throw Error(`${itemDir}/${entry.name}: nested directories are not installable`);
+      files.set(`${itemDir}/${entry.name}`, entry.name);
+    }
+    items.push(buildItem(framework, { name: id, dir: itemDir, files, links: ['dads-theme'] }));
+  }
+
   items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  const index = {
-    $schema: 'https://ui.shadcn.com/schema/registry.json',
-    name: namespace,
-    homepage: 'http://127.0.0.1:4321',
+  const index = parseRegistryIndex({
+    name: registryName,
+    framework,
+    devDependencies: [
+      '@vitest/browser-playwright',
+      'playwright',
+      'vitest',
+      `vitest-browser-${framework}`,
+    ]
+      .map((name) => {
+        const version = testPins.get(name);
+        if (!version) throw Error(`unpinned test runner package ${name}`);
+        return `${name}@${version}`;
+      })
+      .sort(),
     items: items.map(({ files, ...rest }) => ({
       ...rest,
       files: files.map(({ content: _content, ...file }) => file),
     })),
-  };
-  registrySchema.parse(index);
-  return { items, index };
+  });
+  return { index, items };
+}
+
+if (import.meta.main) {
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const out = resolve(process.argv[2] ?? 'dist/r');
+  for (const framework of ['react', 'vue'] as const) {
+    const { index, items } = buildRegistry(framework);
+    mkdirSync(resolve(out, framework), { recursive: true });
+    writeFileSync(resolve(out, framework, 'registry.json'), JSON.stringify(index));
+    for (const item of items)
+      writeFileSync(resolve(out, framework, `${item.name}.json`), JSON.stringify(item));
+  }
 }

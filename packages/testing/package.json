@@ -1,0 +1,9 @@
+{
+  "name": "@dads-ui/testing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/dads-testing.ts"
+  }
+}

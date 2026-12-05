@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MenuList, { MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
+import { MenuList, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
 
 const guide = [
   { label: '概要', href: 'https://design.digital.go.jp/dads/components/menu-list/' },

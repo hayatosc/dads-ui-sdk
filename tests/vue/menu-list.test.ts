@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { KeepAlive, h, nextTick, shallowRef } from 'vue';
-import MenuList, { MenuListButton, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
+import { MenuList, MenuListButton, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
 import MenuListExample from '../../apps/docs/src/examples/vue/menu-list.vue';
 import MenuListDisclosureModel from './MenuListDisclosureModel.vue';
 

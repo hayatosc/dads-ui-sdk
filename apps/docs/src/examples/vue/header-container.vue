@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
 import { cn } from 'cn';
-import HeaderContainer from '@dads-ui/vue/header-container';
-import MobileMenu from '@dads-ui/vue/mobile-menu';
+import { HeaderContainer } from '@dads-ui/vue/header-container';
+import { MobileMenu } from '@dads-ui/vue/mobile-menu';
 
 const destinationClass = cn(
   'inline-flex min-h-11 items-center px-3 md:min-h-16 md:px-5',

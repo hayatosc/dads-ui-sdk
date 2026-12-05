@@ -1,0 +1,209 @@
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { add } from '../../packages/cli/src/add';
+import { init, wireStylesheet } from '../../packages/cli/src/init';
+import { planInstall, writePlan } from '../../packages/cli/src/install';
+import { parseRegistryItem } from '../../packages/cli/src/schema';
+import { buildRegistry } from '../../scripts/registry';
+
+const registry = mkdtempSync(join(tmpdir(), 'dads-registry-'));
+process.on('exit', () => rmSync(registry, { recursive: true, force: true }));
+for (const framework of ['react', 'vue'] as const) {
+  const { index, items } = buildRegistry(framework);
+  mkdirSync(join(registry, framework));
+  writeFileSync(join(registry, framework, 'registry.json'), JSON.stringify(index));
+  for (const item of items)
+    writeFileSync(join(registry, framework, `${item.name}.json`), JSON.stringify(item));
+}
+
+function project(framework: 'react' | 'vue') {
+  const dir = mkdtempSync(join(tmpdir(), 'dads-app-'));
+  writeFileSync(
+    join(dir, 'package.json'),
+    JSON.stringify({ name: 'app', dependencies: { [framework]: '*' } }),
+  );
+  writeFileSync(
+    join(dir, 'dads.json'),
+    JSON.stringify({ framework, registry, components: 'src/components/dads' }),
+  );
+  return dir;
+}
+
+const quiet = () => undefined;
+
+await test('add writes the component, its contract test and its dependencies per item directory', async () => {
+  for (const framework of ['react', 'vue'] as const) {
+    const cwd = project(framework);
+    try {
+      const result = await add({ cwd, names: ['button'], install: false, log: quiet });
+      const testFile = framework === 'react' ? 'button.test.tsx' : 'button.test.ts';
+      for (const path of [
+        `button/${testFile}`,
+        'button/index.ts',
+        'dads-theme/dads-theme.css',
+        'dads-testing/dads-testing.ts',
+        'notices/dads-notices.css',
+      ])
+        assert.ok(existsSync(join(cwd, 'src/components/dads', path)), `${framework}: ${path}`);
+      assert.equal(result.items[0], 'button');
+      assert.deepEqual(result.runtime, ['cn@0.5.2']);
+      assert.ok(result.dev.some((spec) => spec.startsWith('vitest@')));
+
+      const again = await add({ cwd, names: ['button'], install: false, log: quiet });
+      assert.deepEqual(again.written, []);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  }
+});
+
+await test('edited files of a requested component block the whole install unless overwritten', async () => {
+  const cwd = project('react');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const source = join(cwd, 'src/components/dads/button/button.tsx');
+    const contract = join(cwd, 'src/components/dads/button/button.test.tsx');
+    writeFileSync(source, '// edited\n');
+    rmSync(contract);
+    await assert.rejects(
+      add({ cwd, names: ['button'], install: false, log: quiet }),
+      /src\/components\/dads\/button\/button\.tsx/,
+    );
+    assert.equal(existsSync(contract), false, 'a blocked install must not write any file');
+
+    const declined = add({
+      cwd,
+      names: ['button'],
+      install: false,
+      log: quiet,
+      confirmOverwrite: async () => false,
+    });
+    await assert.rejects(declined, /--overwrite/);
+
+    await add({
+      cwd,
+      names: ['button'],
+      install: false,
+      log: quiet,
+      confirmOverwrite: async () => true,
+    });
+    assert.notEqual(readFileSync(source, 'utf8'), '// edited\n');
+    assert.ok(existsSync(contract));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('edited dependency files are kept when another component is added', async () => {
+  const cwd = project('vue');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const theme = join(cwd, 'src/components/dads/dads-theme/dads-theme.css');
+    writeFileSync(theme, '/* customised */\n');
+    const result = await add({ cwd, names: ['checkbox'], install: false, log: quiet });
+    assert.equal(readFileSync(theme, 'utf8'), '/* customised */\n');
+    assert.deepEqual(
+      result.kept.map((file) => file.path),
+      ['src/components/dads/dads-theme/dads-theme.css'],
+    );
+    assert.ok(existsSync(join(cwd, 'src/components/dads/checkbox/Checkbox.vue')));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('a failed write rolls back the files and directories it created', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dads-rollback-'));
+  try {
+    writeFileSync(join(cwd, 'blocker'), '');
+    const item = (name: string, path: string) =>
+      parseRegistryItem({
+        name,
+        framework: 'react',
+        kind: 'lib',
+        title: name,
+        description: name,
+        registryDependencies: [],
+        dependencies: [],
+        devDependencies: [],
+        files: [{ path, role: 'source', content: name }],
+      });
+    const plan = planInstall(cwd, '.', [item('first', 'a.ts'), item('blocker', 'b.ts')], new Set());
+    assert.throws(() => writePlan(plan, false));
+    assert.equal(existsSync(join(cwd, 'first')), false);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('registry items cannot write outside their item directory', () => {
+  for (const path of ['../escape.ts', '/abs.ts', 'a/../../b.ts', 'a\\b.ts'])
+    assert.throws(
+      () =>
+        parseRegistryItem({
+          name: 'x',
+          framework: 'vue',
+          kind: 'lib',
+          title: 'x',
+          description: 'x',
+          registryDependencies: [],
+          dependencies: [],
+          devDependencies: [],
+          files: [{ path, role: 'source', content: '' }],
+        }),
+      /unsafe path/,
+      path,
+    );
+});
+
+await test('init records the framework, installs the theme and wires the stylesheet and tests', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+  try {
+    writeFileSync(
+      join(cwd, 'package.json'),
+      JSON.stringify({ name: 'app', dependencies: { vue: '*' } }),
+    );
+    writeFileSync(join(cwd, 'vite.config.ts'), 'export default {};\n');
+    mkdirSync(join(cwd, 'src'));
+    writeFileSync(join(cwd, 'src/style.css'), "@import 'tailwindcss';\n\nbody { margin: 0; }\n");
+    await init({ cwd, registry, install: false, log: quiet });
+
+    assert.deepEqual(JSON.parse(readFileSync(join(cwd, 'dads.json'), 'utf8')), {
+      framework: 'vue',
+      registry,
+      components: 'src/components/dads',
+    });
+    assert.ok(existsSync(join(cwd, 'src/components/dads/dads-theme/dads-theme.css')));
+    assert.equal(
+      readFileSync(join(cwd, 'src/style.css'), 'utf8'),
+      "@layer ui-sdk, theme, base, components, utilities;\n@import 'tailwindcss';\n@import './components/dads/dads-theme/dads-theme.css';\n\nbody { margin: 0; }\n",
+    );
+    const vitest = readFileSync(join(cwd, 'vitest.config.ts'), 'utf8');
+    assert.match(vitest, /import viteConfig from '\.\/vite\.config\.ts';/);
+    assert.match(vitest, /include: \['src\/components\/dads\/\*\*\/\*\.test\.\{ts,tsx\}'\]/);
+    assert.match(vitest, /setupFiles: \['\.\/src\/style\.css'\]/);
+    const manifest: unknown = JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8'));
+    assert.deepEqual(manifest, {
+      name: 'app',
+      dependencies: { vue: '*' },
+      scripts: { 'test:dads': 'vitest run src/components/dads' },
+    });
+    await assert.rejects(init({ cwd, registry, install: false, log: quiet }), /already exists/);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('stylesheet wiring is idempotent and needs a Tailwind import', () => {
+  const theme = "@import './dads-theme.css';";
+  const once = wireStylesheet('@import "tailwindcss";\n', theme);
+  assert.equal(
+    once,
+    `@layer ui-sdk, theme, base, components, utilities;\n@import "tailwindcss";\n${theme}\n`,
+  );
+  assert.equal(wireStylesheet(once ?? '', theme), once);
+  assert.equal(wireStylesheet('body {}\n', theme), undefined);
+});

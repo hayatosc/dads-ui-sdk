@@ -2,16 +2,16 @@ import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { h, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
-import Button, { ButtonLink } from '@dads-ui/vue/button';
-import Checkbox from '@dads-ui/vue/checkbox';
-import ChipTag from '@dads-ui/vue/chip-tag';
-import Combobox from '@dads-ui/vue/combobox';
-import DatePicker from '@dads-ui/vue/date-picker';
-import HamburgerMenuButton from '@dads-ui/vue/hamburger-menu-button';
-import InputText from '@dads-ui/vue/input-text';
-import Radio from '@dads-ui/vue/radio';
-import Select from '@dads-ui/vue/select';
-import Textarea from '@dads-ui/vue/textarea';
+import { Button, ButtonLink } from '@dads-ui/vue/button';
+import { Checkbox } from '@dads-ui/vue/checkbox';
+import { ChipTag } from '@dads-ui/vue/chip-tag';
+import { Combobox } from '@dads-ui/vue/combobox';
+import { DatePicker } from '@dads-ui/vue/date-picker';
+import { HamburgerMenuButton } from '@dads-ui/vue/hamburger-menu-button';
+import { InputText } from '@dads-ui/vue/input-text';
+import { Radio } from '@dads-ui/vue/radio';
+import { Select } from '@dads-ui/vue/select';
+import { Textarea } from '@dads-ui/vue/textarea';
 
 // DADS keeps aria-disabled controls in the tab order and blocks their operation instead.
 // Locators treat aria-disabled as disabled, so check the native property and force pointer input.

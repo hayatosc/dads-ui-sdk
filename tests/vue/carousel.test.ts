@@ -2,7 +2,8 @@ import { expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import Carousel, {
+import {
+  Carousel,
   CarouselSlideContent,
   CarouselSlidePanel,
   type CarouselSlide,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsBreadcrumb from '@dads-ui/vue/breadcrumb';
+import { Breadcrumb as DadsBreadcrumb } from '@dads-ui/vue/breadcrumb';
 
 defineProps<{ trailOnly?: boolean }>();
 

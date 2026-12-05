@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import Textarea from '@dads-ui/vue/textarea';
+import { Textarea } from '@dads-ui/vue/textarea';
 
 const feedback = shallowRef('申請手続きの画面構成がわかりやすく、スムーズに入力を完了できました。');
 const overflowText = shallowRef(

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
-import MobileMenu, { type MobileMenuItem } from '@dads-ui/vue/mobile-menu';
+import { MobileMenu, type MobileMenuItem } from '@dads-ui/vue/mobile-menu';
 import MobileMenuExample from '../../apps/docs/src/examples/vue/mobile-menu.vue';
 
 function fragmentDestination(element: Element) {

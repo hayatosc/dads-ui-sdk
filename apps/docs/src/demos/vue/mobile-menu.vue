@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MobileMenu from '@dads-ui/vue/mobile-menu';
+import { MobileMenu } from '@dads-ui/vue/mobile-menu';
 import type { MobileMenuItem } from '@dads-ui/vue/mobile-menu';
 
 const navigationItems: readonly MobileMenuItem[] = [

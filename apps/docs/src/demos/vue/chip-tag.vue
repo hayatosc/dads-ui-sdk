@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import ChipTag from '@dads-ui/vue/chip-tag';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { ChipTag } from '@dads-ui/vue/chip-tag';
 
 const initialFilters = ['東京都', 'オンライン申請可', 'マイナンバーカード対応', '手数料無料'];
 const initialCategories = ['住民票・戸籍', '子育て支援', '防災情報'];

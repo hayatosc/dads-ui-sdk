@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsSelect from '@dads-ui/vue/select';
+import { Select as DadsSelect } from '@dads-ui/vue/select';
 
 const groups = [
   { label: '関東', options: [{ label: '東京都' }, { label: '神奈川県' }] },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import DadsTab from '@dads-ui/vue/tab';
+import { Tab as DadsTab } from '@dads-ui/vue/tab';
 
 const service = [
   { value: 'before', label: '申請前' },
