@@ -372,6 +372,9 @@ importers:
       gunshi:
         specifier: 0.37.3
         version: 0.37.3
+      package-manager-detector:
+        specifier: 1.10.0
+        version: 1.10.0
 
   packages/core:
     dependencies:
@@ -3279,6 +3282,9 @@ packages:
         optional: true
       vite-plus:
         optional: true
+
+  package-manager-detector@1.10.0:
+    resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
 
   parse-entities@4.0.2:
     resolution: {integrity: sha512-GG2AQYWoLgL877gQIKeRPGO1xF9+eG1ujIb5soS5gPvLQ1y2o8FL90w2QWNdf9I361Mpp7726c+lj3U0qK1uGw==}
@@ -6643,6 +6649,8 @@ snapshots:
       '@oxlint/binding-win32-arm64-msvc': 1.95.0
       '@oxlint/binding-win32-ia32-msvc': 1.95.0
       '@oxlint/binding-win32-x64-msvc': 1.95.0
+
+  package-manager-detector@1.10.0: {}
 
   parse-entities@4.0.2:
     dependencies:

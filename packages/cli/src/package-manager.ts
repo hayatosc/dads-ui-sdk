@@ -1,24 +1,32 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
+import { detect, getUserAgent, resolveCommand, type Agent } from 'package-manager-detector';
 
-export type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun';
+export type { Agent };
 
-const lockfiles: [string, PackageManager][] = [
-  ['pnpm-lock.yaml', 'pnpm'],
-  ['bun.lock', 'bun'],
-  ['bun.lockb', 'bun'],
-  ['yarn.lock', 'yarn'],
-  ['package-lock.json', 'npm'],
-];
+/** The project's package manager, else the one running the CLI, else npm. */
+export async function detectPackageManager(cwd: string): Promise<Agent> {
+  return (await detect({ cwd }))?.agent ?? getUserAgent() ?? 'npm';
+}
 
-export function detectPackageManager(cwd: string): PackageManager {
-  for (let dir = cwd; ; dir = dirname(dir)) {
-    for (const [file, manager] of lockfiles) if (existsSync(join(dir, file))) return manager;
-    if (dirname(dir) === dir) break;
-  }
-  const agent = process.env.npm_config_user_agent ?? '';
-  return (['pnpm', 'yarn', 'bun'] as const).find((name) => agent.startsWith(name)) ?? 'npm';
+// Registry items pin exact versions; keep them exact instead of widening to a caret range.
+const saveFlags: Partial<Record<Agent, { exact: string; dev: string }>> = {
+  npm: { exact: '-E', dev: '-D' },
+  pnpm: { exact: '-E', dev: '-D' },
+  'pnpm@6': { exact: '-E', dev: '-D' },
+  yarn: { exact: '-E', dev: '-D' },
+  'yarn@berry': { exact: '-E', dev: '-D' },
+  bun: { exact: '--exact', dev: '--dev' },
+};
+
+export function installCommand(agent: Agent, specs: readonly string[], dev: boolean) {
+  const flags = saveFlags[agent];
+  const command =
+    flags && resolveCommand(agent, 'add', [flags.exact, ...(dev ? [flags.dev] : []), ...specs]);
+  if (!command)
+    throw new Error(`dads cannot install packages with ${agent}. Install: ${specs.join(' ')}`);
+  return command;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -43,24 +51,15 @@ export function missingPackages(cwd: string, specs: Iterable<string>) {
   return [...new Set(specs)].filter((spec) => !listed.has(packageName(spec))).sort();
 }
 
-export function installPackages(
-  cwd: string,
-  manager: PackageManager,
-  specs: readonly string[],
-  dev: boolean,
-) {
+export function installPackages(cwd: string, agent: Agent, specs: readonly string[], dev: boolean) {
   if (!specs.length) return;
-  const verb = manager === 'npm' ? 'install' : 'add';
-  const devFlag = manager === 'bun' ? '--dev' : '-D';
-  // Registry items pin exact versions; keep them exact instead of widening to a caret range.
-  const exactFlag = manager === 'bun' ? '--exact' : '-E';
-  const args = [verb, exactFlag, ...(dev ? [devFlag] : []), ...specs];
-  const result = spawnSync(manager, args, {
+  const { command, args } = installCommand(agent, specs, dev);
+  const result = spawnSync(command, args, {
     cwd,
     stdio: 'inherit',
     shell: process.platform === 'win32',
   });
   if (result.error) throw result.error;
   if (result.status !== 0)
-    throw new Error(`${manager} ${args.join(' ')} exited with ${result.status}`);
+    throw new Error(`${command} ${args.join(' ')} exited with ${result.status}`);
 }

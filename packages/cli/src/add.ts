@@ -46,7 +46,7 @@ export async function add({
     items.flatMap((item) => item.devDependencies),
   ).filter((spec) => !runtime.includes(spec));
   if (install) {
-    const manager = detectPackageManager(cwd);
+    const manager = await detectPackageManager(cwd);
     installPackages(cwd, manager, runtime, false);
     installPackages(cwd, manager, dev, true);
   } else if (runtime.length || dev.length) {

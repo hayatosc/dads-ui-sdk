@@ -7,6 +7,7 @@ import { add } from '../../packages/cli/src/add';
 import { runCli } from '../../packages/cli/src/commands';
 import { init, wireStylesheet } from '../../packages/cli/src/init';
 import { planInstall, writePlan } from '../../packages/cli/src/install';
+import { detectPackageManager, installCommand } from '../../packages/cli/src/package-manager';
 import { parseRegistryItem } from '../../packages/cli/src/schema';
 import { buildRegistry } from '../../scripts/registry';
 
@@ -225,4 +226,41 @@ await test('the command line maps add arguments and rejects a missing component 
     console.log = log;
     rmSync(cwd, { recursive: true, force: true });
   }
+});
+
+await test('the package manager comes from the project, then the running agent, then npm', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dads-pm-'));
+  const agent = process.env.npm_config_user_agent;
+  try {
+    const app = join(dir, 'app');
+    mkdirSync(app);
+    writeFileSync(join(app, 'package.json'), '{}');
+    delete process.env.npm_config_user_agent;
+    assert.equal(await detectPackageManager(app), 'npm');
+    process.env.npm_config_user_agent = 'bun/1.4.5 npm/? node/v24.0.0 linux x64';
+    assert.equal(await detectPackageManager(app), 'bun');
+    writeFileSync(join(dir, 'pnpm-lock.yaml'), '');
+    assert.equal(await detectPackageManager(app), 'pnpm');
+    writeFileSync(join(app, 'package.json'), JSON.stringify({ packageManager: 'yarn@4.5.0' }));
+    assert.equal(await detectPackageManager(app), 'yarn@berry');
+  } finally {
+    if (agent === undefined) delete process.env.npm_config_user_agent;
+    else process.env.npm_config_user_agent = agent;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+await test('packages install at exact versions with each package manager', () => {
+  const line = (...args: Parameters<typeof installCommand>) => {
+    const { command, args: rest } = installCommand(...args);
+    return [command, ...rest].join(' ');
+  };
+  assert.equal(line('npm', ['cn@0.5.2'], false), 'npm i -E cn@0.5.2');
+  assert.equal(line('pnpm', ['vitest@5.1.2'], true), 'pnpm add -E -D vitest@5.1.2');
+  assert.equal(line('yarn@berry', ['vitest@5.1.2'], true), 'yarn add -E -D vitest@5.1.2');
+  assert.equal(line('bun', ['vitest@5.1.2'], true), 'bun add --exact --dev vitest@5.1.2');
+  assert.throws(
+    () => installCommand('deno', ['cn@0.5.2'], false),
+    /cannot install packages with deno/,
+  );
 });

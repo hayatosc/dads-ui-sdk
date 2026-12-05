@@ -20,6 +20,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "gunshi": "0.37.3"
+    "gunshi": "0.37.3",
+    "package-manager-detector": "1.10.0"
   }
 }

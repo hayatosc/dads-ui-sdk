@@ -8,6 +8,7 @@ import {
   writeConfig,
   type DadsConfig,
 } from './config.ts';
+import { resolveCommand } from 'package-manager-detector';
 import { detectPackageManager, installPackages, missingPackages } from './package-manager.ts';
 import { registryClient } from './registry-client.ts';
 import type { Framework } from './schema.ts';
@@ -181,10 +182,12 @@ export async function init({
   }
 
   const dev = missingPackages(cwd, index.devDependencies);
-  if (install) installPackages(cwd, detectPackageManager(cwd), dev, true);
+  const agent = await detectPackageManager(cwd);
+  if (install) installPackages(cwd, agent, dev, true);
   else if (dev.length) log(`Install these dev packages yourself:\n  ${dev.join('\n  ')}`);
+  const browser = resolveCommand(agent, 'execute-local', ['playwright', 'install', 'chromium']);
   log(
-    'Next: install the test browser with `npx playwright install chromium`, then `dads add button`.',
+    `Next: install the test browser with \`${browser ? [browser.command, ...browser.args].join(' ') : 'npx playwright install chromium'}\`, then \`dads add button\`.`,
   );
   return config;
 }
