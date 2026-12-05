@@ -1,4 +1,4 @@
-/* Catalogue-only. Installed theme bindings stay additive so a consumer shadcn palette is not erased. */
+/* Catalogue-only. Installed theme bindings stay additive so an app's own palette is not erased. */
 @theme inline {
   --color-*: initial;
   --font-*: initial;

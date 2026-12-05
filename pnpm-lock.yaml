@@ -178,6 +178,9 @@ importers:
       '@dads-ui/vue':
         specifier: workspace:*
         version: link:packages/vue
+      '@digital-go-jp/design-tokens':
+        specifier: 2.1.0
+        version: 2.1.0
       '@ui-sdk/core':
         specifier: 0.1.0-beta.17
         version: 0.1.0-beta.17
@@ -302,12 +305,12 @@ importers:
       '@dads-ui/styles':
         specifier: workspace:*
         version: link:../../packages/styles
-      '@dads-ui/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
       '@dads-ui/vue':
         specifier: workspace:*
         version: link:../../packages/vue
+      '@digital-go-jp/design-tokens':
+        specifier: 2.1.0
+        version: 2.1.0
       '@tanstack/react-router':
         specifier: ^1.170.46
         version: 1.170.46(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -418,16 +421,14 @@ importers:
 
   packages/styles:
     dependencies:
-      '@dads-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
+      '@digital-go-jp/design-tokens':
+        specifier: 2.1.0
+        version: 2.1.0
       cn:
         specifier: 0.5.2
         version: 0.5.2
 
   packages/testing: {}
-
-  packages/tokens: {}
 
   packages/vue:
     dependencies:
@@ -625,6 +626,9 @@ packages:
   '@cspotcode/source-map-support@0.8.1':
     resolution: {integrity: sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw==}
     engines: {node: '>=12'}
+
+  '@digital-go-jp/design-tokens@2.1.0':
+    resolution: {integrity: sha512-cf3Ir+DwxXgkRhFwq4cbDzktdvIsvkxo6ryJ1LMj6xUOT1ldLi6r1QvYHrXLVK54Y/IWVaOeqdsZiNlzijm94g==}
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
@@ -4108,6 +4112,8 @@ snapshots:
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.9
+
+  '@digital-go-jp/design-tokens@2.1.0': {}
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 

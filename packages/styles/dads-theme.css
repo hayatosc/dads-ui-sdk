@@ -1,4 +1,18 @@
 /* Adapted from DADS HTML snippets (MIT); see dads-snippets-MIT.txt and dads-tokens-MIT.txt. */
+/* Values this registry adds to the official DADS tokens. */
+@layer base {
+  :root {
+    --dads-space: 0.25rem;
+    --dads-radius-sm: 0.375rem;
+    --dads-radius-md: 0.5rem;
+    --dads-table-selection-divider: #ffffff;
+  }
+}
+
+@theme inline {
+  --color-dads-forced-scrim: #000b;
+}
+
 @utility dads-component-defaults {
   --spacing: var(--dads-space);
   --radius-md: var(--dads-radius-sm);

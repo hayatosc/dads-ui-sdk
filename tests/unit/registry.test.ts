@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, join, posix } from 'node:path';
 import { test } from 'node:test';
@@ -20,11 +21,10 @@ import {
 import reactPackage from '../../packages/react/package.json';
 import stylesPackage from '../../packages/styles/package.json';
 import type { bannerClasses } from '../../packages/styles/src/notification-banner.styles';
-import tokens from '../../packages/tokens/tokens.json';
 import vuePackage from '../../packages/vue/package.json';
 import { buildRegistry, sourceImports } from '../../scripts/registry';
 import { scriptBlocks } from '../../scripts/registry-bundle';
-import { tailwindCss, tokenVariables, variablesCss } from '../../scripts/tokens';
+import { designTokens, tailwindCss, tokensCss } from '../../scripts/tokens';
 import { parse as parseSfc } from '@vue/compiler-sfc';
 
 await test('installed DADS utilities and variants coexist with consumer definitions', async () => {
@@ -73,6 +73,9 @@ await test('installed DADS utilities and variants coexist with consumer definiti
 });
 
 const text = (path: string) => readFileSync(path, 'utf8');
+const officialTokens = createRequire(import.meta.url).resolve(
+  '@digital-go-jp/design-tokens/dist/tokens.css',
+);
 const ids = catalog.components.map((c) => c.id).sort();
 const react = buildRegistry('react');
 const vue = buildRegistry('vue');
@@ -1000,11 +1003,14 @@ await test('the Vue textarea installs its counter and shared field helper withou
   assert.deepEqual(textarea.registryDependencies, ['dads-theme']);
 });
 
-await test('both committed stylesheets reproduce the token definitions and keep live alias references', () => {
-  const css = text('packages/tokens/variables.css');
-  assert.equal(variablesCss, css);
+await test('the installed theme carries every official DADS token and the committed Tailwind bindings', () => {
   assert.equal(tailwindCss, text('packages/styles/tailwind.css'));
   assert.doesNotMatch(tailwindCss, /\*: initial/);
+  assert.deepEqual(
+    Object.keys(designTokens),
+    [...text(officialTokens).matchAll(/^\s*--([\w-]+):/gm)].map(([, name]) => name),
+  );
+  assert.equal(designTokens['color-key-900'], 'var(--color-primitive-blue-900)');
   const installedTheme = [react, vue].flatMap(({ items }) =>
     items.filter((item) => item.name === 'dads-theme'),
   );
@@ -1012,14 +1018,9 @@ await test('both committed stylesheets reproduce the token definitions and keep 
     const sheet = item.files.map((file) => file.content).join('\n');
     assert.doesNotMatch(sheet, /\*: initial/);
     assert.ok(sheet.includes(tailwindCss));
+    assert.ok(sheet.includes(tokensCss));
+    assert.match(sheet, /--dads-radius-md: 0\.5rem;/);
   }
-  assert.deepEqual(
-    [...css.matchAll(/--[\w-]+:/g)].map((match) => match[0].slice(2, -1)).sort(),
-    Object.keys(tokens).sort(),
-  );
-  assert.ok(css.includes('--color-key-900: var(--color-primitive-blue-900);'));
-  assert.throws(() => tokenVariables({ a: { value: '{unknown}' } }), /a -> unknown/);
-  assert.throws(() => tokenVariables({ a: { value: '{b}' }, b: { value: '{a}' } }), /a -> b -> a/);
 });
 
 await test('the Combobox policy has no SDK imports in source or installed items', () => {
@@ -1049,7 +1050,7 @@ await test('shared layers do not depend on rendering frameworks', () => {
         );
       }
   }
-  for (const layer of ['tokens', 'core', 'styles'])
+  for (const layer of ['core', 'styles'])
     assert.doesNotMatch(
       text(`packages/${layer}/package.json`),
       /"(?:react(?:-dom)?|vue|@(?:ui-sdk|dads-ui)\/(?:react|vue))"/,
@@ -1061,7 +1062,7 @@ await test('an independent app can read the contracts, standalone CSS and select
   try {
     for (const path of [
       'packages/core/catalog.json',
-      'packages/tokens/variables.css',
+      officialTokens,
       'packages/core/src/combobox.model.ts',
     ])
       cpSync(path, join(dir, basename(path)));
@@ -1076,7 +1077,7 @@ await test('an independent app can read the contracts, standalone CSS and select
       import { listedValue } from './combobox.model.ts';
       assert.equal(catalog.components.length, 47);
       assert.equal(listedValue('other', ['Japan']), null);
-      assert.doesNotMatch(await Bun.file('variables.css').text(), /@import/);
+      assert.doesNotMatch(await Bun.file('tokens.css').text(), /@import/);
       for (const name of ['react', 'vue']) assert.throws(() => require.resolve(name));
     `,
       ],

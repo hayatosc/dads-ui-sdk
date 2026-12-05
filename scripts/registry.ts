@@ -21,7 +21,7 @@ import {
   type ImportBinding,
   type ModuleInfo,
 } from './registry-bundle.ts';
-import { tailwindCss, variablesCss } from './tokens.ts';
+import { tailwindCss, tokensCss } from './tokens.ts';
 
 const repoRoot = resolve(import.meta.dirname, '..');
 const read = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8');
@@ -571,7 +571,7 @@ export function buildRegistry(framework: Framework): {
   const notices = licenseTexts
     .map(({ name, content }) => `/*! licenses/${name}\n${content}*/\n`)
     .join('\n');
-  const theme = `@import '../notices/dads-notices.css';\n${tailwindCss}\n@layer base {${variablesCss}}\n${read('packages/styles/dads-theme.css')}`;
+  const theme = `@import '../notices/dads-notices.css';\n${tailwindCss}\n@layer base {${tokensCss}}\n${read('packages/styles/dads-theme.css')}`;
 
   const shared = sharedModules(framework);
   const items: RegistryItem[] = [

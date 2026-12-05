@@ -1,5 +1,5 @@
 import { Heading } from '@dads-ui/react/heading';
-import tokens from '../../../../packages/tokens/tokens.json';
+import tokensCss from '@digital-go-jp/design-tokens/dist/tokens.css?raw';
 
 const FAMILIES = [
   { prefix: 'color-primitive-blue-', title: 'Blue（キーカラー）' },
@@ -10,7 +10,9 @@ const FAMILIES = [
   { prefix: 'color-primitive-yellow-', title: 'Yellow（フォーカス・注意）' },
 ] as const;
 
-const tokenEntries = Object.entries(tokens as Record<string, { value: string }>);
+const tokenEntries = [...tokensCss.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(
+  ([, name = '', value = '']) => [name, value] as const,
+);
 
 export function TokenSwatchGrid() {
   return (
@@ -24,7 +26,7 @@ export function TokenSwatchGrid() {
               {title}
             </Heading>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
-              {swatches.map(([key, entry]) => {
+              {swatches.map(([key, value]) => {
                 const step = key.slice(prefix.length);
                 return (
                   <div
@@ -33,11 +35,11 @@ export function TokenSwatchGrid() {
                   >
                     <div
                       className="h-12 w-full border-b border-dads-gray-420"
-                      style={{ backgroundColor: entry.value }}
+                      style={{ backgroundColor: value }}
                     />
                     <div className="px-2.5 py-2">
                       <div className="font-mono text-sm font-bold text-dads-gray-900">{step}</div>
-                      <div className="font-mono text-sm text-dads-gray-700">{entry.value}</div>
+                      <div className="font-mono text-sm text-dads-gray-700">{value}</div>
                     </div>
                   </div>
                 );

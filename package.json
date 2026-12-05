@@ -22,6 +22,7 @@
     "@dads-ui/react": "workspace:*",
     "@dads-ui/styles": "workspace:*",
     "@dads-ui/vue": "workspace:*",
+    "@digital-go-jp/design-tokens": "2.1.0",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/react": "0.1.0-beta.17",
     "@ui-sdk/vue": "0.1.0-beta.17",

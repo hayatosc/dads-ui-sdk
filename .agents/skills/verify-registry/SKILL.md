@@ -13,7 +13,7 @@ Run only the layers needed for the change, or all layers for a full audit:
 
 | Change                                    | Required validation layers                                       |
 | ----------------------------------------- | ---------------------------------------------------------------- |
-| Tokens (`packages/tokens/tokens.json`)    | Regenerate (`nr tokens`), then Layers 1–5                        |
+| Tokens (`@digital-go-jp/design-tokens`)   | Regenerate (`nr tokens`), then Layers 1–5                        |
 | Styles, components, models, or examples   | Layers 1–4                                                       |
 | Registry packaging, exports, or shared UI | Layers 1–5 (including clean external installs for React and Vue) |
 | Full DADS compliance audit                | All layers (1–5)                                                 |
@@ -27,7 +27,7 @@ ni --frozen-lockfile
 na exec playwright install chromium
 ```
 
-Set `CHROME_PATH` instead of downloading Chromium if a compatible browser executable is already available. If `packages/tokens/tokens.json` changed, run `nr tokens` first so `packages/tokens/variables.css` and `packages/styles/tailwind.css` stay in sync.
+Set `CHROME_PATH` instead of downloading Chromium if a compatible browser executable is already available. If the `@digital-go-jp/design-tokens` version changed, run `nr tokens` first so `packages/styles/tailwind.css` stays in sync.
 
 ---
 
@@ -68,9 +68,9 @@ What this layer validates:
 
 - **DADS catalogue & contract coverage (`tests/unit/registry.test.ts`)**:
   - Every non-deprecated entry in [catalog.json](../../../packages/core/catalog.json) has matching [sources.json](../../../packages/core/sources.json) metadata, React and Vue exports, catalogue examples, and component/browser test coverage.
-  - Framework-agnostic layers (`packages/tokens`, `packages/styles`, `packages/core`) remain free of React and Vue dependencies.
+  - Framework-agnostic layers (`packages/styles`, `packages/core`) remain free of React and Vue dependencies.
 - **Token and stylesheet integrity**:
-  - Generated CSS reproduces `packages/tokens/tokens.json` while preserving live CSS custom property alias references.
+  - The installed theme carries every official DADS token with its live CSS custom property alias references, and `packages/styles/tailwind.css` matches its generator.
   - Installed DADS utilities and custom variants coexist with consumer Tailwind definitions without colliding or resetting consumer namespaces.
 - **Registry graph & packaging invariants**:
   - Both React and Vue registries form complete, acyclic dependency graphs with matching pinned third-party dependencies, every declaration of the editable recipes/models in both adapters, shared code bundled into each item rather than installed as a shared item, installed items that type-check on their own (`tests/unit/registry-typecheck.test.ts`), verbatim license notices from `licenses/`, and zero workspace-only dependency leaks.
@@ -129,7 +129,7 @@ Automated checks cannot certify full DADS or WCAG conformance on their own. When
 
 ## Layer 5: Clean External App Installation Verification
 
-Workspace imports can pass even when registry packaging breaks for real consumers. After changing packaging (`scripts/registry.ts`, `scripts/registry-theme.ts`), shared files, tokens, or dependencies, verify the `dads` CLI in fresh React and Vue Vite apps **outside** this workspace:
+Workspace imports can pass even when registry packaging breaks for real consumers. After changing packaging (`scripts/registry.ts`, `scripts/registry-bundle.ts`), shared files, tokens, or dependencies, verify the `dads` CLI in fresh React and Vue Vite apps **outside** this workspace:
 
 1. Build the CLI (`bun run --cwd packages/cli build`) and write the registry to a local directory (`bun scripts/registry.ts <dir>`).
 2. Follow the install setup in [README.md](../../../README.md#install) inside temporary consumer apps outside the workspace, passing that directory to `init --registry`.
