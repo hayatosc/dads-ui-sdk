@@ -47,7 +47,7 @@ export function HamburgerMenuButton({
       >
         <path d={icon.path} />
       </svg>
-      <span>{text}</span>
+      <span className={compact ? undefined : styles.label}>{text}</span>
     </button>
   );
 }

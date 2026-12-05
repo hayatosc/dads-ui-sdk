@@ -87,7 +87,7 @@ export function MenuListDisclosure({
         data-expanded={expanded ? '' : undefined}
         onClick={() => setExpanded(!expanded)}
       >
-        {label}
+        <span className={menuListStyles.label}>{label}</span>
         <svg
           className={menuListStyles.endIcon}
           width="16"

@@ -127,7 +127,7 @@ export function NotificationBanner({
               fill="currentColor"
             />
           </svg>
-          {closeLabel}
+          <span className={styles.closeLabel}>{closeLabel}</span>
         </button>
       )}
       {(timestamp || children) && (
@@ -144,7 +144,7 @@ export function NotificationBanner({
         <div className={classes.actions} style={actionStyle}>
           {href ? (
             <a className={styles.link} href={href}>
-              {linkLabel}
+              <span className={styles.linkLabel}>{linkLabel}</span>
             </a>
           ) : (
             actions

@@ -462,6 +462,10 @@
 @utility dads-trim-start {
   text-spacing-trim: trim-start;
 }
+/* Trim Noto Sans JP half-leading so text optically centers with adjacent icons and controls. */
+@utility dads-text-box-trim {
+  text-box: trim-both cap alphabetic;
+}
 
 @custom-variant dads-choice-idle-hover {
   @media (hover: hover) {

@@ -1,5 +1,5 @@
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
-import type { ComponentProps } from 'react';
+import { Children, type ComponentProps, type ReactNode } from 'react';
 import { type Appearance, buttonClasses } from '@dads-ui/styles/button';
 export { buttonClasses } from '@dads-ui/styles/button';
 import '@dads-ui/styles/theme.css';
@@ -12,11 +12,19 @@ function preventActivation(event: { preventDefault(): void; stopPropagation(): v
   event.stopPropagation();
 }
 
+// Wrap direct text nodes in <span> because CSS text-box does not inherit into anonymous flex items.
+function wrapButtonText(children: ReactNode): ReactNode {
+  return Children.map(children, (child) =>
+    typeof child === 'string' || typeof child === 'number' ? <span>{child}</span> : child,
+  );
+}
+
 export function Button({
   variant = 'solid-fill',
   size = 'md',
   type = 'button',
   className,
+  children,
   'aria-disabled': ariaDisabled,
   onClick,
   onClickCapture,
@@ -33,7 +41,9 @@ export function Button({
       className={buttonClasses(variant, size, className)}
       data-type={variant}
       data-size={size}
-    />
+    >
+      {wrapButtonText(children)}
+    </button>
   );
 }
 
@@ -42,6 +52,7 @@ export function ButtonLink({
   variant = 'solid-fill',
   size = 'md',
   className,
+  children,
   'aria-disabled': ariaDisabled,
   role,
   tabIndex,
@@ -63,6 +74,8 @@ export function ButtonLink({
       className={buttonClasses(variant, size, className)}
       data-type={variant}
       data-size={size}
-    />
+    >
+      {wrapButtonText(children)}
+    </a>
   );
 }

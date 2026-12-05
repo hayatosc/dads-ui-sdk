@@ -82,7 +82,7 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
         ) : (
           <Copy className="size-3.5" aria-hidden="true" />
         )}
-        <span>
+        <span className="dads-text-box-trim">
           {status === 'copied' ? '完了' : status === 'failed' ? '失敗' : 'コピー'}
           <span className="sr-only">（{subject}）</span>
         </span>

@@ -6,6 +6,7 @@ export const base = cn(
   'box-border flex w-fit max-w-full items-center justify-center gap-x-1',
   trackedFont,
   'font-bold underline-offset-3',
+  '[&>span]:dads-text-box-trim',
   'focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-dads-black focus-visible:outline-solid',
   focusHalo,
   'disabled:cursor-default aria-disabled:cursor-default',

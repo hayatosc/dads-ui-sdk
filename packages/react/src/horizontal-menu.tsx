@@ -37,7 +37,7 @@ export function HorizontalMenu({ label, items, currentHref, className }: Horizon
             {item.icon}
           </span>
         )}
-        {item.label}
+        <span className={styles.label}>{item.label}</span>
       </>
     );
   }

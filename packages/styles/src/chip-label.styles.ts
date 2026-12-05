@@ -16,15 +16,15 @@ export function chipClasses(variant: ChipVariant, color: keyof typeof colors, cl
   return {
     root: cn(base, appearance(variant), className),
     icon: cn(parts.icon, variant === 'filled-1' && palette.icon),
+    label: parts.label,
   };
 }
 
 const base = cn(
   'dads-component-defaults',
-  '',
-  'box-border inline-grid min-h-8 shrink-0 grid-cols-[auto_auto] content-center items-baseline',
+  'box-border inline-flex min-h-8 shrink-0 items-center gap-x-1',
   'rounded-lg',
-  'px-1.75 py-0.75',
+  'px-2 py-1',
   trackedFont,
   'text-base font-normal',
   'leading-none',
@@ -112,11 +112,6 @@ export const colors = {
 };
 
 export const parts = {
-  icon: cn(
-    'relative top-[calc((1.5rem-1cap)/2)]',
-    '-mt-[calc((1.5rem-1cap)/2)]',
-    'me-1 mb-[calc((1.5rem-1cap)/2)] shrink-0',
-    'forced-colors:fill-[CanvasText]',
-    '[&>svg]:block [&>svg]:size-6',
-  ),
+  icon: cn('shrink-0', 'forced-colors:fill-[CanvasText]', '[&>svg]:block [&>svg]:size-6'),
+  label: 'dads-text-box-trim',
 };

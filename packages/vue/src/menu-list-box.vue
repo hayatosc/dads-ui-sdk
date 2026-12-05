@@ -54,7 +54,7 @@ function openOnClick(event: PointerEvent) {
           <slot name="icon" />
         </span>
         <template v-if="!iconOnly || !$slots.icon">
-          {{ label }}
+          <span :class="styles.label">{{ label }}</span>
           <svg
             aria-hidden="true"
             :class="styles.openerArrow"

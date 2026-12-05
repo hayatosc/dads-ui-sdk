@@ -27,8 +27,9 @@ export const styles = {
     'aria-[current]:focus-visible:bg-dads-white',
   ),
   frontIcon: 'size-6 shrink-0',
+  label: 'dads-text-box-trim',
   chevron: cn(
-    'mt-1 box-content size-4 shrink-0',
+    'box-content size-4 shrink-0',
     '[button[aria-expanded=true]_&]:transform-[rotate(180deg)]',
   ),
   panel: cn(

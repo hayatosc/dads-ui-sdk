@@ -26,7 +26,7 @@ const classes = computed(() =>
   <Attrs v-slot="native" v-bind="$attrs">
     <span v-bind="{ ...native, 'data-style': variant, 'data-color': color }" :class="classes.root">
       <span v-if="$slots.icon" :class="classes.icon" aria-hidden="true"><slot name="icon" /></span>
-      <span><slot /></span>
+      <span :class="classes.label"><slot /></span>
     </span>
   </Attrs>
 </template>

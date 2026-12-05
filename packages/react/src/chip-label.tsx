@@ -25,7 +25,7 @@ export function ChipLabel({
           {icon}
         </span>
       )}
-      <span>{children}</span>
+      <span className={classes.label}>{children}</span>
     </span>
   );
 }

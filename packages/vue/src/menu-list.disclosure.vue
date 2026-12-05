@@ -55,7 +55,9 @@ watch(isExpanded, (open) => {
       v-bind="{ 'data-expanded': isExpanded ? '' : undefined }"
       @click="expanded = !isExpanded"
     >
-      <slot name="label">{{ label }}</slot>
+      <span :class="menuListStyles.label">
+        <slot name="label">{{ label }}</slot>
+      </span>
       <svg
         :class="menuListStyles.endIcon"
         width="16"

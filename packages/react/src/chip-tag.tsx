@@ -46,8 +46,12 @@ export function ChipTag({
       onClick={inert ? undefined : onRemove}
       onClickCapture={inert ? preventActivation : undefined}
     >
-      {icon && <span aria-hidden="true">{icon}</span>}
-      <span>{children}</span>
+      {icon && (
+        <span aria-hidden="true" className={styles.icon}>
+          {icon}
+        </span>
+      )}
+      <span className={styles.label}>{children}</span>
       <svg
         aria-hidden="true"
         width="16"

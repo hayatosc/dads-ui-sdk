@@ -4,15 +4,16 @@ import { yellowFocusRing, hoverText, trackedFont } from './presets.styles';
 export const styles = {
   root: cn(
     'dads-component-defaults',
-    'flex w-fit items-center gap-x-1 rounded-md border-0 bg-transparent pt-1',
-    'px-3 pb-1.5 text-base font-normal text-dads-gray-800',
+    'flex w-fit items-center gap-x-1 rounded-md border-0 bg-transparent px-3 py-1.5',
+    'text-base font-normal text-dads-gray-800',
     'leading-none',
     'min-h-9 touch-manipulation',
     trackedFont,
     hoverText,
     yellowFocusRing,
   ),
-  icon: cn('mt-0.5 size-6 shrink-0 text-dads-black', 'forced-colors:text-current'),
+  icon: cn('size-6 shrink-0 text-dads-black', 'forced-colors:text-current'),
+  label: 'dads-text-box-trim',
   hamburgerMenuIconButton: cn(
     'dads-component-defaults',
     'w-fit rounded-sm border-0 bg-transparent p-0 text-dads-black',

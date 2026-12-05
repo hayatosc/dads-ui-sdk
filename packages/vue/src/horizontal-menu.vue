@@ -57,7 +57,7 @@ defineSlots<{ [name: string]: () => unknown }>();
             >
               <slot :name="item.iconSlot" />
             </span>
-            {{ item.label }}
+            <span :class="styles.label">{{ item.label }}</span>
             <svg
               aria-hidden="true"
               :class="styles.chevron"
@@ -83,7 +83,7 @@ defineSlots<{ [name: string]: () => unknown }>();
                   >
                     <slot :name="link.iconSlot" />
                   </span>
-                  {{ link.label }}
+                  <span :class="styles.label">{{ link.label }}</span>
                 </NavigationMenuLink>
               </li>
             </ul>
@@ -102,7 +102,7 @@ defineSlots<{ [name: string]: () => unknown }>();
             >
               <slot :name="item.iconSlot" />
             </span>
-            {{ item.label }}
+            <span :class="styles.label">{{ item.label }}</span>
           </NavigationMenuLink>
         </NavigationMenuItem>
       </template>

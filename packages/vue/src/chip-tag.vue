@@ -44,8 +44,8 @@ function preventActivation(event: MouseEvent) {
       :class="cn(styles.root, normalizeClass(props.class))"
       @click="emit('remove')"
     >
-      <span v-if="$slots.icon" aria-hidden="true"><slot name="icon" /></span>
-      <span>{{ label }}</span>
+      <span v-if="$slots.icon" aria-hidden="true" :class="styles.icon"><slot name="icon" /></span>
+      <span :class="styles.label">{{ label }}</span>
       <svg
         aria-hidden="true"
         width="16"

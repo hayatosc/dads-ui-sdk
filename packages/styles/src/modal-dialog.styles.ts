@@ -34,14 +34,15 @@ export const styles = {
   ),
   close: cn(
     'flex w-fit shrink-0 items-center gap-x-1 rounded-md border-0',
-    'bg-transparent px-3 pt-1 pb-1.5 text-base font-normal text-dads-gray-800',
+    'bg-transparent px-3 py-1.5 text-base font-normal text-dads-gray-800',
     'touch-manipulation',
     trackedFont,
     'leading-none',
     hoverText,
     yellowFocusRing,
   ),
-  closeIcon: cn('mt-0.5 size-6 shrink-0 text-dads-black', 'forced-colors:text-current'),
+  closeIcon: cn('size-6 shrink-0 text-dads-black', 'forced-colors:text-current'),
+  closeLabel: 'dads-text-box-trim',
   body: 'min-w-0 shrink-0 px-4 pt-0 pb-8 md:px-6 md:pt-0 md:pb-8',
   actions: 'min-w-0 shrink-0 px-4 pt-0 pb-4 md:px-6 md:pt-0 md:pb-6',
   scrollArea: cn(

@@ -28,6 +28,7 @@ export const styles = {
     `[&[aria-expanded='true']::after]:dads-content-empty`,
     `[&[aria-expanded='true']_svg]:transform-[rotate(180deg)]`,
   ),
+  label: 'dads-text-box-trim',
   content: cn(
     'grid grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-6 p-6 wrap-anywhere',
     '[&_a:any-link]:text-dads-key-1000 [&_a:any-link]:underline',

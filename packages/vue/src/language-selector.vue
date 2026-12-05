@@ -37,7 +37,7 @@ function navigate(event: KeyboardEvent, fromOpener: boolean) {
             fill="currentColor"
           />
         </svg>
-        Language
+        <span :class="styles.label">Language</span>
         <svg :class="styles.chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
           <path d="m20.5 6.6-8 8-8-8L3.1 8l9.4 9.4L21.9 8l-1.4-1.4Z" fill="currentColor" />
         </svg>
@@ -73,7 +73,7 @@ function navigate(event: KeyboardEvent, fromOpener: boolean) {
                   fill="currentColor"
                 />
               </svg>
-              {{ name }}
+              <span :class="styles.label">{{ name }}</span>
             </a>
           </li>
         </ul>

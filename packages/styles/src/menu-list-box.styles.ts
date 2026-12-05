@@ -30,7 +30,8 @@ export const styles = {
   ),
   openerIcon: 'size-5 shrink-0',
   soleIcon: 'size-6 shrink-0',
-  openerArrow: cn('mt-1 size-4 shrink-0', '[[aria-expanded=true]>&]:transform-[rotate(180deg)]'),
+  label: 'dads-text-box-trim',
+  openerArrow: cn('size-4 shrink-0', '[[aria-expanded=true]>&]:transform-[rotate(180deg)]'),
   popup: cn(
     'box-border max-h-[min(var(--available-height,100dvh),calc((16+44*6.5)/16*1rem))] w-max',
     'max-w-[calc(100vw-1rem)] overflow-y-auto',

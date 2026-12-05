@@ -22,7 +22,8 @@ export const styles = {
     'focus-visible:dads-focus-halo-inset-6',
     'aria-[current]:focus-visible:bg-dads-key-100',
   ),
-  chevron: cn('mt-1 flex-none', `[button[aria-expanded='true']_&]:transform-[rotate(180deg)]`),
+  chevron: cn('flex-none', `[button[aria-expanded='true']_&]:transform-[rotate(180deg)]`),
+  label: 'dads-text-box-trim',
   menu: cn(
     'z-1 max-h-[min(18.875rem,var(--available-height))] w-max max-w-(--available-width) overflow-auto',
     borderedSurface,

@@ -361,7 +361,7 @@ export function SiteHeader({
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:hidden"
             >
               <Search className="size-4" aria-hidden="true" />
-              <span>検索</span>
+              <span className="dads-text-box-trim">検索</span>
             </button>
           }
           utilities={
@@ -372,8 +372,8 @@ export function SiteHeader({
                 className="hidden min-h-10 items-center gap-2 rounded-md border border-dads-gray-420 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
               >
                 <Search className="size-4 text-dads-gray-600" aria-hidden="true" />
-                <span>検索</span>
-                <kbd className="rounded-sm border border-dads-gray-420 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-sm/none text-dads-gray-700">
+                <span className="dads-text-box-trim">検索</span>
+                <kbd className="rounded-sm border border-dads-gray-420 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-sm/none text-dads-gray-700 dads-text-box-trim">
                   ⌘K
                 </kbd>
               </button>

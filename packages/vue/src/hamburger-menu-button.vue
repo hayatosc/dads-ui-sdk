@@ -68,7 +68,7 @@ function requestToggle(event: MouseEvent) {
       >
         <path :d="view.icon.path" />
       </svg>
-      <span>{{ view.text }}</span>
+      <span :class="compact ? undefined : styles.label">{{ view.text }}</span>
     </button>
   </Attrs>
 </template>

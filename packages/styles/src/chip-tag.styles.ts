@@ -13,4 +13,6 @@ export const styles = {
     'disabled:border-current disabled:text-dads-gray-600',
     'disabled:cursor-default disabled:bg-dads-gray-50',
   ),
+  icon: 'inline-flex shrink-0 items-center',
+  label: 'dads-text-box-trim',
 };

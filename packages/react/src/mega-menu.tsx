@@ -67,7 +67,7 @@ export function MegaMenuSection({
   return (
     <NavigationMenuItem>
       <NavigationMenuTrigger className={styles.item}>
-        {label}
+        <span className={styles.label}>{label}</span>
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 17 3 8l1-1 8 8 8-8 1 1Z" fill="currentColor" />
         </svg>

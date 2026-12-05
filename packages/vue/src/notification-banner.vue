@@ -92,7 +92,7 @@ const classes = computed(() =>
           fill="currentColor"
         />
       </svg>
-      {{ closeLabel }}
+      <span :class="styles.closeLabel">{{ closeLabel }}</span>
     </button>
     <div v-if="timestamp || $slots.default" :class="styles.body">
       <p v-if="timestamp" :class="styles.timestamp">
@@ -101,7 +101,9 @@ const classes = computed(() =>
       <slot />
     </div>
     <div v-if="link || $slots.actions" :class="classes.actions" :style="classes.actionStyle">
-      <a v-if="link" :class="styles.link" :href="link.href">{{ link.label }}</a>
+      <a v-if="link" :class="styles.link" :href="link.href">
+        <span :class="styles.linkLabel">{{ link.label }}</span>
+      </a>
       <slot v-else name="actions" />
     </div>
   </section>

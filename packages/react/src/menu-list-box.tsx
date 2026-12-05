@@ -55,7 +55,7 @@ export function MenuListBox({
           )}
           {!showIconOnly && (
             <>
-              {label}
+              <span className={styles.label}>{label}</span>
               <svg
                 aria-hidden="true"
                 className={styles.openerArrow}

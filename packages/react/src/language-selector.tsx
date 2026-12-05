@@ -54,7 +54,7 @@ export function LanguageSelector({
               fill="currentColor"
             />
           </svg>
-          Language
+          <span className={styles.label}>Language</span>
           <svg
             className={styles.chevron}
             aria-hidden="true"
@@ -98,7 +98,7 @@ export function LanguageSelector({
                       fill="currentColor"
                     />
                   </svg>
-                  {name}
+                  <span className={styles.label}>{name}</span>
                 </a>
               </li>
             ))}

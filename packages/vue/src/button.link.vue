@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
-import { computed, normalizeClass, useAttrs, type AnchorHTMLAttributes } from 'vue';
+import {
+  computed,
+  h,
+  normalizeClass,
+  Text,
+  useAttrs,
+  useSlots,
+  type AnchorHTMLAttributes,
+  type VNode,
+} from 'vue';
 import { buttonClasses, type Appearance } from './button.classes';
 import { typedAttrs } from './typed-attrs';
 
@@ -28,6 +37,15 @@ function preventActivation(event: MouseEvent) {
   event.preventDefault();
   event.stopImmediatePropagation();
 }
+const slots = useSlots();
+// Wrap direct text nodes in <span> because CSS text-box does not inherit into anonymous flex items.
+function ButtonContent(): VNode[] {
+  return (slots.default?.() ?? []).map((node) =>
+    node.type === Text && typeof node.children === 'string' && node.children.trim().length > 0
+      ? h('span', null, [node])
+      : node,
+  );
+}
 </script>
 
 <template>
@@ -44,7 +62,7 @@ function preventActivation(event: MouseEvent) {
       :aria-disabled="ariaDisabled"
       :class="buttonClasses(variant, size, normalizeClass(props.class))"
     >
-      <slot />
+      <ButtonContent />
     </a>
   </Attrs>
 </template>

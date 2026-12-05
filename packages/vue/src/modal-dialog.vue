@@ -60,7 +60,7 @@ const heading = useTemplateRef<HTMLHeadingElement>('heading');
                 d="M32 95L25 88L53 60L25 32L32 25L60 53L88 25L95 32L67 60L95 88L88 95L60 67L32 95Z"
               />
             </svg>
-            {{ closeLabel }}
+            <span :class="styles.closeLabel">{{ closeLabel }}</span>
           </button>
         </div>
         <div v-if="scroll === 'inner'" :class="styles.scrollArea">
