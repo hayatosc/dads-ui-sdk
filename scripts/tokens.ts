@@ -1,21 +1,24 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { parse } from 'postcss';
+
+const official = readFileSync(
+  createRequire(import.meta.url).resolve('@digital-go-jp/design-tokens/dist/tokens.css'),
+  'utf8',
+);
+const rootBlock = /^\/\*[\s\S]*?\*\/\s*:root \{\n([^{}]*)\}\s*$/.exec(official)?.[1];
+if (rootBlock === undefined) throw Error('Unexpected @digital-go-jp/design-tokens stylesheet');
 
 /** The official DADS design tokens: custom property name without `--` → value. */
-export const designTokens: Record<string, string> = {};
-parse(
-  readFileSync(
-    createRequire(import.meta.url).resolve('@digital-go-jp/design-tokens/dist/tokens.css'),
-    'utf8',
-  ),
-).walkDecls((declaration) => {
-  if (!declaration.prop.startsWith('--') || declaration.parent?.type !== 'rule')
-    throw Error(`Unexpected DADS token declaration: ${declaration.toString()}`);
-  if (declaration.parent.selector !== ':root')
-    throw Error(`Unexpected DADS token selector: ${declaration.parent.selector}`);
-  designTokens[declaration.prop.slice(2)] = declaration.value;
-});
+export const designTokens: Record<string, string> = Object.fromEntries(
+  rootBlock
+    .split('\n')
+    .filter((line) => line.trim())
+    .map((line) => {
+      const [, name, value] = /^ {2}--([\w-]+): ([^;]+);$/.exec(line) ?? [];
+      if (!name || !value) throw Error(`Unexpected DADS token declaration: ${line}`);
+      return [name, value];
+    }),
+);
 
 function cssBlock(selector: string, variables: Record<string, string>) {
   const declarations = Object.entries(variables).map(([name, value]) => `  --${name}: ${value};`);

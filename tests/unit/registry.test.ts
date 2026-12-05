@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os';
 import { basename, join, posix } from 'node:path';
 import { test } from 'node:test';
 import { transform } from 'lightningcss';
-import { parse } from 'postcss';
 import { compile } from 'tailwindcss';
 import manifest from '../../package.json';
 import catalog from '../../packages/core/catalog.json';
@@ -27,6 +26,22 @@ import { scriptBlocks } from '../../scripts/registry-bundle';
 import { designTokens, tailwindCss, tokensCss } from '../../scripts/tokens';
 import { parse as parseSfc } from '@vue/compiler-sfc';
 
+/** Top-level blocks of a stylesheet, without comments. */
+function cssBlocks(stylesheet: string) {
+  const css = stylesheet.replaceAll(/\/\*[\s\S]*?\*\//gu, '');
+  const blocks: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < css.length; index++) {
+    if (css[index] === '{') depth++;
+    if (css[index] === '}' && --depth === 0) {
+      blocks.push(css.slice(start, index + 1).trim());
+      start = index + 1;
+    }
+  }
+  return blocks;
+}
+
 await test('installed DADS utilities and variants coexist with consumer definitions', async () => {
   const consumer = `
     @utility content-empty { content: "Consumer"; }
@@ -35,28 +50,23 @@ await test('installed DADS utilities and variants coexist with consumer definiti
   `;
   const candidates = ['content-empty', 'enabled-hover:underline'];
   const baseline = (await compile(consumer)).build(candidates);
-  const consumerRules = parse(baseline).nodes.filter((node) => node.type === 'rule');
+  const consumerRules = cssBlocks(baseline);
   assert.equal(consumerRules.length, 2);
   for (const framework of ['react', 'vue'] as const) {
     const theme = buildRegistry(framework).items.find((item) => item.name === 'dads-theme');
     assert.ok(theme);
     const file = (path: string) => theme.files.find((entry) => entry.path === path)?.content;
-    const css = parse(file('dads-theme.css') ?? '');
-    const imports: string[] = [];
-    css.walkAtRules('import', (rule) => {
-      imports.push(rule.params);
-      const local = /^'\.\/([\w-]+\.css)'( layer\(base\))?$/u.exec(rule.params);
-      const content = local?.[1] && file(local[1]);
-      if (content) rule.replaceWith(parse(local[2] ? `@layer base {${content}}` : content));
-      else rule.remove();
-    });
-    assert.deepEqual(imports, [
-      "'../notices/dads-notices.css'",
-      "'./tokens.css' layer(base)",
-      "'./tailwind.css'",
-    ]);
-    const sheet = `${css.toString()}\n${consumer}`;
-    const built = (await compile(sheet)).build([
+    assert.deepEqual(
+      [...(file('dads-theme.css') ?? '').matchAll(/^@import (.+);$/gmu)].map(([, rule]) => rule),
+      ["'../notices/dads-notices.css'", "'./tokens.css' layer(base)", "'./tailwind.css'"],
+    );
+    const sheet = `@import './dads-theme.css';\n${consumer}`;
+    const loadStylesheet = async (id: string, base: string) => {
+      const content = id === '../notices/dads-notices.css' ? '' : file(posix.basename(id));
+      assert.ok(content !== undefined, id);
+      return { path: id, base, content };
+    };
+    const built = (await compile(sheet, { base: '/', loadStylesheet })).build([
       ...candidates,
       'dads-component-defaults',
       'dads-content-empty',
@@ -64,13 +74,8 @@ await test('installed DADS utilities and variants coexist with consumer definiti
       'dads-tab-idle-hover:underline',
       'dads-forced-disabled-control:border-[GrayText]',
     ]);
-    const rules = parse(built).nodes.filter((node) => node.type === 'rule');
-    for (const previous of consumerRules) {
-      assert.equal(
-        rules.find((node) => node.selector === previous.selector)?.toString(),
-        previous.toString(),
-      );
-    }
+    const rules = cssBlocks(built);
+    for (const previous of consumerRules) assert.ok(rules.includes(previous), previous);
     assert.match(built, /\.dads-component-defaults\s*\{\s*--spacing: var\(--dads-space\);/u);
     assert.doesNotMatch(built, /\[class[*^]=['"] ?dads-/u);
     assert.match(built, /\.dads-content-empty\s*\{\s*content: '';/u);

@@ -212,9 +212,6 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@types/color-name':
-        specifier: 2.0.0
-        version: 2.0.0
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
@@ -242,12 +239,6 @@ importers:
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
-      color-name:
-        specifier: 2.1.1
-        version: 2.1.1
-      entities:
-        specifier: 7.0.1
-        version: 7.0.1
       eslint-plugin-better-tailwindcss:
         specifier: 4.11.0
         version: 4.11.0(oxlint@1.95.0)(tailwindcss@4.3.5)(typescript@7.0.2)
@@ -269,9 +260,6 @@ importers:
       playwright:
         specifier: 1.65.1
         version: 1.65.1
-      postcss:
-        specifier: 8.5.33
-        version: 8.5.33
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -1845,9 +1833,6 @@ packages:
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
-  '@types/color-name@2.0.0':
-    resolution: {integrity: sha512-63mTjolMJv75upGaUbT6J3lRDWl6pETPQsaWni9w3dMArhNBpgtHkX8ISb9zLV3YYLPA/SMk8ZGALa3k9WY/aQ==}
-
   '@types/debug@4.1.13':
     resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
 
@@ -2435,10 +2420,6 @@ packages:
 
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
-
-  color-name@2.1.1:
-    resolution: {integrity: sha512-p2FdgwVx1a9yWBHP2wI0VgShkDpgN4kZISkxdNipGBJWpa5G6b04OINlVWCyJj0JmfvcPrgqt95E9k8yvaOJFg==}
-    engines: {node: '>=12.20'}
 
   combined-stream@1.0.8:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
@@ -5025,8 +5006,6 @@ snapshots:
       '@types/deep-eql': 4.0.2
       assertion-error: 2.0.1
 
-  '@types/color-name@2.0.0': {}
-
   '@types/debug@4.1.13':
     dependencies:
       '@types/ms': 2.1.0
@@ -5516,8 +5495,6 @@ snapshots:
       color-name: 1.1.4
 
   color-name@1.1.4: {}
-
-  color-name@2.1.1: {}
 
   combined-stream@1.0.8:
     dependencies:

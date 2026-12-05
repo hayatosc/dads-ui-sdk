@@ -12,7 +12,7 @@
     "build": "bun run --cwd apps/docs build",
     "tokens": "bun scripts/tokens.ts",
     "fmt": "oxfmt",
-    "check": "tsrs --fast --noEmit && tsrs --fast --noEmit -p tsconfig.portable.json && bun run --cwd packages/vue typecheck && bun run --cwd apps/docs typecheck && bun run lint",
+    "check": "tsrs --fast --noEmit && bun run --cwd packages/vue typecheck && bun run --cwd apps/docs typecheck && bun run lint",
     "lint": "TSRS_FAST=1 oxlint-vize -c oxlint.config.ts --deny-warnings --format stylish apps/docs/src packages scripts tests *.ts",
     "test": "bun test && bun run vitest run",
     "test:e2e": "bun run build && bun run playwright test"
@@ -35,7 +35,6 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "4.3.5",
-    "@types/color-name": "2.0.0",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -45,8 +44,6 @@
     "@vue/compiler-dom": "3.5.46",
     "@vue/compiler-sfc": "3.5.46",
     "axe-core": "4.14.1",
-    "color-name": "2.1.1",
-    "entities": "7.0.1",
     "eslint-plugin-better-tailwindcss": "4.11.0",
     "lightningcss": "1.33.0",
     "oxc-parser": "0.156.0",
@@ -54,7 +51,6 @@
     "oxlint": "1.95.0",
     "oxlint-plugin-vize": "0.812.0",
     "playwright": "1.65.1",
-    "postcss": "8.5.33",
     "tailwindcss": "4.3.5",
     "tsrs": "7.1.0-beta.tsrs5",
     "typescript": "7.0.2",

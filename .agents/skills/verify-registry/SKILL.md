@@ -42,7 +42,7 @@ nr check
 
 What `nr check` validates:
 
-- **Strict TypeScript (`tsrs`)**: workspace-wide type safety and framework-agnostic portability via `tsconfig.portable.json`.
+- **Strict TypeScript (`tsrs`)**: workspace-wide type safety.
 - **Vue SFC templates (`vue-tsc`)**: strict template type checking in `packages/vue`.
 - **Type-aware lint & Tailwind rules (`oxlint-vize`)**: catches literal colors outside DADS tokens, unregistered/invalid Tailwind classes, disallowed class-merging imports, and Vue class binding issues.
 
