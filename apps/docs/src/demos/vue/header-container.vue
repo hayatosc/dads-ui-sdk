@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import HeaderContainer from '@dads-ui/vue/header-container';
-import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
-import LanguageSelector from '@dads-ui/vue/language-selector';
-import MobileMenu from '@dads-ui/vue/mobile-menu';
-import UtilityLink from '@dads-ui/vue/utility-link';
+import { HeaderContainer } from '@dads-ui/vue/header-container';
+import { HorizontalMenu } from '@dads-ui/vue/horizontal-menu';
+import { LanguageSelector } from '@dads-ui/vue/language-selector';
+import { MobileMenu } from '@dads-ui/vue/mobile-menu';
+import { UtilityLink } from '@dads-ui/vue/utility-link';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '#lang-ja' },

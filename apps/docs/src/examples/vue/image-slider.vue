@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ImageSlider, { type CarouselSlide } from '@dads-ui/vue/image-slider';
+import { ImageSlider, type CarouselSlide } from '@dads-ui/vue/image-slider';
 
 const flowers = [
   { id: 'pink', alt: '公園の花壇に咲く桃色の花', color: '#d67c94' },

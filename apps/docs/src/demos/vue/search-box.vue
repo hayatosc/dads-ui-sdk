@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import Checkbox from '@dads-ui/vue/checkbox';
-import SearchBox from '@dads-ui/vue/search-box';
+import { Checkbox } from '@dads-ui/vue/checkbox';
+import { SearchBox } from '@dads-ui/vue/search-box';
 
 const scopeOptions = [
   { label: 'すべて', value: '' },

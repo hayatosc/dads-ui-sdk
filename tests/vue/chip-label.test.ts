@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import ChipLabel from '@dads-ui/vue/chip-label';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
 import { SwitchMode } from '@dads-ui/vue/switch';
 
 test.each([

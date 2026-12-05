@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue';
-import Textarea from '@dads-ui/vue/textarea';
+import { Textarea } from '@dads-ui/vue/textarea';
 
 const props = defineProps<{
   startEmpty?: boolean;

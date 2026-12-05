@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue';
-import Select from '@dads-ui/vue/select';
+import { Select } from '@dads-ui/vue/select';
 
 const props = defineProps<{
   alternateOwner?: boolean;

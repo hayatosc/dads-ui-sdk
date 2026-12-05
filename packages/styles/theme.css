@@ -1,2 +1,2 @@
-@import '@dads-ui/tokens/css' layer(base);
+@import '@digital-go-jp/design-tokens/dist/tokens.css' layer(base);
 @import './dads-theme.css';

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import HeaderContainer from '@dads-ui/vue/header-container';
-import MegaMenu, {
+import { HeaderContainer } from '@dads-ui/vue/header-container';
+import {
+  MegaMenu,
   MegaMenuDirectLink,
   MegaMenuLink,
   MegaMenuSection,

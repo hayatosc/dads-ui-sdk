@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsTab from '@dads-ui/vue/tab';
+import { Tab as DadsTab } from '@dads-ui/vue/tab';
 
 const procedureItems = [
   { value: 'overview', label: '概要' },

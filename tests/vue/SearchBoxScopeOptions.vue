@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SearchBox from '@dads-ui/vue/search-box';
+import { SearchBox } from '@dads-ui/vue/search-box';
 
 defineProps<{
   selection: 'value' | 'defaultValue';

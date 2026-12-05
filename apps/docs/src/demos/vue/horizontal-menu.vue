@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
+import { HorizontalMenu } from '@dads-ui/vue/horizontal-menu';
 
 const mixedItems = [
   { href: '#home', label: 'ホーム', iconSlot: 'home-icon' },

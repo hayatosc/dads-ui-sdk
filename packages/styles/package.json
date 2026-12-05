@@ -10,7 +10,7 @@
     "./*": "./src/*.styles.ts"
   },
   "dependencies": {
-    "@dads-ui/tokens": "workspace:*",
+    "@digital-go-jp/design-tokens": "2.1.0",
     "cn": "0.5.2"
   }
 }

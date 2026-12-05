@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import Divider from '@dads-ui/vue/divider';
+import { Divider } from '@dads-ui/vue/divider';
 import DividerExample from '../../apps/docs/src/examples/vue/divider.vue';
 
 test('Divider uses a native hr only for the thematic break and never adds a tab stop', async () => {

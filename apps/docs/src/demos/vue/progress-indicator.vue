@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue';
-import Button from '@dads-ui/vue/button';
-import ProgressIndicator from '@dads-ui/vue/progress-indicator';
+import { Button } from '@dads-ui/vue/button';
+import { ProgressIndicator } from '@dads-ui/vue/progress-indicator';
 
 const steps = [null, 20, 45, 70, 90, 100] as const;
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import InputText from '@dads-ui/vue/input-text';
+import { InputText } from '@dads-ui/vue/input-text';
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue';
-import ProgressIndicator from '@dads-ui/vue/progress-indicator';
+import { ProgressIndicator } from '@dads-ui/vue/progress-indicator';
 
 const readings = [null, 10, 20, 30, 40, 50, 99.6, 99.8, 99.9, 100];
 const reading = ref<number | ''>(99.6);

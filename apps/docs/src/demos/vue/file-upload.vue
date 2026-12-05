@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FileUpload, { type ExistingUpload } from '@dads-ui/vue/file-upload';
+import { FileUpload, type ExistingUpload } from '@dads-ui/vue/file-upload';
 
 const existingDocuments: readonly ExistingUpload[] = [
   { id: 'doc-1', name: '住民票の写し.pdf', size: 245760 },

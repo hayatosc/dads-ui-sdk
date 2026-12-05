@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, shallowRef, useId } from 'vue';
-import MobileMenu, { type MobileMenuItem } from '@dads-ui/vue/mobile-menu';
+import { MobileMenu, type MobileMenuItem } from '@dads-ui/vue/mobile-menu';
 
 const id = useId();
 const certificates = {

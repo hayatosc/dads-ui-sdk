@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsButton, { ButtonLink as DadsButtonLink } from '@dads-ui/vue/button';
-import DadsCombobox from '@dads-ui/vue/combobox';
+import { Button as DadsButton, ButtonLink as DadsButtonLink } from '@dads-ui/vue/button';
+import { Combobox as DadsCombobox } from '@dads-ui/vue/combobox';
 
 const offices = ['札幌', '東京', '大阪', '福岡'];
 const office = shallowRef<string | null>(null);

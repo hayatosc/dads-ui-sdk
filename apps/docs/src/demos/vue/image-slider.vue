@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsImageSlider, { type CarouselSlide } from '@dads-ui/vue/image-slider';
+import { ImageSlider as DadsImageSlider, type CarouselSlide } from '@dads-ui/vue/image-slider';
 
 function buildGallerySvg(background: string, accent: string, title: string, caption: string) {
   return `data:image/svg+xml,${encodeURIComponent(

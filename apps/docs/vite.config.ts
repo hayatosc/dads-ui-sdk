@@ -27,7 +27,9 @@ function collectDocPaths(dir: string): string[] {
     if (entry.isDirectory()) {
       urls.push(...collectDocPaths(full));
     } else if (entry.isFile() && /\.(mdx|md)$/.test(entry.name)) {
-      const rel = relative(contentDir, full).replace(/\\/g, '/').replace(/\.(mdx|md)$/, '');
+      const rel = relative(contentDir, full)
+        .replace(/\\/g, '/')
+        .replace(/\.(mdx|md)$/, '');
       if (rel === 'index') urls.push('/docs');
       else if (rel.endsWith('/index')) urls.push(`/docs/${rel.slice(0, -'/index'.length)}`);
       else urls.push(`/docs/${rel}`);
@@ -39,7 +41,7 @@ function collectDocPaths(dir: string): string[] {
 function registryFiles(): Map<string, string> {
   const files = new Map<string, string>();
   for (const framework of ['react', 'vue'] as const) {
-    const dir = framework === 'react' ? 'r' : 'r/vue';
+    const dir = `r/${framework}`;
     const { index, items } = buildRegistry(framework);
     files.set(`${dir}/registry.json`, JSON.stringify(index));
     for (const item of items) {
@@ -107,8 +109,12 @@ function readExampleSource(id: string): ExampleSource | null {
   return source.react || source.vue ? source : null;
 }
 
-function buildExampleMeta(): Record<string, { react?: { previewPath: string }; vue?: { previewPath: string } }> {
-  const meta: Record<string, { react?: { previewPath: string }; vue?: { previewPath: string } }> = {};
+function buildExampleMeta(): Record<
+  string,
+  { react?: { previewPath: string }; vue?: { previewPath: string } }
+> {
+  const meta: Record<string, { react?: { previewPath: string }; vue?: { previewPath: string } }> =
+    {};
   for (const id of collectExampleIds()) {
     const source = readExampleSource(id);
     if (!source) continue;
@@ -224,10 +230,7 @@ function dadsDocsPlugin(): Plugin {
   };
 }
 
-const prerenderPages = [
-  { path: '/' },
-  ...collectDocPaths(contentDir).map((path) => ({ path })),
-];
+const prerenderPages = [{ path: '/' }, ...collectDocPaths(contentDir).map((path) => ({ path }))];
 
 export default defineConfig({
   root: docsRoot,

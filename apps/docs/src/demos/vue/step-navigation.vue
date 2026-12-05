@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import StepNavigation from '@dads-ui/vue/step-navigation';
+import { StepNavigation } from '@dads-ui/vue/step-navigation';
 import type { NavigationStep } from '@dads-ui/vue/step-navigation';
 
 const basicSteps: readonly NavigationStep[] = [

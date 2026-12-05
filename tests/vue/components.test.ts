@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
-import Button from '@dads-ui/vue/button';
+import { Button } from '@dads-ui/vue/button';
 import ModelForm from './ModelForm.vue';
 
 test('Button uses the same default recipe, native keyboard events, slots and caller overrides', async () => {

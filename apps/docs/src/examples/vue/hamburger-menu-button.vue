@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
-import HamburgerMenuButton from '@dads-ui/vue/hamburger-menu-button';
+import { HamburgerMenuButton } from '@dads-ui/vue/hamburger-menu-button';
 
 const expanded = ref(false);
 const menuId = useId();

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef } from 'vue';
-import Select from '@dads-ui/vue/select';
+import { Select } from '@dads-ui/vue/select';
 
 const props = defineProps<{
   resetDefaults?: boolean;

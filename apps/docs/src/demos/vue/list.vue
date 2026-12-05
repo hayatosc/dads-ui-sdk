@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import List from '@dads-ui/vue/list';
+import { List } from '@dads-ui/vue/list';
 </script>
 
 <template>

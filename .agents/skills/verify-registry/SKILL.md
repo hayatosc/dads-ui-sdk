@@ -1,6 +1,6 @@
 ---
 name: verify-registry
-description: Validate Digital Agency Design System (DADS) compliance, accessibility, design tokens, and React/Vue registry packaging in this repository. Use whenever verifying or auditing DADS components, tokens, Tailwind recipes, catalogue pages, accessibility (WCAG, keyboard, screen reader, forced colors, responsive reflow), or shadcn / shadcn-vue registry installs — including before completing component changes or diagnosing DADS validation failures.
+description: Validate Digital Agency Design System (DADS) compliance, accessibility, design tokens, and React/Vue registry packaging in this repository. Use whenever verifying or auditing DADS components, tokens, Tailwind recipes, catalogue pages, accessibility (WCAG, keyboard, screen reader, forced colors, responsive reflow), or `dads` CLI registry installs — including before completing component changes or diagnosing DADS validation failures.
 ---
 
 # Verify DADS Registry
@@ -13,7 +13,7 @@ Run only the layers needed for the change, or all layers for a full audit:
 
 | Change                                    | Required validation layers                                       |
 | ----------------------------------------- | ---------------------------------------------------------------- |
-| Tokens (`packages/tokens/tokens.json`)    | Regenerate (`nr tokens`), then Layers 1–5                        |
+| Tokens (`@digital-go-jp/design-tokens`)   | Regenerate (`nr tokens`), then Layers 1–5                        |
 | Styles, components, models, or examples   | Layers 1–4                                                       |
 | Registry packaging, exports, or shared UI | Layers 1–5 (including clean external installs for React and Vue) |
 | Full DADS compliance audit                | All layers (1–5)                                                 |
@@ -27,7 +27,7 @@ ni --frozen-lockfile
 na exec playwright install chromium
 ```
 
-Set `CHROME_PATH` instead of downloading Chromium if a compatible browser executable is already available. If `packages/tokens/tokens.json` changed, run `nr tokens` first so `packages/tokens/variables.css` and `packages/styles/tailwind.css` stay in sync.
+Set `CHROME_PATH` instead of downloading Chromium if a compatible browser executable is already available. If the `@digital-go-jp/design-tokens` version changed, run `nr tokens` first so `packages/styles/tailwind.css` stays in sync.
 
 ---
 
@@ -42,7 +42,7 @@ nr check
 
 What `nr check` validates:
 
-- **Strict TypeScript (`tsrs`)**: workspace-wide type safety and framework-agnostic portability via `tsconfig.portable.json`.
+- **Strict TypeScript (`tsrs`)**: workspace-wide type safety.
 - **Vue SFC templates (`vue-tsc`)**: strict template type checking in `packages/vue`.
 - **Type-aware lint & Tailwind rules (`oxlint-vize`)**: catches literal colors outside DADS tokens, unregistered/invalid Tailwind classes, disallowed class-merging imports, and Vue class binding issues.
 
@@ -68,12 +68,12 @@ What this layer validates:
 
 - **DADS catalogue & contract coverage (`tests/unit/registry.test.ts`)**:
   - Every non-deprecated entry in [catalog.json](../../../packages/core/catalog.json) has matching [sources.json](../../../packages/core/sources.json) metadata, React and Vue exports, catalogue examples, and component/browser test coverage.
-  - Framework-agnostic layers (`packages/tokens`, `packages/styles`, `packages/core`) remain free of React and Vue dependencies.
+  - Framework-agnostic layers (`packages/styles`, `packages/core`) remain free of React and Vue dependencies.
 - **Token and stylesheet integrity**:
-  - Generated CSS reproduces `packages/tokens/tokens.json` while preserving live CSS custom property alias references.
+  - The installed theme carries every official DADS token with its live CSS custom property alias references, and `packages/styles/tailwind.css` matches its generator.
   - Installed DADS utilities and custom variants coexist with consumer Tailwind definitions without colliding or resetting consumer namespaces.
 - **Registry graph & packaging invariants**:
-  - Both React and Vue registries form complete, acyclic dependency graphs with matching pinned third-party dependencies, identical editable recipes/models across adapters, verbatim license notices from `licenses/`, and zero workspace-only dependency leaks.
+  - Both React and Vue registries form complete, acyclic dependency graphs with matching pinned third-party dependencies, every declaration of the editable recipes/models in both adapters, shared code bundled into each item rather than installed as a shared item, installed items that type-check on their own (`tests/unit/registry-typecheck.test.ts`), verbatim license notices from `licenses/`, and zero workspace-only dependency leaks.
 - **Component logic & real-browser rendering**:
   - Portable interaction models (`tests/unit/*.model.test.ts`) and mounted React (`tests/components/`) and Vue (`tests/vue/`) specs run in headless Chromium via Vitest Browser Mode.
 
@@ -101,7 +101,7 @@ What this layer validates:
 - **Responsive reflow & overflow**: verifies `documentElement.scrollWidth <= viewportWidth` at both `320px` (WCAG reflow minimum) and `1280px`, under `prefers-reduced-motion: reduce`, with zero uncaught `pageerror`s.
 - **DADS visual & typography baseline**: verifies DADS font family (`Noto Sans JP`), focus ring styling, disabled-field color rules, and vertical writing-mode block spacing.
 - **Interactive flows (`tests/browser/*.spec.ts`)**: exercises real keyboard navigation, focus movement, form submission, SSR hydration, and opt-in agent-bridge flows.
-- **Production registry endpoints**: validates `/r/registry.json` and `/r/vue/registry.json` against `@shadcn/registry/schema`, verifies every listed item resolves, and confirms deprecated DADS items (`bottom-navigation`, `scroll-top-button`) return `404`.
+- **Production registry endpoints**: validates `/r/react/registry.json` and `/r/vue/registry.json` with the parsers in `packages/cli/src/schema.ts`, verifies every listed item resolves, and confirms deprecated DADS items (`bottom-navigation`, `scroll-top-button`) return `404`.
 
 ---
 
@@ -129,15 +129,12 @@ Automated checks cannot certify full DADS or WCAG conformance on their own. When
 
 ## Layer 5: Clean External App Installation Verification
 
-Workspace imports can pass even when registry packaging breaks for real consumers. After changing packaging (`scripts/registry.ts`, `scripts/registry-theme.ts`), shared files, tokens, or dependencies, verify both CLIs in fresh React (`shadcn`) and Vue (`shadcn-vue`) apps **outside** this workspace:
+Workspace imports can pass even when registry packaging breaks for real consumers. After changing packaging (`scripts/registry.ts`, `scripts/registry-bundle.ts`), shared files, tokens, or dependencies, verify the `dads` CLI in fresh React and Vue Vite apps **outside** this workspace:
 
-1. Start the local registry server in this repository:
-   ```sh
-   nr dev
-   ```
-2. Follow the React and Vue install setup in [README.md](../../../README.md#install) inside temporary consumer apps outside the workspace.
-3. **Minimal dependency check**: add `@dads/button` (React) and `@dads-vue/button` (Vue) first. Confirm `cn` is installed and no `@ui-sdk/*` packages are added unnecessarily.
-4. **SDK-backed component check**: add a component that uses UI SDK bindings (for example `@dads/tab` or `@dads-vue/combobox`), run the consumer app's typecheck and build, and exercise the component in a real browser.
+1. Build the CLI (`bun run --cwd packages/cli build`) and write the registry to a local directory (`bun scripts/registry.ts <dir>`).
+2. Follow the install setup in [README.md](../../../README.md#install) inside temporary consumer apps outside the workspace, passing that directory to `init --registry`.
+3. **Minimal dependency check**: add `button` in both apps first and run `test:dads`; its contract tests must pass. Confirm `cn` is installed and no `@ui-sdk/*` packages are added unnecessarily.
+4. **SDK-backed component check**: add a component that uses UI SDK bindings (for example `tab` or `combobox`), run the consumer app's typecheck and build, and exercise the component in a real browser.
 5. **Source-owned editability check**: modify an installed `.styles.ts` recipe inside the consumer app, rebuild, and confirm the rendered output updates without editing this repository.
 6. **Leak and attribution check**: inspect installed files and `package.json` to confirm no private workspace dependency (`@dads-ui/*`) leaked and that all required license notices from `licenses/` were installed.
 

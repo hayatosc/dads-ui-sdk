@@ -1,20 +1,24 @@
-import { writeFileSync } from 'node:fs';
-import tokens from '../packages/tokens/tokens.json' with { type: 'json' };
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 
-export function tokenVariables(
-  definitions: Record<string, { value: string }>,
-): Record<string, string> {
-  function resolve(name: string, ancestors: string[]): string {
-    const token = Object.hasOwn(definitions, name) ? definitions[name] : undefined;
-    if (!token || ancestors.includes(name))
-      throw Error(`Invalid token reference: ${[...ancestors, name].join(' -> ')}`);
-    return token.value.replace(/\{([^{}]+)\}/g, (_match, ref: string) => {
-      resolve(ref, [...ancestors, name]);
-      return `var(--${ref})`;
-    });
-  }
-  return Object.fromEntries(Object.keys(definitions).map((name) => [name, resolve(name, [])]));
-}
+const official = readFileSync(
+  createRequire(import.meta.url).resolve('@digital-go-jp/design-tokens/dist/tokens.css'),
+  'utf8',
+);
+const rootBlock = /^\/\*[\s\S]*?\*\/\s*:root \{\n([^{}]*)\}\s*$/.exec(official)?.[1];
+if (rootBlock === undefined) throw Error('Unexpected @digital-go-jp/design-tokens stylesheet');
+
+/** The official DADS design tokens: custom property name without `--` → value. */
+export const designTokens: Record<string, string> = Object.fromEntries(
+  rootBlock
+    .split('\n')
+    .filter((line) => line.trim())
+    .map((line) => {
+      const [, name, value] = /^ {2}--([\w-]+): ([^;]+);$/.exec(line) ?? [];
+      if (!name || !value) throw Error(`Unexpected DADS token declaration: ${line}`);
+      return [name, value];
+    }),
+);
 
 function cssBlock(selector: string, variables: Record<string, string>) {
   const declarations = Object.entries(variables).map(([name, value]) => `  --${name}: ${value};`);
@@ -22,7 +26,7 @@ function cssBlock(selector: string, variables: Record<string, string>) {
 }
 
 export const theme: Record<string, string> = Object.fromEntries(
-  Object.keys(tokens)
+  Object.keys(designTokens)
     .filter((name) => name.startsWith('color-'))
     .map((name) => [
       name.replace(/^color-(?:primitive-|neutral-(?:solid-)?|semantic-)?/, 'color-dads-'),
@@ -31,10 +35,8 @@ export const theme: Record<string, string> = Object.fromEntries(
 );
 theme['font-dads'] = 'var(--font-family-sans)';
 
-export const variablesCss = cssBlock(':root', tokenVariables(tokens));
+export const tokensCss = cssBlock(':root', designTokens);
 export const tailwindCss = cssBlock('@theme inline', theme);
 
-if (import.meta.main) {
-  writeFileSync(new URL('../packages/tokens/variables.css', import.meta.url), variablesCss);
+if (import.meta.main)
   writeFileSync(new URL('../packages/styles/tailwind.css', import.meta.url), tailwindCss);
-}

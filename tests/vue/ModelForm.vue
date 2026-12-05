@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import DadsCombobox from '@dads-ui/vue/combobox';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { Combobox as DadsCombobox } from '@dads-ui/vue/combobox';
 const props = defineProps<{ mode: 'selection' | 'suggestion' }>();
 const value = ref<string | null>(null);
 const options = ref(['Sapporo', 'Tokyo', 'Osaka']);

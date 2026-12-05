@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef, useId } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import Drawer from '@dads-ui/vue/drawer';
-import MenuList, { MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { Drawer } from '@dads-ui/vue/drawer';
+import { MenuList, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
 
 const leftOpen = shallowRef(false);
 const rightOpen = shallowRef(false);

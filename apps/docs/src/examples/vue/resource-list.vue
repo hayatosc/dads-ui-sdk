@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import ResourceList, { ResourceListItem } from '@dads-ui/vue/resource-list';
+import { ResourceList, ResourceListItem } from '@dads-ui/vue/resource-list';
 
 const checklistSelected = ref(false);
 const formSelected = ref(false);

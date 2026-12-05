@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import FileUpload from '@dads-ui/vue/file-upload';
+import { FileUpload } from '@dads-ui/vue/file-upload';
 
 const preview = shallowRef('');
 

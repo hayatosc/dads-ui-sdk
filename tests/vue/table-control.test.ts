@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
-import TableControl from '@dads-ui/vue/table-control';
+import { TableControl } from '@dads-ui/vue/table-control';
 import TableControlExample from '../../apps/docs/src/examples/vue/table-control.vue';
 import TableControlModel from './TableControlModel.vue';
 

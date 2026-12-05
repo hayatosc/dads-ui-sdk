@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef, watch } from 'vue';
-import SearchBox from '@dads-ui/vue/search-box';
+import { SearchBox } from '@dads-ui/vue/search-box';
 
 const documents = [
   { title: '申請の手引き', scope: 'guide', current: true },

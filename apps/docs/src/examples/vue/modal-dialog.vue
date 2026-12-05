@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
-import ModalDialog from '@dads-ui/vue/modal-dialog';
+import { ModalDialog } from '@dads-ui/vue/modal-dialog';
 import { cn } from 'cn';
 
 const secondaryClass = cn(

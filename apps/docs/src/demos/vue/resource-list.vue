@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue';
-import ResourceList, { ResourceListItem } from '@dads-ui/vue/resource-list';
+import { ResourceList, ResourceListItem } from '@dads-ui/vue/resource-list';
 
 const deliveryLabels: Record<string, string> = {
   counter: '窓口での受け取り',

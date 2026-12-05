@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import MegaMenu, {
+import {
+  MegaMenu,
   MegaMenuDirectLink,
   MegaMenuLink,
   MegaMenuSection,

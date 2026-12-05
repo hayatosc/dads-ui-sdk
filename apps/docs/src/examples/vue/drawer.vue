@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { shallowRef, useId } from 'vue';
-import Drawer from '@dads-ui/vue/drawer';
-import HamburgerMenuButton from '@dads-ui/vue/hamburger-menu-button';
-import MenuList, { MenuListLink } from '@dads-ui/vue/menu-list';
-import ModalDialog from '@dads-ui/vue/modal-dialog';
+import { Drawer } from '@dads-ui/vue/drawer';
+import { HamburgerMenuButton } from '@dads-ui/vue/hamburger-menu-button';
+import { MenuList, MenuListLink } from '@dads-ui/vue/menu-list';
+import { ModalDialog } from '@dads-ui/vue/modal-dialog';
 
 const open = shallowRef(false);
 const detailsOpen = shallowRef(false);

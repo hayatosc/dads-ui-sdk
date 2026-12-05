@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, shallowRef } from 'vue';
-import Accordion from '@dads-ui/vue/accordion';
+import { Accordion } from '@dads-ui/vue/accordion';
 import AccordionExample from '../../apps/docs/src/examples/vue/accordion.vue';
 
 test('Accordion opens independently with Enter and Space and skips closed content in Tab order', async () => {

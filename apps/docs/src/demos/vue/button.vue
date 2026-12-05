@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsButton, { ButtonLink } from '@dads-ui/vue/button';
+import { Button as DadsButton, ButtonLink } from '@dads-ui/vue/button';
 </script>
 
 <template>

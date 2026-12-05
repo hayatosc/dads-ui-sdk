@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue';
-import Checkbox, { CheckboxGroup } from '@dads-ui/vue/checkbox';
+import { Checkbox, CheckboxGroup } from '@dads-ui/vue/checkbox';
 
 const topics = ['広報', '防災'];
 const selected = shallowRef(['広報']);

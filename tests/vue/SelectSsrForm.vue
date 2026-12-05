@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h, shallowRef } from 'vue';
-import Select from '@dads-ui/vue/select';
+import { Select } from '@dads-ui/vue/select';
 
 const reception = shallowRef('窓口');
 const room = shallowRef(2);

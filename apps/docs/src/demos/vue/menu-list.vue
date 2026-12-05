@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import MenuList, { MenuListButton, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
+import { MenuList, MenuListButton, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
 
 const selectedAction = shallowRef('未選択');
 </script>

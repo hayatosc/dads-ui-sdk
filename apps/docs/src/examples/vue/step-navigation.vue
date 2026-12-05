@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, shallowRef } from 'vue';
-import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigation';
+import { StepNavigation, type NavigationStep } from '@dads-ui/vue/step-navigation';
 
 const pages = [
   { id: 'documents', title: '書類の準備', description: '本人確認書類を用意してください。' },

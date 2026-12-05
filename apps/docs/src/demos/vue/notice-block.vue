@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import ChipLabel from '@dads-ui/vue/chip-label';
-import Disclosure from '@dads-ui/vue/disclosure';
-import NoticeBlock from '@dads-ui/vue/notice-block';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
+import { Disclosure } from '@dads-ui/vue/disclosure';
+import { NoticeBlock } from '@dads-ui/vue/notice-block';
 </script>
 
 <template>

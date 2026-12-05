@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue';
-import InputText from '@dads-ui/vue/input-text';
+import { InputText } from '@dads-ui/vue/input-text';
 
 const props = defineProps<{ startEmpty?: boolean; trim?: boolean }>();
 const initialValue = '初期値';

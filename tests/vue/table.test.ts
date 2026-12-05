@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
-import DadsTable from '@dads-ui/vue/table';
+import { Table as DadsTable } from '@dads-ui/vue/table';
 import TableExample from '../../apps/docs/src/examples/vue/table.vue';
 
 afterEach(async () => {

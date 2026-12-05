@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Divider from '@dads-ui/vue/divider';
+import { Divider } from '@dads-ui/vue/divider';
 
 const dividerColors = [
   { value: 'solid-gray-420', label: '薄いグレー' },

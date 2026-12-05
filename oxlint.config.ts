@@ -1,20 +1,39 @@
-import colorNames from 'color-name';
 import { defineConfig } from 'oxlint';
 
+// CSS Color 4 named colors; system colors stay allowed for forced-colors styles.
+const cssNamedColors = `
+  aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet
+  brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan
+  darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta
+  darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue
+  darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey
+  dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray
+  green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush
+  lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray
+  lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray
+  lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine
+  mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen
+  mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy
+  oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise
+  palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red
+  rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue
+  slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise
+  violet wheat white whitesmoke yellow yellowgreen
+`
+  .trim()
+  .split(/\s+/);
 const literalColorFunction =
   'rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk';
-const literalColorName = Object.keys(colorNames).join('|');
 const arbitraryValueStart = '(?:^|:)!?(?:[\\w-]+-[\\[(]|\\[[\\w-]+:)';
 const colorValueBoundary = '[_(:,/]';
 const colorValueEnd = '(?=!important|[_\\],)/]|$)';
-const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${literalColorName})${colorValueEnd}|(?:${literalColorFunction})\\()`;
+const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${cssNamedColors.join('|')})${colorValueEnd}|(?:${literalColorFunction})\\()`;
 
 const baseRestrictedPatterns = [
   {
     pattern: '\\[\\d+(?:\\.\\d+)?px\\]',
   },
   {
-    // CSS named colors exclude system colors used by forced-color styles.
     pattern: literalColor,
   },
   {
@@ -71,7 +90,8 @@ const dadsFoundationsRestrictedPatterns = [
   },
   {
     pattern: '(?:^|:)!?text-\\[',
-    message: 'Use DADS typography scale or @dads-ui/react/heading sizes instead of arbitrary text-[...].',
+    message:
+      'Use DADS typography scale or @dads-ui/react/heading sizes instead of arbitrary text-[...].',
   },
   {
     pattern: '(?:^|:)!?font-(?:thin|extralight|light|medium|semibold|extrabold|black)!?$',
@@ -93,11 +113,13 @@ const dadsFoundationsRestrictedPatterns = [
   },
   {
     pattern: '(?:^|:)!?rounded-\\[',
-    message: 'Use DADS corner shape tokens (rounded-sm/md/lg/xl/2xl/full) instead of arbitrary rounded-[...].',
+    message:
+      'Use DADS corner shape tokens (rounded-sm/md/lg/xl/2xl/full) instead of arbitrary rounded-[...].',
   },
   {
     pattern: '(?:^|:)!?shadow-(?:2xs|xs|sm|md|lg|xl|2xl)(?:\\/|!?$)',
-    message: 'Use DADS elevation utilities (dads-elevation-1) instead of Tailwind shadow-* utilities.',
+    message:
+      'Use DADS elevation utilities (dads-elevation-1) instead of Tailwind shadow-* utilities.',
   },
 ];
 
@@ -241,6 +263,24 @@ export default defineConfig({
           ['error', { entryPoint: 'scripts/tailwind/installed.css' }],
         ]),
       ),
+    },
+    {
+      // Each item directory is an install unit; other items are reached only through their index.
+      files: ['packages/{react,vue}/src/**'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              {
+                regex: '^\\.\\./(?:\\.\\.(?:/|$)|[^/]+/)',
+                message:
+                  'Import another item through its index (../<item>), not its internal files.',
+              },
+            ],
+          },
+        ],
+      },
     },
     {
       files: ['apps/docs/src/{components,routes,demos}/**'],

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsToc, { type TocItem } from '@dads-ui/vue/toc';
+import { Toc as DadsToc, type TocItem } from '@dads-ui/vue/toc';
 
 const nestedItems: readonly TocItem[] = [
   {

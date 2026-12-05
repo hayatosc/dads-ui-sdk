@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ChipLabel from '@dads-ui/vue/chip-label';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
 </script>
 
 <template>

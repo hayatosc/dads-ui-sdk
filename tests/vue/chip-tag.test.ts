@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import ChipTag from '@dads-ui/vue/chip-tag';
+import { ChipTag } from '@dads-ui/vue/chip-tag';
 import ChipTagExample from '../../apps/docs/src/examples/vue/chip-tag.vue';
 
 test('ChipTag removes only the targeted condition and returns focus so it can be selected again', async () => {

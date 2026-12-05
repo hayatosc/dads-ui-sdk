@@ -3,8 +3,8 @@
   "singleQuote": true,
   "sortPackageJson": false,
   "sortTailwindcss": {
-    "stylesheet": "app/shared/styles/catalogue.css",
+    "stylesheet": "apps/docs/src/styles/preview/catalogue.css",
     "functions": ["cn", "defineVariants"]
   },
-  "ignorePatterns": ["packages/tokens/variables.css", "packages/styles/tailwind.css", "licenses/**"]
+  "ignorePatterns": ["packages/styles/tailwind.css", "licenses/**"]
 }

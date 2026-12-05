@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, shallowRef } from 'vue';
-import Drawer, { DrawerClose } from '@dads-ui/vue/drawer';
+import { Drawer, DrawerClose } from '@dads-ui/vue/drawer';
 import DrawerExample from '../../apps/docs/src/examples/vue/drawer.vue';
 
 test('Drawer opens a named right-edge modal, blocks background interaction, and restores the trigger', async () => {

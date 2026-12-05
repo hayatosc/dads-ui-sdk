@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsCombobox from '@dads-ui/vue/combobox';
+import { Combobox as DadsCombobox } from '@dads-ui/vue/combobox';
 
 const prefectures = [
   '北海道',

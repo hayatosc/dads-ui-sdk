@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
-import LanguageSelector from '@dads-ui/vue/language-selector';
+import { LanguageSelector } from '@dads-ui/vue/language-selector';
 import LanguageSelectorExample from '../../apps/docs/src/examples/vue/language-selector.vue';
 
 const languages = [

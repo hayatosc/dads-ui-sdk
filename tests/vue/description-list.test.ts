@@ -2,7 +2,7 @@ import { h } from 'vue';
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-vue';
 import { styles } from '@dads-ui/styles/description-list';
-import DescriptionList, { DescriptionListItem } from '@dads-ui/vue/description-list';
+import { DescriptionList, DescriptionListItem } from '@dads-ui/vue/description-list';
 import DescriptionListExample from '../../apps/docs/src/examples/vue/description-list.vue';
 
 test('DescriptionList groups each bullet term before its own indented definition', async () => {

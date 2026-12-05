@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsTextarea from '@dads-ui/vue/textarea';
+import { Textarea as DadsTextarea } from '@dads-ui/vue/textarea';
 
 const note = shallowRef('');
 const submitted = shallowRef('');

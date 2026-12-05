@@ -1,6 +1,6 @@
 import { createCn } from 'cn/config';
 
-const focusHalo = [
+const focusHaloUtilities = [
   'dads-focus-halo',
   'dads-focus-halo-fixed',
   'dads-focus-halo-inset',
@@ -12,7 +12,7 @@ const focusHalo = [
 export const cn = createCn({
   extend: {
     classGroups: {
-      shadow: [...focusHalo],
+      shadow: [...focusHaloUtilities],
     },
   },
 });

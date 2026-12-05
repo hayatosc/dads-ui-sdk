@@ -410,7 +410,7 @@ export function SiteFooter() {
           DADS UI 非公式レジストリ（DADS β {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <UtilityLink href="/r/registry.json" className="text-sm">
+          <UtilityLink href="/r/react/registry.json" className="text-sm">
             React レジストリ JSON
           </UtilityLink>
           <UtilityLink href="/r/vue/registry.json" className="text-sm">

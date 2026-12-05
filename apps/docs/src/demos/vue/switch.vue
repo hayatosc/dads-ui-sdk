@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import Switch, { SwitchMode } from '@dads-ui/vue/switch';
+import { Switch, SwitchMode } from '@dads-ui/vue/switch';
 
 const textDisplayOptions = [
   { label: '通常', value: 'normal' },
