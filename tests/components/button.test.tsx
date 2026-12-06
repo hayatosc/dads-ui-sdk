@@ -31,7 +31,7 @@ test('caller utilities replace conflicting defaults and preserve the rest of the
     borderTopWidth: '1px',
   });
   expect(button.element().classList.contains('px-4')).toBe(false);
-  expect(button.element().classList.contains('rounded-lg')).toBe(false);
+  expect(button.element().classList.contains('rounded-dads-8')).toBe(false);
 });
 
 test('native save actions, an aria-disabled submit and a keyboard link work together in the form', async () => {

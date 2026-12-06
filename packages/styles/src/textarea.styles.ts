@@ -20,7 +20,7 @@ export const styles = {
   ),
   textarea: cn(
     'box-border block max-w-full border border-solid border-dads-gray-600',
-    'rounded-lg bg-dads-white p-4 text-dads-gray-900',
+    'rounded-dads-8 bg-dads-white p-4 text-dads-gray-900',
     inheritedControlFont,
     'resize-y tracking-[normal]',
     '[&:read-only:not(:disabled,[aria-disabled=true])]:border-dashed',

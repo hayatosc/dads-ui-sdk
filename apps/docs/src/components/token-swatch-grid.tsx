@@ -31,7 +31,7 @@ export function TokenSwatchGrid() {
                 return (
                   <div
                     key={key}
-                    className="overflow-hidden rounded-md border border-dads-gray-420 bg-dads-white"
+                    className="overflow-hidden rounded-dads-6 border border-dads-gray-420 bg-dads-white"
                   >
                     <div
                       className="h-12 w-full border-b border-dads-gray-420"

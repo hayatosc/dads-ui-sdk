@@ -12,7 +12,7 @@ export const parts = {
     'hover:not-focus-visible:bg-dads-gray-50',
     focusSurface,
     'md:py-4 md:ps-13 md:pe-4',
-    'md:text-lg/[1.6]',
+    'md:text-dads-18/dads-160',
     '[&::-webkit-details-marker]:hidden',
   ),
   Heading: 'm-0 [font:inherit]',

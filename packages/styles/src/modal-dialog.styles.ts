@@ -5,7 +5,7 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     '@container inset-0 box-border size-auto max-h-none max-w-none border-0',
-    'border-none bg-transparent px-4 py-0 text-base/[1.7] font-normal',
+    'border-none bg-transparent px-4 py-0 text-dads-16/dads-170 font-normal',
     trackedFont,
     'wrap-break-word scheme-dark',
     '[&:modal]:flex [&:modal]:flex-col [&:modal]:items-center',
@@ -18,7 +18,7 @@ export const styles = {
   ),
   dialog: cn(
     'box-border flex w-fit shrink-0 flex-col gap-y-3',
-    'min-h-0 max-w-full min-w-[min(30rem,calc(100cqw-2rem))] rounded-lg border border-solid',
+    'min-h-0 max-w-full min-w-[min(30rem,calc(100cqw-2rem))] rounded-dads-8 border border-solid',
     'border-dads-black bg-dads-white [box-shadow:var(--elevation-3)]',
     'text-dads-gray-800 scheme-light',
     '[dialog[data-scroll=inner]_&]:shrink',
@@ -27,13 +27,13 @@ export const styles = {
   ),
   header: cn('flex min-w-0 shrink-0 items-start gap-x-4 px-4 pt-2 pb-0 md:px-6 md:pt-6 md:pb-0'),
   heading: cn(
-    'm-0 min-w-0 grow text-2xl/normal font-bold tracking-[0.02em]',
+    'm-0 min-w-0 grow text-dads-24/dads-150 font-bold tracking-[0.02em]',
     'focus-visible:rounded-none focus-visible:shadow-none focus-visible:outline-0',
-    'md:text-[1.75rem] md:font-bold md:tracking-[0.01em]',
+    'md:text-dads-28 md:font-bold md:tracking-[0.01em]',
     'md:leading-normal',
   ),
   close: cn(
-    'flex w-fit shrink-0 items-center gap-x-1 rounded-md border-0',
+    'flex w-fit shrink-0 items-center gap-x-1 rounded-dads-6 border-0',
     'bg-transparent px-3 py-1.5 text-base font-normal text-dads-gray-800',
     'touch-manipulation',
     trackedFont,

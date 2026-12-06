@@ -13,7 +13,7 @@ export const styles = {
     'data-[type=stacked-underlay]:me-auto data-[type=stacked-underlay]:flex-col',
     'data-[type=stacked-underlay]:ms-auto data-[type=stacked-underlay]:box-border',
     'data-[type=stacked-underlay]:w-fit data-[type=stacked-underlay]:max-w-full',
-    'data-[type=stacked-underlay]:rounded-[calc(var(--dads-radius-md)*2)] data-[type=stacked-underlay]:border',
+    'data-[type=stacked-underlay]:rounded-dads-16 data-[type=stacked-underlay]:border',
     'data-[type=stacked-underlay]:border-solid',
     'data-[type=stacked-underlay]:border-dads-gray-500',
     'data-[type=stacked-underlay]:bg-dads-white',

@@ -34,6 +34,17 @@ export const theme: Record<string, string> = Object.fromEntries(
     ]),
 );
 theme['font-dads'] = 'var(--font-family-sans)';
+// The official scales under DADS-owned names, so components never read an app's own --text-*,
+// --leading-*, --radius-* or --shadow-* values.
+const scales: [official: string, namespace: string][] = [
+  ['font-size-', 'text-dads-'],
+  ['line-height-', 'leading-dads-'],
+  ['border-radius-', 'radius-dads-'],
+  ['elevation-', 'shadow-dads-'],
+];
+for (const name of Object.keys(designTokens))
+  for (const [official, namespace] of scales)
+    if (name.startsWith(official)) theme[name.replace(official, namespace)] = `var(--${name})`;
 
 export const tokensCss = cssBlock(':root', designTokens);
 export const tailwindCss = cssBlock('@theme inline', theme);

@@ -27,19 +27,19 @@ const sizes = {
     gap: 'gap-1',
     box: 'top-0.75 -mt-0.75 mb-0.75 size-6',
     input: 'border-2',
-    label: 'text-base/[1.3]',
+    label: 'text-dads-16/dads-130',
   },
   md: {
     gap: 'gap-2',
     box: 'top-1.5 -mt-1.5 mb-1.5 size-8',
     input: 'border-2 before:scale-[calc(20/14)]',
-    label: 'text-base/[1.3]',
+    label: 'text-dads-16/dads-130',
   },
   lg: {
     gap: 'gap-2',
     box: 'top-2.5 -mt-2.5 mb-2.5 size-11',
     input: 'border-3 before:scale-[calc(27/14)]',
-    label: 'text-[1.0625rem]/[1.3]',
+    label: 'text-dads-17/dads-130',
   },
 };
 

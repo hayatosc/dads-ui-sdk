@@ -23,7 +23,7 @@ export function chipClasses(variant: ChipVariant, color: keyof typeof colors, cl
 const base = cn(
   'dads-component-defaults',
   'box-border inline-flex min-h-8 shrink-0 items-center gap-x-1',
-  'rounded-lg',
+  'rounded-dads-8',
   'px-2 py-1',
   trackedFont,
   'text-base font-normal',

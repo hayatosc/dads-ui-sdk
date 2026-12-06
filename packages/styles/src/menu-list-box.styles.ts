@@ -4,11 +4,11 @@ import { yellowFocusRing, hoverText, trackedFont } from './presets.styles';
 export const styles = {
   root: cn(
     'dads-component-defaults',
-    'relative block w-fit text-base leading-[1.2] font-normal text-dads-gray-900',
+    'relative block w-fit text-dads-16/dads-120 font-normal text-dads-gray-900',
     trackedFont,
   ),
   opener: cn(
-    'box-border flex items-center rounded-lg border-0 bg-transparent py-1',
+    'box-border flex items-center rounded-dads-8 border-0 bg-transparent py-1',
     'font-[inherit] [font-size:inherit] [font-weight:inherit] text-dads-gray-900',
     'leading-[inherit] tracking-[inherit] [font-style:inherit]',
     'data-[size=sm]:min-h-9 data-[size=sm]:gap-x-1 data-[size=sm]:px-1',
@@ -25,7 +25,7 @@ export const styles = {
   ),
   iconOpener: cn(
     'flex size-11 cursor-pointer items-center justify-center',
-    'rounded-sm bg-transparent text-dads-gray-900',
+    'rounded-dads-4 bg-transparent text-dads-gray-900',
     'focus-visible:bg-dads-yellow-300',
   ),
   openerIcon: 'size-5 shrink-0',
@@ -35,9 +35,9 @@ export const styles = {
   popup: cn(
     'box-border max-h-[min(var(--available-height,100dvh),calc((16+44*6.5)/16*1rem))] w-max',
     'max-w-[calc(100vw-1rem)] overflow-y-auto',
-    'rounded-[var(--dads-radius-md)_0_0_var(--dads-radius-md)] border',
+    'rounded-[var(--border-radius-8)_0_0_var(--border-radius-8)] border',
     'border-solid border-dads-gray-420 bg-dads-white px-0 py-4',
-    'dads-elevation-1',
+    'shadow-dads-1',
     '**:data-disabled:text-dads-gray-600',
   ),
 };

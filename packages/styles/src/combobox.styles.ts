@@ -4,7 +4,7 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     'grid w-[min(100%,24rem)] gap-2 text-dads-gray-800',
-    'font-dads text-base/normal font-normal',
+    'font-dads text-dads-16/dads-150 font-normal',
     '[&>label]:font-bold',
     '[&_p]:m-0',
   ),
@@ -12,12 +12,12 @@ export const styles = {
     'font-dads text-base font-normal text-dads-gray-800',
     'z-1 box-border w-(--anchor-width) max-w-[calc(100vw-1rem)] leading-normal',
     'max-h-[min(24rem,var(--available-height))] overflow-y-auto border border-solid p-2',
-    'rounded-lg border-dads-gray-420 bg-dads-white',
-    'dads-elevation-1',
+    'rounded-dads-8 border-dads-gray-420 bg-dads-white',
+    'shadow-dads-1',
   ),
   input: cn(
     'box-border min-h-12 w-full border border-solid border-dads-gray-600',
-    'rounded-lg bg-dads-white px-4 py-2 font-[inherit] text-inherit',
+    'rounded-dads-8 bg-dads-white px-4 py-2 font-[inherit] text-inherit',
     'ps-10 [font-size:inherit] leading-[inherit] [font-weight:inherit] [font-style:inherit]',
     'aria-invalid:border-dads-error-1',
     'disabled:bg-dads-gray-50 disabled:text-dads-gray-600',
@@ -25,7 +25,7 @@ export const styles = {
   ),
   trigger: cn(
     'box-border min-h-12 w-full border border-solid border-dads-gray-600',
-    'rounded-lg bg-dads-white px-4 py-2 font-[inherit] text-inherit',
+    'rounded-dads-8 bg-dads-white px-4 py-2 font-[inherit] text-inherit',
     'flex items-center [font-size:inherit] leading-[inherit] [font-weight:inherit] [font-style:inherit]',
     'cursor-pointer justify-between text-start',
     'aria-invalid:border-dads-error-1',

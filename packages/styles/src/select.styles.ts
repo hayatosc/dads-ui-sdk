@@ -14,7 +14,7 @@ export const selectStyles = {
   root: cn('dads-component-defaults', fieldLabel, trackedFont),
   control: 'relative block w-fit max-w-full',
   select: cn(
-    'box-border inline-block max-w-full rounded-lg border border-solid align-baseline',
+    'box-border inline-block max-w-full rounded-dads-8 border border-solid align-baseline',
     'border-dads-gray-600 bg-dads-white ps-4 pe-10 text-inherit',
     'font-[inherit] [font-size:inherit] leading-none [font-weight:inherit] [font-style:inherit]',
     'appearance-none tracking-[inherit]',

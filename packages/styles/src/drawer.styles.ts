@@ -7,7 +7,7 @@ export const styles = {
     'm-[unset] box-border h-dvh max-h-[unset] w-72 max-w-full [box-shadow:var(--elevation-2)]',
     'border-0 bg-dads-white p-0 font-normal text-dads-gray-800',
     trackedFont,
-    'text-base/[1.7]',
+    'text-dads-16/dads-170',
     'data-[placement=right]:inset-s-auto data-[placement=right]:[border-inline-start:1px_solid_transparent]',
     'data-[placement=left]:inset-e-auto data-[placement=left]:[border-inline-end:1px_solid_transparent]',
     `[[open]]:grid [[open]]:[grid-template:'header'_auto_'body'_1fr/1fr]`,

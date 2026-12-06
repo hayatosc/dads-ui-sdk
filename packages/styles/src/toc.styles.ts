@@ -19,7 +19,7 @@ export const styles = {
   ),
   root: cn(
     'dads-component-defaults',
-    'w-fit text-base/[1.7] font-normal text-dads-gray-800',
+    'w-fit text-dads-16/dads-170 font-normal text-dads-gray-800',
     trackedFont,
     'data-border:pe-6 data-border:pt-3 data-border:[border:1px_var(--color-neutral-solid-gray-420)]',
     'data-border:ps-5 data-border:pb-6',

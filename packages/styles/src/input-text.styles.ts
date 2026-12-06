@@ -14,7 +14,7 @@ export const styles = {
   root: cn('dads-component-defaults', fieldLabel, trackedFont),
   input: cn(
     'box-border max-w-full border border-solid border-dads-gray-600',
-    'rounded-lg bg-dads-white px-4 py-3 text-dads-gray-900',
+    'rounded-dads-8 bg-dads-white px-4 py-3 text-dads-gray-900',
     'font-[inherit] [font-size:inherit] leading-none [font-weight:inherit] [font-style:inherit]',
     'tracking-[normal]',
     'data-[size=sm]:h-10',

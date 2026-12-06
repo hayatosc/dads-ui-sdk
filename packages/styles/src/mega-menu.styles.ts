@@ -14,7 +14,7 @@ export const styles = {
     'relative inline-flex min-h-16 items-center gap-1 border-0 bg-transparent px-5 py-4',
     'text-inherit no-underline',
     'font-[inherit] [font-size:inherit] [font-weight:inherit]',
-    'leading-[1.3]',
+    'leading-dads-130',
     'cursor-pointer [font-style:inherit]',
     'hover:bg-dads-gray-50',
     'focus-visible:bg-dads-yellow-300',

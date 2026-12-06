@@ -5,7 +5,7 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     '[&:any-link]:block [&:any-link]:w-fit [&:any-link]:font-normal [&:any-link]:min-block-6',
-    '[&:any-link]:font-dads [&:any-link]:text-base [&:any-link]:leading-[1.3]',
+    '[&:any-link]:font-dads [&:any-link]:text-dads-16/dads-130',
     '[&:any-link]:tracking-normal [&:any-link]:text-pretty [&:any-link]:no-underline',
     focusOutline,
     focusSurface,

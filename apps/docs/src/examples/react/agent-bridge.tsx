@@ -18,7 +18,7 @@ const tabClass = cn(
   'border border-dads-gray-420',
   'aria-selected:border-t-4 aria-selected:border-t-dads-key-900 aria-selected:font-bold',
 );
-const buttonClass = 'min-h-11 rounded-(--dads-radius-md) border px-3';
+const buttonClass = 'min-h-11 rounded-dads-8 border px-3';
 
 function BrowserRegistration({ bridge }: { bridge: GuideBridge }) {
   const [status, setStatus] = useState('未登録');

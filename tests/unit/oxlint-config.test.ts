@@ -26,7 +26,7 @@ export default defineConfig({
 });
 `,
       );
-      const markup = 'text-[1.0625rem] text-dads-key-900';
+      const markup = 'text-[0.6875rem] text-dads-key-900';
       writeFileSync(
         join(app, 'src/components/dads/badge/badge.tsx'),
         `export const Badge = () => <span className="${markup}" />;\n`,

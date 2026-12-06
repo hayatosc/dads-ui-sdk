@@ -40,7 +40,7 @@ export default function TableControlExample() {
       }
       actions={
         <a
-          className="rounded-lg border px-4 py-2 font-bold"
+          className="rounded-dads-8 border px-4 py-2 font-bold"
           download="手続一覧.csv"
           href={`data:text/csv;charset=utf-8,${encodeURIComponent('\uFEFF' + csv)}`}
         >

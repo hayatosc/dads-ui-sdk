@@ -17,7 +17,7 @@ const variants = {
       'border',
     ),
   },
-  shape: defineVariants({ rounded: 'rounded-xl', solid: 'border-s-5 ps-3' }, 'rounded'),
+  shape: defineVariants({ rounded: 'rounded-dads-12', solid: 'border-s-5 ps-3' }, 'rounded'),
 };
 export function noticeClasses(
   color: 'gray' | 'light-blue',
@@ -39,7 +39,7 @@ export const styles = {
     'wrap-anywhere',
   ),
   header: cn(
-    'mx-0 mt-0 mb-1 block text-base/[1.7] font-bold tracking-[0.02em]',
+    'mx-0 mt-0 mb-1 block text-dads-16/dads-170 font-bold tracking-[0.02em]',
     '[&>span[data-style][data-color]:first-child]:me-1',
   ),
   body: cn('[&>*:first-child]:mt-0!', '[&>*:last-child]:mb-0!', '[&_details>div]:mt-2'),

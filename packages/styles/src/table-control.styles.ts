@@ -23,7 +23,7 @@ export const styles = {
   ),
   field: cn(
     'box-border inline-flex min-h-12 max-w-full items-center gap-2 border border-solid px-3',
-    'rounded-lg border-dads-gray-600 bg-dads-white',
+    'rounded-dads-8 border-dads-gray-600 bg-dads-white',
     '[&_input]:w-44 [&_input]:min-w-0 [&_input]:font-[inherit] [&_input]:[font-size:inherit]',
     '[&_input]:border-0 [&_input]:leading-[inherit] [&_input]:[font-weight:inherit] [&_input]:[font-style:inherit]',
     '[&_input]:border-none [&_input]:bg-transparent',
@@ -35,7 +35,7 @@ export const styles = {
   ),
   submit: cn(
     mediumActionDimensions,
-    'rounded-lg border-4 border-double border-transparent',
+    'rounded-dads-8 border-4 border-double border-transparent',
     'bg-dads-key-900 font-[inherit] [font-size:inherit] font-bold text-dads-white',
     'cursor-pointer leading-[inherit] [font-style:inherit]',
     'hover:bg-dads-key-1000 hover:underline',

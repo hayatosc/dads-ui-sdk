@@ -22,7 +22,7 @@ function HomePage() {
     <div className="flex min-h-dvh flex-col bg-dads-white dads-component-defaults text-dads-gray-800">
       <a
         href="#home-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-dads-4 focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
       >
         本文へ移動
       </a>
@@ -42,7 +42,7 @@ function HomePage() {
             DADS コンポーネント
           </Heading>
 
-          <p className="m-0 max-w-[60ch] text-base/[1.7] text-dads-gray-700">
+          <p className="m-0 max-w-[60ch] text-dads-16/dads-170 text-dads-gray-700">
             必要なコンポーネントだけを選び、自分のリポジトリへコピーして使えます。React と Vue
             で共通のデザイントークンと Tailwind レシピを共有し、アクセシビリティまで検証しています。
           </p>
@@ -76,7 +76,7 @@ function HomePage() {
             >
               コンポーネント一覧
             </Heading>
-            <p className="m-0 max-w-[65ch] text-sm/[1.7] text-dads-gray-700 sm:text-base/[1.7]">
+            <p className="m-0 max-w-[65ch] text-dads-14/dads-170 text-dads-gray-700 sm:text-dads-16/dads-170">
               全コンポーネントについて、React と Vue のライブプレビュー、ソースコード、CLI
               コマンド、アクセシビリティ検証項目を確認できます。
             </p>

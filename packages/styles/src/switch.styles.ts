@@ -72,7 +72,7 @@ export const styles = {
     'forced-colors:forced-color-adjust-none',
   ),
   switchModeRail: cn(
-    'box-border block h-4 rounded-lg border-2 border-solid bg-dads-blue-100',
+    'box-border block h-4 rounded-dads-8 border-2 border-solid bg-dads-blue-100',
     'border-dads-blue-900',
     'dads-hover-switch-mode:border-dads-blue-1100',
     '[span:has(>button[role=switch]):has(:disabled,[aria-disabled=true])_&]:border-dads-gray-300',

@@ -19,7 +19,7 @@ export const styles = {
   ),
   controls: 'relative flex flex-wrap items-end gap-4 gap-x-4',
   inputs: cn(
-    'box-border inline-flex rounded-lg border',
+    'box-border inline-flex rounded-dads-8 border',
     'border-solid border-dads-gray-600 bg-dads-white py-0.5',
     'ps-0.5 pe-0',
     '[div[data-size=sm]_&]:h-10',
@@ -45,7 +45,7 @@ export const styles = {
   day: cn('relative z-0 inline-flex flex-row-reverse bg-inherit', 'not-first:-ms-1', 'last:pe-4'),
   label: 'relative z-1 self-center bg-inherit p-1 leading-none',
   input: cn(
-    '-me-1 box-border w-16 rounded-lg border border-solid border-transparent',
+    '-me-1 box-border w-16 rounded-dads-8 border border-solid border-transparent',
     'bg-transparent pe-3 text-end font-[inherit] [font-size:inherit] text-inherit',
     'leading-[inherit] [font-weight:inherit] tracking-[inherit] [font-style:inherit]',
     'focus:border focus:dads-focus-outline focus:outline-offset-2',
@@ -69,7 +69,7 @@ export const styles = {
     'forced-colors:[&:has(+:disabled)]:text-[GrayText]',
   ),
   separatedInput: cn(
-    'box-border h-full w-18 rounded-lg border border-solid',
+    'box-border h-full w-18 rounded-dads-8 border border-solid',
     'border-dads-gray-600 bg-dads-white text-center text-inherit',
     inheritedControlFont,
     'tracking-[inherit]',
@@ -85,7 +85,7 @@ export const styles = {
     'dads-forced-control-disabled:border-[GrayText] dads-forced-control-disabled:text-[GrayText]',
   ),
   calendarButton: cn(
-    'flex items-center justify-center gap-x-1 rounded-md border border-solid',
+    'flex items-center justify-center gap-x-1 rounded-dads-6 border border-solid',
     'border-current bg-dads-white px-3 text-dads-key-900',
     '[div[data-size=sm]_&]:h-10',
     '[div[data-size=md]_&]:h-12',
@@ -95,7 +95,7 @@ export const styles = {
     'dads-hover-enabled:px-2.5',
     'dads-enabled-active:bg-dads-key-300',
     focusOutline,
-    'focus-visible:rounded-sm',
+    'focus-visible:rounded-dads-4',
     focusHalo,
     'disabled:cursor-default disabled:bg-dads-white',
     'disabled:text-dads-gray-300 disabled:no-underline',
@@ -103,7 +103,7 @@ export const styles = {
   ),
   calendarIcon: 'size-6',
   calendarChevron: cn('size-4', '[button[aria-expanded=true]_&]:rotate-180'),
-  errorText: 'mx-0 mt-2 mb-0 leading-[1.7] text-dads-error-1',
+  errorText: 'mx-0 mt-2 mb-0 leading-dads-170 text-dads-error-1',
   calendar: cn(
     'dads-component-defaults',
     'box-border flex w-max max-w-full flex-col items-center font-dads text-base',
@@ -112,7 +112,7 @@ export const styles = {
   popover: cn(
     'z-10 max-h-(--available-height,90dvh) max-w-[calc(100vw-1rem)] overflow-auto',
     borderedSurface,
-    'rounded-lg dads-elevation-1',
+    'rounded-dads-8 shadow-dads-1',
   ),
   calendarControls: cn(
     'flex max-w-full flex-wrap items-center justify-center gap-2 p-4',

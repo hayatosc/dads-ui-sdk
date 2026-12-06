@@ -42,10 +42,10 @@ export const variants = {
 export const smallTarget = 'relative after:absolute after:inset-0 after:m-auto after:h-11';
 
 export const sizes = {
-  lg: 'min-h-14 min-w-34 rounded-lg px-4 py-3 text-base/none',
-  md: cn(mediumActionDimensions, 'rounded-lg text-base/none'),
-  sm: `${smallTarget} min-h-9 min-w-20 rounded-md px-3 py-0.5 text-base/none`,
-  xs: `${smallTarget} min-h-7 min-w-18 rounded-sm px-2 py-0.5 text-sm/none`,
+  lg: 'min-h-14 min-w-34 rounded-dads-8 px-4 py-3 text-dads-16/dads-100',
+  md: cn(mediumActionDimensions, 'rounded-dads-8 text-dads-16/dads-100'),
+  sm: `${smallTarget} min-h-9 min-w-20 rounded-dads-6 px-3 py-0.5 text-dads-16/dads-100`,
+  xs: `${smallTarget} min-h-7 min-w-18 rounded-dads-4 px-2 py-0.5 text-dads-14/dads-100`,
 };
 
 const appearance = defineVariants(variants, 'solid-fill');

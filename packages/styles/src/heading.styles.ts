@@ -27,53 +27,53 @@ export function headingClasses(
 
 export const sizes = {
   64: {
-    title: 'text-[4rem]/[1.4] tracking-normal',
-    shoulder: 'text-[1.75rem]/normal tracking-[0.01em]',
+    title: 'text-dads-64/dads-140 tracking-normal',
+    shoulder: 'text-dads-28/dads-150 tracking-[0.01em]',
     chipTop: 'before:top-1.75',
   },
   57: {
-    title: 'text-[3.5625rem]/[1.4] tracking-normal',
-    shoulder: 'text-2xl/normal tracking-[0.02em]',
+    title: 'text-dads-57/dads-140 tracking-normal',
+    shoulder: 'text-dads-24/dads-150 tracking-[0.02em]',
     chipTop: 'before:top-1.5',
   },
   45: {
-    title: 'text-[2.8125rem]/[1.4] tracking-normal',
-    shoulder: 'text-[1.375rem]/normal tracking-[0.02em]',
+    title: 'text-dads-45/dads-140 tracking-normal',
+    shoulder: 'text-dads-22/dads-150 tracking-[0.02em]',
     chipTop: 'before:top-[0.34375rem]',
   },
   36: {
-    title: 'text-4xl/[1.4] tracking-[0.01em]',
-    shoulder: 'text-xl/normal tracking-[0.02em]',
+    title: 'text-dads-36/dads-140 tracking-[0.01em]',
+    shoulder: 'text-dads-20/dads-150 tracking-[0.02em]',
     chipTop: 'before:top-1.25',
   },
   32: {
-    title: 'text-[2rem]/normal tracking-[0.01em]',
-    shoulder: 'text-lg/[1.6] tracking-[0.02em]',
+    title: 'text-dads-32/dads-150 tracking-[0.01em]',
+    shoulder: 'text-dads-18/dads-160 tracking-[0.02em]',
     chipTop: 'before:top-[0.3375rem]',
   },
   28: {
-    title: 'text-[1.75rem]/normal tracking-[0.01em]',
-    shoulder: 'text-base/[1.7] tracking-[0.02em]',
+    title: 'text-dads-28/dads-150 tracking-[0.01em]',
+    shoulder: 'text-dads-16/dads-170 tracking-[0.02em]',
     chipTop: 'before:top-[0.35rem]',
   },
   24: {
-    title: 'text-2xl/normal tracking-[0.02em]',
-    shoulder: 'text-base/[1.7] tracking-[0.02em]',
+    title: 'text-dads-24/dads-150 tracking-[0.02em]',
+    shoulder: 'text-dads-16/dads-170 tracking-[0.02em]',
     chipTop: 'before:top-[0.35rem]',
   },
   20: {
-    title: 'text-xl/normal tracking-[0.02em]',
-    shoulder: 'text-base/[1.7] tracking-[0.02em]',
+    title: 'text-dads-20/dads-150 tracking-[0.02em]',
+    shoulder: 'text-dads-16/dads-170 tracking-[0.02em]',
     chipTop: 'before:top-[0.35rem]',
   },
   18: {
-    title: 'text-lg/[1.6] tracking-[0.02em]',
-    shoulder: 'text-base/[1.7] tracking-[0.02em]',
+    title: 'text-dads-18/dads-160 tracking-[0.02em]',
+    shoulder: 'text-dads-16/dads-170 tracking-[0.02em]',
     chipTop: 'before:top-[0.35rem]',
   },
   16: {
-    title: 'text-base/[1.7] tracking-[0.02em]',
-    shoulder: 'text-base/[1.7] tracking-[0.02em]',
+    title: 'text-dads-16/dads-170 tracking-[0.02em]',
+    shoulder: 'text-dads-16/dads-170 tracking-[0.02em]',
     chipTop: 'before:top-[0.35rem]',
   },
 };

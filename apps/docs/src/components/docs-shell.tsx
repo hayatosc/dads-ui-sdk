@@ -346,7 +346,7 @@ export function SiteHeader({
           brand={
             <Link
               to="/"
-              className="flex items-baseline gap-2 text-dads-gray-900 no-underline focus-visible:rounded-sm focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2"
+              className="flex items-baseline gap-2 text-dads-gray-900 no-underline focus-visible:rounded-dads-4 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2"
             >
               <span className="text-base font-bold tracking-tight whitespace-nowrap">DADS UI</span>
               <span className="hidden text-sm font-normal text-dads-gray-600 lg:inline">
@@ -358,7 +358,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:hidden"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-dads-6 border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:hidden"
             >
               <Search className="size-4" aria-hidden="true" />
               <span className="dads-text-box-trim">検索</span>
@@ -369,11 +369,11 @@ export function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden min-h-10 items-center gap-2 rounded-md border border-dads-gray-420 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
+                className="hidden min-h-10 items-center gap-2 rounded-dads-6 border border-dads-gray-420 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
               >
                 <Search className="size-4 text-dads-gray-600" aria-hidden="true" />
                 <span className="dads-text-box-trim">検索</span>
-                <kbd className="rounded-sm border border-dads-gray-420 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-sm/none text-dads-gray-700 dads-text-box-trim">
+                <kbd className="rounded-dads-4 border border-dads-gray-420 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-dads-14/dads-100 text-dads-gray-700 dads-text-box-trim">
                   ⌘K
                 </kbd>
               </button>
@@ -445,7 +445,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
     <div className="flex min-h-dvh flex-col bg-dads-white dads-component-defaults text-dads-gray-800">
       <a
         href="#docs-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-dads-4 focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
       >
         本文へ移動
       </a>
@@ -508,7 +508,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
                 {page.title}
               </Heading>
               {page.description && (
-                <p className="m-0 max-w-[68ch] text-base/[1.7] text-dads-gray-700">
+                <p className="m-0 max-w-[68ch] text-dads-16/dads-170 text-dads-gray-700">
                   {page.description}
                 </p>
               )}

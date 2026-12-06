@@ -19,7 +19,7 @@ function CodeBlock(props: ComponentPropsWithoutRef<'pre'>) {
   return (
     <div
       data-docs-code=""
-      className="relative my-4 overflow-hidden rounded-md border border-dads-gray-420 bg-dads-gray-50"
+      className="relative my-4 overflow-hidden rounded-dads-6 border border-dads-gray-420 bg-dads-gray-50"
     >
       <div className="absolute inset-e-2 top-2 z-10">
         <CopyButton text={() => preRef.current?.innerText ?? ''} subject="コードブロック" />
@@ -43,7 +43,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     p: ({ className = '', ...props }) => (
       <p
         {...props}
-        className={`my-3 max-w-[70ch] text-base/[1.7] text-dads-gray-800 ${className}`}
+        className={`my-3 max-w-[70ch] text-dads-16/dads-170 text-dads-gray-800 ${className}`}
       />
     ),
     a: ({ className = '', href = '', children, ...props }) => {
@@ -65,7 +65,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
         <a
           {...props}
           href={href}
-          className={`font-normal text-dads-blue-1000 underline decoration-1 underline-offset-3 visited:text-dads-magenta-900 hover:text-dads-blue-900 hover:decoration-3 focus-visible:rounded-sm focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 active:text-dads-orange-800 active:decoration-1 ${className}`}
+          className={`font-normal text-dads-blue-1000 underline decoration-1 underline-offset-3 visited:text-dads-magenta-900 hover:text-dads-blue-900 hover:decoration-3 focus-visible:rounded-dads-4 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 active:text-dads-orange-800 active:decoration-1 ${className}`}
         >
           {children}
         </a>
@@ -81,7 +81,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       />
     ),
     li: ({ className = '', ...props }) => (
-      <li {...props} className={`leading-[1.7] ${className}`} />
+      <li {...props} className={`leading-dads-170 ${className}`} />
     ),
     hr: () => <Divider color="solid-gray-420" className="my-8" />,
     blockquote: ({ children }) => <Blockquote className="my-4">{children}</Blockquote>,
@@ -101,7 +101,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       return (
         <code
           {...props}
-          className="rounded-sm bg-dads-gray-100 px-1.5 py-0.5 font-mono text-sm text-dads-gray-900"
+          className="rounded-dads-4 bg-dads-gray-100 px-1.5 py-0.5 font-mono text-sm text-dads-gray-900"
         />
       );
     },

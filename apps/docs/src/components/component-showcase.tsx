@@ -44,10 +44,10 @@ function parseExampleBundle(value: unknown): ExampleBundle | null {
 }
 
 const frameworkToggleActiveClass =
-  'min-h-9 rounded-md border border-dads-gray-420 bg-dads-white px-3.5 text-sm font-bold text-dads-gray-900 transition-colors focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+  'min-h-9 rounded-dads-6 border border-dads-gray-420 bg-dads-white px-3.5 text-sm font-bold text-dads-gray-900 transition-colors focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
 
 const frameworkToggleIdleClass =
-  'min-h-9 rounded-md border border-transparent bg-transparent px-3.5 text-sm font-normal text-dads-gray-700 transition-colors hover:text-dads-gray-900 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+  'min-h-9 rounded-dads-6 border border-transparent bg-transparent px-3.5 text-sm font-normal text-dads-gray-700 transition-colors hover:text-dads-gray-900 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
 
 export function ComponentShowcase(props: ComponentShowcaseProps) {
   return <ComponentShowcaseBody key={props.id} {...props} />;
@@ -191,7 +191,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
     <section aria-label={`${label} のプレビューとコード`} className="my-6 space-y-3">
       {(hasReact || hasVue) && (
         <div
-          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-dads-gray-420 bg-dads-gray-50 p-1"
+          className="inline-flex flex-wrap items-center gap-1 rounded-dads-8 border border-dads-gray-420 bg-dads-gray-50 p-1"
           role="group"
           aria-label="フレームワーク切り替え"
         >

@@ -19,7 +19,7 @@ export const styles = {
   navigation: 'min-w-0 [grid-area:navigation]',
   trigger: cn(
     'inline-flex min-h-11 items-center gap-1 border-0 [grid-area:trigger]',
-    'rounded-md bg-transparent px-3 py-1 text-dads-gray-800',
+    'rounded-dads-6 bg-transparent px-3 py-1 text-dads-gray-800',
     inheritedControlFont,
     'cursor-pointer',
     'hover:bg-dads-gray-50',

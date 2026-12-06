@@ -54,7 +54,11 @@ function selectSize(value: number) {
       />
     </template>
     <template #actions>
-      <a class="rounded-lg border px-4 py-2 font-bold" download="手続一覧.csv" :href="downloadHref">
+      <a
+        class="rounded-dads-8 border px-4 py-2 font-bold"
+        download="手続一覧.csv"
+        :href="downloadHref"
+      >
         CSVダウンロード
       </a>
     </template>

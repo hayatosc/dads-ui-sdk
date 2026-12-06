@@ -52,10 +52,10 @@ export const styles = {
     'dads-component-defaults',
     'm-0 flex flex-col items-start gap-y-4',
     bodyInk,
-    'data-[size=dense]:leading-[1.3]',
+    'data-[size=dense]:leading-dads-130',
     '**:data-[layout=fixed]:table-fixed **:data-[width=full]:w-full',
   ),
-  caption: 'text-[1.0625rem] font-bold',
+  caption: 'text-dads-17 font-bold',
   table: cn(
     'border-collapse',
     '[&_:is(th,td)]:px-4 [&_:is(th,td)]:text-start [&_:is(th,td)]:align-baseline [&_th]:font-bold',

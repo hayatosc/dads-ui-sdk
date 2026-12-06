@@ -12,7 +12,7 @@ export const styles = {
   hiddenLabel: 'sr-only',
   root: cn(
     'dads-component-defaults',
-    'flex gap-x-1 text-base/[1.7] font-normal text-dads-gray-800',
+    'flex gap-x-1 text-dads-16/dads-170 font-normal text-dads-gray-800',
     trackedFont,
   ),
   label: `shrink-0 after:content-['：']`,

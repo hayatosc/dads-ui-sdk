@@ -10,9 +10,9 @@ export const styles = {
     '@min-[64rem]/dads-carousel-wide:px-12',
   ),
   heading: cn(
-    'mt-0 mb-4 text-xl/normal font-bold tracking-[0.02em]',
+    'mt-0 mb-4 text-dads-20/dads-150 font-bold tracking-[0.02em]',
     'min-[30rem]:text-2xl',
-    'lg:text-[2rem] lg:tracking-[0.01em]',
+    'lg:text-dads-32 lg:tracking-[0.01em]',
   ),
   number: cn(
     'm-0 box-border flex size-8 items-center justify-center border border-solid',
@@ -57,10 +57,10 @@ export const styles = {
     'dads-hover-link-after:pointer-events-none',
     `dads-hover-link-after:dads-content-empty`,
     'focus-visible:overflow-hidden focus-visible:dads-focus-outline',
-    'focus-visible:rounded-lg focus-visible:-outline-offset-2',
+    'focus-visible:rounded-dads-8 focus-visible:-outline-offset-2',
     'dads-focus-after:absolute dads-focus-after:inset-0.5',
     'dads-focus-after:dads-focus-halo-inset dads-focus-after:dads-content-empty',
-    'dads-focus-after:pointer-events-none dads-focus-after:rounded-md',
+    'dads-focus-after:pointer-events-none dads-focus-after:rounded-dads-6',
   ),
   imageContainer: cn(
     'grid h-full place-content-center rounded-[inherit] [outline:2px_solid_var(--color-neutral-black)]',
@@ -94,7 +94,7 @@ export const styles = {
     'dads-hover-child-button-after:pointer-events-none',
     `dads-hover-child-button-after:dads-content-empty`,
     'dads-child-button-focus:dads-focus-outline',
-    'dads-child-button-focus:rounded-sm dads-child-button-focus:outline-offset-2',
+    'dads-child-button-focus:rounded-dads-4 dads-child-button-focus:outline-offset-2',
     'dads-child-button-focus:dads-focus-halo',
     'dads-carousel-wide-others-open:hidden',
   ),
@@ -102,7 +102,7 @@ export const styles = {
     'block',
     '[border-top:1px_solid_var(--color-neutral-solid-gray-420)]',
     'p-4',
-    'text-base/[1.7] font-bold',
+    'text-dads-16/dads-170 font-bold',
     'tracking-[0.02em] [text-decoration-thickness:inherit]',
   ),
   controls: cn(
@@ -112,7 +112,7 @@ export const styles = {
   ),
   others: cn(
     '[[open]]:flex-1',
-    '[&_summary]:rounded-lg [&_summary]:border',
+    '[&_summary]:rounded-dads-8 [&_summary]:border',
     '[&_summary]:border-solid',
     '[&_summary]:border-dads-gray-600',
     '[&_summary]:bg-dads-white [&_summary]:py-2',

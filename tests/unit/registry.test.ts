@@ -85,6 +85,44 @@ await test('installed DADS utilities and variants coexist with consumer definiti
   }
 });
 
+await test('installed components keep DADS radii and elevation under an app theme that redefines them', async () => {
+  // shadcn-style apps inline their own scales, which a scoped variable override cannot reach.
+  const consumer = `
+    @theme inline {
+      --radius-sm: 13.37px;
+      --radius-md: 13.37px;
+      --radius-lg: 13.37px;
+      --radius-xl: 13.37px;
+      --radius-2xl: 13.37px;
+      --shadow-sm: 0 0 13.37px red;
+      --shadow-md: 0 0 13.37px red;
+    }
+    @tailwind utilities;
+  `;
+  for (const framework of ['react', 'vue'] as const) {
+    const { items } = buildRegistry(framework);
+    const theme = items.find((item) => item.name === 'dads-theme');
+    assert.ok(theme);
+    const file = (path: string) => theme.files.find((entry) => entry.path === path)?.content ?? '';
+    const loadStylesheet = async (id: string, base: string) => ({
+      path: id,
+      base,
+      content: id === '../notices/dads-notices.css' ? '' : file(posix.basename(id)),
+    });
+    const candidates = items.flatMap((item) =>
+      item.files
+        .filter((entry) => entry.path.endsWith('.styles.ts'))
+        .flatMap((entry) => entry.content.split(/[\s'"`]+/u)),
+    );
+    const built = (
+      await compile(`@import './dads-theme.css';\n${consumer}`, { base: '/', loadStylesheet })
+    ).build(candidates);
+    assert.match(built, /\.rounded-dads-8 \{\s*border-radius: var\(--border-radius-8\);/u);
+    assert.match(built, /\.shadow-dads-1 \{\s*--tw-shadow: var\(--elevation-1\);/u);
+    assert.doesNotMatch(built, /13\.37px/u);
+  }
+});
+
 const text = (path: string) => readFileSync(path, 'utf8');
 const officialTokens = createRequire(import.meta.url).resolve(
   '@digital-go-jp/design-tokens/dist/tokens.css',
@@ -1031,6 +1069,11 @@ await test('the installed theme carries every official DADS token and the commit
     [...text(officialTokens).matchAll(/^\s*--([\w-]+):/gm)].map(([, name]) => name),
   );
   assert.equal(designTokens['color-key-900'], 'var(--color-primitive-blue-900)');
+  const scales = Object.keys(designTokens).filter((name) =>
+    /^(?:font-size|line-height|border-radius|elevation)-/.test(name),
+  );
+  assert.equal(scales.length, 39);
+  for (const name of scales) assert.ok(tailwindCss.includes(`: var(--${name});`), name);
   const installedTheme = [react, vue].flatMap(({ items }) =>
     items.filter((item) => item.name === 'dads-theme'),
   );
@@ -1039,7 +1082,8 @@ await test('the installed theme carries every official DADS token and the commit
     assert.doesNotMatch(sheet, /\*: initial/);
     assert.ok(sheet.includes(tailwindCss));
     assert.ok(sheet.includes(tokensCss));
-    assert.match(sheet, /--dads-radius-md: 0\.5rem;/);
+    assert.match(sheet, /--radius-dads-8: var\(--border-radius-8\);/);
+    assert.doesNotMatch(sheet, /--dads-radius-/);
   }
 });
 

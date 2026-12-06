@@ -4,7 +4,7 @@ Unofficial source-owned DADS component registry for React and Vue (Tailwind CSS 
 
 ## Structure
 
-- `packages/styles` — Tailwind recipes (framework-agnostic) and the theme. Design tokens come from the official `@digital-go-jp/design-tokens`; `nr tokens` regenerates their Tailwind bindings (`tailwind.css`)
+- `packages/styles` — Tailwind recipes (framework-agnostic) and the theme. Design tokens come from the official `@digital-go-jp/design-tokens`; `nr tokens` regenerates their Tailwind bindings (`tailwind.css`: colours, font sizes, line heights, radii and elevation under `dads` names, which `dads-cn` must list so that merges keep them apart)
 - `packages/core` — DADS catalog, contracts, and portable logic (framework-agnostic)
 - `packages/react` / `packages/vue` — Framework components, one directory per registry item (`src/<item>/` with an `index.ts` and co-located `*.test.ts(x)` contract tests that ship with the item)
 - `packages/testing` — Browser test helpers shipped to consumers as the `dads-testing` item

@@ -98,7 +98,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
                           <code className="block font-mono text-sm font-normal text-dads-gray-600">
                             {item.id}
                           </code>
-                          <p className="line-clamp-2 text-sm/normal text-dads-gray-700">
+                          <p className="line-clamp-2 text-dads-14/dads-150 text-dads-gray-700">
                             {item.description}
                           </p>
                         </div>

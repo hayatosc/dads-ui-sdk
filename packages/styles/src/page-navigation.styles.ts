@@ -20,7 +20,7 @@ export const styles = {
     '[&[data-type=outline][data-control=prev]]:pe-6',
     '[&[data-type=outline][data-control=next]]:ps-6',
     'box-border inline-flex min-h-12 max-w-full min-w-24 items-center justify-center gap-1 border-0',
-    'rounded-lg border-none bg-transparent px-4 py-2 font-bold text-dads-key-900',
+    'rounded-dads-8 border-none bg-transparent px-4 py-2 font-bold text-dads-key-900',
     'cursor-pointer underline underline-offset-3',
     'data-[type=outline]:min-h-14 data-[type=outline]:min-w-34 data-[type=outline]:py-3',
     'data-[type=outline]:border data-[type=outline]:border-solid data-[type=outline]:bg-dads-white',

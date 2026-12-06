@@ -48,7 +48,7 @@ export type BannerClasses = {
 
 const presentation = defineVariants(
   {
-    standard: 'rounded-xl border-3',
+    standard: 'rounded-dads-12 border-3',
     // Inset-shadow offsets are physical; mirror them so the stripe stays on the start edge.
     'color-chip': cn(
       'ps-6 md:ps-10',
@@ -126,13 +126,13 @@ export const styles = {
   ),
   heading: cn('col-span-2 mt-0 grid grid-cols-subgrid items-center gap-[inherit]', 'mb-0'),
   headingText: cn(
-    'text-[1.0625rem] leading-[1.7] font-bold text-dads-gray-900',
+    'text-dads-17/dads-170 font-bold text-dads-gray-900',
     'tracking-[0.02em] dads-text-box-trim',
-    'md:text-xl/normal',
+    'md:text-dads-20/dads-150',
   ),
   close: cn(
     'relative z-1 -me-3 flex items-center gap-x-1 self-start px-3 py-1.5',
-    'rounded-lg border-0 border-none bg-transparent text-dads-gray-900',
+    'rounded-dads-8 border-0 border-none bg-transparent text-dads-gray-900',
     'font-[inherit] [font-size:inherit] leading-none [font-weight:inherit] tracking-[inherit] [font-style:inherit]',
     'hover:bg-dads-gray-50 hover:underline hover:decoration-1',
     'hover:underline-offset-3',
@@ -149,7 +149,7 @@ export const styles = {
   link: cn(
     mediumActionDimensions,
     'flex items-center justify-center border-4 border-double',
-    'rounded-lg border-transparent bg-dads-key-900 text-dads-white',
+    'rounded-dads-8 border-transparent bg-dads-key-900 text-dads-white',
     'leading-none font-bold no-underline',
     'hover:bg-dads-key-1000 hover:underline',
     'active:bg-dads-key-1200',

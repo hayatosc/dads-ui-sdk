@@ -29,6 +29,11 @@ const colorValueBoundary = '[_(:,/]';
 const colorValueEnd = '(?=!important|[_\\],)/]|$)';
 const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${cssNamedColors.join('|')})${colorValueEnd}|(?:${literalColorFunction})\\()`;
 
+// Values of the official DADS font sizes (rem) and line heights.
+const fontSizes = [14, 16, 17, 18, 20, 22, 24, 26, 28, 32, 36, 45, 48, 57, 64].map((px) => px / 16);
+const lineHeights = [1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.75];
+const alternatives = (values) => values.join('|').replaceAll('.', '\\.');
+
 export const restrictions = [
   {
     pattern: '\\[\\d+(?:\\.\\d+)?px\\]',
@@ -72,6 +77,23 @@ export const restrictions = [
     pattern:
       '(?:^|:)!?(?:-?(?:ml|mr|pl|pr|left|right)-|text-(?:left|right)!?$|(?:border-[lr]|rounded-(?:[tb]?[lr]))(?:-|!?$)|inset-\\[)',
   },
+  // Tailwind's own radii and shadows follow the app's theme, which may redefine them.
+  {
+    pattern: '(?:^|:)!?rounded(?:-(?:[tbse]|ss|se|es|ee))?(?:-(?:xs|sm|md|lg|xl|[2-4]xl))?!?$',
+    message: 'Use the DADS radius scale (rounded-dads-4 to rounded-dads-32, or rounded-full).',
+  },
+  {
+    pattern: '(?:^|:)!?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?(?:\\/[^!]+)?!?$',
+    message: 'Use the DADS elevation scale (shadow-dads-1 to shadow-dads-8).',
+  },
+  {
+    pattern: `(?:^|:)!?text-\\[(?:${alternatives(fontSizes)})rem\\](?:\\/|!?$)`,
+    message: 'Use the DADS font size scale (text-dads-14 to text-dads-64).',
+  },
+  {
+    pattern: `(?:^|:)!?(?:leading-|text-[^/]+\\/)\\[(?:${alternatives(lineHeights)})\\]!?$`,
+    message: 'Use the DADS line height scale (leading-dads-100 to leading-dads-175).',
+  },
 ];
 
 // DADS Foundations constraints for application code:
@@ -81,7 +103,6 @@ export const restrictions = [
 // - Neutral text on white must meet 4.5:1 contrast (solid-gray-536 or darker).
 // - Neutral UI borders/dividers must meet 3:1 contrast (solid-gray-420 or darker).
 // - Corner shapes must use DADS radius scale, not arbitrary rounded-[...].
-// - Drop shadows must use DADS elevation utilities, not Tailwind shadow-* presets.
 export const foundationsRestrictions = [
   ...restrictions,
   {
@@ -90,7 +111,8 @@ export const foundationsRestrictions = [
   },
   {
     pattern: '(?:^|:)!?text-\\[',
-    message: 'Use the DADS typography scale or the Heading sizes instead of arbitrary text-[...].',
+    message:
+      'Use the DADS font size scale (text-dads-*) or the Heading sizes instead of text-[...].',
   },
   {
     pattern: '(?:^|:)!?font-(?:thin|extralight|light|medium|semibold|extrabold|black)!?$',
@@ -112,13 +134,7 @@ export const foundationsRestrictions = [
   },
   {
     pattern: '(?:^|:)!?rounded-\\[',
-    message:
-      'Use DADS corner shape tokens (rounded-sm/md/lg/xl/2xl/full) instead of arbitrary rounded-[...].',
-  },
-  {
-    pattern: '(?:^|:)!?shadow-(?:2xs|xs|sm|md|lg|xl|2xl)(?:\\/|!?$)',
-    message:
-      'Use DADS elevation utilities (dads-elevation-1) instead of Tailwind shadow-* utilities.',
+    message: 'Use the DADS radius scale (rounded-dads-*) instead of arbitrary rounded-[...].',
   },
 ];
 

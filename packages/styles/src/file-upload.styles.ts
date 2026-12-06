@@ -4,12 +4,12 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     'block min-w-0 border-0 p-0 text-dads-gray-800',
-    'font-dads text-base/[1.7] font-normal tracking-[.02em] wrap-anywhere',
+    'font-dads text-dads-16/dads-170 font-normal tracking-[.02em] wrap-anywhere',
     '[&_legend]:font-bold',
     '[&_p]:m-0',
   ),
   dropArea: cn(
-    'mt-2 rounded-lg border border-solid border-dads-gray-536',
+    'mt-2 rounded-dads-8 border border-solid border-dads-gray-536',
     'bg-dads-gray-50 p-8',
     '[fieldset[data-has-error]>&]:border-dads-error-1',
     'data-dragover:bg-dads-green-50',

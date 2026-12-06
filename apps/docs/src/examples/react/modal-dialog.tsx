@@ -6,7 +6,7 @@ import { cn } from 'cn';
 
 const secondaryClass = cn(
   'min-h-11 px-4',
-  'rounded-(--dads-radius-md) border border-current',
+  'rounded-dads-8 border border-current',
   'font-bold text-(--color-key-800)',
 );
 
@@ -20,7 +20,7 @@ export default function ModalDialogExample() {
       <label className="block">
         下書き
         <input
-          className="block rounded-sm border p-2"
+          className="block rounded-dads-4 border p-2"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
@@ -47,7 +47,7 @@ export default function ModalDialogExample() {
               </button>
               <button
                 type="button"
-                className="min-h-11 rounded-(--dads-radius-md) bg-(--color-key-800) px-4 font-bold text-dads-white"
+                className="min-h-11 rounded-dads-8 bg-(--color-key-800) px-4 font-bold text-dads-white"
                 onClick={() => {
                   setDraft('');
                   setOpen(false);

@@ -35,7 +35,7 @@ export const hoverText = cn('hover:bg-dads-gray-50 hover:underline hover:underli
 
 export const focusOutline = cn('focus-visible:dads-focus-outline focus-visible:outline-offset-2');
 
-export const focusSurface = cn('focus-visible:rounded-sm focus-visible:bg-dads-yellow-300');
+export const focusSurface = cn('focus-visible:rounded-dads-4 focus-visible:bg-dads-yellow-300');
 
 export const focusHalo = cn('focus-visible:dads-focus-halo');
 
@@ -45,17 +45,17 @@ export const borderedSurface = cn('border border-solid border-dads-gray-420 bg-d
 
 export const trackedFont = cn('font-dads tracking-[0.02em]');
 
-export const bodyRhythm = cn(trackedFont, 'leading-[1.7]');
+export const bodyRhythm = cn(trackedFont, 'leading-dads-170');
 
-export const fieldLabel = cn('block text-base/[1.7] font-normal text-dads-gray-800');
+export const fieldLabel = cn('block text-dads-16/dads-170 font-normal text-dads-gray-800');
 
 export const inheritedControlFont = cn(
   'font-[inherit] [font-size:inherit] leading-[inherit] [font-weight:inherit] [font-style:inherit]',
 );
 
-export const bodyTypography = cn(trackedFont, 'text-base/[1.7] font-normal');
+export const bodyTypography = cn(trackedFont, 'text-dads-16/dads-170 font-normal');
 
-export const bodyInk = cn(trackedFont, 'text-base/[1.7] text-dads-gray-800');
+export const bodyInk = cn(trackedFont, 'text-dads-16/dads-170 text-dads-gray-800');
 
 export const fixedFocusOutline = cn(
   'focus-visible:dads-focus-outline-fixed focus-visible:outline-offset-2',

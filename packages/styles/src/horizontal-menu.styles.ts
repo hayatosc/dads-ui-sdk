@@ -5,7 +5,7 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     'm-0 flex flex-wrap items-stretch p-0 dads-rule-420',
-    'list-none text-base leading-[1.3] font-bold text-dads-gray-900',
+    'list-none text-dads-16/dads-130 font-bold text-dads-gray-900',
     'font-dads tracking-normal',
   ),
   item: 'relative flex items-stretch',
@@ -35,12 +35,12 @@ export const styles = {
   panel: cn(
     'z-1 max-h-(--available-height) w-max max-w-(--available-width) min-w-[min(12rem,var(--available-width))]',
     'overflow-auto border border-solid bg-dads-white py-2 text-dads-gray-800',
-    'rounded-lg border-dads-gray-420',
+    'rounded-dads-8 border-dads-gray-420',
     '[&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0',
   ),
   sublink: cn(
     'flex min-h-11 items-center gap-2 px-4 py-2 font-dads text-inherit',
-    'text-base leading-[1.3] font-normal no-underline',
+    'text-dads-16/dads-130 font-normal no-underline',
     'aria-[current]:bg-dads-key-100 aria-[current]:text-dads-key-1000',
     'aria-[current]:font-bold',
     'hover:bg-dads-gray-50 hover:underline',

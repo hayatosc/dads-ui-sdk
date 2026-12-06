@@ -18,7 +18,7 @@ const exampleId = useId();
         type="tel"
         autocomplete="tel"
         :aria-describedby="exampleId"
-        class="rounded-lg border border-dads-gray-600 bg-dads-white px-3 py-2"
+        class="rounded-dads-8 border border-dads-gray-600 bg-dads-white px-3 py-2"
       />
     </div>
     <NoticeBlock heading-as="h3" variant="fill-solid" color="light-blue">

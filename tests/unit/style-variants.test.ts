@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cn } from 'cn';
+import { cn } from '../../packages/styles/src/dads-cn';
 import { base, buttonClasses, sizes, variants } from '../../packages/styles/src/button.styles';
 import { chipClasses } from '../../packages/styles/src/chip-label.styles';
 import { dividerClasses, dividerDefaults } from '../../packages/styles/src/divider.styles';
@@ -124,7 +125,7 @@ await test('resource presentation keeps selection state separate and caller clas
   const frame = resourceClasses('frame', true, 'rounded-none').split(' ');
   assert.ok(frame.includes('has-disabled:bg-dads-gray-50'));
   assert.ok(frame.includes('rounded-none'));
-  assert.ok(!frame.includes('rounded-2xl'));
+  assert.ok(!frame.includes('rounded-dads-16'));
 });
 
 await test('notification presentation keeps stripe and palette separate', () => {
@@ -140,11 +141,32 @@ await test('notification presentation keeps stripe and palette separate', () => 
 await test('notice variants preserve their palette and shape with caller classes last', () => {
   const defaults = noticeClasses('gray', 'border-rounded').split(' ');
   assert.ok(defaults.includes('border-dads-gray-536'));
-  assert.ok(defaults.includes('rounded-xl'));
+  assert.ok(defaults.includes('rounded-dads-12'));
   const solid = noticeClasses('light-blue', 'fill-solid', 'bg-dads-white').split(' ');
   assert.ok(solid.includes('border-dads-light-blue-800'));
   assert.ok(solid.includes('border-s-5'));
   assert.ok(solid.includes('bg-dads-white'));
   assert.ok(!solid.includes('bg-dads-light-blue-50'));
-  assert.ok(!solid.includes('rounded-xl'));
+  assert.ok(!solid.includes('rounded-dads-12'));
+});
+
+await test('dads-cn merges every DADS scale class within its scale and apart from colors', () => {
+  const tailwindCss = readFileSync('packages/styles/tailwind.css', 'utf8');
+  const scales = [
+    ['text', 'text', 'text-dads-gray-800'],
+    ['leading', 'leading', undefined],
+    ['radius', 'rounded', undefined],
+    ['shadow', 'shadow', 'shadow-dads-key-900'],
+  ] as const;
+  for (const [namespace, utility, color] of scales) {
+    const classes = [
+      ...tailwindCss.matchAll(new RegExp(`--${namespace}-(dads-[\\w-]+):`, 'gu')),
+    ].map(([, key]) => `${utility}-${key}`);
+    assert.ok(classes.length > 1, namespace);
+    for (const [index, name] of classes.entries()) {
+      const previous = classes[index === 0 ? 1 : 0];
+      assert.equal(cn(previous, name), name);
+      if (color) assert.equal(cn(color, name), `${color} ${name}`);
+    }
+  }
 });

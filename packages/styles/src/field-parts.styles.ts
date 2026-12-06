@@ -1,7 +1,7 @@
 import { bodyRhythm, defineVariants } from './presets.styles';
 import { cn } from '@dads-ui/styles/dads-cn';
 
-const labelSize = defineVariants({ sm: 'text-base', md: 'text-[1.0625rem]', lg: 'text-lg' }, 'md');
+const labelSize = defineVariants({ sm: 'text-base', md: 'text-dads-17', lg: 'text-lg' }, 'md');
 const errorSpacing = defineVariants({ sm: 'mt-1', md: 'mt-2', lg: 'mt-2' }, 'md');
 
 export const styles = {
@@ -23,17 +23,17 @@ export const styles = {
   label: (size: 'sm' | 'md' | 'lg') =>
     cn('justify-self-start p-0 font-bold [grid-area:label]', labelSize(size)),
   requirement: cn(
-    'ms-1 text-base/[1.7] font-normal',
+    'ms-1 text-dads-16/dads-170 font-normal',
     'data-[required=true]:text-dads-error-1',
     `before:content-['_']`,
   ),
   status: cn(
-    'ms-1 inline-block rounded-lg [outline:1px_solid_transparent]',
+    'ms-1 inline-block rounded-dads-8 [outline:1px_solid_transparent]',
     'bg-dads-gray-536 p-2 text-base font-normal text-dads-white',
     'leading-none tracking-[0.02em]',
   ),
   supportText: 'my-0 text-dads-gray-600 [grid-area:support-text]',
   field: 'min-w-0 [grid-area:field]',
   errorText: (size: 'sm' | 'md' | 'lg') =>
-    cn('mb-0 leading-[1.3] tracking-normal text-dads-error-1', errorSpacing(size)),
+    cn('mb-0 leading-dads-130 tracking-normal text-dads-error-1', errorSpacing(size)),
 };

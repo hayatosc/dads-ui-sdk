@@ -5,6 +5,18 @@ description: DADS 準拠のカラー、タイポグラフィ、フォーカス�
 
 DADS のデザイントークンは、デジタル庁の公式パッケージ [`@digital-go-jp/design-tokens`](https://www.npmjs.com/package/@digital-go-jp/design-tokens) の CSS カスタムプロパティをそのまま取り込み、Tailwind CSS v4 の `@theme inline` ユーティリティとしても使えるようにしています。
 
+公式トークンは、Tailwind では `dads` を付けた名前で使えます。アプリが Tailwind の `--radius-*` や `--shadow-*` を独自に定義していても、これらのクラスの値は変わりません。
+
+| トークン            | Tailwind のクラス                                                 |
+| ------------------- | ----------------------------------------------------------------- |
+| `--color-*`         | `bg-dads-key-900`、`text-dads-gray-800` など                      |
+| `--font-size-*`     | `text-dads-14` 〜 `text-dads-64`                                  |
+| `--line-height-*`   | `leading-dads-100` 〜 `leading-dads-175`、`text-dads-16/dads-170` |
+| `--border-radius-*` | `rounded-dads-4` 〜 `rounded-dads-32`、`rounded-dads-full`        |
+| `--elevation-*`     | `shadow-dads-1` 〜 `shadow-dads-8`                                |
+
+コンポーネントは、渡されたクラスをこれらのスケールを登録した `cn` でマージします。アプリのコードで `cn` や `tailwind-merge` を使ってマージするときも、`dads-cn.ts` と同じように `extend.theme` へスケールを登録します。登録しないと `text-dads-16` が色と見なされ、`text-dads-gray-800` と同時に指定したときに片方が消えます。
+
 ## カラーパレット
 
 <TokenSwatchGrid />

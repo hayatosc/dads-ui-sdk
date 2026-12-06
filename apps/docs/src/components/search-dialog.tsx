@@ -105,7 +105,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         </p>
 
         {results.length > 0 ? (
-          <MenuList className="max-h-80 divide-y divide-dads-gray-420 overflow-y-auto rounded-md border border-dads-gray-420">
+          <MenuList className="max-h-80 divide-y divide-dads-gray-420 overflow-y-auto rounded-dads-6 border border-dads-gray-420">
             {results.map((item) => (
               <li key={item.url}>
                 <MenuListButton

@@ -14,7 +14,7 @@ const badgeStyles = {
   },
   visibleLabel: cn(
     'absolute -inset-x-full top-[calc(100%+0.5rem)] mx-auto h-[1.2em] w-[4em]',
-    'bg-dads-white text-center text-sm/[1.2] font-normal tracking-normal',
+    'bg-dads-white text-center text-dads-14/dads-120 font-normal tracking-normal',
   ),
   hiddenLabel: 'sr-only',
   hover: {
@@ -101,9 +101,9 @@ const orientations = {
 
 const sizes = {
   normal: {
-    number: 'm-1 h-11 min-w-11 border-2 text-xl/normal',
+    number: 'm-1 h-11 min-w-11 border-2 text-dads-20/dads-150',
     outline: 'outline-2',
-    title: 'text-lg/[1.6]',
+    title: 'text-dads-18/dads-160',
     horizontal: { step: 'before:top-6.5 after:top-6.5', title: 'mt-6', description: 'mt-2' },
     vertical: {
       step: 'before:inset-s-6.5 after:inset-s-6.5',
@@ -112,9 +112,9 @@ const sizes = {
     },
   },
   small: {
-    number: 'm-0.75 h-8 min-w-8 border text-base/normal',
+    number: 'm-0.75 h-8 min-w-8 border text-dads-16/dads-150',
     outline: 'outline',
-    title: 'text-base/[1.7]',
+    title: 'text-dads-16/dads-170',
     horizontal: { step: 'before:top-4.75 after:top-4.75', title: 'mt-4', description: 'mt-1' },
     vertical: {
       step: 'before:inset-s-4.75 after:inset-s-4.75',
