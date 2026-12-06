@@ -22,6 +22,7 @@ description: dads CLI を使い、React・Vue プロジェクトへ DADS コン�
 - `dads-theme`（トークンとユーティリティ）、ライセンス表記、テスト用ヘルパーを `src/components/dads/` に取り込みます
 - グローバルスタイルシートの `@import 'tailwindcss';` の直後にテーマを読み込み、先頭にカスケードレイヤーの順序を追加します
 - `vitest.config.ts`（ブラウザモード、Chromium）と `test:dads` スクリプトを追加し、テストに必要なパッケージを固定バージョンで導入します
+- `@dads-ui/oxlint-config` を読み込む `oxlint.config.ts` と `lint:dads` スクリプトを追加します。Oxlint の設定がすでにある場合は、その設定で `dads()` を `extends` に加えてください
 
 `dads.json` は最後に書き込みます。通信やパッケージの導入に失敗して途中で止まったときは、そのままもう一度実行できます。設定済みのプロジェクトでやり直すときは `--force` を付けます。既存の `dads.json` の値と、編集済みのテーマファイルはそのまま残ります。
 
@@ -68,6 +69,24 @@ npm run test:dads
 ```
 
 コントラスト比、ポインターターゲットの大きさ、キーボード操作、フォーカス表示など、コンポーネントごとに DADS が求める挙動を実ブラウザで確認します。
+
+Tailwind のクラスは lint で確認します。
+
+```sh
+npm run lint:dads
+```
+
+存在しないクラスや競合するクラス、DADS のトークン以外の色はエラーになります。アプリのコードでは、さらに DADS Foundations の制約（文字は 14px 以上、ウェイトは 400 と 700、コントラストを満たすグレー、DADS の角丸と影）も確認します。取り込んだコンポーネントのディレクトリは、コンポーネントの仕様に合わせて共通の制約だけを確認します。
+
+```ts
+// oxlint.config.ts（init が生成）
+import dads from '@dads-ui/oxlint-config';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [dads({ entryPoint: 'src/index.css', components: 'src/components/dads' })],
+});
+```
 
 ## 4. コンポーネントの使い方
 

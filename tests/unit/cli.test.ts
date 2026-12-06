@@ -202,8 +202,15 @@ await test('init records the framework, installs the theme and wires the stylesh
     assert.deepEqual(manifest, {
       name: 'app',
       dependencies: { vue: '*' },
-      scripts: { 'test:dads': 'vitest run src/components/dads' },
+      scripts: {
+        'test:dads': 'vitest run src/components/dads',
+        'lint:dads': 'oxlint-vize -c oxlint.config.ts src',
+      },
     });
+    assert.match(
+      readFileSync(join(cwd, 'oxlint.config.ts'), 'utf8'),
+      /extends: \[dads\(\{ entryPoint: 'src\/style\.css', components: 'src\/components\/dads' \}\)\]/,
+    );
     await assert.rejects(
       init({ cwd, registry, install: false, log: quiet }),
       /already exists; rerun with --force/,

@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { test } from 'node:test';
+
+await test(
+  'an app extending @dads-ui/oxlint-config gets Foundations rules outside its DADS components',
+  { timeout: 120_000 },
+  () => {
+    // Inside the workspace so that the app resolves tailwindcss and the config package.
+    const app = resolve(mkdtempSync(join('tests', 'oxlint-consumer-')));
+    try {
+      mkdirSync(join(app, 'src/components/dads/badge'), { recursive: true });
+      writeFileSync(
+        join(app, 'src/app.css'),
+        "@import '../../../scripts/tailwind/installed.css';\n",
+      );
+      writeFileSync(
+        join(app, 'oxlint.config.ts'),
+        `import dads from '@dads-ui/oxlint-config';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [dads({ entryPoint: 'src/app.css', components: 'src/components/dads' })],
+});
+`,
+      );
+      const markup = 'text-[1.0625rem] text-dads-key-900';
+      writeFileSync(
+        join(app, 'src/components/dads/badge/badge.tsx'),
+        `export const Badge = () => <span className="${markup}" />;\n`,
+      );
+      writeFileSync(
+        join(app, 'src/page.tsx'),
+        `export const Page = () => <p className="${markup}" />;\n`,
+      );
+      writeFileSync(
+        join(app, 'src/Notice.vue'),
+        '<template><p class="bg-indigo-500 text-xs" /></template>\n',
+      );
+
+      const result = spawnSync(
+        resolve('node_modules/.bin/oxlint-vize'),
+        ['-c', 'oxlint.config.ts', '-f', 'json', 'src'],
+        { cwd: app, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 },
+      );
+      if (result.error) throw result.error;
+      assert.equal(result.stderr, '');
+      const parsed: unknown = JSON.parse(result.stdout);
+      assert.ok(parsed && typeof parsed === 'object' && 'diagnostics' in parsed);
+      assert.ok(Array.isArray(parsed.diagnostics));
+      const found = parsed.diagnostics.map((diagnostic: unknown) => {
+        assert.ok(diagnostic && typeof diagnostic === 'object');
+        assert.ok('filename' in diagnostic && typeof diagnostic.filename === 'string');
+        assert.ok('code' in diagnostic && typeof diagnostic.code === 'string');
+        return `${diagnostic.filename} ${diagnostic.code}`;
+      });
+      assert.deepEqual(found.sort(), [
+        'src/Notice.vue vize(tailwind/no-restricted-classes)',
+        'src/Notice.vue vize(tailwind/no-restricted-classes)',
+        'src/page.tsx vue-classes(no-restricted-classes)',
+      ]);
+    } finally {
+      rmSync(app, { recursive: true, force: true });
+    }
+  },
+);

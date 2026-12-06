@@ -44,7 +44,7 @@ What `nr check` validates:
 
 - **Strict TypeScript (`tsrs`)**: workspace-wide type safety.
 - **Vue SFC templates (`vue-tsc`)**: strict template type checking in `packages/vue`.
-- **Type-aware lint & Tailwind rules (`oxlint-vize`)**: catches literal colors outside DADS tokens, unregistered/invalid Tailwind classes, disallowed class-merging imports, and Vue class binding issues.
+- **Type-aware lint & Tailwind rules (`oxlint-vize`, rules from `@dads-ui/oxlint-config`)**: catches literal colors outside DADS tokens, unregistered/invalid Tailwind classes, disallowed class-merging imports, and Vue class binding issues.
 
 Fix root causes directly. Do not weaken rules or silence checks with suppression comments (`@ts-expect-error`, `@vue-ignore`, etc.).
 
@@ -136,7 +136,8 @@ Workspace imports can pass even when registry packaging breaks for real consumer
 3. **Minimal dependency check**: add `button` in both apps first and run `test:dads`; its contract tests must pass. Confirm `cn` is installed and no `@ui-sdk/*` packages are added unnecessarily.
 4. **SDK-backed component check**: add a component that uses UI SDK bindings (for example `tab` or `combobox`), run the consumer app's typecheck and build, and exercise the component in a real browser.
 5. **Source-owned editability check**: modify an installed `.styles.ts` recipe inside the consumer app, rebuild, and confirm the rendered output updates without editing this repository.
-6. **Leak and attribution check**: inspect installed files and `package.json` to confirm no private workspace dependency (`@dads-ui/*`) leaked and that all required license notices from `licenses/` were installed.
+6. **Lint check**: run `lint:dads` in both apps; it must pass on the installed components and fail on an app file that uses `text-xs`. `@dads-ui/oxlint-config` is not published yet, so install its packed tarball (`pnpm --dir packages/oxlint-config pack`) into the apps before `init`.
+7. **Leak and attribution check**: inspect installed files and `package.json` to confirm no private workspace dependency (`@dads-ui/*`) leaked and that all required license notices from `licenses/` were installed.
 
 ---
 

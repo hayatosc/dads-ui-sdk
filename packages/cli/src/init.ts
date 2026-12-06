@@ -119,6 +119,25 @@ ${indent(test, 4)}
 `;
 }
 
+const oxlintConfigs = [
+  'oxlint.config.ts',
+  'oxlint.config.mts',
+  'oxlint.config.js',
+  'oxlint.config.mjs',
+  '.oxlintrc.json',
+  '.oxlintrc.jsonc',
+];
+
+function oxlintConfig(entryPoint: string, components: string) {
+  return `import dads from '@dads-ui/oxlint-config';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [dads({ entryPoint: '${entryPoint}', components: '${components}' })],
+});
+`;
+}
+
 /** An invalid previous dads.json is replaced wholesale rather than blocking a forced setup. */
 function previousConfig(cwd: string) {
   try {
@@ -199,17 +218,40 @@ export async function init({
     log('Wrote vitest.config.ts (browser mode, Chromium).');
   }
 
+  const existingOxlint = oxlintConfigs.find((file) => existsSync(join(cwd, file)));
+  let lintScript: string | undefined;
+  if (existingOxlint)
+    log(
+      `${existingOxlint} exists; extend it with dads() from @dads-ui/oxlint-config to lint classes against DADS.`,
+    );
+  else if (stylesheet) {
+    writeFileSync(
+      join(cwd, 'oxlint.config.ts'),
+      oxlintConfig(posix(stylesheet), posix(config.components)),
+    );
+    log('Wrote oxlint.config.ts (DADS class rules).');
+    // oxlint-vize fails on the project root, where it writes its own temporary config.
+    const roots = new Set([stylesheet, config.components].map((path) => posix(path).split('/')[0]));
+    lintScript = `oxlint-vize -c oxlint.config.ts ${[...roots].join(' ')}`;
+  } else log('Lint classes against DADS by extending dads() from @dads-ui/oxlint-config.');
+
   const manifest = readManifest(cwd);
   const scripts =
     typeof manifest.scripts === 'object' && manifest.scripts !== null
       ? { ...manifest.scripts }
       : {};
-  if (!('test:dads' in scripts)) {
+  const added = Object.entries({
+    'test:dads': `vitest run ${posix(config.components)}`,
+    'lint:dads': lintScript,
+  }).filter((entry): entry is [string, string] => entry[1] !== undefined && !(entry[0] in scripts));
+  if (added.length) {
     writeFileSync(
       join(cwd, 'package.json'),
-      `${JSON.stringify({ ...manifest, scripts: { ...scripts, 'test:dads': `vitest run ${posix(config.components)}` } }, null, 2)}\n`,
+      `${JSON.stringify({ ...manifest, scripts: { ...scripts, ...Object.fromEntries(added) } }, null, 2)}\n`,
     );
-    log('Added the test:dads script.');
+    log(
+      `Added the ${added.map(([name]) => name).join(' and ')} script${added.length > 1 ? 's' : ''}.`,
+    );
   }
 
   // Written last so that an interrupted setup can simply be run again.

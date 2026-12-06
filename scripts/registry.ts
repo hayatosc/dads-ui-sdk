@@ -3,6 +3,7 @@ import { basename, dirname, resolve } from 'node:path';
 import type { ESTree } from 'vite';
 import manifest from '../package.json' with { type: 'json' };
 import catalog from '../packages/core/catalog.json' with { type: 'json' };
+import lintConfig from '../packages/oxlint-config/package.json' with { type: 'json' };
 import {
   parseRegistryIndex,
   parseRegistryItem,
@@ -26,7 +27,11 @@ import { tailwindCss, tokensCss } from './tokens.ts';
 const repoRoot = resolve(import.meta.dirname, '..');
 const read = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8');
 const runtimePins = new Map(Object.entries(manifest.dependencies));
-const testPins = new Map([...runtimePins, ...Object.entries(manifest.devDependencies)]);
+const testPins = new Map([
+  ...runtimePins,
+  ...Object.entries(manifest.devDependencies),
+  [lintConfig.name, lintConfig.version],
+]);
 const guides = new Map(catalog.components.map((component) => [component.id, component]));
 const frameworkPackages = new Set(['react', 'react-dom', 'vue']);
 
@@ -645,10 +650,13 @@ export function buildRegistry(framework: Framework): {
       'playwright',
       'vitest',
       `vitest-browser-${framework}`,
+      lintConfig.name,
+      'oxlint',
+      'oxlint-plugin-vize',
     ]
       .map((name) => {
         const version = testPins.get(name);
-        if (!version) throw Error(`unpinned test runner package ${name}`);
+        if (!version) throw Error(`unpinned test or lint package ${name}`);
         return `${name}@${version}`;
       })
       .sort(),
