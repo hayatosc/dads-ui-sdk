@@ -10,20 +10,36 @@ export const restrictions: Restriction[];
 /** `restrictions` plus the DADS Foundations rules for application code. */
 export const foundationsRestrictions: Restriction[];
 
-/** Enables a better-tailwindcss rule, with its options, under each plugin that checks classes. */
-export function tailwindRule(
-  name: string,
-  options: { entryPoint: string } & Record<string, unknown>,
-): NonNullable<OxlintConfig['rules']>;
+export type TailwindRuleSetting = ['error', Record<string, unknown>];
+
+export type TailwindRuleName =
+  | 'no-unknown-classes'
+  | 'no-duplicate-classes'
+  | 'no-conflicting-classes'
+  | 'no-deprecated-classes'
+  | 'no-unnecessary-whitespace'
+  | 'enforce-shorthand-classes'
+  | 'enforce-canonical-classes'
+  | 'enforce-consistent-class-order'
+  | 'no-restricted-classes';
+
+/** better-tailwindcss rule settings, by rule name, for the DADS theme at `entryPoint`. */
+export function tailwindRules(options: {
+  /** Stylesheet that imports Tailwind CSS and the DADS theme, relative to the lint root. */
+  entryPoint: string;
+  /** Class restrictions to enforce (default: `foundationsRestrictions`). */
+  restrict?: Restriction[];
+}): Record<TailwindRuleName, TailwindRuleSetting>;
 
 export interface DadsLintOptions {
   /** Stylesheet that imports Tailwind CSS and the DADS theme, relative to the lint root. */
   entryPoint: string;
   /** Directory of the installed DADS components, which keep only `restrictions` (default: `src/components/dads`). */
   components?: string;
-  /** Class restrictions to enforce (default: `foundationsRestrictions`). */
-  restrict?: Restriction[];
 }
 
-/** Tailwind class rules for DADS: unknown, conflicting and off-token classes are errors. */
+/**
+ * eslint-plugin-better-tailwindcss with the DADS rules: unknown, conflicting and off-token classes
+ * are errors, and application code also follows the DADS Foundations.
+ */
 export default function dads(options: DadsLintOptions): OxlintConfig;

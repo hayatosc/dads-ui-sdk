@@ -204,7 +204,7 @@ await test('init records the framework, installs the theme and wires the stylesh
       dependencies: { vue: '*' },
       scripts: {
         'test:dads': 'vitest run src/components/dads',
-        'lint:dads': 'oxlint-vize -c oxlint.config.ts src',
+        'lint:dads': 'oxlint -c oxlint.config.ts',
       },
     });
     assert.match(

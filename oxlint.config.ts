@@ -1,11 +1,37 @@
-import dads, { foundationsRestrictions, restrictions, tailwindRule } from '@dads-ui/oxlint-config';
+import {
+  foundationsRestrictions,
+  restrictions,
+  tailwindRules,
+  type TailwindRuleSetting,
+} from '@dads-ui/oxlint-config';
 import { defineConfig } from 'oxlint';
 
 const entryPoint = 'apps/docs/src/styles/preview/catalogue.css';
+const shared = tailwindRules({ entryPoint, restrict: restrictions });
+
+/** Applies each rule to TS/JSX, Vue templates (Vize) and Vue script class assignments. */
+function everyClassPlugin(rules: Record<string, TailwindRuleSetting>) {
+  return Object.fromEntries(
+    Object.entries(rules).flatMap(([name, setting]) =>
+      ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((prefix) => [
+        `${prefix}${name}`,
+        setting,
+      ]),
+    ),
+  );
+}
+
+const restrictionRule = (restrict: typeof restrictions) => ({
+  'no-restricted-classes': tailwindRules({ entryPoint, restrict })['no-restricted-classes'],
+});
 
 export default defineConfig({
-  extends: [dads({ entryPoint, restrict: restrictions })],
   plugins: ['typescript', 'react', 'vue'],
+  jsPlugins: [
+    { name: 'better-tailwindcss', specifier: './scripts/tailwind/oxlint-tailwind-native.mjs' },
+    './scripts/tailwind/oxlint-vize-tailwind.mjs',
+    './scripts/tailwind/oxlint-vue-class-assignments.mjs',
+  ],
   options: { typeAware: true },
   categories: {
     correctness: 'error',
@@ -17,6 +43,7 @@ export default defineConfig({
         paths: ['clsx', 'tailwind-merge', 'tailwind-variants', 'class-variance-authority'],
       },
     ],
+    ...everyClassPlugin(shared),
     'typescript/no-explicit-any': 'error',
     'typescript/no-unsafe-type-assertion': 'error',
     'typescript/no-unnecessary-type-assertion': 'error',
@@ -48,8 +75,11 @@ export default defineConfig({
   overrides: [
     {
       files: ['packages/{react,vue,styles}/src/**'],
-      rules: tailwindRule('no-unavailable-installed-classes', {
-        entryPoint: 'scripts/tailwind/installed.css',
+      rules: everyClassPlugin({
+        'no-unavailable-installed-classes': [
+          'error',
+          { ...shared['no-unknown-classes'][1], entryPoint: 'scripts/tailwind/installed.css' },
+        ],
       }),
     },
     {
@@ -72,24 +102,20 @@ export default defineConfig({
     },
     {
       files: ['apps/docs/src/{components,routes,demos}/**'],
-      rules: tailwindRule('no-restricted-classes', {
-        entryPoint,
-        restrict: foundationsRestrictions,
-      }),
+      rules: everyClassPlugin(restrictionRule(foundationsRestrictions)),
     },
     {
       files: ['apps/docs/src/demos/**'],
-      rules: tailwindRule('no-restricted-classes', {
-        entryPoint,
-        restrict: [
+      rules: everyClassPlugin(
+        restrictionRule([
           ...foundationsRestrictions,
           {
             pattern: '(?:^|:)!?m[xybtse]?-0!?$',
             message:
               'Do not add margin reset classes (m-0, etc.) in component demos; rely on DADS component default styles.',
           },
-        ],
-      }),
+        ]),
+      ),
     },
   ],
 });

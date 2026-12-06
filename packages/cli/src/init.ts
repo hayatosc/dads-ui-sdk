@@ -230,9 +230,7 @@ export async function init({
       oxlintConfig(posix(stylesheet), posix(config.components)),
     );
     log('Wrote oxlint.config.ts (DADS class rules).');
-    // oxlint-vize fails on the project root, where it writes its own temporary config.
-    const roots = new Set([stylesheet, config.components].map((path) => posix(path).split('/')[0]));
-    lintScript = `oxlint-vize -c oxlint.config.ts ${[...roots].join(' ')}`;
+    lintScript = 'oxlint -c oxlint.config.ts';
   } else log('Lint classes against DADS by extending dads() from @dads-ui/oxlint-config.');
 
   const manifest = readManifest(cwd);

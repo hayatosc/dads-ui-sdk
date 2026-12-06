@@ -78,6 +78,8 @@ npm run lint:dads
 
 存在しないクラスや競合するクラス、DADS のトークン以外の色はエラーになります。アプリのコードでは、さらに DADS Foundations の制約（文字は 14px 以上、ウェイトは 400 と 700、コントラストを満たすグレー、DADS の角丸と影）も確認します。取り込んだコンポーネントのディレクトリは、コンポーネントの仕様に合わせて共通の制約だけを確認します。
 
+Oxlint はまだ Vue のテンプレートを lint できないため、`.vue` ファイルでは `<script>` 内のクラスだけを確認します。
+
 ```ts
 // oxlint.config.ts（init が生成）
 import dads from '@dads-ui/oxlint-config';

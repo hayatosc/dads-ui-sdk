@@ -652,7 +652,6 @@ export function buildRegistry(framework: Framework): {
       `vitest-browser-${framework}`,
       lintConfig.name,
       'oxlint',
-      'oxlint-plugin-vize',
     ]
       .map((name) => {
         const version = testPins.get(name);

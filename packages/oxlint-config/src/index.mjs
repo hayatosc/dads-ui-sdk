@@ -174,54 +174,49 @@ const componentSelectors = [
   },
 ];
 
-const plugin = (file) => fileURLToPath(new URL(`./plugins/${file}`, import.meta.url));
-
-/**
- * Enables a better-tailwindcss rule under each plugin that checks classes: TS/JSX, Vue templates
- * and Vue scripts. Options go on the rule itself because oxlint drops `settings` from extended
- * configs.
- */
-export function tailwindRule(name, { entryPoint, ...options }) {
-  const setting = ['error', { entryPoint, selectors: { extends: componentSelectors }, ...options }];
-  return Object.fromEntries(
-    ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((prefix) => [
-      `${prefix}${name}`,
-      setting,
-    ]),
-  );
+/** better-tailwindcss rule settings, by rule name, for the DADS theme at `entryPoint`. */
+export function tailwindRules({ entryPoint, restrict = foundationsRestrictions }) {
+  // Options go on each rule because oxlint drops `settings` from extended configs.
+  const common = { entryPoint, selectors: { extends: componentSelectors } };
+  return {
+    'no-unknown-classes': ['error', common],
+    'no-duplicate-classes': ['error', common],
+    'no-conflicting-classes': ['error', common],
+    'no-deprecated-classes': ['error', common],
+    'no-unnecessary-whitespace': ['error', common],
+    'enforce-shorthand-classes': ['error', common],
+    'enforce-canonical-classes': ['error', { ...common, ignore: canonicalSpellings }],
+    'enforce-consistent-class-order': ['error', common],
+    'no-restricted-classes': ['error', { ...common, restrict }],
+  };
 }
 
-export default function dads({
-  entryPoint,
-  components = 'src/components/dads',
-  restrict = foundationsRestrictions,
-}) {
-  const rule = (name, options = {}) => tailwindRule(name, { entryPoint, ...options });
+const prefixed = (rules) =>
+  Object.fromEntries(
+    Object.entries(rules).map(([name, setting]) => [`better-tailwindcss/${name}`, setting]),
+  );
+
+export default function dads({ entryPoint, components = 'src/components/dads' }) {
   return {
     // An extended config without `plugins` turns oxlint's default plugins back on.
     plugins: [],
     jsPlugins: [
-      { name: 'better-tailwindcss', specifier: plugin('tailwind-native.mjs') },
-      plugin('vize-tailwind.mjs'),
-      plugin('vue-class-assignments.mjs'),
+      {
+        name: 'better-tailwindcss',
+        specifier: fileURLToPath(import.meta.resolve('eslint-plugin-better-tailwindcss')),
+      },
     ],
-    rules: {
-      ...rule('no-unknown-classes'),
-      ...rule('no-duplicate-classes'),
-      ...rule('no-conflicting-classes'),
-      ...rule('no-deprecated-classes'),
-      ...rule('no-unnecessary-whitespace'),
-      ...rule('enforce-shorthand-classes'),
-      ...rule('enforce-canonical-classes', { ignore: canonicalSpellings }),
-      ...rule('enforce-consistent-class-order'),
-      ...rule('no-restricted-classes', { restrict }),
-    },
+    rules: prefixed(tailwindRules({ entryPoint })),
     overrides: [
       {
         // Components follow the DADS component specs, which size and shape some parts with
         // values outside the application-level scales.
         files: [`${components}/**`],
-        rules: rule('no-restricted-classes', { restrict: restrictions }),
+        rules: prefixed({
+          'no-restricted-classes': tailwindRules({ entryPoint, restrict: restrictions })[
+            'no-restricted-classes'
+          ],
+        }),
       },
     ],
   };

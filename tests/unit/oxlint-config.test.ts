@@ -37,12 +37,12 @@ export default defineConfig({
       );
       writeFileSync(
         join(app, 'src/Notice.vue'),
-        '<template><p class="bg-indigo-500 text-xs" /></template>\n',
+        `<script setup lang="ts">\nconst noticeClass = 'bg-indigo-500 text-xs';\n</script>\n<template><p :class="noticeClass" /></template>\n`,
       );
 
       const result = spawnSync(
-        resolve('node_modules/.bin/oxlint-vize'),
-        ['-c', 'oxlint.config.ts', '-f', 'json', 'src'],
+        resolve('node_modules/.bin/oxlint'),
+        ['-c', 'oxlint.config.ts', '-f', 'json'],
         { cwd: app, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 },
       );
       if (result.error) throw result.error;
@@ -57,9 +57,9 @@ export default defineConfig({
         return `${diagnostic.filename} ${diagnostic.code}`;
       });
       assert.deepEqual(found.sort(), [
-        'src/Notice.vue vize(tailwind/no-restricted-classes)',
-        'src/Notice.vue vize(tailwind/no-restricted-classes)',
-        'src/page.tsx vue-classes(no-restricted-classes)',
+        'src/Notice.vue better-tailwindcss(no-restricted-classes)',
+        'src/Notice.vue better-tailwindcss(no-restricted-classes)',
+        'src/page.tsx better-tailwindcss(no-restricted-classes)',
       ]);
     } finally {
       rmSync(app, { recursive: true, force: true });

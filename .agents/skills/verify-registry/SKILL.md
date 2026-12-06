@@ -44,7 +44,7 @@ What `nr check` validates:
 
 - **Strict TypeScript (`tsrs`)**: workspace-wide type safety.
 - **Vue SFC templates (`vue-tsc`)**: strict template type checking in `packages/vue`.
-- **Type-aware lint & Tailwind rules (`oxlint-vize`, rules from `@dads-ui/oxlint-config`)**: catches literal colors outside DADS tokens, unregistered/invalid Tailwind classes, disallowed class-merging imports, and Vue class binding issues.
+- **Type-aware lint & Tailwind rules (`oxlint-vize`, rules from `@dads-ui/oxlint-config` plus the Vue plugins in `scripts/tailwind`)**: catches literal colors outside DADS tokens, unregistered/invalid Tailwind classes, disallowed class-merging imports, and Vue class binding issues.
 
 Fix root causes directly. Do not weaken rules or silence checks with suppression comments (`@ts-expect-error`, `@vue-ignore`, etc.).
 
