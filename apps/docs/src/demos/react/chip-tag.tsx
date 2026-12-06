@@ -28,7 +28,7 @@ export default function ChipTagDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">削除可能なタグ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">削除可能なタグ</h2>
         <div className="flex flex-wrap items-center gap-3">
           {filters.map((item) => (
             <ChipTag
@@ -47,7 +47,7 @@ export default function ChipTagDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アイコン付きタグ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">アイコン付きタグ</h2>
         <div className="flex flex-wrap items-center gap-3">
           {categories.map((item) => (
             <ChipTag
@@ -67,7 +67,7 @@ export default function ChipTagDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">無効状態</h2>
         <div className="flex flex-wrap items-center gap-3">
           <ChipTag aria-disabled="true" onRemove={() => undefined}>
             固定条件

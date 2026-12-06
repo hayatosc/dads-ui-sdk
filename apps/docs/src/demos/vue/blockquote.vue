@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Blockquote from '@dads-ui/vue/blockquote';
-import List from '@dads-ui/vue/list';
+import { Blockquote } from '@dads-ui/vue/blockquote';
+import { List } from '@dads-ui/vue/list';
 
 const constitutionUrl = 'https://laws.e-gov.go.jp/law/321CONSTITUTION';
 </script>
@@ -8,7 +8,7 @@ const constitutionUrl = 'https://laws.e-gov.go.jp/law/321CONSTITUTION';
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <figure class="space-y-3">
         <Blockquote :cite="constitutionUrl">
           <p>
@@ -25,7 +25,7 @@ const constitutionUrl = 'https://laws.e-gov.go.jp/law/321CONSTITUTION';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">複数段落・リスト入り</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">複数段落・リスト入り</h2>
       <Blockquote>
         <p>オンライン申請の手続きにあたっては、次の事項をあらかじめご確認ください。</p>
         <List>

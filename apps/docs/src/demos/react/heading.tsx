@@ -12,7 +12,7 @@ export default function HeadingDemo() {
   return (
     <div className="space-y-8">
       <section aria-label="市民講座のご案内" className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">見出しサイズ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">見出しサイズ</h2>
         <div className="space-y-4">
           {headingSizes.map((size) => (
             <Heading key={size} level="h3" size={size}>
@@ -23,7 +23,7 @@ export default function HeadingDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">装飾バリエーション</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">装飾バリエーション</h2>
         <div className="space-y-6">
           <Heading level="h3" size={32} chip>
             オンライン申請の手順

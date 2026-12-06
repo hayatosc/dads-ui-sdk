@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import DadsAccordion from '@dads-ui/vue/accordion';
+import { Accordion as DadsAccordion } from '@dads-ui/vue/accordion';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <DadsAccordion heading-as="h3">
         <template #summary>マイナンバーカードの受け取りには予約が必要ですか？</template>
         <p>
@@ -15,7 +15,7 @@ import DadsAccordion from '@dads-ui/vue/accordion';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">複数項目の積み上げ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">複数項目の積み上げ</h2>
       <div>
         <DadsAccordion heading-as="h3">
           <template #summary>転入届はいつまでに提出すればよいですか？</template>

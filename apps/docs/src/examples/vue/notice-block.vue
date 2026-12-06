@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useId } from 'vue';
-import ChipLabel from '@dads-ui/vue/chip-label';
-import NoticeBlock from '@dads-ui/vue/notice-block';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
+import { NoticeBlock } from '@dads-ui/vue/notice-block';
 
 const titleId = useId();
 const phoneId = useId();
@@ -18,7 +18,7 @@ const exampleId = useId();
         type="tel"
         autocomplete="tel"
         :aria-describedby="exampleId"
-        class="rounded-lg border border-dads-gray-600 bg-dads-white px-3 py-2"
+        class="rounded-8 border border-solid-gray-600 bg-white px-3 py-2"
       />
     </div>
     <NoticeBlock heading-as="h3" variant="fill-solid" color="light-blue">

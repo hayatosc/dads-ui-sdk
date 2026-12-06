@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import Radio, { RadioGroup } from '@dads-ui/vue/radio';
+import { Radio, RadioGroup } from '@dads-ui/vue/radio';
 
 const methods = [
   { label: '郵送', value: 'mail' },

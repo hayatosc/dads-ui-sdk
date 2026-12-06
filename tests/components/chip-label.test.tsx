@@ -29,7 +29,7 @@ test.each([
     const mode = screen.getByRole('switch', { name: 'Short' }).element().parentElement;
     for (const element of [mode, screen.getByTestId('status-chip').element()]) {
       if (!element) throw new Error('Expected a typography target');
-      expect(element.classList.contains('text-base/none')).toBe(false);
+      expect(element.classList.contains(override)).toBe(true);
       const style = getComputedStyle(element);
       expect([style.fontSize, style.lineHeight]).toEqual([fontSize, lineHeight]);
     }

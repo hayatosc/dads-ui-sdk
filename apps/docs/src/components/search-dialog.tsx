@@ -100,12 +100,12 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           }}
         />
 
-        <p role="status" className="m-0 font-mono text-sm text-dads-gray-600">
+        <p role="status" className="m-0 font-mono text-sm text-solid-gray-600">
           {loaded ? `${results.length} 件表示` : '検索インデックスを読み込み中…'}
         </p>
 
         {results.length > 0 ? (
-          <MenuList className="max-h-80 divide-y divide-dads-gray-420 overflow-y-auto rounded-md border border-dads-gray-420">
+          <MenuList className="max-h-80 divide-y divide-solid-gray-420 overflow-y-auto rounded-6 border border-solid-gray-420">
             {results.map((item) => (
               <li key={item.url}>
                 <MenuListButton
@@ -114,10 +114,10 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   className="flex-col items-start gap-1 py-3"
                 >
                   <div className="flex w-full items-baseline justify-between gap-2">
-                    <span className="font-bold text-dads-gray-900">{item.title}</span>
-                    <span className="shrink-0 text-sm text-dads-gray-600">{item.category}</span>
+                    <span className="font-bold text-solid-gray-900">{item.title}</span>
+                    <span className="shrink-0 text-sm text-solid-gray-600">{item.category}</span>
                   </div>
-                  <span className="line-clamp-1 text-sm font-normal text-dads-gray-700">
+                  <span className="line-clamp-1 text-sm font-normal text-solid-gray-700">
                     {item.description}
                   </span>
                 </MenuListButton>
@@ -127,7 +127,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         ) : (
           loaded && (
             <NoticeBlock color="gray" variant="border-rounded">
-              <p className="m-0 text-sm text-dads-gray-700">
+              <p className="m-0 text-sm text-solid-gray-700">
                 一致するページが見つかりませんでした。コンポーネント名や英語 ID で試してください。
               </p>
             </NoticeBlock>

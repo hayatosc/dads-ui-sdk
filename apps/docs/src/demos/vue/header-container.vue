@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import HeaderContainer from '@dads-ui/vue/header-container';
-import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
-import LanguageSelector from '@dads-ui/vue/language-selector';
-import MobileMenu from '@dads-ui/vue/mobile-menu';
-import UtilityLink from '@dads-ui/vue/utility-link';
+import { HeaderContainer } from '@dads-ui/vue/header-container';
+import { HorizontalMenu } from '@dads-ui/vue/horizontal-menu';
+import { LanguageSelector } from '@dads-ui/vue/language-selector';
+import { MobileMenu } from '@dads-ui/vue/mobile-menu';
+import { UtilityLink } from '@dads-ui/vue/utility-link';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '#lang-ja' },
@@ -52,7 +52,7 @@ const mobileItems = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">フルレイアウト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">フルレイアウト</h2>
       <HeaderContainer layout="full">
         <template #brand>
           <a href="#home">デジタル行政ポータル</a>
@@ -73,7 +73,7 @@ const mobileItems = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">スリムレイアウト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">スリムレイアウト</h2>
       <HeaderContainer layout="slim">
         <template #brand>
           <a href="#home">オンライン申請システム</a>

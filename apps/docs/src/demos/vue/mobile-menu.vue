@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MobileMenu from '@dads-ui/vue/mobile-menu';
+import { MobileMenu } from '@dads-ui/vue/mobile-menu';
 import type { MobileMenuItem } from '@dads-ui/vue/mobile-menu';
 
 const navigationItems: readonly MobileMenuItem[] = [
@@ -38,7 +38,7 @@ const navigationItems: readonly MobileMenuItem[] = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ドリルダウン階層</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">ドリルダウン階層</h2>
       <MobileMenu
         label="ドリルダウンメニュー"
         mode="drill-down"
@@ -48,7 +48,7 @@ const navigationItems: readonly MobileMenuItem[] = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">インライン展開</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">インライン展開</h2>
       <MobileMenu label="展開式メニュー" mode="inline" placement="right" :items="navigationItems" />
     </section>
   </div>

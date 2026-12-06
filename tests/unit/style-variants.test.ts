@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cn } from 'cn';
+import { cn } from '../../packages/styles/src/dads-cn';
 import { base, buttonClasses, sizes, variants } from '../../packages/styles/src/button.styles';
 import { chipClasses } from '../../packages/styles/src/chip-label.styles';
 import { dividerClasses, dividerDefaults } from '../../packages/styles/src/divider.styles';
@@ -63,22 +64,22 @@ await test('List spacing stays independent of fixed markers and caller overrides
 await test('Divider keeps its default axes and caller overrides', () => {
   const { color, lineStyle, width } = dividerDefaults;
   const defaults = dividerClasses(color, lineStyle, width).split(' ');
-  assert.ok(defaults.includes('border-t-dads-gray-420'));
+  assert.ok(defaults.includes('border-t-solid-gray-420'));
   assert.ok(defaults.includes('border-solid'));
   assert.ok(defaults.includes('border-t'));
   const overridden = dividerClasses('black', 'dashed', 3, 'border-t-4 border-solid').split(' ');
   assert.deepEqual(overridden.slice(-2), ['border-t-4', 'border-solid']);
-  assert.ok(overridden.includes('border-t-dads-black'));
+  assert.ok(overridden.includes('border-t-black'));
   assert.ok(!overridden.includes('border-t-3'));
   assert.ok(!overridden.includes('border-dashed'));
 });
 
 await test('only the lightly filled ChipLabel tints its icon', () => {
   for (const variant of ['text', 'outlined', 'filled-1', 'filled-2'] as const) {
-    const chip = chipClasses(variant, 'light-blue', 'bg-dads-white');
-    assert.equal(chip.icon.includes('text-dads-light-blue-800'), variant === 'filled-1');
-    assert.equal(chip.root.split(' ').at(-1), 'bg-dads-white');
-    assert.ok(!chip.root.includes('bg-dads-light-blue-'));
+    const chip = chipClasses(variant, 'light-blue', 'bg-white');
+    assert.equal(chip.icon.includes('text-light-blue-800'), variant === 'filled-1');
+    assert.equal(chip.root.split(' ').at(-1), 'bg-white');
+    assert.ok(!chip.root.includes('bg-light-blue-'));
   }
 });
 
@@ -91,12 +92,12 @@ await test('table state axes stay independent and a caller can override the chos
         assert.ok(
           classes.includes(
             striped || hover
-              ? '[&_:where(td,th)]:border-dads-gray-500'
-              : '[&_:where(td,th)]:border-dads-gray-420',
+              ? '[&_:where(td,th)]:border-solid-gray-500'
+              : '[&_:where(td,th)]:border-solid-gray-420',
           ),
         );
-        assert.equal(classes.includes('[&_tr:nth-child(even)]:bg-dads-gray-50'), striped);
-        assert.equal(classes.includes('hover:[&_tr:hover]:bg-dads-key-50'), hover);
+        assert.equal(classes.includes('[&_tr:nth-child(even)]:bg-solid-gray-50'), striped);
+        assert.equal(classes.includes('hover:[&_tr:hover]:bg-key-50'), hover);
       }
     }
   }
@@ -119,32 +120,54 @@ await test('fixed focus slots keep the 4px outline and 2px halo', () => {
 
 await test('resource presentation keeps selection state separate and caller classes last', () => {
   const list = resourceClasses('list', false).split(' ');
-  assert.ok(list.includes('border-b-dads-gray-420'));
-  assert.ok(!list.includes('has-disabled:bg-dads-gray-50'));
+  assert.ok(list.includes('border-b-solid-gray-420'));
+  assert.ok(!list.includes('has-disabled:bg-solid-gray-50'));
   const frame = resourceClasses('frame', true, 'rounded-none').split(' ');
-  assert.ok(frame.includes('has-disabled:bg-dads-gray-50'));
+  assert.ok(frame.includes('has-disabled:bg-solid-gray-50'));
   assert.ok(frame.includes('rounded-none'));
-  assert.ok(!frame.includes('rounded-2xl'));
+  assert.ok(!frame.includes('rounded-16'));
 });
 
 await test('notification presentation keeps stripe and palette separate', () => {
   const standard = bannerClasses('warning', 'standard').root.split(' ');
   assert.ok(standard.includes('border-3'));
-  assert.ok(!standard.includes('inset-shadow-dads-yellow-400'));
+  assert.ok(!standard.includes('inset-shadow-yellow-400'));
   const chip = bannerClasses('warning', 'color-chip', 'ps-8').root.split(' ');
-  assert.ok(chip.includes('inset-shadow-dads-yellow-400'));
+  assert.ok(chip.includes('inset-shadow-yellow-400'));
   assert.ok(chip.includes('ps-8'));
   assert.ok(!chip.includes('ps-6'));
 });
 
 await test('notice variants preserve their palette and shape with caller classes last', () => {
   const defaults = noticeClasses('gray', 'border-rounded').split(' ');
-  assert.ok(defaults.includes('border-dads-gray-536'));
-  assert.ok(defaults.includes('rounded-xl'));
-  const solid = noticeClasses('light-blue', 'fill-solid', 'bg-dads-white').split(' ');
-  assert.ok(solid.includes('border-dads-light-blue-800'));
+  assert.ok(defaults.includes('border-solid-gray-536'));
+  assert.ok(defaults.includes('rounded-12'));
+  const solid = noticeClasses('light-blue', 'fill-solid', 'bg-white').split(' ');
+  assert.ok(solid.includes('border-light-blue-800'));
   assert.ok(solid.includes('border-s-5'));
-  assert.ok(solid.includes('bg-dads-white'));
-  assert.ok(!solid.includes('bg-dads-light-blue-50'));
-  assert.ok(!solid.includes('rounded-xl'));
+  assert.ok(solid.includes('bg-white'));
+  assert.ok(!solid.includes('bg-light-blue-50'));
+  assert.ok(!solid.includes('rounded-12'));
+});
+
+await test('dads-cn merges every official DADS theme class within its scale and apart from colors', () => {
+  const tailwindCss = readFileSync('packages/styles/tailwind.css', 'utf8');
+  const keys = (pattern: RegExp) => [...tailwindCss.matchAll(pattern)].map(([, key]) => key!);
+  const scales = [
+    [keys(/--leading-(\d+):/gu).map((key) => `leading-${key}`), undefined],
+    [keys(/--radius-(\w+):/gu).map((key) => `rounded-${key}`), undefined],
+    [keys(/--shadow-(\d+):/gu).map((key) => `shadow-${key}`), 'shadow-key-900'],
+    [keys(/--font-weight-(\d+):/gu).map((key) => `font-${key}`), 'font-sans'],
+    [keys(/@utility (text-[\w-]+) /gu), 'text-solid-gray-800'],
+  ] as const;
+  for (const [classes, neighbor] of scales) {
+    assert.ok(classes.length > 1, classes[0]);
+    for (const [index, name] of classes.entries()) {
+      const previous = classes[index === 0 ? 1 : 0]!;
+      assert.equal(cn(previous, name), name);
+      if (neighbor) assert.equal(cn(neighbor, name), `${neighbor} ${name}`);
+    }
+  }
+  for (const style of keys(/@utility (text-[\w-]+) /gu))
+    assert.equal(cn('text-[1.5em] leading-100 font-700 tracking-normal', style), style);
 });

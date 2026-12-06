@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { h, nextTick, ref } from 'vue';
 import { render } from 'vitest-browser-vue';
-import Switch, { SwitchMode } from '@dads-ui/vue/switch';
+import { Switch, SwitchMode } from '@dads-ui/vue/switch';
 import Example from '../../apps/docs/src/examples/vue/switch.vue';
 import { fieldName } from './field-name';
 

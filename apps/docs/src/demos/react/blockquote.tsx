@@ -7,7 +7,7 @@ export default function BlockquoteDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <figure className="space-y-3">
           <Blockquote cite={constitutionUrl}>
             <p>
@@ -24,7 +24,7 @@ export default function BlockquoteDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">複数段落・リスト入り</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">複数段落・リスト入り</h2>
         <Blockquote>
           <p>オンライン申請の手続きにあたっては、次の事項をあらかじめご確認ください。</p>
           <List>

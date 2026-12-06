@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { h, nextTick, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
-import Textarea from '@dads-ui/vue/textarea';
+import { Textarea } from '@dads-ui/vue/textarea';
 import Example from '../../apps/docs/src/examples/vue/textarea.vue';
 import TextareaForm from './TextareaForm.vue';
 import { fieldName } from './field-name';

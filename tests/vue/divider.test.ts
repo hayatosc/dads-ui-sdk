@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import Divider from '@dads-ui/vue/divider';
+import { Divider } from '@dads-ui/vue/divider';
 import DividerExample from '../../apps/docs/src/examples/vue/divider.vue';
 
 test('Divider uses a native hr only for the thematic break and never adds a tab stop', async () => {
@@ -55,7 +55,7 @@ test('Divider forwards native attrs and lets caller classes override the recipe'
     props: {
       lineStyle: 'dashed',
       width: 2,
-      class: ['mt-4 border-t-4', { 'border-solid': true, 'border-t-dads-black': true }],
+      class: ['mt-4 border-t-4', { 'border-solid': true, 'border-t-black': true }],
     },
     attrs: { id: 'section-break', 'aria-label': '午後の部', 'data-width': '1' },
   });

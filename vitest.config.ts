@@ -34,7 +34,11 @@ export default defineConfig({
     ],
   },
   test: {
-    include: ['tests/components/*.test.tsx', 'tests/vue/*.test.ts'],
+    include: [
+      'packages/{react,vue}/src/*/*.test.{ts,tsx}',
+      'tests/components/*.test.tsx',
+      'tests/vue/*.test.ts',
+    ],
     setupFiles: ['./apps/docs/src/styles/preview/catalogue.css'],
     maxWorkers: 3,
     browser: {

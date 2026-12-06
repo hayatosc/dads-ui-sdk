@@ -23,7 +23,7 @@ export default function SwitchDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">オン／オフ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">オン／オフ</h2>
         <div className="space-y-4">
           <Switch
             label="メールでの申請状況通知"
@@ -40,7 +40,7 @@ export default function SwitchDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ラベル・補足テキスト付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">ラベル・補足テキスト付き</h2>
         <div className="space-y-4">
           <Switch
             label="電子交付の受け取り設定"
@@ -64,7 +64,7 @@ export default function SwitchDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">モード切替</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">モード切替</h2>
         <div className="space-y-4">
           <SwitchMode
             label="文字表示モード"

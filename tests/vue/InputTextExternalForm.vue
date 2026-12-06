@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, useId } from 'vue';
-import InputText from '@dads-ui/vue/input-text';
+import { InputText } from '@dads-ui/vue/input-text';
 
 const props = defineProps<{
   alternateOwner?: boolean;

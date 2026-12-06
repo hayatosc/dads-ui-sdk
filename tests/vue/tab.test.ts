@@ -2,7 +2,7 @@ import { expect, expectTypeOf, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import DadsTab from '@dads-ui/vue/tab';
+import { Tab as DadsTab } from '@dads-ui/vue/tab';
 import TabExample from '../../apps/docs/src/examples/vue/tab.vue';
 
 const items = [

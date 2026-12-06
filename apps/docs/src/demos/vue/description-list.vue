@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import DescriptionList, { DescriptionListItem } from '@dads-ui/vue/description-list';
+import { DescriptionList, DescriptionListItem } from '@dads-ui/vue/description-list';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">マーカーなし</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">マーカーなし</h2>
       <DescriptionList>
         <DescriptionListItem>
           <template #term>受付窓口</template>
@@ -23,7 +23,7 @@ import DescriptionList, { DescriptionListItem } from '@dads-ui/vue/description-l
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">箇条書きマーカー</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">箇条書きマーカー</h2>
       <DescriptionList marker="bullet">
         <DescriptionListItem>
           <template #term>対象者</template>
@@ -41,7 +41,7 @@ import DescriptionList, { DescriptionListItem } from '@dads-ui/vue/description-l
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">カスタムマーカー</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">カスタムマーカー</h2>
       <DescriptionList marker="custom">
         <DescriptionListItem>
           <template #marker>※1</template>

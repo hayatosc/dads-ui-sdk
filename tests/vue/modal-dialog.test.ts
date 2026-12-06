@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, nextTick, onMounted, ref, useTemplateRef } from 'vue';
-import ModalDialog, { NativeModal } from '@dads-ui/vue/modal-dialog';
+import { ModalDialog, NativeModal } from '@dads-ui/vue/modal-dialog';
 import ModalDialogExample from '../../apps/docs/src/examples/vue/modal-dialog.vue';
 
 test('ModalDialog opens a named native modal, contains focus, and restores the invoker on Escape', async () => {

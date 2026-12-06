@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import LanguageSelector from '@dads-ui/vue/language-selector';
+import { LanguageSelector } from '@dads-ui/vue/language-selector';
 
 const languages = [
   { locale: 'ja', name: '日本語', href: '#ja' },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsDivider from '@dads-ui/vue/divider';
+import { Divider as DadsDivider } from '@dads-ui/vue/divider';
 </script>
 
 <template>

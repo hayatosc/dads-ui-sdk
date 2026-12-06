@@ -3,7 +3,25 @@ title: デザイントークン
 description: DADS 準拠のカラー、タイポグラフィ、フォーカス表示など主要トークンの一覧です。
 ---
 
-DADS のデザイントークンは、CSS カスタムプロパティと Tailwind CSS v4 の `@theme inline` ユーティリティとして提供しています。
+DADS のデザイントークンは、デジタル庁の公式パッケージ [`@digital-go-jp/design-tokens`](https://www.npmjs.com/package/@digital-go-jp/design-tokens) の CSS カスタムプロパティをそのまま取り込み、Tailwind CSS v4 の `@theme inline` ユーティリティとしても使えるようにしています。
+
+Tailwind のクラス名は、デジタル庁の公式プラグイン [`@digital-go-jp/tailwind-theme-plugin`](https://www.npmjs.com/package/@digital-go-jp/tailwind-theme-plugin) の v4 テーマと同じです。値は `tokens.css` の公式トークンを参照するため、`tokens.css` を書き換えるとクラスの値も変わります。
+
+| トークン                                              | Tailwind のクラス                                               |
+| ----------------------------------------------------- | --------------------------------------------------------------- |
+| `--color-*`                                           | `bg-key-900`、`text-solid-gray-800`、`border-error-1` など      |
+| `--font-size-*`・`--font-weight-*`・`--line-height-*` | `text-std-16N-170`、`text-dns-16B-130`、`text-oln-16B-100` など |
+| `--font-weight-*`                                     | `font-400`、`font-700`                                          |
+| `--line-height-*`                                     | `leading-100` 〜 `leading-175`                                  |
+| `--border-radius-*`                                   | `rounded-4` 〜 `rounded-32`、`rounded-full`                     |
+| `--elevation-*`                                       | `shadow-1` 〜 `shadow-8`                                        |
+| `--font-family-*`                                     | `font-sans`、`font-mono`                                        |
+
+`text-std-16N-170` のようなテキストスタイルは、文字サイズ、太さ、行間、字間をまとめて指定します。名前は `std`（標準）、`dns`（高密度）、`oln`（1 行）、`dsp`（ディスプレイ）、`mono`（等幅）の種類、文字サイズ、太さ（`N` は 400、`B` は 700）、行間の順です。
+
+コンポーネントの文字組みは、Tailwind 標準の `text-base`、`font-bold`、`leading-normal` を使わず、これらのクラスで指定しています。アプリが Tailwind の文字サイズや太さ、角丸、影を独自に定義していても、コンポーネントの見た目は変わりません。一方で、`blue-500` のように公式テーマと同じ名前の Tailwind 標準色は、アプリでも DADS の値に置き換わります。DADS には余白のトークンがないため、余白は Tailwind の `--spacing` を各コンポーネントで既定値に戻して使います。アプリが `@theme inline` で `--spacing` を変えた場合は、その値がコンポーネントにも適用されます。
+
+コンポーネントは、渡されたクラスを、これらの名前を登録した `cn` でマージします。アプリのコードで `cn` や `tailwind-merge` を使ってマージするときも、`dads-cn.ts` と同じように登録します。登録しないと `text-std-16N-170` や `shadow-1` が色と見なされ、`text-solid-gray-800` などと同時に指定したときに片方が消えます。
 
 ## カラーパレット
 

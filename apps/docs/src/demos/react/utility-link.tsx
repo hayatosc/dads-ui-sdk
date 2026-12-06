@@ -28,7 +28,7 @@ export default function UtilityLinkDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本・外部リンク</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本・外部リンク</h2>
         <div className="flex flex-wrap items-center gap-4">
           <UtilityLink href="#contact">お問い合わせ</UtilityLink>
           <UtilityLink href="#sitemap">サイトマップ</UtilityLink>
@@ -39,7 +39,7 @@ export default function UtilityLinkDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アイコン付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">アイコン付き</h2>
         <div className="flex flex-wrap items-center gap-4">
           <UtilityLink href="#faq" leadIcon={<HelpIcon />}>
             よくある質問

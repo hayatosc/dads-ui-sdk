@@ -38,7 +38,7 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
 
   return (
     <div className="my-6 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-dads-gray-420 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-solid-gray-420 pb-6">
         <div className="w-full max-w-lg">
           <SearchBox
             aria-label="コンポーネントの絞り込み"
@@ -53,14 +53,14 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
             onSubmit={(event) => event.preventDefault()}
           />
         </div>
-        <p role="status" className="m-0 font-mono text-sm text-dads-gray-600">
+        <p role="status" className="m-0 font-mono text-sm text-solid-gray-600">
           {matches.length} 件 / 全 {components.length} 件
         </p>
       </div>
 
       {matches.length === 0 ? (
         <NoticeBlock color="gray" variant="border-rounded">
-          <p className="mt-0 mb-4 text-sm text-dads-gray-700">
+          <p className="mt-0 mb-4 text-sm text-solid-gray-700">
             条件に一致するコンポーネントが見つかりませんでした。別の語句で試すか、絞り込みを解除してください。
           </p>
           <Button variant="outline" size="sm" onClick={() => setQuery('')}>
@@ -80,11 +80,11 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
                   level={headingLevel}
                   size={20}
                   id={`dir-${groupId}`}
-                  className="m-0 text-dads-gray-900"
+                  className="m-0 text-solid-gray-900"
                 >
                   {groupLabel}
                 </Heading>
-                <span className="text-sm text-dads-gray-600">{groupItems.length} 件</span>
+                <span className="text-sm text-solid-gray-600">{groupItems.length} 件</span>
               </div>
               <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
                 {groupItems.map((item) => (
@@ -95,10 +95,10 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
                       </CardLink>
                       <CardContent>
                         <div className="space-y-1.5">
-                          <code className="block font-mono text-sm font-normal text-dads-gray-600">
+                          <code className="block font-mono text-sm font-normal text-solid-gray-600">
                             {item.id}
                           </code>
-                          <p className="line-clamp-2 text-sm/normal text-dads-gray-700">
+                          <p className="line-clamp-2 text-dns-14N-130 leading-150 text-solid-gray-700">
                             {item.description}
                           </p>
                         </div>

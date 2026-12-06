@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { shallowRef, useId } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import Drawer from '@dads-ui/vue/drawer';
-import MenuList, { MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { Drawer } from '@dads-ui/vue/drawer';
+import { MenuList, MenuListDisclosure, MenuListLink } from '@dads-ui/vue/menu-list';
 
 const leftOpen = shallowRef(false);
 const rightOpen = shallowRef(false);
@@ -13,7 +13,7 @@ const rightId = useId();
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">左側から表示</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">左側から表示</h2>
       <DadsButton
         variant="outline"
         :aria-controls="leftId"
@@ -64,7 +64,7 @@ const rightId = useId();
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">右側から表示</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">右側から表示</h2>
       <DadsButton
         variant="outline"
         :aria-controls="rightId"

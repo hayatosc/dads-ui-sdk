@@ -6,7 +6,7 @@ export default function NoticeBlockDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">バリアント</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">バリアント</h2>
         <div className="space-y-4">
           <NoticeBlock
             color="gray"
@@ -33,7 +33,7 @@ export default function NoticeBlockDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">
+        <h2 className="text-base font-bold text-solid-gray-800">
           チップラベル・ディスクロージャーとの組み合わせ
         </h2>
         <div className="space-y-4">

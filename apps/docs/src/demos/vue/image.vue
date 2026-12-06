@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsImage, { ImageArea, ImageAreaLink, ImageCaption } from '@dads-ui/vue/image';
+import { Image as DadsImage, ImageArea, ImageAreaLink, ImageCaption } from '@dads-ui/vue/image';
 
 const flowDiagram = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#f2f2f2"/><rect x="40" y="48" width="120" height="144" rx="8" fill="#d9e6ff"/><rect x="180" y="48" width="120" height="144" rx="8" fill="#e6e6e6"/><rect x="320" y="48" width="120" height="144" rx="8" fill="#d9e6ff"/></svg>',
@@ -13,7 +13,7 @@ const wideMap = `data:image/svg+xml,${encodeURIComponent(
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <DadsImage>
         <ImageArea>
           <img
@@ -28,7 +28,7 @@ const wideMap = `data:image/svg+xml,${encodeURIComponent(
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">枠線なし・リンク付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">枠線なし・リンク付き</h2>
       <DadsImage>
         <ImageAreaLink href="#diagram-detail">
           <img :src="flowDiagram" alt="オンライン申請手順の拡大図を開く" width="480" height="240" />
@@ -38,7 +38,7 @@ const wideMap = `data:image/svg+xml,${encodeURIComponent(
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">全幅表示</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">全幅表示</h2>
       <DadsImage full-width>
         <ImageArea>
           <img :src="wideMap" alt="市役所本庁舎および周辺窓口の配置図" width="640" height="240" />

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import DadsDisclosure from '@dads-ui/vue/disclosure';
+import { Disclosure as DadsDisclosure } from '@dads-ui/vue/disclosure';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <DadsDisclosure>
         <template #summary>オンライン申請に必要な環境を確認する</template>
         <p>
@@ -19,7 +19,7 @@ import DadsDisclosure from '@dads-ui/vue/disclosure';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">初期展開・先頭へ戻るリンク付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">初期展開・先頭へ戻るリンク付き</h2>
       <DadsDisclosure
         default-open
         back-link-label="「申請データの保存期間と取り扱いについて」の先頭へ戻る"

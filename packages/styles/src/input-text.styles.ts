@@ -3,7 +3,6 @@ import {
   focusOutline,
   focusHalo,
   fieldLabel,
-  trackedFont,
   disabledFieldColors,
   disabledFieldHoverColors,
   forcedDisabledField,
@@ -11,11 +10,11 @@ import {
 } from './presets.styles';
 
 export const styles = {
-  root: cn('dads-component-defaults', fieldLabel, trackedFont),
+  root: cn('dads-component-defaults', fieldLabel),
   input: cn(
-    'box-border max-w-full border border-solid border-dads-gray-600',
-    'rounded-lg bg-dads-white px-4 py-3 text-dads-gray-900',
-    'font-[inherit] [font-size:inherit] leading-none [font-weight:inherit] [font-style:inherit]',
+    'box-border max-w-full border border-solid border-solid-gray-600',
+    'rounded-8 bg-white px-4 py-3 text-solid-gray-900',
+    'font-[inherit] [font-size:inherit] leading-100 [font-weight:inherit] [font-style:inherit]',
     'tracking-[normal]',
     'data-[size=sm]:h-10',
     'data-[size=md]:h-12',
@@ -23,7 +22,7 @@ export const styles = {
     '[&:read-only:not(:disabled,[aria-disabled=true])]:border-dashed',
     focusOutline,
     focusHalo,
-    'dads-hover-writable:border-dads-black',
+    'dads-hover-writable:border-black',
     invalidFieldBorder,
     disabledFieldColors,
     disabledFieldHoverColors,

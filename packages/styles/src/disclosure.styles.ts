@@ -12,7 +12,7 @@ export const styles = {
     '[&::-webkit-details-marker]:hidden',
   ),
   icon: cn(
-    'relative top-1.5 -mt-1.5 mb-1.5 shrink-0 text-dads-key-1000',
+    'relative top-1.5 -mt-1.5 mb-1.5 shrink-0 text-key-1000',
     'forced-colors:text-inherit',
     '[details[open]>summary>&]:rotate-180',
   ),
@@ -21,7 +21,7 @@ export const styles = {
   content: 'mx-0 mt-6 mb-0 ps-8',
   backLink: cn(
     '[&:any-link]:flex [&:any-link]:w-fit [&:any-link]:items-start [&:any-link]:gap-1.5',
-    '[&:any-link]:text-dads-blue-1000 [&:any-link]:underline',
+    '[&:any-link]:text-blue-1000 [&:any-link]:underline',
     '[&:any-link]:decoration-1 [&:any-link]:underline-offset-3',
     '[&:any-link]:dads-trim-start',
     linkHover,

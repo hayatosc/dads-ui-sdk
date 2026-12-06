@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DatePicker, { Calendar } from '@dads-ui/vue/date-picker';
-import Select from '@dads-ui/vue/select';
+import { DatePicker, Calendar } from '@dads-ui/vue/date-picker';
+import { Select } from '@dads-ui/vue/select';
 
 const unspecified = shallowRef(false);
 const confirmation = shallowRef('');

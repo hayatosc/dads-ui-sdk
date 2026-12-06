@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
 import { cn } from 'cn';
-import HeaderContainer from '@dads-ui/vue/header-container';
-import MobileMenu from '@dads-ui/vue/mobile-menu';
+import { HeaderContainer } from '@dads-ui/vue/header-container';
+import { MobileMenu } from '@dads-ui/vue/mobile-menu';
 
 const destinationClass = cn(
   'inline-flex min-h-11 items-center px-3 md:min-h-16 md:px-5',
-  'font-bold text-dads-gray-900 no-underline',
-  'hover:bg-dads-gray-50 hover:underline',
+  'font-bold text-solid-gray-900 no-underline',
+  'hover:bg-solid-gray-50 hover:underline',
 );
 
 const variant = shallowRef('standard');
@@ -30,7 +30,7 @@ const destinations = [
   <HeaderContainer>
     <template #brand>
       <a
-        class="text-xl font-bold text-dads-gray-900 no-underline hover:underline"
+        class="text-xl font-bold text-solid-gray-900 no-underline hover:underline"
         href="#city-services"
       >
         くらしの手続案内

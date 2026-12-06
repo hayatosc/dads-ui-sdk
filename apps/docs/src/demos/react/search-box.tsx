@@ -26,7 +26,7 @@ export default function SearchBoxDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">範囲選択付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">範囲選択付き</h2>
         <div className="space-y-3">
           <SearchBox
             aria-label="サイト内検索"
@@ -48,7 +48,7 @@ export default function SearchBoxDemo() {
             }}
           />
           {basicStatus && (
-            <p className="text-sm text-dads-gray-700" role="status">
+            <p className="text-sm text-solid-gray-700" role="status">
               {basicStatus}
             </p>
           )}
@@ -56,7 +56,7 @@ export default function SearchBoxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">詳細検索・ショートカット付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">詳細検索・ショートカット付き</h2>
         <div className="space-y-3">
           <SearchBox
             aria-label="手続き・資料の詳細検索"
@@ -95,7 +95,7 @@ export default function SearchBoxDemo() {
             }}
           />
           {detailStatus && (
-            <p className="text-sm text-dads-gray-700" role="status">
+            <p className="text-sm text-solid-gray-700" role="status">
               {detailStatus}
             </p>
           )}
@@ -103,7 +103,7 @@ export default function SearchBoxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">シンプル検索</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">シンプル検索</h2>
         <SearchBox
           aria-label="法令・規定の検索"
           label="法令・規定を検索"

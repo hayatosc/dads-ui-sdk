@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef } from 'vue';
-import ChipTag from '@dads-ui/vue/chip-tag';
+import { ChipTag } from '@dads-ui/vue/chip-tag';
 
 const choices = [
   { value: 'online', label: 'オンライン対応' },

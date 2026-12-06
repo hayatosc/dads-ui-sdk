@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue';
-import DadsCheckbox from '@dads-ui/vue/checkbox';
-import DadsTable, { TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
+import { Checkbox as DadsCheckbox } from '@dads-ui/vue/checkbox';
+import { Table as DadsTable, TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
 
 const receptionDesks = [
   { id: 'center', name: '市民センター', morning: 12, afternoon: 15 },
@@ -62,7 +62,7 @@ function toggleSort(column: SortColumn) {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <DadsTable caption="表1　相談窓口の受付件数" scrollable cell-border="bottom">
         <thead>
           <tr>
@@ -84,7 +84,7 @@ function toggleSort(column: SortColumn) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">高密度・全罫線・ストライプ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">高密度・全罫線・ストライプ</h2>
       <DadsTable
         caption="表2　証明書の手数料一覧"
         size="dense"
@@ -111,7 +111,7 @@ function toggleSort(column: SortColumn) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">セル結合</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">セル結合</h2>
       <DadsTable caption="表3　半期別・申請方法別の受付件数" scrollable cell-border="all">
         <thead>
           <tr>
@@ -148,7 +148,7 @@ function toggleSort(column: SortColumn) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">行選択・ソート可能</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">行選択・ソート可能</h2>
       <DadsTable
         caption="表4　月別のオンライン申請実績"
         scrollable

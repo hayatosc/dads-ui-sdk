@@ -10,7 +10,7 @@ export default function DatePickerDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">統合型・カレンダー付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">統合型・カレンダー付き</h2>
         <DatePicker
           layout="consolidated"
           withCalendar
@@ -22,7 +22,7 @@ export default function DatePickerDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">分割型・カレンダー付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">分割型・カレンダー付き</h2>
         <DatePicker
           layout="separated"
           withCalendar
@@ -33,7 +33,7 @@ export default function DatePickerDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー状態</h2>
         <form
           className="space-y-4"
           onSubmit={(event) => {
@@ -56,7 +56,7 @@ export default function DatePickerDemo() {
             入力を検証
           </Button>
           {validationMessage && (
-            <p className="text-sm text-dads-gray-700" role="status">
+            <p className="text-sm text-solid-gray-700" role="status">
               {validationMessage}
             </p>
           )}
@@ -64,7 +64,7 @@ export default function DatePickerDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">読み取り専用・無効</h2>
         <div className="space-y-4">
           <DatePicker
             withCalendar

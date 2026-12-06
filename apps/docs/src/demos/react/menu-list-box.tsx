@@ -21,7 +21,7 @@ export default function MenuListBoxDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">トリガースタイル</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">トリガースタイル</h2>
         <div className="flex flex-wrap items-center gap-4">
           <MenuListBox label="申請メニュー" appearance="text">
             <MenuListBoxItem value="draft" onSelect={() => setSelectedAction('下書きを保存')}>
@@ -66,11 +66,11 @@ export default function MenuListBoxDemo() {
             </MenuListBoxItem>
           </MenuListBox>
         </div>
-        <p className="text-sm text-dads-gray-700">選択した操作：{selectedAction}</p>
+        <p className="text-sm text-solid-gray-700">選択した操作：{selectedAction}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アイコン付き・無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">アイコン付き・無効状態</h2>
         <div className="flex flex-wrap items-center gap-4">
           <MenuListBox label="手続き一覧" appearance="outlined" icon={listIcon}>
             <MenuListBoxItem value="residence" href="#residence">

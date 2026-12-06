@@ -13,21 +13,21 @@ export default function HamburgerMenuButtonDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">テキストボタン</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">テキストボタン</h2>
         <div className="flex flex-wrap items-center gap-4">
           <HamburgerMenuButton
             expanded={textExpanded}
             aria-controls={textId}
             onClick={() => setTextExpanded((prev) => !prev)}
           />
-          <span id={textId} className="text-sm text-dads-gray-700">
+          <span id={textId} className="text-sm text-solid-gray-700">
             現在の状態：{textExpanded ? '開いています' : '閉じています'}
           </span>
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アイコンボタン</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">アイコンボタン</h2>
         <div className="flex flex-wrap items-center gap-4">
           <HamburgerMenuButton
             compact
@@ -35,14 +35,14 @@ export default function HamburgerMenuButtonDemo() {
             aria-controls={iconId}
             onClick={() => setIconExpanded((prev) => !prev)}
           />
-          <span id={iconId} className="text-sm text-dads-gray-700">
+          <span id={iconId} className="text-sm text-solid-gray-700">
             現在の状態：{iconExpanded ? '開いています' : '閉じています'}
           </span>
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">無効状態</h2>
         <div className="flex flex-wrap items-center gap-4">
           <HamburgerMenuButton expanded={false} aria-disabled="true" />
           <HamburgerMenuButton compact expanded={false} aria-disabled="true" />

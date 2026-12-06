@@ -4,7 +4,7 @@ export default function DescriptionListDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">マーカーなし</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">マーカーなし</h2>
         <DescriptionList>
           <DescriptionListItem term="受付窓口">市民センター 1 階 総合窓口</DescriptionListItem>
           <DescriptionListItem term="受付時間">
@@ -17,7 +17,7 @@ export default function DescriptionListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">箇条書きマーカー</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">箇条書きマーカー</h2>
         <DescriptionList marker="bullet">
           <DescriptionListItem term="対象者">
             市内に住民票があり、マイナンバーカードを保有している方
@@ -32,7 +32,7 @@ export default function DescriptionListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">カスタムマーカー</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">カスタムマーカー</h2>
         <DescriptionList marker="custom">
           <DescriptionListItem marker="※1" term="本人確認書類の範囲">
             運転免許証、パスポート、マイナンバーカードなど顔写真付きの官公署発行書類 1

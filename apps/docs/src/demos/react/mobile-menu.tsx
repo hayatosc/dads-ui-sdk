@@ -38,7 +38,7 @@ export default function MobileMenuDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ドリルダウン階層</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">ドリルダウン階層</h2>
         <MobileMenu
           label="ドリルダウンメニュー"
           mode="drill-down"
@@ -48,7 +48,7 @@ export default function MobileMenuDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">インライン展開</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">インライン展開</h2>
         <MobileMenu
           label="展開式メニュー"
           mode="inline"

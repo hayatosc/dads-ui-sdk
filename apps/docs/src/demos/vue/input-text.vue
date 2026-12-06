@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import InputText from '@dads-ui/vue/input-text';
+import { InputText } from '@dads-ui/vue/input-text';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">サイズ</h2>
       <div class="max-w-md space-y-4">
         <InputText label="氏名" block-size="lg" name="name-lg" autocomplete="name" />
         <InputText label="フリガナ" block-size="md" name="kana-md" />
@@ -14,7 +14,7 @@ import InputText from '@dads-ui/vue/input-text';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ラベル・補足テキスト付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">ラベル・補足テキスト付き</h2>
       <div class="max-w-md">
         <InputText
           label="メールアドレス"
@@ -28,7 +28,7 @@ import InputText from '@dads-ui/vue/input-text';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">エラー状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">エラー状態</h2>
       <div class="max-w-md">
         <InputText
           label="郵便番号"
@@ -42,7 +42,7 @@ import InputText from '@dads-ui/vue/input-text';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">読み取り専用・無効</h2>
       <div class="max-w-md space-y-4">
         <InputText
           label="受付番号"

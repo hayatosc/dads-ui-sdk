@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsLanguageSelector from '@dads-ui/vue/language-selector';
+import { LanguageSelector as DadsLanguageSelector } from '@dads-ui/vue/language-selector';
 
 const japanese = {
   locale: 'ja',

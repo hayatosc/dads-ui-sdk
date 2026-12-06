@@ -3,7 +3,7 @@ import { expect, test, vi } from 'vitest';
 import { cdp } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { nextTick } from 'vue';
-import ProgressIndicator from '@dads-ui/vue/progress-indicator';
+import { ProgressIndicator } from '@dads-ui/vue/progress-indicator';
 import ProgressIndicatorExample from '../../apps/docs/src/examples/vue/progress-indicator.vue';
 
 const label = '資料の準備中';

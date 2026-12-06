@@ -23,7 +23,7 @@ export default function CheckboxDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">サイズ</h2>
         <div className="flex flex-wrap items-center gap-6">
           <Checkbox size="sm" label="小サイズ" defaultChecked />
           <Checkbox size="md" label="中サイズ" defaultChecked />
@@ -32,7 +32,7 @@ export default function CheckboxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">複数選択</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">複数選択</h2>
         <CheckboxGroup label="申請する証明書" supportText="必要な証明書をすべて選択してください。">
           <Checkbox
             label="住民票の写し"
@@ -56,7 +56,7 @@ export default function CheckboxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">不確定状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">不確定状態</h2>
         <CheckboxGroup
           label="通知の受け取り設定"
           supportText="親のチェックボックスで一括選択・解除ができます。"
@@ -82,7 +82,7 @@ export default function CheckboxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー・無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー・無効状態</h2>
         <div className="space-y-6">
           <CheckboxGroup
             label="本人確認書類の提示"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsHeading from '@dads-ui/vue/heading';
+import { Heading as DadsHeading } from '@dads-ui/vue/heading';
 </script>
 
 <template>

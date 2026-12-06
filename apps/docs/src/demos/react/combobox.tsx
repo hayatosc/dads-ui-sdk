@@ -35,7 +35,7 @@ export default function ComboboxDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">選択補助</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">選択補助</h2>
         <div className="max-w-sm">
           <Combobox
             name="prefecture"
@@ -50,7 +50,7 @@ export default function ComboboxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">入力補助</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">入力補助</h2>
         <div className="max-w-sm">
           <Combobox
             name="procedure"
@@ -65,7 +65,7 @@ export default function ComboboxDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー・無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー・無効状態</h2>
         <div className="max-w-sm space-y-4">
           <Combobox
             name="department"

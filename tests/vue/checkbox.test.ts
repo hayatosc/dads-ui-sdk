@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { defineComponent, h, nextTick, ref, shallowRef, toRaw } from 'vue';
 import { render } from 'vitest-browser-vue';
-import Checkbox, { CheckboxGroup } from '@dads-ui/vue/checkbox';
+import { Checkbox, CheckboxGroup } from '@dads-ui/vue/checkbox';
 import Example from '../../apps/docs/src/examples/vue/checkbox.vue';
 import CheckboxModel from './CheckboxModel.vue';
 
@@ -76,7 +76,7 @@ test('Checkbox caller classes override the default disabled border', async () =>
       h(Checkbox, {
         label: 'Unavailable',
         'aria-disabled': true,
-        class: '[&:is(:disabled,[aria-disabled=true])]:border-dads-red-900',
+        class: '[&:is(:disabled,[aria-disabled=true])]:border-red-900',
       }),
   });
   await expect.element(view.getByRole('checkbox')).toHaveStyle({ borderColor: 'rgb(206, 0, 0)' });

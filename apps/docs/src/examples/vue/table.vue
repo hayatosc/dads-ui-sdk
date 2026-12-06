@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue';
-import DadsCheckbox from '@dads-ui/vue/checkbox';
-import MenuListBox, { MenuListBoxItem } from '@dads-ui/vue/menu-list-box';
-import DadsTable, { TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
+import { Checkbox as DadsCheckbox } from '@dads-ui/vue/checkbox';
+import { MenuListBox, MenuListBoxItem } from '@dads-ui/vue/menu-list-box';
+import { Table as DadsTable, TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
 
 const desks = [
   { id: 'center', name: '市民センター', morning: 12, afternoon: 15, total: 27 },

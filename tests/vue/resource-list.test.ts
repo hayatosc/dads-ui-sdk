@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
-import ResourceList, { ResourceListItem } from '@dads-ui/vue/resource-list';
+import { ResourceList, ResourceListItem } from '@dads-ui/vue/resource-list';
 import ResourceListExample from '../../apps/docs/src/examples/vue/resource-list.vue';
 
 test('ResourceList resets a caller margin on the label slot', async () => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsInputText from '@dads-ui/vue/input-text';
+import { InputText as DadsInputText } from '@dads-ui/vue/input-text';
 
 const initialEmail = 'person@example.jp';
 const email = shallowRef(initialEmail);

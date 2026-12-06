@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef, useId } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import ModalDialog from '@dads-ui/vue/modal-dialog';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { ModalDialog } from '@dads-ui/vue/modal-dialog';
 
 const termsParagraphs = [
   '第1条（目的）本規約は、当自治体が提供する電子申請サービス（以下「本サービス」といいます。）の利用条件を定めるものです。利用者は、本規約に同意のうえ本サービスを利用するものとします。',
@@ -35,7 +35,7 @@ function confirmAgree() {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton
           variant="outline"
@@ -59,7 +59,7 @@ function confirmAgree() {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">内部スクロール</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">内部スクロール</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton
           variant="outline"

@@ -1,4 +1,4 @@
-import SearchBox from '@dads-ui/vue/search-box';
+import { SearchBox } from '@dads-ui/vue/search-box';
 import { createSSRApp, h, shallowRef, type ShallowRef } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import SearchBoxScopeOptions from './SearchBoxScopeOptions.vue';

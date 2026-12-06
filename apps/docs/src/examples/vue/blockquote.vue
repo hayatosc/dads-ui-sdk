@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsBlockquote from '@dads-ui/vue/blockquote';
+import { Blockquote as DadsBlockquote } from '@dads-ui/vue/blockquote';
 
 const source = 'https://laws.e-gov.go.jp/law/321CONSTITUTION';
 </script>

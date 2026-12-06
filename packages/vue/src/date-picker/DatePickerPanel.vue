@@ -1,0 +1,90 @@
+<script setup lang="ts">
+import {
+  calendarDayNumber,
+  calendarHeadingMonth,
+  calendarHeadingYear,
+  calendarLabels,
+  calendarYearLabel,
+} from '@dads-ui/core/date-picker.model';
+import {
+  CalendarDay,
+  CalendarGrid,
+  CalendarHeading,
+  CalendarNext,
+  CalendarPrevious,
+  CalendarWeekdays,
+  CalendarWeeks,
+  CalendarYearSelect,
+} from '@ui-sdk/vue/calendar';
+import { styles, visuallyHidden } from '@dads-ui/styles/date-picker';
+import { Button } from '../button';
+import { FieldPartsChevron as FieldChevron } from '../field-parts';
+import { selectStyles } from '../select';
+
+defineSlots<{ footer: () => unknown }>();
+</script>
+
+<template>
+  <div :class="styles.calendarControls">
+    <span :class="selectStyles.root">
+      <span :class="selectStyles.control">
+        <CalendarYearSelect
+          v-slot="{ state }"
+          :class="selectStyles.select"
+          data-size="sm"
+          :aria-label="calendarLabels.year"
+        >
+          <option
+            v-for="option in state.options"
+            :key="option.value"
+            :value="option.value"
+            :disabled="option.disabled"
+            :selected="option.value === state.value"
+          >
+            {{ calendarYearLabel(option.value) }}
+          </option>
+        </CalendarYearSelect>
+        <FieldChevron :class="selectStyles.chevron" />
+      </span>
+    </span>
+    <div :class="styles.calendarNavigation">
+      <CalendarPrevious :aria-label="calendarLabels.previous">
+        <template #render="{ props }">
+          <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="m5.27 8 5.33-5.33-.93-.94L3.4 8l6.27 6.27.93-.94L5.27 8Z"
+              />
+            </svg>
+          </Button>
+        </template>
+      </CalendarPrevious>
+      <CalendarHeading v-slot="{ state }">
+        <span :class="visuallyHidden">{{ calendarHeadingYear(state.month) }}</span>
+        {{ calendarHeadingMonth(state.month) }}
+      </CalendarHeading>
+      <CalendarNext :aria-label="calendarLabels.next">
+        <template #render="{ props }">
+          <Button v-bind="props" variant="outline" size="sm" :class="styles.calendarNavButton">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="m6 1.73-.93.94L10.4 8l-5.33 5.33.93.94L12.27 8 6 1.73Z"
+              />
+            </svg>
+          </Button>
+        </template>
+      </CalendarNext>
+    </div>
+  </div>
+  <CalendarGrid :class="styles.calendarGrid">
+    <CalendarWeekdays />
+    <CalendarWeeks v-slot="{ cell }">
+      <CalendarDay :key="cell.date" :value="cell.date">
+        <span>{{ calendarDayNumber(cell.date) }}</span>
+      </CalendarDay>
+    </CalendarWeeks>
+  </CalendarGrid>
+  <div :class="styles.calendarFooter"><slot name="footer" /></div>
+</template>

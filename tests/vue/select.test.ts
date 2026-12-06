@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { computed, h, shallowRef } from 'vue';
 import { render } from 'vitest-browser-vue';
-import Select from '@dads-ui/vue/select';
+import { Select } from '@dads-ui/vue/select';
 import Example from '../../apps/docs/src/examples/vue/select.vue';
 import SelectForm from './SelectForm.vue';
 import SelectResetForm from './SelectResetForm.vue';

@@ -18,7 +18,7 @@ export default function ButtonDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">バリアント</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">バリアント</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button variant="solid-fill">申請を送信</Button>
           <Button variant="outline">下書きを保存</Button>
@@ -27,7 +27,7 @@ export default function ButtonDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">サイズ</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button variant="solid-fill" size="lg">
             大サイズ
@@ -45,7 +45,7 @@ export default function ButtonDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">無効状態</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button variant="solid-fill" aria-disabled="true">
             送信不可
@@ -60,7 +60,7 @@ export default function ButtonDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アイコン付き・リンク</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">アイコン付き・リンク</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button variant="solid-fill">
             <DownloadIcon />

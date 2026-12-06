@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-vue';
-import Heading from '@dads-ui/vue/heading';
+import { Heading } from '@dads-ui/vue/heading';
 
 test('Heading renders one native heading, with a separate shoulder and a decorative icon', async () => {
   const view = await render(Heading, {

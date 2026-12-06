@@ -73,12 +73,14 @@ export default function HorizontalMenuDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンクとサブメニューの組み合わせ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">
+          リンクとサブメニューの組み合わせ
+        </h2>
         <HorizontalMenu label="主要メニュー" items={mixedItems} currentHref="#residence" />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンクのみ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">リンクのみ</h2>
         <HorizontalMenu
           label="カテゴリナビゲーション"
           items={linksOnlyItems}
@@ -87,7 +89,7 @@ export default function HorizontalMenuDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サブメニューボタン</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">サブメニューボタン</h2>
         <HorizontalMenu
           label="手続きメニュー"
           items={submenuOnlyItems}

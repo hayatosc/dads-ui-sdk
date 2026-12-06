@@ -12,7 +12,7 @@ export default function ImageDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <Image>
           <ImageArea>
             <img
@@ -27,7 +27,7 @@ export default function ImageDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">枠線なし・リンク付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">枠線なし・リンク付き</h2>
         <Image>
           <ImageAreaLink href="#diagram-detail">
             <img
@@ -42,7 +42,7 @@ export default function ImageDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">全幅表示</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">全幅表示</h2>
         <Image fullWidth>
           <ImageArea>
             <img src={wideMap} alt="市役所本庁舎および周辺窓口の配置図" width={640} height={240} />

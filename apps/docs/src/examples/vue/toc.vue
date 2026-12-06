@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsToc from '@dads-ui/vue/toc';
+import { Toc as DadsToc } from '@dads-ui/vue/toc';
 
 const documents = { targetId: '必要書類', label: '必要書類' };
 const application = { targetId: 'application', label: '申し込み方法', items: [documents] };

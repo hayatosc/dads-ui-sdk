@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef, type ObjectDirective } from 'vue';
-import Select from '@dads-ui/vue/select';
+import { Select } from '@dads-ui/vue/select';
 
 const model = shallowRef('desk');
 const mailCopies = [

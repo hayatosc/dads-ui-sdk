@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import DadsUtilityLink from '@dads-ui/vue/utility-link';
+import { UtilityLink as DadsUtilityLink } from '@dads-ui/vue/utility-link';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本・外部リンク</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本・外部リンク</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsUtilityLink href="#contact">お問い合わせ</DadsUtilityLink>
         <DadsUtilityLink href="#sitemap">サイトマップ</DadsUtilityLink>
@@ -16,7 +16,7 @@ import DadsUtilityLink from '@dads-ui/vue/utility-link';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アイコン付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">アイコン付き</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsUtilityLink href="#faq">
           <template #lead-icon>

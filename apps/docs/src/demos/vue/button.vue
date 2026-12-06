@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import DadsButton, { ButtonLink } from '@dads-ui/vue/button';
+import { Button as DadsButton, ButtonLink } from '@dads-ui/vue/button';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">バリアント</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">バリアント</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton variant="solid-fill">申請を送信</DadsButton>
         <DadsButton variant="outline">下書きを保存</DadsButton>
@@ -14,7 +14,7 @@ import DadsButton, { ButtonLink } from '@dads-ui/vue/button';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">サイズ</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton variant="solid-fill" size="lg">大サイズ</DadsButton>
         <DadsButton variant="solid-fill" size="md">中サイズ</DadsButton>
@@ -24,7 +24,7 @@ import DadsButton, { ButtonLink } from '@dads-ui/vue/button';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">無効状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">無効状態</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton variant="solid-fill" aria-disabled="true">送信不可</DadsButton>
         <DadsButton variant="outline" aria-disabled="true">保存不可</DadsButton>
@@ -33,7 +33,7 @@ import DadsButton, { ButtonLink } from '@dads-ui/vue/button';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アイコン付き・リンク</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">アイコン付き・リンク</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton variant="solid-fill">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

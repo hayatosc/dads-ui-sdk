@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { shallowRef, useId } from 'vue';
-import Drawer from '@dads-ui/vue/drawer';
-import HamburgerMenuButton from '@dads-ui/vue/hamburger-menu-button';
-import MenuList, { MenuListLink } from '@dads-ui/vue/menu-list';
-import ModalDialog from '@dads-ui/vue/modal-dialog';
+import { Drawer } from '@dads-ui/vue/drawer';
+import { HamburgerMenuButton } from '@dads-ui/vue/hamburger-menu-button';
+import { MenuList, MenuListLink } from '@dads-ui/vue/menu-list';
+import { ModalDialog } from '@dads-ui/vue/modal-dialog';
 
 const open = shallowRef(false);
 const detailsOpen = shallowRef(false);
@@ -37,7 +37,7 @@ const sections = [
       </nav>
       <button
         type="button"
-        class="m-4 min-h-11 rounded-sm border border-current px-4 font-bold"
+        class="m-4 min-h-11 rounded-4 border border-current px-4 font-bold"
         :aria-controls="detailsId"
         aria-haspopup="dialog"
         @click="detailsOpen = true"
@@ -51,7 +51,7 @@ const sections = [
         <template #actions>
           <button
             type="button"
-            class="min-h-11 rounded-sm border border-current px-4 font-bold"
+            class="min-h-11 rounded-4 border border-current px-4 font-bold"
             :aria-expanded="showHours"
             @click="showHours = !showHours"
           >

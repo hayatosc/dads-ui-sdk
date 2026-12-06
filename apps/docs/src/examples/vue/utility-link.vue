@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DadsUtilityLink from '@dads-ui/vue/utility-link';
+import { UtilityLink as DadsUtilityLink } from '@dads-ui/vue/utility-link';
 </script>
 
 <template>

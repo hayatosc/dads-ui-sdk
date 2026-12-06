@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import NoticeBlock from '@dads-ui/vue/notice-block';
+import { NoticeBlock } from '@dads-ui/vue/notice-block';
 import NoticeBlockExample from '../../apps/docs/src/examples/vue/notice-block.vue';
 
 test('NoticeBlock example labels the note and describes the field with visible supplemental help', async () => {

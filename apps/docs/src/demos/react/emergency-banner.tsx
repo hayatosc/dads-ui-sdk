@@ -4,7 +4,7 @@ export default function EmergencyBannerDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンク付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">リンク付き</h2>
         <EmergencyBanner
           heading="大雨に伴う避難指示の発令"
           headingAs="h3"
@@ -19,7 +19,7 @@ export default function EmergencyBannerDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンクなし</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">リンクなし</h2>
         <EmergencyBanner heading="オンライン申請システムの緊急メンテナンス" headingAs="h3">
           <p>
             通信障害の復旧作業のため、本日 21:00 から 22:30

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { registrySchema } from '@shadcn/registry/schema';
 import axeCore from 'axe-core';
-import catalog from '../../packages/core/catalog.json';
+import catalog from '../../packages/core/catalog.json' with { type: 'json' };
+import { parseRegistryIndex, parseRegistryItem } from '../../packages/cli/src/schema';
 
 declare const axe: typeof axeCore;
 
@@ -134,18 +134,17 @@ test('component page switches between React/Vue iframe previews, code tab, and s
   await expect(page.locator('h1')).toHaveText('日付ピッカー／カレンダー');
 });
 
-test('publishes valid React and Vue shadcn registry JSON endpoints', async ({ request }) => {
-  for (const [prefix, expectedCount] of [
-    ['/r', catalog.components.length],
-    ['/r/vue', catalog.components.length],
-  ] as const) {
-    const response = await request.get(`${prefix}/registry.json`);
+test('publishes valid React and Vue registry JSON endpoints', async ({ request }) => {
+  for (const framework of ['react', 'vue'] as const) {
+    const response = await request.get(`/r/${framework}/registry.json`);
     expect(response.ok()).toBe(true);
-    const parsed = registrySchema.parse(await response.json());
-    const uiItems = parsed.items.filter((item) => item.type === 'registry:ui');
-    expect(uiItems.length).toBe(expectedCount);
+    const parsed = parseRegistryIndex(await response.json());
+    expect(parsed.framework).toBe(framework);
+    const components = parsed.items.filter((item) => item.kind === 'component');
+    expect(components.length).toBe(catalog.components.length);
 
-    const buttonResponse = await request.get(`${prefix}/button.json`);
+    const buttonResponse = await request.get(`/r/${framework}/button.json`);
     expect(buttonResponse.ok()).toBe(true);
+    expect(parseRegistryItem(await buttonResponse.json()).name).toBe('button');
   }
 });

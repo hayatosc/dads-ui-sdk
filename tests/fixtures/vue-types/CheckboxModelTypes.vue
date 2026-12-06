@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import Checkbox from '@dads-ui/vue/checkbox';
+import { Checkbox } from '@dads-ui/vue/checkbox';
 
 const enabled = shallowRef<boolean>();
 const delivery = shallowRef<'mail' | 'off'>('off');

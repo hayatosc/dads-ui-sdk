@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, shallowRef } from 'vue';
-import StepNavigation, { type NavigationStep } from '@dads-ui/vue/step-navigation';
+import { StepNavigation, type NavigationStep } from '@dads-ui/vue/step-navigation';
 
 const pages = [
   { id: 'documents', title: '書類の準備', description: '本人確認書類を用意してください。' },
@@ -49,7 +49,7 @@ onUnmounted(() => viewport?.removeEventListener('change', updateOrientation));
     />
     <h2 class="text-2xl font-bold">{{ current.title }}</h2>
     <p>{{ current.description }}</p>
-    <a v-if="next" :href="stepHref(next.id)" class="w-fit text-dads-key-900 underline"
+    <a v-if="next" :href="stepHref(next.id)" class="w-fit text-key-900 underline"
       >次へ：{{ next.title }}</a
     >
   </div>

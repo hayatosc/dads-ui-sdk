@@ -1,9 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { parse as parsePath, relative, resolve, sep } from 'node:path';
-import { NodeTypes } from '@vue/compiler-dom';
+import { NodeTypes, parse as parseHtml } from '@vue/compiler-dom';
 import { parse } from '@vue/compiler-sfc';
-import { DecodingMode, EntityDecoder, htmlDecodeTree } from 'entities/decode';
 import { portableUtilityRule, rules } from './rules.mjs';
 import { transform } from 'lightningcss';
 import { parseSync } from 'oxc-parser';
@@ -37,29 +36,32 @@ function location(lines, offset) {
   return { line: left + 1, column: offset - lines[left] };
 }
 
-function decodeAttribute(raw) {
+/** A value as Vue decodes it, with the raw offset of every decoded index. */
+function attributeText(raw) {
   let text = '';
-  let emitted = '';
   const indices = [0];
-  const decoder = new EntityDecoder(htmlDecodeTree, (cp) => {
-    emitted += String.fromCodePoint(cp);
-  });
-  for (let index = 0; index < raw.length;) {
-    if (raw[index] === '&') {
-      emitted = '';
-      decoder.startEntity(DecodingMode.Attribute);
-      let consumed = decoder.write(raw, index + 1);
-      if (consumed < 0) consumed = decoder.end();
-      if (consumed > 0) {
-        text += emitted;
-        for (let i = 1; i < emitted.length; i++) indices.push(index);
-        index += consumed;
-        indices.push(index);
-        continue;
-      }
+  for (const segment of raw.split(/(?=&)/)) {
+    const base = indices.at(-1);
+    let decoded = segment;
+    if (segment.startsWith('&')) {
+      const quote = segment.includes('"') ? "'" : '"';
+      const [element] = parseHtml(`<i a=${quote}${segment}${quote}/>`).children;
+      decoded = element.props[0].value.content;
     }
-    text += raw[index++];
-    indices.push(index);
+    // Only the leading reference is decoded; what follows it is copied verbatim.
+    let rest = decoded === segment ? segment.length : 0;
+    if (!rest)
+      while (
+        rest < decoded.length - 1 &&
+        segment[segment.length - 1 - rest] === decoded[decoded.length - 1 - rest]
+      )
+        rest++;
+    const consumed = segment.length - rest;
+    const produced = decoded.length - rest;
+    for (let index = 1; index < produced; index++) indices.push(base);
+    if (produced) indices.push(base + consumed);
+    for (let index = 1; index <= rest; index++) indices.push(base + consumed + index);
+    text += decoded;
   }
   return { text, indices };
 }
@@ -68,7 +70,7 @@ function classAttribute(prop, lines, sourceLoc) {
   const expression = prop.type === NodeTypes.DIRECTIVE && prop.exp;
   const source = prop.type === NodeTypes.ATTRIBUTE ? prop.value?.loc : expression && expression.loc;
   if (!source) return;
-  const { text, indices } = decodeAttribute(source.source);
+  const { text, indices } = attributeText(source.source);
   const getLocFromIndex = (index) => sourceLoc(source.start.offset + indices[index]);
   const loc = (start, end) => ({ start: getLocFromIndex(start), end: getLocFromIndex(end) });
   const virtualLocations = [];

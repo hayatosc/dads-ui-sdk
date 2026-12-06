@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { h } from 'vue';
-import ChipLabel from '@dads-ui/vue/chip-label';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
 import { SwitchMode } from '@dads-ui/vue/switch';
 
 test.each([
@@ -33,7 +33,7 @@ test.each([
     const mode = view.getByRole('switch', { name: 'Short' }).element().parentElement;
     for (const element of [mode, view.getByTestId('status-chip').element()]) {
       if (!element) throw new Error('Expected a typography target');
-      expect(element.classList.contains('text-base/none')).toBe(false);
+      expect(element.classList.contains(override)).toBe(true);
       const style = getComputedStyle(element);
       expect([style.fontSize, style.lineHeight]).toEqual([fontSize, lineHeight]);
     }

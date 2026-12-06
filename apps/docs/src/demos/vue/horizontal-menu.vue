@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import HorizontalMenu from '@dads-ui/vue/horizontal-menu';
+import { HorizontalMenu } from '@dads-ui/vue/horizontal-menu';
 
 const mixedItems = [
   { href: '#home', label: 'ホーム', iconSlot: 'home-icon' },
@@ -66,7 +66,7 @@ const submenuOnlyItems = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンクとサブメニューの組み合わせ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リンクとサブメニューの組み合わせ</h2>
       <HorizontalMenu label="主要メニュー" :items="mixedItems" current-href="#residence">
         <template #home-icon>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -77,7 +77,7 @@ const submenuOnlyItems = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンクのみ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リンクのみ</h2>
       <HorizontalMenu
         label="カテゴリナビゲーション"
         :items="linksOnlyItems"
@@ -86,7 +86,7 @@ const submenuOnlyItems = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サブメニューボタン</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">サブメニューボタン</h2>
       <HorizontalMenu
         label="手続きメニュー"
         :items="submenuOnlyItems"

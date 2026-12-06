@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import DadsTableControl, {
+import {
+  TableControl as DadsTableControl,
   TableControlPageSize,
   TableControlPagination,
   TableControlSearch,
@@ -53,7 +54,7 @@ function selectSize(value: number) {
       />
     </template>
     <template #actions>
-      <a class="rounded-lg border px-4 py-2 font-bold" download="手続一覧.csv" :href="downloadHref">
+      <a class="rounded-8 border px-4 py-2 font-bold" download="手続一覧.csv" :href="downloadHref">
         CSVダウンロード
       </a>
     </template>

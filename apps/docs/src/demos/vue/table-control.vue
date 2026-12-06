@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue';
-import DadsTable, { TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
-import DadsTableControl, {
+import { Table as DadsTable, TableSortHeader, type TableSortDirection } from '@dads-ui/vue/table';
+import {
+  TableControl as DadsTableControl,
   TableControlPageSize,
   TableControlPagination,
   TableControlSearch,

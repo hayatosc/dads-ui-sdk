@@ -25,19 +25,19 @@ const sizes = {
     gap: 'gap-1',
     box: 'top-0.75 -mt-0.75 mb-0.75 size-6',
     input: 'size-5 border-2 before:size-2.5',
-    label: 'text-base/[1.3]',
+    label: 'text-dns-16N-130',
   },
   md: {
     gap: 'gap-2',
     box: 'top-1.5 -mt-1.5 mb-1.5 size-8',
     input: 'size-6.5 border-2 before:size-3',
-    label: 'text-base/[1.3]',
+    label: 'text-dns-16N-130',
   },
   lg: {
     gap: 'gap-3',
     box: 'top-2.75 -mt-2.75 mb-2.75 size-11',
     input: 'size-9 border-3 before:size-4',
-    label: 'text-[1.0625rem]/[1.3]',
+    label: 'text-dns-17N-130',
   },
 };
 
@@ -46,14 +46,14 @@ const parts = {
   radio: cn(
     'relative flex shrink-0 items-center justify-center',
     'rounded-full',
-    'dads-choice-idle-hover:bg-dads-gray-420',
+    'dads-choice-idle-hover:bg-solid-gray-420',
   ),
-  label: 'font-dads font-normal tracking-normal text-dads-gray-800',
-  input: 'relative m-0 box-border appearance-none rounded-[51%] bg-dads-white',
+  label: 'font-sans text-solid-gray-800',
+  input: 'relative m-0 box-border appearance-none rounded-[51%] bg-white',
   state: cn(
     'checked:border-current',
     '[&:enabled:not([aria-disabled=true])]:checked:hover:border-current',
-    '[:disabled,[aria-disabled=true]]:border-dads-gray-300 [:disabled,[aria-disabled=true]]:bg-dads-gray-50 [:disabled,[aria-disabled=true]]:text-dads-gray-300',
+    '[:disabled,[aria-disabled=true]]:border-solid-gray-300 [:disabled,[aria-disabled=true]]:bg-solid-gray-50 [:disabled,[aria-disabled=true]]:text-solid-gray-300',
   ),
   mark: 'dads-checked-before:absolute dads-checked-before:inset-0 dads-checked-before:m-auto dads-checked-before:rounded-[51%] dads-checked-before:bg-current',
   forcedColors: 'forced-colors:appearance-auto forced-colors:dads-checked-before:hidden',

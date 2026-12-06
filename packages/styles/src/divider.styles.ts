@@ -2,9 +2,9 @@ import { cn } from '@dads-ui/styles/dads-cn';
 import { defineVariants } from './presets.styles';
 
 export const colors = {
-  'solid-gray-420': 'border-t-dads-gray-420',
-  'solid-gray-536': 'border-t-dads-gray-536',
-  black: 'border-t-dads-black',
+  'solid-gray-420': 'border-t-solid-gray-420',
+  'solid-gray-536': 'border-t-solid-gray-536',
+  black: 'border-t-black',
 };
 
 export const widths = { 1: 'border-t', 2: 'border-t-2', 3: 'border-t-3', 4: 'border-t-4' };

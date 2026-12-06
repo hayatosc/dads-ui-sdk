@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import MenuListBox, { MenuListBoxItem } from '@dads-ui/vue/menu-list-box';
+import { MenuListBox, MenuListBoxItem } from '@dads-ui/vue/menu-list-box';
 
 const large = shallowRef(false);
 </script>

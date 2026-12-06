@@ -1,0 +1,26 @@
+{
+  "name": "@dads-ui/oxlint-config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oxlint rules that keep Tailwind classes within the Digital Agency Design System.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "eslint-plugin-better-tailwindcss": "4.11.0"
+  },
+  "peerDependencies": {
+    "oxlint": "1.95.0",
+    "tailwindcss": "4.3.5"
+  }
+}

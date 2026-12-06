@@ -9,7 +9,7 @@ export default function DisclosureDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <Disclosure summary="オンライン申請に必要な環境を確認する">
           <p>
             最新のウェブブラウザと、マイナンバーカードの読み取りに対応したスマートフォンまたはICカードリーダーをご用意ください。
@@ -22,7 +22,7 @@ export default function DisclosureDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">初期展開・先頭へ戻るリンク付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">初期展開・先頭へ戻るリンク付き</h2>
         <Disclosure
           summary="申請データの保存期間と取り扱いについて"
           open={expandedOpen}

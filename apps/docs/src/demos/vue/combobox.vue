@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsCombobox from '@dads-ui/vue/combobox';
+import { Combobox as DadsCombobox } from '@dads-ui/vue/combobox';
 
 const prefectures = [
   '北海道',
@@ -34,7 +34,7 @@ const procedure = shallowRef<string | null>(null);
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">選択補助</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">選択補助</h2>
       <div class="max-w-sm">
         <DadsCombobox
           v-model="prefecture"
@@ -48,7 +48,7 @@ const procedure = shallowRef<string | null>(null);
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">入力補助</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">入力補助</h2>
       <div class="max-w-sm">
         <DadsCombobox
           v-model="procedure"
@@ -62,7 +62,7 @@ const procedure = shallowRef<string | null>(null);
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">エラー・無効状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">エラー・無効状態</h2>
       <div class="max-w-sm space-y-4">
         <DadsCombobox
           name="department"

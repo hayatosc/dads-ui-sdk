@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import MegaMenu, {
+import {
+  MegaMenu,
   MegaMenuDirectLink,
   MegaMenuLink,
   MegaMenuSection,
@@ -9,7 +10,7 @@ import MegaMenu, {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">
+      <h2 class="text-base font-bold text-solid-gray-800">
         カテゴリナビゲーション（展開パネル・直接リンク・現在地表示）
       </h2>
       <MegaMenu aria-label="行政サービスメニュー">
@@ -62,7 +63,7 @@ import MegaMenu, {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">直接リンクが現在ページの場合</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">直接リンクが現在ページの場合</h2>
       <MegaMenu aria-label="サポートメニュー">
         <MegaMenuSection
           label="申請・届出ガイド"

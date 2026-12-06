@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import ChipLabel from '@dads-ui/vue/chip-label';
-import Disclosure from '@dads-ui/vue/disclosure';
-import NoticeBlock from '@dads-ui/vue/notice-block';
+import { ChipLabel } from '@dads-ui/vue/chip-label';
+import { Disclosure } from '@dads-ui/vue/disclosure';
+import { NoticeBlock } from '@dads-ui/vue/notice-block';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">バリアント</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">バリアント</h2>
       <div class="space-y-4">
         <NoticeBlock color="gray" variant="border-rounded" heading-as="h3">
           <template #heading>郵送申請の受付期限について</template>
@@ -24,7 +24,7 @@ import NoticeBlock from '@dads-ui/vue/notice-block';
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">
+      <h2 class="text-base font-bold text-solid-gray-800">
         チップラベル・ディスクロージャーとの組み合わせ
       </h2>
       <div class="space-y-4">

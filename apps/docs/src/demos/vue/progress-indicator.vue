@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue';
-import Button from '@dads-ui/vue/button';
-import ProgressIndicator from '@dads-ui/vue/progress-indicator';
+import { Button } from '@dads-ui/vue/button';
+import { ProgressIndicator } from '@dads-ui/vue/progress-indicator';
 
 const steps = [null, 20, 45, 70, 90, 100] as const;
 
@@ -48,7 +48,7 @@ onUnmounted(stopTimer);
 <template>
   <div class="space-y-8">
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">スピナー</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">スピナー</h2>
       <div class="flex flex-wrap items-center gap-8">
         <ProgressIndicator kind="spinner" layout="stacked" label="読み込み中" />
         <ProgressIndicator kind="spinner" layout="inlined" label="書類を送信中" :value="65" />
@@ -56,7 +56,7 @@ onUnmounted(stopTimer);
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">リニア</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リニア</h2>
       <div class="flex flex-wrap items-center gap-8">
         <ProgressIndicator kind="linear" layout="stacked" label="データを取得中" />
         <ProgressIndicator
@@ -69,7 +69,7 @@ onUnmounted(stopTimer);
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">静的・操作例</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">静的・操作例</h2>
       <div class="space-y-6">
         <ProgressIndicator kind="static" layout="inlined" label="処理をお待ちください" />
         <div class="space-y-4">
@@ -88,7 +88,7 @@ onUnmounted(stopTimer);
             :value="currentValue"
             label="申請データを送信中"
           />
-          <p v-if="completed" class="text-sm text-dads-gray-700">
+          <p v-if="completed" class="text-sm text-solid-gray-700">
             申請データの送信が完了しました。
           </p>
         </div>

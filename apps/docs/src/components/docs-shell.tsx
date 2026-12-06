@@ -119,7 +119,7 @@ function SidebarTree({
       {groups.map((group, groupIndex) => (
         <div key={`group-${group.label ?? 'root'}-${String(groupIndex)}`} className="space-y-1">
           {group.label && (
-            <p className="m-0 px-3 py-1 text-sm font-bold text-dads-gray-600">{group.label}</p>
+            <p className="m-0 px-3 py-1 text-sm font-bold text-solid-gray-600">{group.label}</p>
           )}
           <MenuList className="space-y-0.5">
             {group.nodes.map((node, index) => {
@@ -153,7 +153,7 @@ function SidebarTree({
                       {node.name}
                     </MenuListLink>
                   ) : (
-                    <div className="px-3 py-1.5 text-sm font-bold text-dads-gray-700">
+                    <div className="px-3 py-1.5 text-sm font-bold text-solid-gray-700">
                       {node.name}
                     </div>
                   )}
@@ -203,7 +203,7 @@ function SidebarTree({
                       })}
                     </MenuList>
                   ) : (
-                    <div className="ms-2 border-s border-dads-gray-420 ps-1">
+                    <div className="ms-2 border-s border-solid-gray-420 ps-1">
                       <SidebarTree
                         nodes={node.children}
                         currentUrl={currentUrl}
@@ -339,17 +339,17 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="sticky top-0 z-30 border-b border-dads-gray-420 bg-dads-white">
+      <div className="sticky top-0 z-30 border-b border-solid-gray-420 bg-white">
         <HeaderContainer
           layout="slim"
           className="mx-auto min-h-14 max-w-360 border-b-0 bg-transparent px-4 sm:px-6 md:min-h-16"
           brand={
             <Link
               to="/"
-              className="flex items-baseline gap-2 text-dads-gray-900 no-underline focus-visible:rounded-sm focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2"
+              className="flex items-baseline gap-2 text-solid-gray-900 no-underline focus-visible:rounded-4 focus-visible:bg-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2"
             >
               <span className="text-base font-bold tracking-tight whitespace-nowrap">DADS UI</span>
-              <span className="hidden text-sm font-normal text-dads-gray-600 lg:inline">
+              <span className="hidden text-sm font-normal text-solid-gray-600 lg:inline">
                 β {catalog.version}
               </span>
             </Link>
@@ -358,7 +358,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 text-sm font-normal text-dads-gray-800 hover:bg-dads-gray-50 focus-visible:bg-dads-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:hidden"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-6 border-0 bg-transparent px-2.5 text-sm font-normal text-solid-gray-800 hover:bg-solid-gray-50 focus-visible:bg-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:hidden"
             >
               <Search className="size-4" aria-hidden="true" />
               <span className="dads-text-box-trim">検索</span>
@@ -369,11 +369,11 @@ export function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="hidden min-h-10 items-center gap-2 rounded-md border border-dads-gray-420 bg-dads-white px-3 text-sm font-normal text-dads-gray-700 hover:bg-dads-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
+                className="hidden min-h-10 items-center gap-2 rounded-6 border border-solid-gray-420 bg-white px-3 text-sm font-normal text-solid-gray-700 hover:bg-solid-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
               >
-                <Search className="size-4 text-dads-gray-600" aria-hidden="true" />
+                <Search className="size-4 text-solid-gray-600" aria-hidden="true" />
                 <span className="dads-text-box-trim">検索</span>
-                <kbd className="rounded-sm border border-dads-gray-420 bg-dads-gray-50 px-1.5 py-0.5 font-mono text-sm/none text-dads-gray-700 dads-text-box-trim">
+                <kbd className="rounded-4 border border-solid-gray-420 bg-solid-gray-50 px-1.5 py-0.5 font-mono text-oln-14N-100 text-solid-gray-700 dads-text-box-trim">
                   ⌘K
                 </kbd>
               </button>
@@ -404,13 +404,13 @@ export function SiteHeader({
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-dads-gray-420 bg-dads-white">
-      <div className="mx-auto flex max-w-360 flex-col gap-4 px-5 py-8 text-sm text-dads-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
+    <footer className="mt-16 border-t border-solid-gray-420 bg-white">
+      <div className="mx-auto flex max-w-360 flex-col gap-4 px-5 py-8 text-sm text-solid-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
         <p className="m-0">
           DADS UI 非公式レジストリ（DADS β {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <UtilityLink href="/r/registry.json" className="text-sm">
+          <UtilityLink href="/r/react/registry.json" className="text-sm">
             React レジストリ JSON
           </UtilityLink>
           <UtilityLink href="/r/vue/registry.json" className="text-sm">
@@ -442,10 +442,10 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
   const pagePosition = page.pagePosition;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-dads-white dads-component-defaults text-dads-gray-800">
+    <div className="flex min-h-dvh flex-col bg-white dads-component-defaults text-solid-gray-800">
       <a
         href="#docs-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-dads-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-dads-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-4 focus:bg-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
       >
         本文へ移動
       </a>
@@ -472,7 +472,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
       <div className="mx-auto grid w-full max-w-360 flex-1 grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_14rem]">
         <aside
           aria-label="サイドバーナビゲーション"
-          className="hidden border-e border-dads-gray-420 lg:block"
+          className="hidden border-e border-solid-gray-420 lg:block"
         >
           <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-3 py-6">
             <SidebarTree nodes={page.sidebar} currentUrl={page.url} defaultExpandAll />
@@ -498,7 +498,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
 
             <header className="mb-6 space-y-2.5 sm:mb-8">
               {(page.group || page.componentId) && (
-                <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-dads-gray-600">
+                <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-solid-gray-600">
                   {page.group && <span>{GROUP_LABELS[page.group]}</span>}
                   {page.group && page.componentId && <span aria-hidden="true">/</span>}
                   {page.componentId && <code className="font-mono">{page.componentId}</code>}
@@ -508,7 +508,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
                 {page.title}
               </Heading>
               {page.description && (
-                <p className="m-0 max-w-[68ch] text-base/[1.7] text-dads-gray-700">
+                <p className="m-0 max-w-[68ch] text-std-16N-170 text-solid-gray-700">
                   {page.description}
                 </p>
               )}

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import EmergencyBanner from '@dads-ui/vue/emergency-banner';
+import { EmergencyBanner } from '@dads-ui/vue/emergency-banner';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンク付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リンク付き</h2>
       <EmergencyBanner
         heading="大雨に伴う避難指示の発令"
         heading-as="h3"
@@ -20,7 +20,7 @@ import EmergencyBanner from '@dads-ui/vue/emergency-banner';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンクなし</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リンクなし</h2>
       <EmergencyBanner heading="オンライン申請システムの緊急メンテナンス" heading-as="h3">
         <p>
           通信障害の復旧作業のため、本日 21:00 から 22:30

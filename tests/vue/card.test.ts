@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h } from 'vue';
-import Card, { CardContent, CardTitle } from '@dads-ui/vue/card';
+import { Card, CardContent, CardTitle } from '@dads-ui/vue/card';
 import CardExample from '../../apps/docs/src/examples/vue/card.vue';
 
 test.each([

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import List from '@dads-ui/vue/list';
+import { List } from '@dads-ui/vue/list';
 </script>
 
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">箇条書き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">箇条書き</h2>
       <List>
         <li>本人確認書類（マイナンバーカード、運転免許証、パスポートなど）</li>
         <li>印鑑登録証（印鑑登録証明書を窓口で取得する場合）</li>
@@ -14,7 +14,7 @@ import List from '@dads-ui/vue/list';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">番号付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">番号付き</h2>
       <List marker="number">
         <li>
           <span>1.</span>
@@ -32,7 +32,7 @@ import List from '@dads-ui/vue/list';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">カスタムマーカー</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">カスタムマーカー</h2>
       <List marker="number">
         <li>
           <span>※1</span>
@@ -46,7 +46,7 @@ import List from '@dads-ui/vue/list';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">入れ子リスト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">入れ子リスト</h2>
       <List>
         <li>
           窓口での手続きに必要なもの

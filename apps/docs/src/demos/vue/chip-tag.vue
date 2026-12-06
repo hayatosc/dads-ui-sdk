@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue';
-import DadsButton from '@dads-ui/vue/button';
-import ChipTag from '@dads-ui/vue/chip-tag';
+import { Button as DadsButton } from '@dads-ui/vue/button';
+import { ChipTag } from '@dads-ui/vue/chip-tag';
 
 const initialFilters = ['東京都', 'オンライン申請可', 'マイナンバーカード対応', '手数料無料'];
 const initialCategories = ['住民票・戸籍', '子育て支援', '防災情報'];
@@ -21,7 +21,7 @@ function removeCategory(item: string) {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">削除可能なタグ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">削除可能なタグ</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipTag v-for="item in filters" :key="item" :label="item" @remove="removeFilter(item)" />
         <DadsButton
@@ -36,7 +36,7 @@ function removeCategory(item: string) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アイコン付きタグ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">アイコン付きタグ</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipTag
           v-for="item in categories"
@@ -68,7 +68,7 @@ function removeCategory(item: string) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">無効状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">無効状態</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipTag label="固定条件" aria-disabled="true" />
         <ChipTag label="システム指定条件" disabled />

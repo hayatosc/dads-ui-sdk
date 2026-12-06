@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Accordion from '@dads-ui/vue/accordion';
+import { Accordion } from '@dads-ui/vue/accordion';
 </script>
 
 <template>

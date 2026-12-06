@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Carousel, { type CarouselSlide } from '@dads-ui/vue/carousel';
+import { Carousel, type CarouselSlide } from '@dads-ui/vue/carousel';
 
 const views = [
   {

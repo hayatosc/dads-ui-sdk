@@ -4,7 +4,7 @@ export default function SelectDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">サイズ</h2>
         <div className="max-w-sm space-y-4">
           <Select label="申請区分" blockSize="lg" name="select-lg" defaultValue="new">
             <option value="new">新規申請</option>
@@ -25,7 +25,7 @@ export default function SelectDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">グループ化</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">グループ化</h2>
         <div className="max-w-sm">
           <Select
             label="申請する手続き"
@@ -51,7 +51,7 @@ export default function SelectDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー状態</h2>
         <div className="max-w-sm">
           <Select
             label="受け取り希望窓口"
@@ -69,7 +69,7 @@ export default function SelectDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">無効状態</h2>
         <div className="max-w-sm space-y-4">
           <Select label="対象年度" name="year-disabled" disabled defaultValue="2026">
             <option value="2025">2025年度</option>

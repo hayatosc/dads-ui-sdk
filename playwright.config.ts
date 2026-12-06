@@ -18,7 +18,7 @@ export default defineConfig({
   webServer: {
     command: `node ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --port ${port} --ip 127.0.0.1 --inspector-port 0 --log-level error --show-interactive-dev-session=false`,
     cwd: './apps/docs',
-    url: `${baseURL}/r/registry.json`,
+    url: `${baseURL}/r/react/registry.json`,
     stdout: 'pipe',
     stderr: 'pipe',
     timeout: 60_000,
