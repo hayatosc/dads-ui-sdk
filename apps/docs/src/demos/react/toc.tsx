@@ -44,12 +44,12 @@ export default function TocDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">入れ子構成</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">入れ子構成</h2>
         <Toc heading="手続きガイドの目次" level="h3" items={nestedItems} />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">点線枠</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">点線枠</h2>
         <Toc heading="制度概要の目次" level="h3" border="dotted" items={dottedBorderItems} />
       </section>
     </div>

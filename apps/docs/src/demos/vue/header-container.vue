@@ -52,7 +52,7 @@ const mobileItems = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">フルレイアウト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">フルレイアウト</h2>
       <HeaderContainer layout="full">
         <template #brand>
           <a href="#home">デジタル行政ポータル</a>
@@ -73,7 +73,7 @@ const mobileItems = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">スリムレイアウト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">スリムレイアウト</h2>
       <HeaderContainer layout="slim">
         <template #brand>
           <a href="#home">オンライン申請システム</a>

@@ -11,7 +11,7 @@ export default function MegaMenuDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">
+        <h2 className="text-base font-bold text-solid-gray-800">
           カテゴリナビゲーション（展開パネル・直接リンク・現在地表示）
         </h2>
         <MegaMenu aria-label="行政サービスメニュー">
@@ -66,7 +66,7 @@ export default function MegaMenuDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">直接リンクが現在ページの場合</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">直接リンクが現在ページの場合</h2>
         <MegaMenu aria-label="サポートメニュー">
           <MegaMenuSection
             label="申請・届出ガイド"

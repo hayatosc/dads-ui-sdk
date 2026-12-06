@@ -5,7 +5,7 @@ import { cn } from 'cn';
 
 const secondaryClass = cn(
   'min-h-11 px-4',
-  'rounded-dads-8 border border-current',
+  'rounded-8 border border-current',
   'font-bold text-(--color-key-800)',
 );
 const open = ref(false);
@@ -23,7 +23,7 @@ function deleteDraft() {
     <h2 class="font-bold">手続きメモ</h2>
     <label class="block">
       下書き
-      <input v-model="draft" class="block rounded-dads-4 border p-2" />
+      <input v-model="draft" class="block rounded-4 border p-2" />
     </label>
     <button
       type="button"
@@ -45,7 +45,7 @@ function deleteDraft() {
           <button type="button" :class="secondaryClass" @click="open = false">キャンセル</button>
           <button
             type="button"
-            class="min-h-11 rounded-dads-8 bg-(--color-key-800) px-4 font-bold text-dads-white"
+            class="min-h-11 rounded-8 bg-(--color-key-800) px-4 font-bold text-white"
             @click="deleteDraft"
           >
             消去する

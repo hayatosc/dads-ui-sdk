@@ -5,10 +5,9 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     'relative z-0 box-border flex w-full max-w-100 min-w-0 flex-col',
-    'rounded-dads-16',
+    'rounded-16',
     borderedSurface,
-    'font-dads text-base font-normal text-dads-gray-800',
-    'leading-dads-170 tracking-[0.02em] wrap-anywhere',
+    'font-sans text-std-16N-170 wrap-anywhere text-solid-gray-800',
   ),
   link: cn(
     '[&:any-link]:block',
@@ -22,8 +21,7 @@ export const styles = {
     'rounded-[calc(var(--border-radius-16)-1px)_calc(var(--border-radius-16)-1px)_0_0]',
   ),
   title: cn(
-    'mx-6 mt-4 mb-0 block text-dads-20/dads-150 font-bold text-dads-gray-900',
-    'tracking-[0.02em]',
+    'mx-6 mt-4 mb-0 block text-std-20B-150 text-solid-gray-900',
     'in-[a[href]]:underline in-[a[href]]:decoration-1',
     'in-[a[href]]:underline-offset-3',
     '[@media(hover:hover)]:[a[href]:hover_&]:decoration-3',

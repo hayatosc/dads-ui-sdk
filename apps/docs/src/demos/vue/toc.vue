@@ -44,12 +44,12 @@ const dottedBorderItems: readonly TocItem[] = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">入れ子構成</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">入れ子構成</h2>
       <DadsToc heading="手続きガイドの目次" level="h3" :items="nestedItems" />
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">点線枠</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">点線枠</h2>
       <DadsToc heading="制度概要の目次" level="h3" border="dotted" :items="dottedBorderItems" />
     </section>
   </div>

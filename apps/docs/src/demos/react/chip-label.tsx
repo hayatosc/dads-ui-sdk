@@ -31,7 +31,7 @@ export default function ChipLabelDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">バリアント</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">バリアント</h2>
         <div className="flex flex-wrap items-center gap-3">
           {chipVariants.map((variant) => (
             <ChipLabel key={variant.value} variant={variant.value} color="blue">
@@ -54,7 +54,7 @@ export default function ChipLabelDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">カラー</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">カラー</h2>
         <div className="flex flex-wrap items-center gap-3">
           {chipColors.map((color) => (
             <ChipLabel key={color.value} variant="outlined" color={color.value}>

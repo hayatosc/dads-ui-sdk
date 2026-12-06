@@ -30,7 +30,7 @@ await test(
       );
       writeFileSync(
         paths[2],
-        `export const labelClass = '${candidate}';\nexport const bodyClass = 'dads-card__content bg-dads-key-900';`,
+        `export const labelClass = '${candidate}';\nexport const bodyClass = 'dads-card__content bg-key-900';`,
       );
       writeFileSync(paths[3], jsx);
       const diagnostics = lint(...paths);
@@ -64,7 +64,7 @@ await test(
 );
 
 const slop =
-  'dads-undefined-probe bg-indigo-500 hover:bg-[rebeccapurple] text-[color:tomato] [background-color:rebeccapurple] [background:rebeccapurple] bg-[RGB(255_0_0)] bg-[rebeccapurple!important] [background:#fed!important] bg-[linear-gradient(90deg,tomato,#fff)] bg-(--off-system,rebeccapurple) hover:text-(color:--off-system,#fed) hover:transition-all transition-(--dads-motion,all) [transition-property:all] [transition-property:opacity,ALL] [transition-property:unset] transition-[all] [transition:all_150ms] [transition:150ms] dark:bg-dads-white font-black hover:font-[750] font-(--off-system-weight) [font-weight:750] [font:750_1rem_serif] [font-family:Papyrus] hover:[FoNt-FaMiLy:Papyrus] w-[13px] ml-2 text-left! hover:border-l! md:rounded-tl! !mr-2 flex flex';
+  'dads-undefined-probe bg-indigo-500 hover:bg-[rebeccapurple] text-[color:tomato] [background-color:rebeccapurple] [background:rebeccapurple] bg-[RGB(255_0_0)] bg-[rebeccapurple!important] [background:#fed!important] bg-[linear-gradient(90deg,tomato,#fff)] bg-(--off-system,rebeccapurple) hover:text-(color:--off-system,#fed) hover:transition-all transition-(--dads-motion,all) [transition-property:all] [transition-property:opacity,ALL] [transition-property:unset] transition-[all] [transition:all_150ms] [transition:150ms] dark:bg-white font-black hover:font-[750] font-(--off-system-weight) [font-weight:750] [font:750_1rem_serif] [font-family:Papyrus] hover:[FoNt-FaMiLy:Papyrus] w-[13px] ml-2 text-left! hover:border-l! md:rounded-tl! !mr-2 flex flex';
 
 type Diagnostic = {
   code: string;
@@ -142,7 +142,7 @@ function assertRules(diagnostics: Diagnostic[], file: string, line: number, sour
     ['transition-[all]', 'no-restricted-classes'],
     ['[transition:all_150ms]', 'no-restricted-classes'],
     ['[transition:150ms]', 'no-restricted-classes'],
-    ['dark:bg-dads-white', 'no-restricted-classes'],
+    ['dark:bg-white', 'no-restricted-classes'],
     ['font-black', 'no-unknown-classes'],
     ['hover:font-[750]', 'no-restricted-classes'],
     ['font-(--off-system-weight)', 'no-restricted-classes'],

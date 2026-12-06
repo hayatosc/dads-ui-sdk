@@ -37,7 +37,7 @@ const sections = [
       </nav>
       <button
         type="button"
-        class="m-4 min-h-11 rounded-dads-4 border border-current px-4 font-bold"
+        class="m-4 min-h-11 rounded-4 border border-current px-4 font-bold"
         :aria-controls="detailsId"
         aria-haspopup="dialog"
         @click="detailsOpen = true"
@@ -51,7 +51,7 @@ const sections = [
         <template #actions>
           <button
             type="button"
-            class="min-h-11 rounded-dads-4 border border-current px-4 font-bold"
+            class="min-h-11 rounded-4 border border-current px-4 font-bold"
             :aria-expanded="showHours"
             @click="showHours = !showHours"
           >

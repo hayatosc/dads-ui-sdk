@@ -52,13 +52,13 @@ function ReactPreviewPage() {
   }, [id]);
 
   return (
-    <div ref={rootRef} className="bg-dads-white">
+    <div ref={rootRef} className="bg-white">
       <main className="p-6">
         <h1 className="sr-only">{id} のプレビュー</h1>
         {exampleComponent ? (
           <Suspense
             fallback={
-              <p data-example-loading="" aria-busy="true" className="text-sm text-dads-gray-700">
+              <p data-example-loading="" aria-busy="true" className="text-sm text-solid-gray-700">
                 読み込み中…
               </p>
             }
@@ -66,7 +66,7 @@ function ReactPreviewPage() {
             {createElement(exampleComponent)}
           </Suspense>
         ) : (
-          <p className="text-sm text-dads-gray-700">この部品の使用例はありません。</p>
+          <p className="text-sm text-solid-gray-700">この部品の使用例はありません。</p>
         )}
       </main>
     </div>

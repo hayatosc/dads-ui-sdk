@@ -55,7 +55,7 @@ test('Divider forwards native attrs and lets caller classes override the recipe'
     props: {
       lineStyle: 'dashed',
       width: 2,
-      class: ['mt-4 border-t-4', { 'border-solid': true, 'border-t-dads-black': true }],
+      class: ['mt-4 border-t-4', { 'border-solid': true, 'border-t-black': true }],
     },
     attrs: { id: 'section-break', 'aria-label': '午後の部', 'data-width': '1' },
   });

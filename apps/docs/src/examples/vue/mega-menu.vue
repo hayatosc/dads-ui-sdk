@@ -35,7 +35,7 @@ const sections = [
   <HeaderContainer layout="slim">
     <template #brand>
       <a
-        class="text-xl font-bold text-dads-gray-900 no-underline hover:underline"
+        class="text-xl font-bold text-solid-gray-900 no-underline hover:underline"
         href="#service-centre"
       >
         市民サービスセンター

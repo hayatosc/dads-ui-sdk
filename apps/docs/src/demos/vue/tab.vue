@@ -41,7 +41,7 @@ const activeTab = shallowRef<string | null>('overview');
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <DadsTab
         v-model="activeTab"
         mode="application"
@@ -56,7 +56,7 @@ const activeTab = shallowRef<string | null>('overview');
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンクリスト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リンクリスト</h2>
       <DadsTab
         mode="links"
         label="関連ページナビゲーション"
@@ -66,7 +66,7 @@ const activeTab = shallowRef<string | null>('overview');
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">左配置</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">左配置</h2>
       <DadsTab mode="application" label="庁舎案内" position="left" :items="floorItems">
         <template #panel="{ value }">
           <p v-if="floorPanels[value]">{{ floorPanels[value] }}</p>

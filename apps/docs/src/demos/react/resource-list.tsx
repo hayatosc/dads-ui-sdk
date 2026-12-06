@@ -27,7 +27,7 @@ export default function ResourceListDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <ResourceList aria-label="受付窓口の概要">
           <ResourceListItem
             title="市民課 住民登録担当"
@@ -41,7 +41,7 @@ export default function ResourceListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンク付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">リンク付き</h2>
         <ResourceList aria-label="手続き案内一覧">
           <ResourceListItem
             title="転入届の手続き案内"
@@ -71,7 +71,7 @@ export default function ResourceListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">チェックボックス選択</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">チェックボックス選択</h2>
         <ResourceList aria-label="印刷する様式の選択">
           <ResourceListItem
             title="持ち物チェックリスト"
@@ -104,7 +104,7 @@ export default function ResourceListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ラジオボタン選択</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">ラジオボタン選択</h2>
         <ResourceList aria-label="証明書の受け取り方法">
           <ResourceListItem
             title="窓口での受け取り"

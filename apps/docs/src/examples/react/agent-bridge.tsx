@@ -15,10 +15,10 @@ const readRequest = JSON.stringify({ id, action: 'read' });
 const selectRequest = JSON.stringify({ id, action: 'select', value: 'hours' });
 const tabClass = cn(
   'px-4 py-3',
-  'border border-dads-gray-420',
-  'aria-selected:border-t-4 aria-selected:border-t-dads-key-900 aria-selected:font-bold',
+  'border border-solid-gray-420',
+  'aria-selected:border-t-4 aria-selected:border-t-key-900 aria-selected:font-bold',
 );
-const buttonClass = 'min-h-11 rounded-dads-8 border px-3';
+const buttonClass = 'min-h-11 rounded-8 border px-3';
 
 function BrowserRegistration({ bridge }: { bridge: GuideBridge }) {
   const [status, setStatus] = useState('未登録');

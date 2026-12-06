@@ -49,7 +49,7 @@ onUnmounted(() => viewport?.removeEventListener('change', updateOrientation));
     />
     <h2 class="text-2xl font-bold">{{ current.title }}</h2>
     <p>{{ current.description }}</p>
-    <a v-if="next" :href="stepHref(next.id)" class="w-fit text-dads-key-900 underline"
+    <a v-if="next" :href="stepHref(next.id)" class="w-fit text-key-900 underline"
       >次へ：{{ next.title }}</a
     >
   </div>

@@ -1,4 +1,5 @@
 import {
+  componentRestrictions,
   foundationsRestrictions,
   restrictions,
   tailwindRules,
@@ -76,6 +77,7 @@ export default defineConfig({
     {
       files: ['packages/{react,vue,styles}/src/**'],
       rules: everyClassPlugin({
+        ...restrictionRule(componentRestrictions),
         'no-unavailable-installed-classes': [
           'error',
           { ...shared['no-unknown-classes'][1], entryPoint: 'scripts/tailwind/installed.css' },

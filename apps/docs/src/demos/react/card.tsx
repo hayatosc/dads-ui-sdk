@@ -13,7 +13,7 @@ export default function CardDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">画像とリンク付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">画像とリンク付き</h2>
         <div className="@container">
           <div className="grid grid-cols-1 gap-5 @md:grid-cols-2">
             <Card>
@@ -43,7 +43,7 @@ export default function CardDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">アクションボタン付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">アクションボタン付き</h2>
         <Card>
           <CardTitle level="h3">マイナンバーカードの更新手続き</CardTitle>
           <CardContent>

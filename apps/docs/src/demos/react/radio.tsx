@@ -10,7 +10,7 @@ export default function RadioDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">サイズ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">サイズ</h2>
         <div className="flex flex-wrap items-center gap-6">
           <Radio
             size="sm"
@@ -40,7 +40,7 @@ export default function RadioDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">選択肢グループ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">選択肢グループ</h2>
         <RadioGroup
           label="証明書の受け取り方法"
           supportText="ご希望の受け取り方法を 1 つ選択してください。"
@@ -70,7 +70,7 @@ export default function RadioDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー状態</h2>
         <RadioGroup
           label="本人確認の方法"
           supportText="いずれか 1 つを選択してください。"
@@ -86,7 +86,7 @@ export default function RadioDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">無効状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">無効状態</h2>
         <RadioGroup
           label="手数料の納付方法"
           supportText="現在はクレジットカード決済のみ利用可能です。"

@@ -4,7 +4,7 @@ export default function AccordionDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <Accordion summary="マイナンバーカードの受け取りには予約が必要ですか？" headingAs="h3">
           <p>
             混雑緩和のため、事前の来庁予約をお願いしています。交付通知書に記載された予約サイトまたは専用ダイヤルからお申し込みください。
@@ -13,7 +13,7 @@ export default function AccordionDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">複数項目の積み上げ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">複数項目の積み上げ</h2>
         <div>
           <Accordion summary="転入届はいつまでに提出すればよいですか？" headingAs="h3">
             <p>新しい住所に住み始めた日から14日以内に、市区町村の窓口で手続きを行ってください。</p>

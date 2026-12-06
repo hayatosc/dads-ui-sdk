@@ -14,12 +14,12 @@ const badgeStyles = {
   },
   visibleLabel: cn(
     'absolute -inset-x-full top-[calc(100%+0.5rem)] mx-auto h-[1.2em] w-[4em]',
-    'bg-dads-white text-center text-dads-14/dads-120 font-normal tracking-normal',
+    'bg-white text-center text-dns-14N-120',
   ),
   hiddenLabel: 'sr-only',
   hover: {
     skipped: 'group-hover/step:border-2',
-    other: 'group-hover/step:outline group-hover/step:outline-dads-gray-800',
+    other: 'group-hover/step:outline group-hover/step:outline-solid-gray-800',
   },
 };
 
@@ -57,10 +57,7 @@ export function stepNavigationClasses(
         variant.number,
         layout.number,
         state && numberStates[state],
-        current && [
-          'ring-2 ring-dads-white outline-offset-2 outline-dads-gray-800',
-          variant.outline,
-        ],
+        current && ['ring-2 ring-white outline-offset-2 outline-solid-gray-800', variant.outline],
         linked && linkedNumberFocus,
         linked && badgeStyles.hover[hover],
       );
@@ -69,9 +66,9 @@ export function stepNavigationClasses(
 }
 
 const linkedNumberFocus = cn(
-  'group-focus-visible/step:ring-2 group-focus-visible/step:ring-dads-yellow-300',
+  'group-focus-visible/step:ring-2 group-focus-visible/step:ring-yellow-300',
   'group-focus-visible/step:outline-4 group-focus-visible/step:outline-offset-2',
-  'group-focus-visible/step:outline-dads-black',
+  'group-focus-visible/step:outline-black',
 );
 
 const orientations = {
@@ -101,9 +98,9 @@ const orientations = {
 
 const sizes = {
   normal: {
-    number: 'm-1 h-11 min-w-11 border-2 text-dads-20/dads-150',
+    number: 'm-1 h-11 min-w-11 border-2 text-std-20B-150',
     outline: 'outline-2',
-    title: 'text-dads-18/dads-160',
+    title: 'text-std-18B-160',
     horizontal: { step: 'before:top-6.5 after:top-6.5', title: 'mt-6', description: 'mt-2' },
     vertical: {
       step: 'before:inset-s-6.5 after:inset-s-6.5',
@@ -112,9 +109,9 @@ const sizes = {
     },
   },
   small: {
-    number: 'm-0.75 h-8 min-w-8 border text-dads-16/dads-150',
+    number: 'm-0.75 h-8 min-w-8 border text-std-16B-170 leading-150',
     outline: 'outline',
-    title: 'text-dads-16/dads-170',
+    title: 'text-std-16B-170',
     horizontal: { step: 'before:top-4.75 after:top-4.75', title: 'mt-4', description: 'mt-1' },
     vertical: {
       step: 'before:inset-s-4.75 after:inset-s-4.75',
@@ -126,17 +123,17 @@ const sizes = {
 
 const numberStates = {
   reached: cn(
-    'border-dads-gray-800 bg-dads-gray-800 text-dads-white',
+    'border-solid-gray-800 bg-solid-gray-800 text-white',
     'forced-colors:bg-[CanvasText] forced-colors:text-[Canvas] forced-colors:forced-color-adjust-none',
   ),
-  completed: 'bg-dads-gray-50',
+  completed: 'bg-solid-gray-50',
   editing: '',
-  error: 'text-dads-error-1',
+  error: 'text-error-1',
   skipped: 'border border-dashed',
 };
 
 const parts = {
-  stateIcon: cn('absolute', 'rounded-full bg-dads-white', '[&>svg]:block [&>svg]:max-w-none'),
+  stateIcon: cn('absolute', 'rounded-full bg-white', '[&>svg]:block [&>svg]:max-w-none'),
   header: cn(
     'group/step',
     'block',
@@ -151,18 +148,17 @@ const parts = {
     'isolate',
     bodyTypography,
     'wrap-anywhere',
-    'text-dads-gray-800',
+    'text-solid-gray-800',
   ),
   p: 'sr-only',
   ol: 'm-0 flex list-none p-0',
   number: cn(
     'relative grid w-fit place-content-center',
-    'rounded-full border-current bg-dads-white',
+    'rounded-full border-current bg-white',
     'px-0.5 pb-0.5',
-    'font-bold tracking-[0.02em]',
     '[text-decoration-thickness:inherit] [text-decoration:inherit]',
   ),
-  title: 'block font-bold tracking-[0.02em] [text-decoration-thickness:inherit]',
+  title: 'block [text-decoration-thickness:inherit]',
   step: cn(
     'relative box-border',
     'before:absolute before:-z-1 after:absolute after:-z-1 first:before:hidden last:after:hidden',

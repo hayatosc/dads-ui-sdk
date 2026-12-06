@@ -14,7 +14,7 @@ const bannerImage = `data:image/svg+xml,${encodeURIComponent(
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">画像とリンク付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">画像とリンク付き</h2>
       <div class="@container">
         <div class="grid grid-cols-1 gap-5 @md:grid-cols-2">
           <Card>
@@ -44,7 +44,7 @@ const bannerImage = `data:image/svg+xml,${encodeURIComponent(
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アクションボタン付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">アクションボタン付き</h2>
       <Card>
         <CardTitle level="h3">マイナンバーカードの更新手続き</CardTitle>
         <CardContent>

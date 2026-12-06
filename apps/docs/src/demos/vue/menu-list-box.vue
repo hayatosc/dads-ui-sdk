@@ -8,7 +8,7 @@ const selectedAction = shallowRef('未選択');
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">トリガースタイル</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">トリガースタイル</h2>
       <div class="flex flex-wrap items-center gap-4">
         <MenuListBox label="申請メニュー" appearance="text">
           <MenuListBoxItem value="draft" @select="selectedAction = '下書きを保存'">
@@ -45,11 +45,11 @@ const selectedAction = shallowRef('未選択');
           <MenuListBoxItem value="help" href="#help">ヘルプを開く</MenuListBoxItem>
         </MenuListBox>
       </div>
-      <p class="text-sm text-dads-gray-700">選択した操作：{{ selectedAction }}</p>
+      <p class="text-sm text-solid-gray-700">選択した操作：{{ selectedAction }}</p>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アイコン付き・無効状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">アイコン付き・無効状態</h2>
       <div class="flex flex-wrap items-center gap-4">
         <MenuListBox label="手続き一覧" appearance="outlined">
           <template #icon>

@@ -14,7 +14,7 @@ export default function TextareaDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本・文字数カウンター</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本・文字数カウンター</h2>
         <div className="max-w-lg">
           <Textarea
             label="ご意見・ご要望"
@@ -30,7 +30,7 @@ export default function TextareaDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー状態</h2>
         <div className="max-w-lg space-y-4">
           <Textarea
             label="補足説明"
@@ -52,7 +52,7 @@ export default function TextareaDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">読み取り専用・無効</h2>
         <div className="max-w-lg space-y-4">
           <Textarea
             label="申請内容の確認"

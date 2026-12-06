@@ -76,7 +76,7 @@ test('Checkbox caller classes override the default disabled border', async () =>
       h(Checkbox, {
         label: 'Unavailable',
         'aria-disabled': true,
-        class: '[&:is(:disabled,[aria-disabled=true])]:border-dads-red-900',
+        class: '[&:is(:disabled,[aria-disabled=true])]:border-red-900',
       }),
   });
   await expect.element(view.getByRole('checkbox')).toHaveStyle({ borderColor: 'rgb(206, 0, 0)' });

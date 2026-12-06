@@ -23,7 +23,15 @@ import type { bannerClasses } from '../../packages/styles/src/notification-banne
 import vuePackage from '../../packages/vue/package.json';
 import { buildRegistry, sourceImports } from '../../scripts/registry';
 import { scriptBlocks } from '../../scripts/registry-bundle';
-import { designTokens, tailwindCss, tokensCss } from '../../scripts/tokens';
+import {
+  designTokens,
+  pluginTextStyles,
+  pluginTheme,
+  tailwindCss,
+  textStyles,
+  theme,
+  tokensCss,
+} from '../../scripts/tokens';
 import { parse as parseSfc } from '@vue/compiler-sfc';
 
 /** Top-level blocks of a stylesheet, without comments. */
@@ -85,7 +93,7 @@ await test('installed DADS utilities and variants coexist with consumer definiti
   }
 });
 
-await test('installed components keep DADS radii and elevation under an app theme that redefines them', async () => {
+await test('installed components keep the DADS type, radii and elevation under an app theme that redefines Tailwind defaults', async () => {
   // shadcn-style apps inline their own scales, which a scoped variable override cannot reach.
   const consumer = `
     @theme inline {
@@ -96,6 +104,15 @@ await test('installed components keep DADS radii and elevation under an app them
       --radius-2xl: 13.37px;
       --shadow-sm: 0 0 13.37px red;
       --shadow-md: 0 0 13.37px red;
+      --text-sm: 13.37px;
+      --text-base: 13.37px;
+      --text-lg: 13.37px;
+      --text-xl: 13.37px;
+      --font-weight-normal: 133;
+      --font-weight-bold: 1337;
+      --leading-none: 13.37;
+      --leading-normal: 13.37;
+      --tracking-normal: 13.37em;
     }
     @tailwind utilities;
   `;
@@ -117,9 +134,11 @@ await test('installed components keep DADS radii and elevation under an app them
     const built = (
       await compile(`@import './dads-theme.css';\n${consumer}`, { base: '/', loadStylesheet })
     ).build(candidates);
-    assert.match(built, /\.rounded-dads-8 \{\s*border-radius: var\(--border-radius-8\);/u);
-    assert.match(built, /\.shadow-dads-1 \{\s*--tw-shadow: var\(--elevation-1\);/u);
-    assert.doesNotMatch(built, /13\.37px/u);
+    assert.match(built, /\.rounded-8 \{\s*border-radius: var\(--border-radius-8\);/u);
+    assert.match(built, /\.shadow-1 \{\s*--tw-shadow: var\(--elevation-1\);/u);
+    assert.match(built, /\.text-std-16N-170 \{\s*font-size: var\(--font-size-16\);/u);
+    assert.match(built, /\.font-700 \{\s*--tw-font-weight: var\(--font-weight-700\);/u);
+    assert.doesNotMatch(built, /13\.?37/u);
   }
 });
 
@@ -317,7 +336,11 @@ await test('both registries install complete, acyclic graphs with the theme and 
       .find((item) => item.name === 'dads-theme')
       ?.files.find(({ path }) => path === 'tailwind.css')?.content;
     const inline = /@theme inline \{([^}]*)\}/u.exec(bindings ?? '')?.[1] ?? '';
-    assert.match(inline, /--color-dads-key-900: var\(--color-key-900\);/u);
+    assert.match(inline, /--color-blue-900: var\(--color-primitive-blue-900\);/u);
+    assert.match(
+      bindings ?? '',
+      /@theme inline reference \{[^}]*--color-key-900: var\(--color-key-900\);/u,
+    );
     assert.doesNotMatch(inline, /catalogue|\*/u);
     assert.match(theme, /@custom-variant dads-tab-idle-hover \{/u);
     assert.match(theme, /@custom-variant dads-forced-disabled-control \{/u);
@@ -1069,11 +1092,15 @@ await test('the installed theme carries every official DADS token and the commit
     [...text(officialTokens).matchAll(/^\s*--([\w-]+):/gm)].map(([, name]) => name),
   );
   assert.equal(designTokens['color-key-900'], 'var(--color-primitive-blue-900)');
-  const scales = Object.keys(designTokens).filter((name) =>
-    /^(?:font-size|line-height|border-radius|elevation)-/.test(name),
-  );
-  assert.equal(scales.length, 39);
-  for (const name of scales) assert.ok(tailwindCss.includes(`: var(--${name});`), name);
+  // Every official theme variable and text style, under its official name.
+  assert.deepEqual(Object.keys(theme), Object.keys(pluginTheme));
+  for (const name of Object.keys(pluginTheme))
+    assert.match(tailwindCss, new RegExp(`^  --${name}: `, 'mu'), name);
+  assert.deepEqual(Object.keys(textStyles), Object.keys(pluginTextStyles));
+  assert.equal(Object.keys(textStyles).length, 55);
+  for (const name of Object.keys(pluginTextStyles))
+    assert.ok(tailwindCss.includes(`@utility ${name} {`), name);
+  assert.doesNotMatch(tailwindCss, /dads/u);
   const installedTheme = [react, vue].flatMap(({ items }) =>
     items.filter((item) => item.name === 'dads-theme'),
   );
@@ -1082,8 +1109,8 @@ await test('the installed theme carries every official DADS token and the commit
     assert.doesNotMatch(sheet, /\*: initial/);
     assert.ok(sheet.includes(tailwindCss));
     assert.ok(sheet.includes(tokensCss));
-    assert.match(sheet, /--radius-dads-8: var\(--border-radius-8\);/);
-    assert.doesNotMatch(sheet, /--dads-radius-/);
+    assert.match(sheet, /--radius-8: var\(--border-radius-8\);/);
+    assert.match(sheet, /@utility text-std-16N-170 \{/);
   }
 });
 

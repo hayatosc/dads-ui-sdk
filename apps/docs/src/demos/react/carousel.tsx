@@ -120,12 +120,12 @@ export default function CarouselDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">コンテナ型</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">コンテナ型</h2>
         <Carousel heading="お知らせ特集" headingAs="h3" slides={linkedSlides} />
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">キービジュアル型</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">キービジュアル型</h2>
         <Carousel label="主要な行政施策の案内" slides={keyVisualSlides} />
       </section>
     </div>

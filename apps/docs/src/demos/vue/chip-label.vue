@@ -26,7 +26,7 @@ const chipColors = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">バリアント</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">バリアント</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipLabel
           v-for="variant in chipVariants"
@@ -57,7 +57,7 @@ const chipColors = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">カラー</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">カラー</h2>
       <div class="flex flex-wrap items-center gap-3">
         <ChipLabel
           v-for="color in chipColors"

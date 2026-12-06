@@ -15,11 +15,11 @@ export const styles = {
     'dads-any-link-focus:dads-focus-halo',
   ),
   caption: cn(
-    'mx-0 mt-2 mb-10 px-6 py-2 text-dads-gray-700 contain-[inline-size]',
+    'mx-0 mt-2 mb-10 px-6 py-2 text-solid-gray-700 contain-[inline-size]',
     bodyTypography,
     'data-[style=dashed]:border data-[style=dashed]:border-dashed',
-    'data-[style=dashed]:border-dads-gray-700',
+    'data-[style=dashed]:border-solid-gray-700',
     'data-[style=solid]:border data-[style=solid]:border-solid',
-    'data-[style=solid]:border-dads-gray-420',
+    'data-[style=solid]:border-solid-gray-420',
   ),
 };

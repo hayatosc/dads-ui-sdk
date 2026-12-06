@@ -209,6 +209,9 @@ importers:
       '@dads-ui/oxlint-config':
         specifier: workspace:*
         version: link:packages/oxlint-config
+      '@digital-go-jp/tailwind-theme-plugin':
+        specifier: 2.0.0
+        version: 2.0.0(tailwindcss@4.3.5)
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -635,6 +638,11 @@ packages:
 
   '@digital-go-jp/design-tokens@2.1.0':
     resolution: {integrity: sha512-cf3Ir+DwxXgkRhFwq4cbDzktdvIsvkxo6ryJ1LMj6xUOT1ldLi6r1QvYHrXLVK54Y/IWVaOeqdsZiNlzijm94g==}
+
+  '@digital-go-jp/tailwind-theme-plugin@2.0.0':
+    resolution: {integrity: sha512-u77xBcxBshOhV75dN/1W5eVA0R0Ko0lGwni1jnG+fN7dP1TMycmFyDsvNfiWzKCCxg2+bFRINvBjnXloLUEfHQ==}
+    peerDependencies:
+      tailwindcss: ^3.4.17 || ^4.0.0
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
@@ -4116,6 +4124,10 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.9
 
   '@digital-go-jp/design-tokens@2.1.0': {}
+
+  '@digital-go-jp/tailwind-theme-plugin@2.0.0(tailwindcss@4.3.5)':
+    dependencies:
+      tailwindcss: 4.3.5
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 

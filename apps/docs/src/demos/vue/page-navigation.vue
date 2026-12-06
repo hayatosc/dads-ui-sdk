@@ -10,7 +10,7 @@ const arrowPage = shallowRef(3);
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">テキスト</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">テキスト</h2>
       <PageNavigation
         v-model:page="textPage"
         label="お知らせ一覧のページ移動"
@@ -20,7 +20,7 @@ const arrowPage = shallowRef(3);
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">アウトライン</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">アウトライン</h2>
       <PageNavigation
         v-model:page="outlinePage"
         label="検索結果のページ移動"
@@ -30,7 +30,7 @@ const arrowPage = shallowRef(3);
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">矢印のみ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">矢印のみ</h2>
       <PageNavigation
         v-model:page="arrowPage"
         label="申請一覧のページ移動"

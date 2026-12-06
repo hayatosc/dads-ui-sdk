@@ -43,7 +43,7 @@ export default function ProgressIndicatorDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">スピナー</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">スピナー</h2>
         <div className="flex flex-wrap items-center gap-8">
           <ProgressIndicator kind="spinner" layout="stacked" label="読み込み中" />
           <ProgressIndicator kind="spinner" layout="inlined" label="書類を送信中" value={65} />
@@ -51,7 +51,7 @@ export default function ProgressIndicatorDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">リニア</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">リニア</h2>
         <div className="flex flex-wrap items-center gap-8">
           <ProgressIndicator kind="linear" layout="stacked" label="データを取得中" />
           <ProgressIndicator
@@ -64,7 +64,7 @@ export default function ProgressIndicatorDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">静的・操作例</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">静的・操作例</h2>
         <div className="space-y-6">
           <ProgressIndicator kind="static" layout="inlined" label="処理をお待ちください" />
           <div className="space-y-4">
@@ -86,7 +86,7 @@ export default function ProgressIndicatorDemo() {
               label="申請データを送信中"
             />
             {completed && (
-              <p className="text-sm text-dads-gray-700">申請データの送信が完了しました。</p>
+              <p className="text-sm text-solid-gray-700">申請データの送信が完了しました。</p>
             )}
           </div>
         </div>

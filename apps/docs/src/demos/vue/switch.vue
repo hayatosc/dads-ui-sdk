@@ -22,7 +22,7 @@ const sortOrder = shallowRef('newest');
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">オン／オフ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">オン／オフ</h2>
       <div class="space-y-4">
         <Switch v-model="emailNotify" label="メールでの申請状況通知" />
         <Switch v-model="smsNotify" label="SMSでのリマインド通知" />
@@ -31,7 +31,7 @@ const sortOrder = shallowRef('newest');
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ラベル・補足テキスト付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">ラベル・補足テキスト付き</h2>
       <div class="space-y-4">
         <Switch
           v-model="electronicDelivery"
@@ -54,7 +54,7 @@ const sortOrder = shallowRef('newest');
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">モード切替</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">モード切替</h2>
       <div class="space-y-4">
         <SwitchMode
           v-model="displayMode"

@@ -7,7 +7,7 @@ const headingSizes = [36, 32, 24, 20, 16] as const;
 <template>
   <div class="space-y-8">
     <section aria-label="市民講座のご案内" class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">見出しサイズ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">見出しサイズ</h2>
       <div class="space-y-4">
         <Heading v-for="size in headingSizes" :key="size" level="h3" :size="size">
           見出し {{ size }}
@@ -16,7 +16,7 @@ const headingSizes = [36, 32, 24, 20, 16] as const;
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">装飾バリエーション</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">装飾バリエーション</h2>
       <div class="space-y-6">
         <Heading level="h3" :size="32" chip>オンライン申請の手順</Heading>
         <Heading level="h3" :size="28" :rule="4">必要書類の確認</Heading>

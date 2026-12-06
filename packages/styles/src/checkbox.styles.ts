@@ -27,19 +27,19 @@ const sizes = {
     gap: 'gap-1',
     box: 'top-0.75 -mt-0.75 mb-0.75 size-6',
     input: 'border-2',
-    label: 'text-dads-16/dads-130',
+    label: 'text-dns-16N-130',
   },
   md: {
     gap: 'gap-2',
     box: 'top-1.5 -mt-1.5 mb-1.5 size-8',
     input: 'border-2 before:scale-[calc(20/14)]',
-    label: 'text-dads-16/dads-130',
+    label: 'text-dns-16N-130',
   },
   lg: {
     gap: 'gap-2',
     box: 'top-2.5 -mt-2.5 mb-2.5 size-11',
     input: 'border-3 before:scale-[calc(27/14)]',
-    label: 'text-dads-17/dads-130',
+    label: 'text-dns-17N-130',
   },
 };
 
@@ -48,26 +48,26 @@ const parts = {
   checkbox: cn(
     'relative flex shrink-0 items-center justify-center',
     'rounded-[12.5%]',
-    'dads-choice-idle-hover:bg-dads-gray-420',
+    'dads-choice-idle-hover:bg-solid-gray-420',
   ),
-  label: 'font-dads font-normal tracking-normal text-dads-gray-800',
+  label: 'font-sans text-solid-gray-800',
   input: cn(
     'm-0 box-border size-3/4',
-    'appearance-none rounded-[calc(100%/9)] bg-dads-white bg-clip-padding',
+    'appearance-none rounded-[calc(100%/9)] bg-white bg-clip-padding',
   ),
   checked: cn(
     'checked:border-current checked:bg-current indeterminate:border-current indeterminate:bg-current',
     '[&:enabled:not([aria-disabled=true])]:checked:hover:border-current [&:enabled:not([aria-disabled=true])]:indeterminate:hover:border-current',
   ),
   disabled: cn(
-    '[&:is(:disabled,[aria-disabled=true])]:border-dads-gray-300 [&:is(:disabled,[aria-disabled=true])]:bg-dads-gray-50 [&:is(:disabled,[aria-disabled=true])]:text-dads-gray-300',
+    '[&:is(:disabled,[aria-disabled=true])]:border-solid-gray-300 [&:is(:disabled,[aria-disabled=true])]:bg-solid-gray-50 [&:is(:disabled,[aria-disabled=true])]:text-solid-gray-300',
     '[&:is(:disabled,[aria-disabled=true])]:checked:bg-current [&:is(:disabled,[aria-disabled=true])]:indeterminate:bg-current',
   ),
   // The official clip-path is drawn in a 14px box and scales from the physical top left.
   mark: cn(
     'before:hidden',
     'before:size-3.5 before:origin-top-left',
-    'before:bg-dads-white',
+    'before:bg-white',
     'indeterminate:before:block dads-checked-before:block',
   ),
   shape:

@@ -11,17 +11,17 @@ const ancestors = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <Breadcrumb :ancestors="ancestors" current="住民票の写しの請求" />
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">現在位置ラベル表示</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">現在位置ラベル表示</h2>
       <Breadcrumb :ancestors="ancestors" current="住民票の写しの請求" label="現在位置" show-label />
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ホームアイコン付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">ホームアイコン付き</h2>
       <Breadcrumb :ancestors="ancestors" current="住民票の写しの請求">
         <template #ancestor="{ ancestor }">
           <template v-if="ancestor.href === '#home'">

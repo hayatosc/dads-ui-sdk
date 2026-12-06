@@ -26,7 +26,7 @@ export default function FileUploadDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ドロップエリア付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">ドロップエリア付き</h2>
         <FileUpload
           label="添付書類"
           description="PDF・JPEG・PNG形式、5件まで（1件5MB以下、合計10MB以下）。"
@@ -41,7 +41,7 @@ export default function FileUploadDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">登録済みファイルあり</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">登録済みファイルあり</h2>
         <FileUpload
           label="提出済みの確認書類"
           description="既存のファイルを解除したり、追加でファイルを添付できます。"
@@ -56,7 +56,7 @@ export default function FileUploadDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">エラー状態</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">エラー状態</h2>
         <FileUpload
           label="審査用添付書類"
           description="PDF形式で5MB以下のファイルを添付してください。エラーのあるファイルは「解除」で取り除けます。"

@@ -50,7 +50,7 @@ export default function DrawerDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">左側から表示</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">左側から表示</h2>
         <Button
           variant="outline"
           aria-controls={leftId}
@@ -71,7 +71,7 @@ export default function DrawerDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">右側から表示</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">右側から表示</h2>
         <Button
           variant="outline"
           aria-controls={rightId}

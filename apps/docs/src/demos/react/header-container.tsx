@@ -53,7 +53,7 @@ export default function HeaderContainerDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">フルレイアウト</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">フルレイアウト</h2>
         <HeaderContainer
           layout="full"
           brand={<a href="#home">デジタル行政ポータル</a>}
@@ -66,7 +66,7 @@ export default function HeaderContainerDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">スリムレイアウト</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">スリムレイアウト</h2>
         <HeaderContainer
           layout="slim"
           brand={<a href="#home">オンライン申請システム</a>}

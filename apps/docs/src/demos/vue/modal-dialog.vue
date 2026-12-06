@@ -35,7 +35,7 @@ function confirmAgree() {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton
           variant="outline"
@@ -59,7 +59,7 @@ function confirmAgree() {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">内部スクロール</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">内部スクロール</h2>
       <div class="flex flex-wrap items-center gap-4">
         <DadsButton
           variant="outline"

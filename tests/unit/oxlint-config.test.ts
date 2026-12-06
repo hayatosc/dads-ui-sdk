@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 
 await test(
-  'an app extending @dads-ui/oxlint-config gets Foundations rules outside its DADS components',
+  'an app extending @dads-ui/oxlint-config gets Foundations rules outside its DADS components and the DADS type inside them',
   { timeout: 120_000 },
   () => {
     // Inside the workspace so that the app resolves tailwindcss and the config package.
@@ -26,14 +26,24 @@ export default defineConfig({
 });
 `,
       );
-      const markup = 'text-[0.6875rem] text-dads-key-900';
+      const markup = 'text-[0.6875rem] text-key-900';
       writeFileSync(
         join(app, 'src/components/dads/badge/badge.tsx'),
         `export const Badge = () => <span className="${markup}" />;\n`,
       );
+      // Tailwind's own type scale follows the app theme, so only components must avoid it.
+      const appType = 'text-base font-bold';
+      writeFileSync(
+        join(app, 'src/components/dads/badge/label.tsx'),
+        `export const Label = () => <span className="text-base leading-none font-bold tracking-[0.02em]" />;\n`,
+      );
       writeFileSync(
         join(app, 'src/page.tsx'),
-        `export const Page = () => <p className="${markup}" />;\n`,
+        `export const Page = () => (
+  <p className="${markup}">
+    <b className="${appType}" />
+  </p>
+);\n`,
       );
       writeFileSync(
         join(app, 'src/Notice.vue'),
@@ -59,6 +69,9 @@ export default defineConfig({
       assert.deepEqual(found.sort(), [
         'src/Notice.vue better-tailwindcss(no-restricted-classes)',
         'src/Notice.vue better-tailwindcss(no-restricted-classes)',
+        ...Array(4).fill(
+          'src/components/dads/badge/label.tsx better-tailwindcss(no-restricted-classes)',
+        ),
         'src/page.tsx better-tailwindcss(no-restricted-classes)',
       ]);
     } finally {

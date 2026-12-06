@@ -9,10 +9,10 @@ const dismissed = ref(false);
 <template>
   <div class="space-y-8">
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">スタンダード</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">スタンダード</h2>
       <div class="grid gap-4">
         <div v-if="dismissed" class="flex flex-wrap items-center gap-3">
-          <p class="text-sm text-dads-gray-700">バナーを閉じました。</p>
+          <p class="text-sm text-solid-gray-700">バナーを閉じました。</p>
           <Button variant="outline" size="sm" @click="dismissed = false">バナーを再表示</Button>
         </div>
         <NotificationBanner
@@ -71,7 +71,7 @@ const dismissed = ref(false);
     </section>
 
     <section class="space-y-4">
-      <h2 class="text-base font-bold text-dads-gray-800">カラーチップ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">カラーチップ</h2>
       <div class="grid gap-4">
         <NotificationBanner
           type="info-1"

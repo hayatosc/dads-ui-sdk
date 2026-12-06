@@ -11,7 +11,7 @@ const overflowText = shallowRef(
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本・文字数カウンター</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本・文字数カウンター</h2>
       <div class="max-w-lg">
         <Textarea
           v-model="feedback"
@@ -26,7 +26,7 @@ const overflowText = shallowRef(
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">エラー状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">エラー状態</h2>
       <div class="max-w-lg space-y-4">
         <Textarea
           label="補足説明"
@@ -47,7 +47,7 @@ const overflowText = shallowRef(
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">読み取り専用・無効</h2>
       <div class="max-w-lg space-y-4">
         <Textarea
           label="申請内容の確認"

@@ -71,11 +71,11 @@ function VuePreviewPage() {
   }, [id]);
 
   return (
-    <div ref={rootRef} className="bg-dads-white">
+    <div ref={rootRef} className="bg-white">
       <main className="p-6">
         <h1 className="sr-only">{id} の Vue プレビュー</h1>
         {missing ? (
-          <p className="text-sm text-dads-gray-700">この部品の Vue 使用例はありません。</p>
+          <p className="text-sm text-solid-gray-700">この部品の Vue 使用例はありません。</p>
         ) : (
           <div ref={mountRef} />
         )}

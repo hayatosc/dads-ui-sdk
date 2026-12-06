@@ -5,8 +5,10 @@ export interface Restriction {
   message?: string;
 }
 
-/** Guardrails every DADS component source keeps: tokens only, logical directions, no raw px. */
+/** Guardrails all DADS code keeps: tokens only, logical directions, no raw px. */
 export const restrictions: Restriction[];
+/** `restrictions` plus type set only through the DADS theme, for the installed components. */
+export const componentRestrictions: Restriction[];
 /** `restrictions` plus the DADS Foundations rules for application code. */
 export const foundationsRestrictions: Restriction[];
 
@@ -34,7 +36,7 @@ export function tailwindRules(options: {
 export interface DadsLintOptions {
   /** Stylesheet that imports Tailwind CSS and the DADS theme, relative to the lint root. */
   entryPoint: string;
-  /** Directory of the installed DADS components, which keep only `restrictions` (default: `src/components/dads`). */
+  /** Directory of the installed DADS components, which keep `componentRestrictions` instead (default: `src/components/dads`). */
   components?: string;
 }
 

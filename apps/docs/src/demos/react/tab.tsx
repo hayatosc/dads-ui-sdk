@@ -63,7 +63,7 @@ export default function TabDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <Tab
           mode="application"
           label="手続き案内"
@@ -77,7 +77,7 @@ export default function TabDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">リンクリスト</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">リンクリスト</h2>
         <Tab
           mode="links"
           label="関連ページナビゲーション"
@@ -87,7 +87,7 @@ export default function TabDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">左配置</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">左配置</h2>
         <Tab mode="application" label="庁舎案内" position="left" items={floorItems} />
       </section>
     </div>

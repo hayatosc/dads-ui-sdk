@@ -64,12 +64,12 @@ const stateSteps: readonly NavigationStep[] = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">横方向</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">横方向</h2>
       <StepNavigation label="オンライン申請の進捗" :steps="basicSteps" current-id="confirm" />
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">縦方向</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">縦方向</h2>
       <StepNavigation
         label="縦方向の申請ステップ"
         orientation="vertical"
@@ -79,7 +79,7 @@ const stateSteps: readonly NavigationStep[] = [
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">各ステップの状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">各ステップの状態</h2>
       <StepNavigation
         label="ステップの状態一覧"
         orientation="vertical"

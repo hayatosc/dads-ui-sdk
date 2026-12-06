@@ -48,7 +48,7 @@ export type BannerClasses = {
 
 const presentation = defineVariants(
   {
-    standard: 'rounded-dads-12 border-3',
+    standard: 'rounded-12 border-3',
     // Inset-shadow offsets are physical; mirror them so the stripe stays on the start edge.
     'color-chip': cn(
       'ps-6 md:ps-10',
@@ -82,29 +82,29 @@ export function bannerClasses(
 
 const palettes = {
   success: {
-    border: 'border-dads-success-2',
-    icon: 'text-dads-success-2',
-    stripe: 'inset-shadow-dads-success-2',
+    border: 'border-success-2',
+    icon: 'text-success-2',
+    stripe: 'inset-shadow-success-2',
   },
   error: {
-    border: 'border-dads-error-1',
-    icon: 'text-dads-error-1',
-    stripe: 'inset-shadow-dads-error-1',
+    border: 'border-error-1',
+    icon: 'text-error-1',
+    stripe: 'inset-shadow-error-1',
   },
   warning: {
-    border: 'border-dads-warning-yellow-2',
-    icon: 'text-dads-warning-yellow-2',
-    stripe: 'inset-shadow-dads-yellow-400',
+    border: 'border-warning-yellow-2',
+    icon: 'text-warning-yellow-2',
+    stripe: 'inset-shadow-yellow-400',
   },
   'info-1': {
-    border: 'border-dads-blue-900',
-    icon: 'text-dads-blue-900',
-    stripe: 'inset-shadow-dads-blue-900',
+    border: 'border-blue-900',
+    icon: 'text-blue-900',
+    stripe: 'inset-shadow-blue-900',
   },
   'info-2': {
-    border: 'border-dads-gray-536',
-    icon: 'text-dads-gray-536',
-    stripe: 'inset-shadow-dads-gray-536',
+    border: 'border-solid-gray-536',
+    icon: 'text-solid-gray-536',
+    stripe: 'inset-shadow-solid-gray-536',
   },
 };
 
@@ -112,7 +112,7 @@ export const styles = {
   root: cn(
     'dads-component-defaults',
     'relative grid grid-cols-[1.5rem_1fr_auto] grid-rows-[minmax(2.25rem,auto)] gap-4',
-    'bg-dads-white',
+    'bg-white',
     'px-4 pt-2 pb-6',
     bodyInk,
     'md:grid-cols-[2.25rem_1fr_auto] md:gap-x-6 md:px-6 md:pt-6 md:pb-8',
@@ -126,21 +126,21 @@ export const styles = {
   ),
   heading: cn('col-span-2 mt-0 grid grid-cols-subgrid items-center gap-[inherit]', 'mb-0'),
   headingText: cn(
-    'text-dads-17/dads-170 font-bold text-dads-gray-900',
-    'tracking-[0.02em] dads-text-box-trim',
-    'md:text-dads-20/dads-150',
+    'text-std-17B-170 text-solid-gray-900',
+    'dads-text-box-trim',
+    'md:text-std-20B-150',
   ),
   close: cn(
     'relative z-1 -me-3 flex items-center gap-x-1 self-start px-3 py-1.5',
-    'rounded-dads-8 border-0 border-none bg-transparent text-dads-gray-900',
-    'font-[inherit] [font-size:inherit] leading-none [font-weight:inherit] tracking-[inherit] [font-style:inherit]',
-    'hover:bg-dads-gray-50 hover:underline hover:decoration-1',
+    'rounded-8 border-0 border-none bg-transparent text-solid-gray-900',
+    'font-[inherit] [font-size:inherit] leading-100 [font-weight:inherit] tracking-[inherit] [font-style:inherit]',
+    'hover:bg-solid-gray-50 hover:underline hover:decoration-1',
     'hover:underline-offset-3',
     yellowFocusRing,
   ),
   closeIcon: 'size-6',
   closeLabel: 'dads-text-box-trim',
-  body: cn('col-[1/4] -mt-1 grid gap-y-2 text-dads-gray-800', 'md:col-[2/4] md:mt-0', '*:my-0'),
+  body: cn('col-[1/4] -mt-1 grid gap-y-2 text-solid-gray-800', 'md:col-[2/4] md:mt-0', '*:my-0'),
   timestamp: '[&_time]:dads-autospace-normal',
   actions: cn(
     'col-[1/4] -mb-2 grid gap-2',
@@ -149,10 +149,10 @@ export const styles = {
   link: cn(
     mediumActionDimensions,
     'flex items-center justify-center border-4 border-double',
-    'rounded-dads-8 border-transparent bg-dads-key-900 text-dads-white',
-    'leading-none font-bold no-underline',
-    'hover:bg-dads-key-1000 hover:underline',
-    'active:bg-dads-key-1200',
+    'rounded-8 border-transparent bg-key-900 text-white',
+    'leading-100 font-700 no-underline',
+    'hover:bg-key-1000 hover:underline',
+    'active:bg-key-1200',
     `after:absolute after:inset-0 after:rounded-[inherit]`,
     'dads-focus-after:dads-focus-outline-fixed dads-focus-after:outline-offset-2',
   ),

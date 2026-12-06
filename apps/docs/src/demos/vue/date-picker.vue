@@ -15,7 +15,7 @@ function onValidate(event: SubmitEvent) {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">統合型・カレンダー付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">統合型・カレンダー付き</h2>
       <DatePicker
         layout="consolidated"
         with-calendar
@@ -27,7 +27,7 @@ function onValidate(event: SubmitEvent) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">分割型・カレンダー付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">分割型・カレンダー付き</h2>
       <DatePicker
         layout="separated"
         with-calendar
@@ -38,7 +38,7 @@ function onValidate(event: SubmitEvent) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">エラー状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">エラー状態</h2>
       <form class="space-y-4" @submit.prevent="onValidate">
         <DatePicker
           with-calendar
@@ -51,14 +51,14 @@ function onValidate(event: SubmitEvent) {
           @update:model-value="validationMessage = ''"
         />
         <DadsButton type="submit" variant="outline" size="sm">入力を検証</DadsButton>
-        <p v-if="validationMessage" class="text-sm text-dads-gray-700" role="status">
+        <p v-if="validationMessage" class="text-sm text-solid-gray-700" role="status">
           {{ validationMessage }}
         </p>
       </form>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">読み取り専用・無効</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">読み取り専用・無効</h2>
       <div class="space-y-4">
         <DatePicker
           with-calendar

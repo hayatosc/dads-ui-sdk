@@ -56,7 +56,7 @@ function onDetailReset() {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">範囲選択付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">範囲選択付き</h2>
       <div class="space-y-3">
         <SearchBox
           aria-label="サイト内検索"
@@ -76,14 +76,14 @@ function onDetailReset() {
             </option>
           </template>
         </SearchBox>
-        <p v-if="basicStatus" class="text-sm text-dads-gray-700" role="status">
+        <p v-if="basicStatus" class="text-sm text-solid-gray-700" role="status">
           {{ basicStatus }}
         </p>
       </div>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">詳細検索・ショートカット付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">詳細検索・ショートカット付き</h2>
       <div class="space-y-3">
         <SearchBox
           v-model="detailQuery"
@@ -110,14 +110,14 @@ function onDetailReset() {
             <Checkbox label="オンライン申請可能な手続きのみ" name="onlineOnly" />
           </template>
         </SearchBox>
-        <p v-if="detailStatus" class="text-sm text-dads-gray-700" role="status">
+        <p v-if="detailStatus" class="text-sm text-solid-gray-700" role="status">
           {{ detailStatus }}
         </p>
       </div>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">シンプル検索</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">シンプル検索</h2>
       <SearchBox
         aria-label="法令・規定の検索"
         label="法令・規定を検索"

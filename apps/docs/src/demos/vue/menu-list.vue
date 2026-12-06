@@ -8,7 +8,7 @@ const selectedAction = shallowRef('未選択');
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">標準スタイル</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">標準スタイル</h2>
       <nav aria-label="標準メニュー">
         <MenuList>
           <li>
@@ -28,7 +28,7 @@ const selectedAction = shallowRef('未選択');
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ボックススタイル</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">ボックススタイル</h2>
       <nav aria-label="ボックスメニュー">
         <MenuList>
           <li>
@@ -49,11 +49,11 @@ const selectedAction = shallowRef('未選択');
           </li>
         </MenuList>
       </nav>
-      <p class="text-sm text-dads-gray-700">選択した操作：{{ selectedAction }}</p>
+      <p class="text-sm text-solid-gray-700">選択した操作：{{ selectedAction }}</p>
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">階層メニュー</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">階層メニュー</h2>
       <nav aria-label="階層手続きメニュー">
         <MenuList>
           <li>

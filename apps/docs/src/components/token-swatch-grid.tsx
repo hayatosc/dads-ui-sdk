@@ -22,7 +22,7 @@ export function TokenSwatchGrid() {
         if (swatches.length === 0) return null;
         return (
           <section key={prefix} className="space-y-3">
-            <Heading level="h3" size={16} className="m-0 text-dads-gray-900">
+            <Heading level="h3" size={16} className="m-0 text-solid-gray-900">
               {title}
             </Heading>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
@@ -31,15 +31,15 @@ export function TokenSwatchGrid() {
                 return (
                   <div
                     key={key}
-                    className="overflow-hidden rounded-dads-6 border border-dads-gray-420 bg-dads-white"
+                    className="overflow-hidden rounded-6 border border-solid-gray-420 bg-white"
                   >
                     <div
-                      className="h-12 w-full border-b border-dads-gray-420"
+                      className="h-12 w-full border-b border-solid-gray-420"
                       style={{ backgroundColor: value }}
                     />
                     <div className="px-2.5 py-2">
-                      <div className="font-mono text-sm font-bold text-dads-gray-900">{step}</div>
-                      <div className="font-mono text-sm text-dads-gray-700">{value}</div>
+                      <div className="font-mono text-sm font-bold text-solid-gray-900">{step}</div>
+                      <div className="font-mono text-sm text-solid-gray-700">{value}</div>
                     </div>
                   </div>
                 );

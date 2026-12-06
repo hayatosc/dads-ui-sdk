@@ -10,11 +10,11 @@ export default function NotificationBannerDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">スタンダード</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">スタンダード</h2>
         <div className="grid gap-4">
           {dismissed ? (
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm text-dads-gray-700">バナーを閉じました。</p>
+              <p className="text-sm text-solid-gray-700">バナーを閉じました。</p>
               <Button variant="outline" size="sm" onClick={() => setDismissed(false)}>
                 バナーを再表示
               </Button>
@@ -81,7 +81,7 @@ export default function NotificationBannerDemo() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-base font-bold text-dads-gray-800">カラーチップ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">カラーチップ</h2>
         <div className="grid gap-4">
           <NotificationBanner
             type="info-1"

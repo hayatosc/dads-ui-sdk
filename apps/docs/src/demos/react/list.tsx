@@ -4,7 +4,7 @@ export default function ListDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">箇条書き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">箇条書き</h2>
         <List>
           <li>本人確認書類（マイナンバーカード、運転免許証、パスポートなど）</li>
           <li>印鑑登録証（印鑑登録証明書を窓口で取得する場合）</li>
@@ -13,7 +13,7 @@ export default function ListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">番号付き</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">番号付き</h2>
         <List marker="number">
           <li>
             <span>1.</span>
@@ -31,7 +31,7 @@ export default function ListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">カスタムマーカー</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">カスタムマーカー</h2>
         <List marker="number">
           <li>
             <span>※1</span>
@@ -45,7 +45,7 @@ export default function ListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">入れ子リスト</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">入れ子リスト</h2>
         <List>
           <li>
             窓口での手続きに必要なもの

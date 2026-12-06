@@ -577,6 +577,7 @@ export function buildRegistry(framework: Framework): {
     .map(({ name, content }) => `/*! licenses/${name}\n${content}*/\n`)
     .join('\n');
   const tokensVersion = manifest.dependencies['@digital-go-jp/design-tokens'];
+  const pluginVersion = manifest.devDependencies['@digital-go-jp/tailwind-theme-plugin'];
   const themeFiles = [
     {
       path: 'dads-theme.css',
@@ -588,7 +589,7 @@ export function buildRegistry(framework: Framework): {
     },
     {
       path: 'tailwind.css',
-      content: `/* Tailwind names for the DADS tokens, such as bg-dads-key-900. */\n${tailwindCss}`,
+      content: `/* The @digital-go-jp/tailwind-theme-plugin ${pluginVersion} v4 theme and text styles (MIT), such as bg-key-900 and text-std-16N-170, bound to tokens.css. */\n${tailwindCss}`,
     },
   ].map((file) => ({ ...file, role: 'source' as const }));
 

@@ -22,7 +22,7 @@ function toggleAll(checked: boolean) {
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">サイズ</h2>
       <div class="flex flex-wrap items-center gap-6">
         <Checkbox size="sm" label="小サイズ" default-checked />
         <Checkbox size="md" label="中サイズ" default-checked />
@@ -31,7 +31,7 @@ function toggleAll(checked: boolean) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">複数選択</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">複数選択</h2>
       <CheckboxGroup label="申請する証明書" support-text="必要な証明書をすべて選択してください。">
         <Checkbox v-model="certificates" label="住民票の写し" value="residence" />
         <Checkbox v-model="certificates" label="課税証明書" value="tax" />
@@ -40,7 +40,7 @@ function toggleAll(checked: boolean) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">不確定状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">不確定状態</h2>
       <CheckboxGroup
         label="通知の受け取り設定"
         support-text="親のチェックボックスで一括選択・解除ができます。"
@@ -62,7 +62,7 @@ function toggleAll(checked: boolean) {
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">エラー・無効状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">エラー・無効状態</h2>
       <div class="space-y-6">
         <CheckboxGroup
           label="本人確認書類の提示"

@@ -1,4 +1,4 @@
-/* Catalogue-only. Installed theme bindings stay additive so an app's own palette is not erased. */
+/* Catalogue-only. Installed apps keep Tailwind's palettes that DADS does not redefine; the catalogue shows DADS alone. */
 @theme inline {
   --color-*: initial;
   --font-*: initial;
@@ -31,7 +31,4 @@
   --default-font-family: var(--font-family-sans);
   --font-catalogue-sans: var(--font-family-sans);
   --font-catalogue-mono: ui-monospace, monospace;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
-    monospace;
 }

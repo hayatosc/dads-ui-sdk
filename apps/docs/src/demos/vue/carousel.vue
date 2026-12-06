@@ -118,12 +118,12 @@ const keyVisualSlides: readonly CarouselSlide[] = [
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">コンテナ型</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">コンテナ型</h2>
       <DadsCarousel heading="お知らせ特集" heading-as="h3" :slides="linkedSlides" />
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">キービジュアル型</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">キービジュアル型</h2>
       <DadsCarousel label="主要な行政施策の案内" :slides="keyVisualSlides" />
     </section>
   </div>

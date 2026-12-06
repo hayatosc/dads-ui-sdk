@@ -14,7 +14,7 @@ export default function MenuListDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">標準スタイル</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">標準スタイル</h2>
         <nav aria-label="標準メニュー">
           <MenuList>
             <li>
@@ -36,7 +36,7 @@ export default function MenuListDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">ボックススタイル</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">ボックススタイル</h2>
         <nav aria-label="ボックスメニュー">
           <MenuList>
             <li>
@@ -64,11 +64,11 @@ export default function MenuListDemo() {
             </li>
           </MenuList>
         </nav>
-        <p className="text-sm text-dads-gray-700">選択した操作：{selectedAction}</p>
+        <p className="text-sm text-solid-gray-700">選択した操作：{selectedAction}</p>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">階層メニュー</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">階層メニュー</h2>
         <nav aria-label="階層手続きメニュー">
           <MenuList>
             <li>

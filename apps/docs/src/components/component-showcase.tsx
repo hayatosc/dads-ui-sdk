@@ -44,10 +44,10 @@ function parseExampleBundle(value: unknown): ExampleBundle | null {
 }
 
 const frameworkToggleActiveClass =
-  'min-h-9 rounded-dads-6 border border-dads-gray-420 bg-dads-white px-3.5 text-sm font-bold text-dads-gray-900 transition-colors focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+  'min-h-9 rounded-6 border border-solid-gray-420 bg-white px-3.5 text-sm font-bold text-solid-gray-900 transition-colors focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
 
 const frameworkToggleIdleClass =
-  'min-h-9 rounded-dads-6 border border-transparent bg-transparent px-3.5 text-sm font-normal text-dads-gray-700 transition-colors hover:text-dads-gray-900 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+  'min-h-9 rounded-6 border border-transparent bg-transparent px-3.5 text-sm font-normal text-solid-gray-700 transition-colors hover:text-solid-gray-900 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
 
 export function ComponentShowcase(props: ComponentShowcaseProps) {
   return <ComponentShowcaseBody key={props.id} {...props} />;
@@ -141,7 +141,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   if (!activeMeta) {
     return (
       <NoticeBlock color="gray" variant="border-rounded" className="my-6">
-        <p className="m-0 text-sm text-dads-gray-700">
+        <p className="m-0 text-sm text-solid-gray-700">
           このコンポーネントの使用例はまだ登録されていません。
         </p>
       </NoticeBlock>
@@ -149,13 +149,13 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   }
 
   const previewPanel = (
-    <div className="overflow-hidden bg-dads-white">
+    <div className="overflow-hidden bg-white">
       <iframe
         ref={iframeRef}
         key={`${id}-${framework}`}
         src={activeMeta.previewPath}
         title={`${label}（${framework === 'react' ? 'React' : 'Vue'}）のライブプレビュー`}
-        className="block w-full border-0 bg-dads-white"
+        className="block w-full border-0 bg-white"
         style={{ height: `${height}px` }}
         onLoad={syncIframeHeight}
         loading="lazy"
@@ -164,9 +164,9 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   );
 
   const codePanel = (
-    <div className="min-w-0 overflow-hidden bg-dads-gray-50">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dads-gray-420 bg-dads-white px-3 py-2">
-        <span className="truncate font-mono text-sm text-dads-gray-700">
+    <div className="min-w-0 overflow-hidden bg-solid-gray-50">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-solid-gray-420 bg-white px-3 py-2">
+        <span className="truncate font-mono text-sm text-solid-gray-700">
           {framework === 'react' ? `${id}.tsx` : `${id}.vue`}
         </span>
         {activeCode && <CopyButton text={activeCode.code} subject={`${label} のコード`} />}
@@ -178,11 +178,11 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
           dangerouslySetInnerHTML={{ __html: activeCode.html }}
         />
       ) : bundleState.error ? (
-        <p className="m-0 p-4 text-sm text-dads-gray-700">
+        <p className="m-0 p-4 text-sm text-solid-gray-700">
           サンプルコードを読み込めませんでした。ページを再読み込みしてください。
         </p>
       ) : (
-        <p className="m-0 p-4 text-sm text-dads-gray-700">コードを読み込み中…</p>
+        <p className="m-0 p-4 text-sm text-solid-gray-700">コードを読み込み中…</p>
       )}
     </div>
   );
@@ -191,7 +191,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
     <section aria-label={`${label} のプレビューとコード`} className="my-6 space-y-3">
       {(hasReact || hasVue) && (
         <div
-          className="inline-flex flex-wrap items-center gap-1 rounded-dads-8 border border-dads-gray-420 bg-dads-gray-50 p-1"
+          className="inline-flex flex-wrap items-center gap-1 rounded-8 border border-solid-gray-420 bg-solid-gray-50 p-1"
           role="group"
           aria-label="フレームワーク切り替え"
         >

@@ -7,7 +7,7 @@ export const styles = {
     'dads-component-defaults',
     `grid grid-cols-[minmax(0,1fr)_auto_auto] [grid-template-areas:'brand_persistent_trigger'_'panel_panel_panel']`,
     'min-h-18 items-center gap-x-2 px-4 dads-rule-420',
-    'bg-dads-white font-dads text-dads-gray-900',
+    'bg-white font-sans text-solid-gray-900',
     'md:grid-cols-[auto_minmax(0,1fr)_auto]',
     `md:gap-x-4 md:[grid-template-areas:'brand_persistent_utility'_'navigation_navigation_navigation']`,
     `md:data-[layout='slim']:grid-cols-[auto_auto_minmax(0,1fr)_auto]`,
@@ -19,11 +19,11 @@ export const styles = {
   navigation: 'min-w-0 [grid-area:navigation]',
   trigger: cn(
     'inline-flex min-h-11 items-center gap-1 border-0 [grid-area:trigger]',
-    'rounded-dads-6 bg-transparent px-3 py-1 text-dads-gray-800',
+    'rounded-6 bg-transparent px-3 py-1 text-solid-gray-800',
     inheritedControlFont,
     'cursor-pointer',
-    'hover:bg-dads-gray-50',
-    'focus-visible:bg-dads-yellow-300',
+    'hover:bg-solid-gray-50',
+    'focus-visible:bg-yellow-300',
   ),
   panel: cn(
     'hidden [grid-area:panel]',

@@ -61,7 +61,7 @@ export default function TableDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <Table caption="表1　相談窓口の受付件数" scrollable cellBorder="bottom">
           <thead>
             <tr>
@@ -85,7 +85,7 @@ export default function TableDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">高密度・全罫線・ストライプ</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">高密度・全罫線・ストライプ</h2>
         <Table
           caption="表2　証明書の手数料一覧"
           size="dense"
@@ -114,7 +114,7 @@ export default function TableDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">セル結合</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">セル結合</h2>
         <Table caption="表3　半期別・申請方法別の受付件数" scrollable cellBorder="all">
           <thead>
             <tr>
@@ -161,7 +161,7 @@ export default function TableDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">行選択・ソート可能</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">行選択・ソート可能</h2>
         <Table
           caption="表4　月別のオンライン申請実績"
           scrollable

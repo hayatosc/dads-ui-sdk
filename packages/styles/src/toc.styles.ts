@@ -1,11 +1,5 @@
 import { cn } from '@dads-ui/styles/dads-cn';
-import {
-  focusOutline,
-  focusHalo,
-  focusSurface,
-  trackedFont,
-  inheritedControlFont,
-} from './presets.styles';
+import { focusOutline, focusHalo, focusSurface, inheritedControlFont } from './presets.styles';
 
 export const styles = {
   link: cn(
@@ -19,16 +13,15 @@ export const styles = {
   ),
   root: cn(
     'dads-component-defaults',
-    'w-fit text-dads-16/dads-170 font-normal text-dads-gray-800',
-    trackedFont,
+    'w-fit font-sans text-std-16N-170 text-solid-gray-800',
     'data-border:pe-6 data-border:pt-3 data-border:[border:1px_var(--color-neutral-solid-gray-420)]',
     'data-border:ps-5 data-border:pb-6',
     'data-[border=dotted]:border-dotted',
     'data-[border=solid]:border-solid',
     '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:list-none [&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:ps-0',
-    '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:font-bold',
+    '[&>:is(ol,ul)[data-spacing]:has(:is(ol,ul)[data-spacing])]:font-700',
     '[&>:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]]:list-disc',
-    '[&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:mt-0 [&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:font-normal',
+    '[&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:mt-0 [&>:is(ol,ul)[data-spacing]>li>:is(ol,ul)[data-spacing]]:font-400',
     '[&>:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]_:is(ol,ul)[data-spacing]]:list-[circle]',
   ),
   heading: cn('mt-0 mb-2', inheritedControlFont, 'tracking-[inherit]'),

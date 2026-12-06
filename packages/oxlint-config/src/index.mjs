@@ -33,6 +33,11 @@ const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?
 const fontSizes = [14, 16, 17, 18, 20, 22, 24, 26, 28, 32, 36, 45, 48, 57, 64].map((px) => px / 16);
 const lineHeights = [1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.75];
 const alternatives = (values) => values.join('|').replaceAll('.', '\\.');
+// Tailwind's palettes that DADS does not redefine, and the shade DADS does not have.
+const tailwindPalettes =
+  '(?:slate|gray|zinc|neutral|stone|amber|emerald|teal|sky|indigo|violet|fuchsia|pink|rose)-|(?:red|orange|yellow|lime|green|cyan|blue|purple)-950';
+const colorUtility =
+  '(?:bg|text|border(?:-[xytrblse]|-b[se])?|divide|ring|outline|decoration|fill|stroke|accent|caret|placeholder|shadow|inset-shadow|from|via|to)';
 
 export const restrictions = [
   {
@@ -77,29 +82,56 @@ export const restrictions = [
     pattern:
       '(?:^|:)!?(?:-?(?:ml|mr|pl|pr|left|right)-|text-(?:left|right)!?$|(?:border-[lr]|rounded-(?:[tb]?[lr]))(?:-|!?$)|inset-\\[)',
   },
-  // Tailwind's own radii and shadows follow the app's theme, which may redefine them.
+  // Tailwind's own radii, shadows and colors follow the app's theme, which may redefine them.
   {
     pattern: '(?:^|:)!?rounded(?:-(?:[tbse]|ss|se|es|ee))?(?:-(?:xs|sm|md|lg|xl|[2-4]xl))?!?$',
-    message: 'Use the DADS radius scale (rounded-dads-4 to rounded-dads-32, or rounded-full).',
+    message: 'Use the DADS radius scale (rounded-4 to rounded-32, or rounded-full).',
   },
   {
     pattern: '(?:^|:)!?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl))?(?:\\/[^!]+)?!?$',
-    message: 'Use the DADS elevation scale (shadow-dads-1 to shadow-dads-8).',
+    message: 'Use the DADS elevation scale (shadow-1 to shadow-8).',
+  },
+  {
+    pattern: `(?:^|:)!?${colorUtility}-(?:${tailwindPalettes})`,
+    message: 'Use the DADS colors (such as key-900, solid-gray-800 and blue-1000).',
   },
   {
     pattern: `(?:^|:)!?text-\\[(?:${alternatives(fontSizes)})rem\\](?:\\/|!?$)`,
-    message: 'Use the DADS font size scale (text-dads-14 to text-dads-64).',
+    message: 'Use the DADS text styles (such as text-std-16N-170) for DADS font sizes.',
   },
   {
     pattern: `(?:^|:)!?(?:leading-|text-[^/]+\\/)\\[(?:${alternatives(lineHeights)})\\]!?$`,
-    message: 'Use the DADS line height scale (leading-dads-100 to leading-dads-175).',
+    message: 'Use the DADS line heights (leading-100 to leading-175).',
+  },
+];
+
+// Components set their type only through the DADS theme, never through the app's own
+// font sizes, weights, line heights or letter spacing.
+export const componentRestrictions = [
+  ...restrictions,
+  {
+    pattern: '(?:^|:)!?text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:\\/|!?$)',
+    message:
+      'Use the DADS text styles (text-std-*, text-dns-*, text-oln-*, text-dsp-* or text-mono-*).',
+  },
+  {
+    pattern:
+      '(?:^|:)!?font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)!?$',
+    message: 'Use the DADS text styles, or font-400 and font-700.',
+  },
+  {
+    pattern: '(?:^|:)!?(?:leading-|text-[^/]+\\/)(?:none|tight|snug|normal|relaxed|loose)!?$',
+    message: 'Use the DADS line heights (leading-100 to leading-175).',
+  },
+  {
+    pattern: '(?:^|:)!?tracking-(?:tighter|tight|wide|wider|widest|\\[0?\\.0[12]em\\])!?$',
+    message: 'Use the DADS text styles, which set the DADS letter spacing.',
   },
 ];
 
 // DADS Foundations constraints for application code:
 // - Minimum font size is 14px (text-sm); text-xs (12px) and arbitrary text-[...] sizes are forbidden.
 // - Font weights are strictly Normal (400) and Bold (700).
-// - Color utilities must use DADS tokens (dads-*), not default Tailwind palettes.
 // - Neutral text on white must meet 4.5:1 contrast (solid-gray-536 or darker).
 // - Neutral UI borders/dividers must meet 3:1 contrast (solid-gray-420 or darker).
 // - Corner shapes must use DADS radius scale, not arbitrary rounded-[...].
@@ -112,29 +144,25 @@ export const foundationsRestrictions = [
   {
     pattern: '(?:^|:)!?text-\\[',
     message:
-      'Use the DADS font size scale (text-dads-*) or the Heading sizes instead of text-[...].',
+      'Use the DADS text styles (such as text-std-16N-170) or the Heading sizes instead of text-[...].',
   },
   {
     pattern: '(?:^|:)!?font-(?:thin|extralight|light|medium|semibold|extrabold|black)!?$',
-    message: 'DADS Typography uses only font-normal (400) and font-bold (700).',
+    message: 'DADS Typography uses only Normal (400) and Bold (700) weights.',
   },
   {
-    pattern:
-      '(?:^|:)!?(?:bg|text|border|divide|ring|outline|decoration|fill|stroke)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|white|black)(?:-|\\/|$)',
-    message: 'Use DADS color tokens (*-dads-*) instead of default Tailwind color utilities.',
-  },
-  {
-    pattern: '(?:^|:)!?text-dads-gray-(?:50|100|200|300|400|420|500)(?:\\/|!?$)',
+    pattern: '(?:^|:)!?text-solid-gray-(?:50|100|200|300|400|420|500)(?:\\/|!?$)',
     message: 'DADS Color requires solid-gray-536 or darker for text on white backgrounds (4.5:1+).',
   },
   {
     pattern:
-      '(?:^|:)!?(?:border|divide)(?:-[bsetxys]|-[lr])?-dads-gray-(?:50|100|200|300|400)(?:\\/|!?$)',
+      '(?:^|:)!?(?:border|divide)(?:-[bsetxys]|-[lr])?-solid-gray-(?:50|100|200|300|400)(?:\\/|!?$)',
     message: 'DADS Color requires solid-gray-420 or darker for UI borders and dividers (3:1+).',
   },
   {
     pattern: '(?:^|:)!?rounded-\\[',
-    message: 'Use the DADS radius scale (rounded-dads-*) instead of arbitrary rounded-[...].',
+    message:
+      'Use the DADS radius scale (rounded-4 to rounded-32) instead of arbitrary rounded-[...].',
   },
 ];
 
@@ -229,7 +257,7 @@ export default function dads({ entryPoint, components = 'src/components/dads' })
         // values outside the application-level scales.
         files: [`${components}/**`],
         rules: prefixed({
-          'no-restricted-classes': tailwindRules({ entryPoint, restrict: restrictions })[
+          'no-restricted-classes': tailwindRules({ entryPoint, restrict: componentRestrictions })[
             'no-restricted-classes'
           ],
         }),

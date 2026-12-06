@@ -5,7 +5,7 @@ import { Select } from '@dads-ui/vue/select';
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">サイズ</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">サイズ</h2>
       <div class="max-w-sm space-y-4">
         <Select label="申請区分" block-size="lg" name="select-lg" default-value="new">
           <option value="new">新規申請</option>
@@ -26,7 +26,7 @@ import { Select } from '@dads-ui/vue/select';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">グループ化</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">グループ化</h2>
       <div class="max-w-sm">
         <Select
           label="申請する手続き"
@@ -52,7 +52,7 @@ import { Select } from '@dads-ui/vue/select';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">エラー状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">エラー状態</h2>
       <div class="max-w-sm">
         <Select
           label="受け取り希望窓口"
@@ -70,7 +70,7 @@ import { Select } from '@dads-ui/vue/select';
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">無効状態</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">無効状態</h2>
       <div class="max-w-sm space-y-4">
         <Select label="対象年度" name="year-disabled" disabled default-value="2026">
           <option value="2025">2025年度</option>

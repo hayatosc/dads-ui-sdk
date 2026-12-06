@@ -26,7 +26,7 @@ export default function ModalDialogDemo() {
   return (
     <div className="space-y-8">
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">基本</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button
             variant="outline"
@@ -64,7 +64,7 @@ export default function ModalDialogDemo() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-bold text-dads-gray-800">内部スクロール</h2>
+        <h2 className="text-base font-bold text-solid-gray-800">内部スクロール</h2>
         <div className="flex flex-wrap items-center gap-4">
           <Button
             variant="outline"

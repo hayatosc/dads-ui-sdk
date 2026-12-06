@@ -21,7 +21,7 @@ const selectedDeliveryLabel = computed(() => deliveryLabels[deliveryMethod.value
 <template>
   <div class="space-y-8">
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">基本</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
       <ResourceList aria-label="受付窓口の概要">
         <ResourceListItem title="市民課 住民登録担当" heading-as="h3">
           <template #label>本庁舎1階</template>
@@ -32,7 +32,7 @@ const selectedDeliveryLabel = computed(() => deliveryLabels[deliveryMethod.value
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">リンク付き</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">リンク付き</h2>
       <ResourceList aria-label="手続き案内一覧">
         <ResourceListItem
           title="転入届の手続き案内"
@@ -74,7 +74,7 @@ const selectedDeliveryLabel = computed(() => deliveryLabels[deliveryMethod.value
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">チェックボックス選択</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">チェックボックス選択</h2>
       <ResourceList aria-label="印刷する様式の選択">
         <ResourceListItem
           v-model:checked="checkedChecklist"
@@ -101,7 +101,7 @@ const selectedDeliveryLabel = computed(() => deliveryLabels[deliveryMethod.value
     </section>
 
     <section class="space-y-3">
-      <h2 class="text-base font-bold text-dads-gray-800">ラジオボタン選択</h2>
+      <h2 class="text-base font-bold text-solid-gray-800">ラジオボタン選択</h2>
       <ResourceList aria-label="証明書の受け取り方法">
         <ResourceListItem
           v-model="deliveryMethod"
