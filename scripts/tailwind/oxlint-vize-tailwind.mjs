@@ -361,6 +361,11 @@ function parseTemplate(filename, bridge) {
   return result;
 }
 
+// Node 22, which runs oxlint's JS plugins, has no RegExp.escape.
+function escapeRegExp(value) {
+  return value.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+}
+
 function templateRule(name, rule) {
   return {
     meta: { ...rule.meta, fixable: undefined },
@@ -388,7 +393,7 @@ function templateRule(name, rule) {
           const [options = {}] = context.options;
           const ignore =
             name === 'no-unknown-classes' || name === portableUtilityRule
-              ? [...localClasses].map((value) => `^${RegExp.escape(value)}$`)
+              ? [...localClasses].map((value) => `^${escapeRegExp(value)}$`)
               : [];
           const reported = new Set();
           for (const { tag, sourceCode, callExpressions } of inputs) {
