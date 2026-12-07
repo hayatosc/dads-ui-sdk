@@ -12,19 +12,8 @@ Unofficial source-owned DADS component registry for React and Vue (Tailwind CSS 
 - `packages/cli` — The `dads` CLI (`init`, `add`) and the registry schema shared with `scripts/registry.ts`
 - `apps/docs` — Official catalogue, documentation site, and embedded React/Vue previews (TanStack Start, Fumadocs Core/MDX, Cloudflare Workers)
 
-## Commands
-
-- `nr dev` — Start the unified documentation and preview server (`apps/docs`)
-- `nr build` — Build the SSG catalogue, embedded previews, and registries (`/r/<framework>/`) for Cloudflare Workers
-- `nr fmt` — Format files with oxfmt
-- `nr check` — Type-check and lint
-- `nr test` — Run unit and component tests
-- `nr test:e2e` — Run Playwright E2E tests
-
 ## Conventions
 
-- Keep `packages/styles` and `packages/core` free of React and Vue dependencies.
-- Never add workspace-only dependencies to installed registry source.
 - Import another item only through its index (`../<item>`). Only contract tests may import `@dads-ui/testing`.
 - Shared code in `packages/styles`, `packages/core`, and the adapters' `field-parts`, `typed-attrs`, and `details-state` is bundled into each item that uses it (`scripts/registry-bundle.ts`); keep its modules to plain top-level declarations.
 - Do not weaken or suppress type/lint checks.
