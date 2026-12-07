@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 await test(
   'the installed theme rejects catalogue-only utilities in published sources',
@@ -73,12 +74,22 @@ type Diagnostic = {
   labels: { span: { line: number; column: number } }[];
 };
 
+const oxlintPreload = fileURLToPath(new URL('./oxlint-stdout-preload.mjs', import.meta.url));
+const oxlintVize = 'node_modules/oxlint-plugin-vize/bin/oxlint-vize';
+
+function pinnedNode(): string {
+  const found = spawnSync('mise', ['which', 'node'], { encoding: 'utf8' });
+  if (found.error) throw found.error;
+  if (found.status !== 0 || !found.stdout.trim()) throw new Error(found.stderr);
+  return found.stdout.trim();
+}
+
 function lint(...files: string[]): Diagnostic[] {
   const report = join(tmpdir(), `oxlint-report-${process.pid}-${Math.random().toString(16).slice(2)}.json`);
   const fd = openSync(report, 'w');
   const result = spawnSync(
-    'mise',
-    ['exec', '--', './node_modules/.bin/oxlint-vize', '-c', 'oxlint.config.ts', '-f', 'json', ...files],
+    pinnedNode(),
+    ['--import', oxlintPreload, oxlintVize, '-c', 'oxlint.config.ts', '-f', 'json', ...files],
     {
       stdio: ['ignore', fd, 'pipe'],
       encoding: 'utf8',
@@ -93,15 +104,12 @@ function lint(...files: string[]): Diagnostic[] {
   assert.equal(result.status, 1, `${stdout}${result.stderr}`);
   assert.equal(result.stderr, '', 'Oxlint must report violations without a failed lint phase');
   if (!stdout) throw new Error(result.stderr);
-  const runtime = spawnSync('mise', ['exec', '--', 'node', '-p', 'process.execPath+" "+process.version+" bun="+(process.versions.bun||"")'], {
-    encoding: 'utf8',
-  });
   let parsed: unknown;
   try {
     parsed = JSON.parse(stdout);
   } catch (error) {
     throw new Error(
-      `${error instanceof Error ? error.message : String(error)} bytes=${Buffer.byteLength(stdout)} status=${result.status} runtime=${JSON.stringify(runtime.stdout)} runtimeError=${JSON.stringify(runtime.stderr)} tail=${JSON.stringify(stdout.slice(-60))}`,
+      `${error instanceof Error ? error.message : String(error)} bytes=${Buffer.byteLength(stdout)} tail=${JSON.stringify(stdout.slice(-60))}`,
       { cause: error },
     );
   }
