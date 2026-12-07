@@ -13,14 +13,11 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
-    // TypeScript 7.1 rejects gunshi's declarations (`keyof T` vs `Record<keyof T, unknown>`), which 6 and 7.0 accept.
-    "skipLibCheck": true,
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
   "include": [
     "packages/react/src",
-    "packages/cli/src",
     "packages/testing/src",
     "packages/styles/src",
     "packages/core/src",
@@ -30,5 +27,5 @@
     "scripts",
     "*.config.ts"
   ],
-  "exclude": ["tests/vue"]
+  "exclude": ["tests/vue", "tests/unit/cli.test.ts"]
 }

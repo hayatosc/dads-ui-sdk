@@ -13,6 +13,7 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
+    // tsrs 7.1 rejects declarations from miniflare, wrangler, and fumadocs. The component workspace does not.
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node", "vite/client"],
