@@ -181,7 +181,7 @@ function assertKeepsSource(installed: string | undefined, path: string) {
 
 /** Files an item gets from code that several components share in this repository. */
 const bundledFile =
-  /^(?:dads-cn|presets\.styles|aria-disabled|typed-attrs|details-state)\.ts$|^field-parts(?:\.[a-z-]+)?\.tsx?$|^FieldParts\w*\.vue$/;
+  /^(?:dads-cn|presets\.styles|icons\.styles|aria-disabled|typed-attrs|details-state)\.ts$|^field-parts(?:\.[a-z-]+)?\.tsx?$|^FieldParts\w*\.vue$/;
 const ownFiles = (item: { files: readonly { path: string }[] }) =>
   item.files
     .map(({ path }) => path)
@@ -602,6 +602,17 @@ await test('Vue Accordion and Disclosure each install their own details-state he
   assert.ok(
     react.items.every(({ files }) => files.every(({ path }) => path !== 'details-state.ts')),
   );
+});
+
+await test('search-box and table-control install one shared search icon path', () => {
+  const source = text('packages/styles/src/icons.styles.ts');
+  for (const items of [react.items, vue.items]) {
+    for (const name of ['search-box', 'table-control']) {
+      const item = items.find((entry) => entry.name === name);
+      assert.ok(item, name);
+      assert.equal(fileOf(item, 'icons.styles.ts'), source, `${name} must copy icons.styles.ts`);
+    }
+  }
 });
 
 await test('Vue SearchBox installs its native scope and icon with its own field parts and the button', () => {

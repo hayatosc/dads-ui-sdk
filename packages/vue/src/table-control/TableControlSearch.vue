@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { normalizeClass, useId, useTemplateRef, type FormHTMLAttributes } from 'vue';
 import { cn } from '@dads-ui/styles/dads-cn';
+import { searchIconPath } from '@dads-ui/styles/icons';
 import { parts, styles } from '@dads-ui/styles/table-control';
 
 const props = defineProps<{
@@ -23,10 +24,7 @@ const input = useTemplateRef<HTMLInputElement>('input');
   >
     <label :for="inputId" :class="styles.field">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="m21 20.5-6-6a7.4 7.4 0 0 0 1.9-5A7.4 7.4 0 0 0 9.5 2 7.5 7.5 0 1 0 14 15.5l6 6 1-1ZM3.5 9.5a6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6-6 6 0 0 1-6-6Z"
-          fill="currentColor"
-        />
+        <path :d="searchIconPath" fill="currentColor" />
       </svg>
       <span :class="parts.span">{{ label }}</span>
       <input :id="inputId" ref="input" type="search" name="q" placeholder="キーワード" />
