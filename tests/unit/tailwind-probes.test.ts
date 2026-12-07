@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -74,20 +74,26 @@ type Diagnostic = {
 };
 
 function lint(...files: string[]): Diagnostic[] {
+  const report = join(tmpdir(), `oxlint-report-${process.pid}-${Math.random().toString(16).slice(2)}.json`);
+  const fd = openSync(report, 'w');
   const result = spawnSync(
     'mise',
     ['exec', '--', './node_modules/.bin/oxlint-vize', '-c', 'oxlint.config.ts', '-f', 'json', ...files],
     {
+      stdio: ['ignore', fd, 'pipe'],
       encoding: 'utf8',
       maxBuffer: 4 * 1024 * 1024,
     },
   );
+  closeSync(fd);
+  const stdout = readFileSync(report, 'utf8');
+  rmSync(report);
   if (result.error) throw result.error;
   assert.equal(result.signal, null, result.stderr);
-  assert.equal(result.status, 1, `${result.stdout}${result.stderr}`);
+  assert.equal(result.status, 1, `${stdout}${result.stderr}`);
   assert.equal(result.stderr, '', 'Oxlint must report violations without a failed lint phase');
-  if (!result.stdout) throw new Error(result.stderr);
-  const parsed: unknown = JSON.parse(result.stdout);
+  if (!stdout) throw new Error(result.stderr);
+  const parsed: unknown = JSON.parse(stdout);
   assert.ok(parsed && typeof parsed === 'object' && 'diagnostics' in parsed);
   assert.ok(Array.isArray(parsed.diagnostics));
   return parsed.diagnostics.filter(isDiagnostic);
