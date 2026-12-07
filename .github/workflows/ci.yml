@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: pnpm install --frozen-lockfile
+      - name: Write the gitignored docs types that check imports
+        working-directory: apps/docs
+        run: |
+          set -euo pipefail
+          bunx fumadocs-mdx
+          bunx vite dev &
+          pid=$!
+          for _ in $(seq 1 40); do
+            if [ -f src/routeTree.gen.ts ]; then
+              kill "$pid"
+              wait "$pid" || true
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "src/routeTree.gen.ts was not written" >&2
+          kill "$pid" || true
+          exit 1
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run check
+      - run: bun run test
