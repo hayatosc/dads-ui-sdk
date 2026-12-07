@@ -10,15 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 12.16.1
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
+      - uses: jdx/mise-action@v2
       - run: pnpm install --frozen-lockfile
       - name: Write the gitignored docs types that check imports
         working-directory: apps/docs

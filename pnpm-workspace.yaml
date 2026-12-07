@@ -9,5 +9,3 @@ minimumReleaseAgeExclude:
   - fumadocs-core@16.19.9
   - fumadocs-mdx@15.6.5
   - lucide-react@1.87.0
-patchedDependencies:
-  oxlint-plugin-vize@0.812.0: patches/oxlint-plugin-vize@0.812.0.patch

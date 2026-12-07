@@ -162,9 +162,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  oxlint-plugin-vize@0.812.0: 61e8a190c6f652e13b240111031dedb29cb04a8a5071e96329118e75b3669e7d
-
 importers:
 
   .:
@@ -265,7 +262,7 @@ importers:
         version: 1.95.0
       oxlint-plugin-vize:
         specifier: 0.812.0
-        version: 0.812.0(patch_hash=61e8a190c6f652e13b240111031dedb29cb04a8a5071e96329118e75b3669e7d)
+        version: 0.812.0
       playwright:
         specifier: 1.65.1
         version: 1.65.1
@@ -6645,7 +6642,7 @@ snapshots:
       '@oxfmt/binding-win32-ia32-msvc': 0.80.0
       '@oxfmt/binding-win32-x64-msvc': 0.80.0
 
-  oxlint-plugin-vize@0.812.0(patch_hash=61e8a190c6f652e13b240111031dedb29cb04a8a5071e96329118e75b3669e7d):
+  oxlint-plugin-vize@0.812.0:
     dependencies:
       '@oxlint/plugins': 1.78.0
     optionalDependencies:
