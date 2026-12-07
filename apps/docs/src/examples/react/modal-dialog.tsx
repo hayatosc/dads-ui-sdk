@@ -7,7 +7,7 @@ import { cn } from 'cn';
 const secondaryClass = cn(
   'min-h-11 px-4',
   'rounded-8 border border-current',
-  'font-bold text-(--color-key-800)',
+  'font-bold text-key-800',
 );
 
 export default function ModalDialogExample() {
@@ -47,7 +47,7 @@ export default function ModalDialogExample() {
               </button>
               <button
                 type="button"
-                className="min-h-11 rounded-8 bg-(--color-key-800) px-4 font-bold text-white"
+                className="min-h-11 rounded-8 bg-key-800 px-4 font-bold text-white"
                 onClick={() => {
                   setDraft('');
                   setOpen(false);
