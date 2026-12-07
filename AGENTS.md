@@ -29,3 +29,9 @@ Unofficial source-owned DADS component registry for React and Vue (Tailwind CSS 
 - Shared code in `packages/styles`, `packages/core`, and the adapters' `field-parts`, `typed-attrs`, and `details-state` is bundled into each item that uses it (`scripts/registry-bundle.ts`); keep its modules to plain top-level declarations.
 - Do not weaken or suppress type/lint checks.
 - Write repository documentation and code comments in English.
+
+## Rules
+
+| Rule                                                                                                                                                                                                                | Enforced by                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| A custom `dads-*-before` / `dads-*-after` variant, or an arbitrary `::before` / `::after` selector, shares its class list with `dads-content-empty` or a Tailwind `before:` / `after:` utility on that same element | `tests/unit/pseudo-content.test.ts` |
