@@ -61,70 +61,148 @@ function variantSides(css: string) {
   return variants.sort((a, b) => b.name.length - a.name.length);
 }
 
-function subjectOf(token: string, side: Side) {
-  const head = token.slice(0, token.lastIndexOf(`::${side}`));
-  const cut = Math.max(
-    head.lastIndexOf('>'),
-    head.lastIndexOf('+'),
-    head.lastIndexOf('~'),
-    head.lastIndexOf('_'),
-    head.lastIndexOf(' '),
+type Placement = { key: string; modifiers: readonly string[] };
+
+function segmentsOf(token: string) {
+  const parts: string[] = [];
+  let current = '';
+  let brackets = 0;
+  let parens = 0;
+  for (const char of token) {
+    if (char === ':' && brackets === 0 && parens === 0) {
+      parts.push(current);
+      current = '';
+      continue;
+    }
+    current += char;
+    if (char === '[') brackets += 1;
+    else if (char === ']' && brackets > 0) brackets -= 1;
+    else if (char === '(') parens += 1;
+    else if (char === ')' && parens > 0) parens -= 1;
+  }
+  if (current) parts.push(current);
+  return parts;
+}
+
+function isContentSegment(segment: string) {
+  return (
+    segment === 'dads-content-empty' ||
+    segment === 'content-empty' ||
+    segment === 'content-none' ||
+    segment.startsWith('content-[') ||
+    segment.startsWith("content-'") ||
+    segment.startsWith('[content:')
   );
-  const subject = head
-    .slice(cut + 1)
-    .replace(/\[[^\]]*\]/gu, '')
-    .replace(/:+[\w-]+(?:\([^)]*\))?/gu, '')
-    .replace(/[^a-zA-Z&_-]/gu, '');
-  return subject || '&';
 }
 
-function setsContent(token: string) {
-  return /content-empty|content-none|content-\[|content-'/u.test(token);
+function stripPseudos(value: string) {
+  let out = '';
+  let index = 0;
+  while (index < value.length) {
+    if (value[index] === ':' && value[index + 1] !== ':') {
+      index += 1;
+      while (index < value.length && /[\w-]/u.test(value[index] ?? '')) index += 1;
+      if (value[index] === '(') {
+        let depth = 1;
+        index += 1;
+        while (index < value.length && depth > 0) {
+          if (value[index] === '(') depth += 1;
+          else if (value[index] === ')') depth -= 1;
+          index += 1;
+        }
+      }
+      continue;
+    }
+    out += value[index] ?? '';
+    index += 1;
+  }
+  return out;
 }
 
-function automaticSide(token: string): Side | undefined {
-  if (token.includes('::')) return undefined;
-  const auto = /(?:^|:)(before|after):/u.exec(token);
-  return auto?.[1] === 'before' || auto?.[1] === 'after' ? auto[1] : undefined;
+function selectorKey(segment: string, side: Side) {
+  const inner = segment.startsWith('[') && segment.endsWith(']') ? segment.slice(1, -1) : segment;
+  const at = inner.lastIndexOf(`::${side}`);
+  const head = at >= 0 ? inner.slice(0, at) : inner;
+  const body = head.includes('&') ? head.slice(head.lastIndexOf('&')) : head;
+  const path = stripPseudos(body).replace(/\s+/gu, '');
+  return `${path || body}::${side}`;
+}
+
+function isSelfPath(key: string) {
+  const path = key.slice(0, key.lastIndexOf('::'));
+  return path.startsWith('&') && path.slice(1).replace(/\[[^\]]*\]/gu, '') === '';
+}
+
+function modifiersOf(parts: readonly string[], ignored: readonly string[]) {
+  return parts
+    .slice(0, -1)
+    .filter((part) => part !== 'before' && part !== 'after' && !ignored.includes(part))
+    .toSorted((left, right) => left.localeCompare(right));
+}
+
+function covers(have: readonly Placement[], key: string, modifiers: readonly string[]) {
+  return have.some(
+    (entry) =>
+      entry.key === key && entry.modifiers.every((modifier) => modifiers.includes(modifier)),
+  );
 }
 
 function missingContent(classText: string, variants: readonly Variant[]) {
   const tokens = classText.split(/\s+/u).filter(Boolean);
-  const automatic = new Set<Side>();
-  const contentOnVariant = new Set<string>();
-  const contentOnSubject = new Set<string>();
+  const content: Placement[] = [];
+  const automatic: Placement[] = [];
   const needs: Array<{ key: string; sample: string }> = [];
   for (const token of tokens) {
-    const side = automaticSide(token);
-    if (side) automatic.add(side);
-    if (!setsContent(token)) continue;
-    const variant = variants.find((entry) => new RegExp(`(?:^|:)${entry.name}:`, 'u').test(token));
-    if (variant) contentOnVariant.add(variant.name);
-    else if (token.includes('::before') || token.includes('::after')) {
-      const pseudo: Side = token.includes('::after') ? 'after' : 'before';
-      contentOnSubject.add(`${subjectOf(token, pseudo)}::${pseudo}`);
+    const parts = segmentsOf(token);
+    const side = parts.some((part) => part.includes('::'))
+      ? undefined
+      : parts.find((part) => part === 'before' || part === 'after');
+    if (side === 'before' || side === 'after')
+      automatic.push({ key: side, modifiers: modifiersOf(parts, []) });
+    if (!parts.some(isContentSegment)) continue;
+    const variant = variants.find((entry) => parts.includes(entry.name));
+    if (variant)
+      content.push({
+        key: `variant:${variant.name}`,
+        modifiers: modifiersOf(parts, [variant.name]),
+      });
+    else {
+      const segment = parts.find((part) => part.includes('::before') || part.includes('::after'));
+      if (!segment) continue;
+      const pseudo: Side = segment.includes('::after') ? 'after' : 'before';
+      content.push({
+        key: `selector:${selectorKey(segment, pseudo)}`,
+        modifiers: modifiersOf(parts, [segment]),
+      });
     }
   }
   const seen = new Set<string>();
   for (const token of tokens) {
-    const variant = variants.find((entry) => new RegExp(`(?:^|:)${entry.name}:`, 'u').test(token));
+    const parts = segmentsOf(token);
+    const variant = variants.find((entry) => parts.includes(entry.name));
     if (variant) {
-      const key = `variant:${variant.name}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const modifiers = modifiersOf(parts, [variant.name]);
+      const signature = `variant:${variant.name}|${modifiers.join(',')}`;
+      if (seen.has(signature)) continue;
+      seen.add(signature);
       const covered =
-        contentOnVariant.has(variant.name) || (variant.self && automatic.has(variant.side));
+        covers(content, `variant:${variant.name}`, modifiers) ||
+        (variant.self && covers(automatic, variant.side, modifiers));
       if (!covered) needs.push({ key: variant.name, sample: token });
       continue;
     }
-    if (!token.includes('::before') && !token.includes('::after')) continue;
-    const side: Side = token.includes('::after') ? 'after' : 'before';
-    const subject = `${subjectOf(token, side)}::${side}`;
-    if (seen.has(subject)) continue;
-    seen.add(subject);
+    const segment = parts.find((part) => part.includes('::before') || part.includes('::after'));
+    if (!segment) continue;
+    const side: Side = segment.includes('::after') ? 'after' : 'before';
+    const key = selectorKey(segment, side);
+    const modifiers = modifiersOf(parts, [segment]);
+    const signature = `selector:${key}|${modifiers.join(',')}`;
+    if (seen.has(signature)) continue;
+    seen.add(signature);
     const covered =
-      contentOnSubject.has(subject) || (subject.startsWith('&::') && automatic.has(side));
-    if (!covered) needs.push({ key: subject, sample: token });
+      covers(content, `selector:${key}`, modifiers) ||
+      (isSelfPath(key) && covers(automatic, side, modifiers));
+    if (!covered) needs.push({ key, sample: token });
   }
   return needs.map(
     (need) =>
@@ -305,4 +383,36 @@ await test('custom and arbitrary pseudos set content, and the c059d16 strings do
   );
   assert.equal(borrowed.length, 1);
   assert.match(borrowed[0] ?? '', /dads-focus-after/);
+  const nested = missingContent(
+    '[&>button::after]:absolute [&>div>button::after]:dads-content-empty',
+    variants,
+  );
+  assert.equal(nested.length, 1);
+  assert.match(nested[0] ?? '', /&>button::after/);
+  const attributed = missingContent('[&>[data-marker]::after]:absolute after:block', variants);
+  assert.equal(attributed.length, 1);
+  assert.match(attributed[0] ?? '', /&>\[data-marker\]::after/);
+  const hidden = missingContent(
+    'dads-focus-after:[--label:content-none] dads-focus-after:absolute',
+    variants,
+  );
+  assert.equal(hidden.length, 1);
+  assert.match(hidden[0] ?? '', /dads-focus-after/);
+  const hoverOnly = missingContent(
+    'dads-focus-after:absolute hover:dads-focus-after:dads-content-empty',
+    variants,
+  );
+  assert.equal(hoverOnly.length, 1);
+  assert.match(hoverOnly[0] ?? '', /dads-focus-after:absolute/);
+  assert.deepEqual(
+    missingContent(
+      'hover:dads-focus-after:absolute hover:dads-focus-after:dads-content-empty',
+      variants,
+    ),
+    [],
+  );
+  assert.deepEqual(
+    missingContent('[&>button::after]:absolute [&>button::after]:dads-content-empty', variants),
+    [],
+  );
 });
