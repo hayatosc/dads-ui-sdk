@@ -79,7 +79,7 @@ function lint(...files: string[]): Diagnostic[] {
     ['-c', 'oxlint.config.ts', '-f', 'json', ...files],
     {
       encoding: 'utf8',
-      maxBuffer: 4 * 1024 * 1024,
+      maxBuffer: 32 * 1024 * 1024,
     },
   );
   if (result.error) throw result.error;
