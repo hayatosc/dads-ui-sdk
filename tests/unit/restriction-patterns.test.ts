@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
+
+// `bun test` can answer a bare `node` spawn with Bun, and Bun accepts `(?i:)` groups.
+const node = spawnSync('/usr/bin/which', ['node'], { encoding: 'utf8' }).stdout.trim();
 import {
   componentRestrictions,
   foundationsRestrictions,
@@ -13,7 +16,7 @@ const patterns = [...restrictions, ...componentRestrictions, ...foundationsRestr
 
 await test('restriction patterns compile where oxlint runs JS plugins', () => {
   const result = spawnSync(
-    'node',
+    node,
     [
       '--input-type=module',
       '-e',
