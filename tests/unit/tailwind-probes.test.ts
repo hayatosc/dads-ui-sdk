@@ -93,7 +93,18 @@ function lint(...files: string[]): Diagnostic[] {
   assert.equal(result.status, 1, `${stdout}${result.stderr}`);
   assert.equal(result.stderr, '', 'Oxlint must report violations without a failed lint phase');
   if (!stdout) throw new Error(result.stderr);
-  const parsed: unknown = JSON.parse(stdout);
+  const runtime = spawnSync('mise', ['exec', '--', 'node', '-p', 'process.execPath+" "+process.version+" bun="+(process.versions.bun||"")'], {
+    encoding: 'utf8',
+  });
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stdout);
+  } catch (error) {
+    throw new Error(
+      `${error instanceof Error ? error.message : String(error)} bytes=${Buffer.byteLength(stdout)} status=${result.status} runtime=${JSON.stringify(runtime.stdout)} runtimeError=${JSON.stringify(runtime.stderr)} tail=${JSON.stringify(stdout.slice(-60))}`,
+      { cause: error },
+    );
+  }
   assert.ok(parsed && typeof parsed === 'object' && 'diagnostics' in parsed);
   assert.ok(Array.isArray(parsed.diagnostics));
   return parsed.diagnostics.filter(isDiagnostic);
