@@ -1,14 +1,14 @@
-import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { runOxlintVize } from '../../scripts/tailwind/oxlint-report.mjs';
 
 await test(
   'the installed theme rejects catalogue-only utilities in published sources',
   { timeout: 120_000 },
-  () => {
+  async () => {
     const react = mkdtempSync(join('packages/react/src', 'tailwind-probe-'));
     const vue = mkdtempSync(join('packages/vue/src', 'tailwind-probe-'));
     const styles = mkdtempSync(join('packages/styles/src', 'tailwind-probe-'));
@@ -33,7 +33,7 @@ await test(
         `export const labelClass = '${candidate}';\nexport const bodyClass = 'dads-card__content bg-key-900';`,
       );
       writeFileSync(paths[3], jsx);
-      const diagnostics = lint(...paths);
+      const diagnostics = await lint(...paths);
       assert.equal(diagnostics.length, 6, JSON.stringify(diagnostics));
       const marker = diagnostics.filter(({ message }) => message.includes('dads-card__content'));
       assert.deepEqual(marker.map(({ code }) => code).sort(), [
@@ -73,17 +73,8 @@ type Diagnostic = {
   labels: { span: { line: number; column: number } }[];
 };
 
-function lint(...files: string[]): Diagnostic[] {
-  const result = spawnSync(
-    './node_modules/.bin/oxlint-vize',
-    ['-c', 'oxlint.config.ts', '-f', 'json', ...files],
-    {
-      encoding: 'utf8',
-      maxBuffer: 4 * 1024 * 1024,
-    },
-  );
-  if (result.error) throw result.error;
-  assert.equal(result.signal, null, result.stderr);
+async function lint(...files: string[]): Promise<Diagnostic[]> {
+  const result = await runOxlintVize(['-c', 'oxlint.config.ts', '-f', 'json', ...files]);
   assert.equal(result.status, 1, `${result.stdout}${result.stderr}`);
   assert.equal(result.stderr, '', 'Oxlint must report violations without a failed lint phase');
   if (!result.stdout) throw new Error(result.stderr);
@@ -177,7 +168,7 @@ function assertRules(diagnostics: Diagnostic[], file: string, line: number, sour
 await test(
   'Oxlint rejects Tailwind violations in JSX, Vue scripts and Vue templates',
   { timeout: 120_000 },
-  () => {
+  async () => {
     const directory = mkdtempSync(join(tmpdir(), 'dads-tailwind-probe-'));
     const jsx = join(directory, 'probe.tsx');
     const recipe = join(directory, 'probe.styles.ts');
@@ -665,7 +656,7 @@ await test(
       ].join('\n'),
     );
     try {
-      const diagnostics = lint(
+      const diagnostics = await lint(
         appendJoin,
         gapJsx,
         gapVue,

@@ -1,0 +1,48 @@
+diff --git a/dist/cli.mjs b/dist/cli.mjs
+index 601f11cce67787c99a850b0a900c20d35d233a1b..a818910262de61f5a21ef4ce3502c3492d668a88 100644
+--- a/dist/cli.mjs
++++ b/dist/cli.mjs
+@@ -1535,6 +1535,43 @@ function skippedHtml(original, error) {
+ //#region src/cli/process.ts
+ /** Retain the actual child packet, including buffered bytes on stream/spawn failure. */
+ function runOxlint(executable, args, cwd) {
++	// Bun's pipe implementation drops the tail of a large oxlint report. A file keeps every byte.
++	if (typeof Bun !== "undefined" && typeof Bun.spawn === "function" && typeof Bun.file === "function") {
++		return (async () => {
++			const outPath = path.join(os.tmpdir(), `oxlint-stdout-${randomUUID()}`);
++			const proc = Bun.spawn([executable, ...args], {
++				cwd,
++				stdin: "ignore",
++				stdout: Bun.file(outPath),
++				stderr: "pipe"
++			});
++			const [errBuf, status] = await Promise.all([
++				new Response(proc.stderr).arrayBuffer(),
++				proc.exited
++			]);
++			const stdoutBytes = fs.readFileSync(outPath);
++			fs.rmSync(outPath, { force: true });
++			const stderrBytes = Buffer.from(errBuf);
++			return {
++				status,
++				stdout: stdoutBytes.toString("utf8"),
++				rawStdout: stdoutBytes,
++				rawStderr: stderrBytes,
++				stderr: stderrBytes.toString("utf8"),
++				observation: {
++					executable,
++					args: [...args],
++					cwd,
++					status,
++					signal: null,
++					error: null,
++					stdoutBytes,
++					stderrBytes,
++					environment: presentationContext()
++				}
++			};
++		})();
++	}
+ 	return new Promise((resolve) => {
+ 		const child = spawn(executable, args, {
+ 			cwd,
