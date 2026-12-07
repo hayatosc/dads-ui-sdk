@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
+import { nodeBinary } from './node-binary.ts';
 
-// `bun test` can answer a bare `node` spawn with Bun, and Bun accepts `(?i:)` groups.
-const node = spawnSync('/usr/bin/which', ['node'], { encoding: 'utf8' }).stdout.trim();
+const node = nodeBinary();
 import {
   componentRestrictions,
   foundationsRestrictions,

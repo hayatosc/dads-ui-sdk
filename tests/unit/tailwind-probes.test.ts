@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { nodeBinary, pathWithNode } from './node-binary.ts';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -79,6 +80,7 @@ function lint(...files: string[]): Diagnostic[] {
     ['-c', 'oxlint.config.ts', '-f', 'json', ...files],
     {
       encoding: 'utf8',
+      env: pathWithNode(nodeBinary()),
       maxBuffer: 32 * 1024 * 1024,
     },
   );
