@@ -22,18 +22,12 @@ const cssNamedColors = `
 `
   .trim()
   .split(/\s+/);
-// Node, which runs oxlint's JS plugins, rejects `(?i:)` groups. Character classes match the same text.
-const letters = (source) =>
-  source.replaceAll(/[A-Za-z]/g, (letter) => `[${letter.toLowerCase()}${letter.toUpperCase()}]`);
-const literalColorFunction = letters(
-  'rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk',
-);
+const literalColorFunction =
+  'rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk';
 const arbitraryValueStart = '(?:^|:)!?(?:[\\w-]+-[\\[(]|\\[[\\w-]+:)';
 const colorValueBoundary = '[_(:,/]';
 const colorValueEnd = '(?=!important|[_\\],)/]|$)';
-const hexDigit = '[0-9a-fA-F]';
-const namedColors = cssNamedColors.map((name) => letters(name)).join('|');
-const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?:#(?:${hexDigit}{8}|${hexDigit}{6}|${hexDigit}{4}|${hexDigit}{3})|${namedColors})${colorValueEnd}|(?:${literalColorFunction})\\(`;
+const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${cssNamedColors.join('|')})${colorValueEnd}|(?:${literalColorFunction})\\()`;
 
 // Values of the official DADS font sizes (rem) and line heights.
 const fontSizes = [14, 16, 17, 18, 20, 22, 24, 26, 28, 32, 36, 45, 48, 57, 64].map((px) => px / 16);
@@ -56,19 +50,21 @@ export const restrictions = [
     pattern: '(?:^|:)!?(?:\\[--|dark:)',
   },
   {
-    pattern: `(?:^|:)!?(?:transition-all!?$|\\[(?:${letters('transition')}):)`,
+    pattern: '(?:^|:)!?(?:transition-all!?$|\\[(?i:transition):)',
   },
   {
-    pattern: `(?:^|:)!?(?:transition-\\[|\\[(?:${letters('transition-property')}):)_*(?:${letters('initial')}|${letters('unset')})_*(?:!important)?\\]!?$`,
+    pattern:
+      '(?:^|:)!?(?:transition-\\[|\\[(?i:transition-property):)_*(?i:initial|unset)_*(?:!important)?\\]!?$',
   },
   {
-    pattern: `(?:^|:)!?(?:transition-\\[|transition-\\(|\\[(?:${letters('transition-property')}):)_*(?:[^\\]]*,_*)?${letters('all')}(?=[_,!\\]\\)])`,
+    pattern:
+      '(?:^|:)!?(?:transition-\\[|transition-\\(|\\[(?i:transition-property):)_*(?:[^\\]]*,_*)?(?i:all)(?=[_,!\\]\\)])',
   },
   {
     pattern: '(?:^|:)!?font-(?:\\[(?!inherit\\])|\\()',
   },
   {
-    pattern: `(?:^|:)!?\\[(?:${letters('font')}(?:-${letters('weight')}|-${letters('family')})?):(?!inherit\\])`,
+    pattern: '(?:^|:)!?\\[(?i:font(?:-weight|-family)?):(?!inherit\\])',
   },
   {
     pattern: '(?:^|:)!?animate-(?:bounce|ping|pulse|spin)!?$',

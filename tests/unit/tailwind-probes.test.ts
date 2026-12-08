@@ -1,10 +1,9 @@
 import { spawnSync } from 'node:child_process';
-import { closeSync, mkdtempSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 
 await test(
   'the installed theme rejects catalogue-only utilities in published sources',
@@ -74,45 +73,21 @@ type Diagnostic = {
   labels: { span: { line: number; column: number } }[];
 };
 
-const oxlintPreload = fileURLToPath(new URL('./oxlint-stdout-preload.mjs', import.meta.url));
-const oxlintVize = 'node_modules/oxlint-plugin-vize/bin/oxlint-vize';
-
-function pinnedNode(): string {
-  const found = spawnSync('mise', ['which', 'node'], { encoding: 'utf8' });
-  if (found.error) throw found.error;
-  if (found.status !== 0 || !found.stdout.trim()) throw new Error(found.stderr);
-  return found.stdout.trim();
-}
-
 function lint(...files: string[]): Diagnostic[] {
-  const report = join(tmpdir(), `oxlint-report-${process.pid}-${Math.random().toString(16).slice(2)}.json`);
-  const fd = openSync(report, 'w');
   const result = spawnSync(
-    pinnedNode(),
-    ['--import', oxlintPreload, oxlintVize, '-c', 'oxlint.config.ts', '-f', 'json', ...files],
+    './node_modules/.bin/oxlint-vize',
+    ['-c', 'oxlint.config.ts', '-f', 'json', ...files],
     {
-      stdio: ['ignore', fd, 'pipe'],
       encoding: 'utf8',
       maxBuffer: 4 * 1024 * 1024,
     },
   );
-  closeSync(fd);
-  const stdout = readFileSync(report, 'utf8');
-  rmSync(report);
   if (result.error) throw result.error;
   assert.equal(result.signal, null, result.stderr);
-  assert.equal(result.status, 1, `${stdout}${result.stderr}`);
+  assert.equal(result.status, 1, `${result.stdout}${result.stderr}`);
   assert.equal(result.stderr, '', 'Oxlint must report violations without a failed lint phase');
-  if (!stdout) throw new Error(result.stderr);
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(stdout);
-  } catch (error) {
-    throw new Error(
-      `${error instanceof Error ? error.message : String(error)} bytes=${Buffer.byteLength(stdout)} tail=${JSON.stringify(stdout.slice(-60))}`,
-      { cause: error },
-    );
-  }
+  if (!result.stdout) throw new Error(result.stderr);
+  const parsed: unknown = JSON.parse(result.stdout);
   assert.ok(parsed && typeof parsed === 'object' && 'diagnostics' in parsed);
   assert.ok(Array.isArray(parsed.diagnostics));
   return parsed.diagnostics.filter(isDiagnostic);
