@@ -25,27 +25,32 @@ const allowed = [
   'bg-black/10',
 ];
 
-await test('official utilities replace variable spellings that survived the token migration', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'dads-token-utilities-'));
-  const broken = join(directory, 'broken.tsx');
-  const kept = join(directory, 'kept.tsx');
-  writeFileSync(
-    broken,
-    `export const probe = <div className="${historical.map(([name]) => name).join(' ')}" />;\n`,
-  );
-  writeFileSync(kept, `export const probe = <div className="${allowed.join(' ')}" />;\n`);
-  try {
-    const messages = restrictedMessages(broken);
-    for (const [name, fix] of historical)
-      assert.ok(
-        messages.some((message) => message.includes(fix)),
-        `${name} must name ${fix}. Got: ${messages.join(' | ')}`,
-      );
-    assert.deepEqual(restrictedMessages(kept), []);
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
-  }
-});
+await test(
+  'official utilities replace variable spellings that survived the token migration',
+  // oxlint-vize's first run on CI exceeds node:test's 5s default, same as the other class probes.
+  { timeout: 120_000 },
+  () => {
+    const directory = mkdtempSync(join(tmpdir(), 'dads-token-utilities-'));
+    const broken = join(directory, 'broken.tsx');
+    const kept = join(directory, 'kept.tsx');
+    writeFileSync(
+      broken,
+      `export const probe = <div className="${historical.map(([name]) => name).join(' ')}" />;\n`,
+    );
+    writeFileSync(kept, `export const probe = <div className="${allowed.join(' ')}" />;\n`);
+    try {
+      const messages = restrictedMessages(broken);
+      for (const [name, fix] of historical)
+        assert.ok(
+          messages.some((message) => message.includes(fix)),
+          `${name} must name ${fix}. Got: ${messages.join(' | ')}`,
+        );
+      assert.deepEqual(restrictedMessages(kept), []);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  },
+);
 
 function restrictedMessages(file: string) {
   const result = spawnSync(
