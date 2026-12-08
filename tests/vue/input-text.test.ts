@@ -812,6 +812,11 @@ test.each(
       ),
     );
     const input = nativeInput(view.getByRole('textbox').element());
+    // Vue ignores a listener attached in the same Date.now() millisecond as the event.
+    const mountedAt = Date.now();
+    while (Date.now() === mountedAt) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 1));
+    }
     const form = input.form;
     if (!form) throw new Error('Expected a native form');
     input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
