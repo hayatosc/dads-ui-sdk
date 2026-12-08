@@ -75,8 +75,8 @@ type Diagnostic = {
 
 function lint(...files: string[]): Diagnostic[] {
   const result = spawnSync(
-    'mise',
-    ['exec', '--', './node_modules/.bin/oxlint-vize', '-c', 'oxlint.config.ts', '-f', 'json', ...files],
+    './node_modules/.bin/oxlint-vize',
+    ['-c', 'oxlint.config.ts', '-f', 'json', ...files],
     {
       encoding: 'utf8',
       maxBuffer: 4 * 1024 * 1024,

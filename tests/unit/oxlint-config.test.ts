@@ -51,8 +51,8 @@ export default defineConfig({
       );
 
       const result = spawnSync(
-        'mise',
-        ['exec', '--', resolve('node_modules/.bin/oxlint'), '-c', 'oxlint.config.ts', '-f', 'json'],
+        resolve('node_modules/.bin/oxlint'),
+        ['-c', 'oxlint.config.ts', '-f', 'json'],
         { cwd: app, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 },
       );
       if (result.error) throw result.error;
