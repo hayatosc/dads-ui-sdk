@@ -92,6 +92,22 @@ export const restrictions = [
     message: 'Use the DADS elevation scale (shadow-1 to shadow-8).',
   },
   {
+    pattern:
+      '(?:^|:)!?(?:bg|text|border|divide|ring|outline|decoration|fill|stroke|accent|caret|placeholder|from|via|to|shadow)-(?:\\(--color-[\\w-]+\\)|\\[var\\(--color-[\\w-]+\\)\\])!?$',
+    message:
+      'Use the official DADS color utility (such as bg-key-800 or text-solid-gray-800) instead of a --color-* variable.',
+  },
+  {
+    pattern: '(?:^|:)!?\\[box-shadow:var\\(--elevation-(\\d)\\)\\]!?$',
+    message: 'Use shadow-$1 instead of [box-shadow:var(--elevation-$1)].',
+  },
+  {
+    pattern:
+      '(?:^|:)!?rounded(?:-(?:[tbes]|ss|se|es|ee|tl|tr|bl|br))?-(?:\\(--(?:dads-radius|border-radius)-[\\w-]+\\)|\\[var\\(--(?:dads-radius|border-radius)-[\\w-]+\\)\\])!?$',
+    message:
+      'Use the DADS radius scale (rounded-4 to rounded-32, or rounded-full) instead of a radius token variable.',
+  },
+  {
     pattern: `(?:^|:)!?${colorUtility}-(?:${tailwindPalettes})`,
     message: 'Use the DADS colors (such as key-900, solid-gray-800 and blue-1000).',
   },

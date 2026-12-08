@@ -18,7 +18,7 @@ export const styles = {
   dialog: cn(
     'box-border flex w-fit shrink-0 flex-col gap-y-3',
     'min-h-0 max-w-full min-w-[min(30rem,calc(100cqw-2rem))] rounded-8 border border-solid',
-    'border-black bg-white [box-shadow:var(--elevation-3)]',
+    'border-black bg-white shadow-3',
     'text-solid-gray-800 scheme-light',
     '[dialog[data-scroll=inner]_&]:shrink',
     '[dialog[data-scroll=inner]_&]:scrollbar-thin',

@@ -6,7 +6,7 @@ import { cn } from 'cn';
 const secondaryClass = cn(
   'min-h-11 px-4',
   'rounded-8 border border-current',
-  'font-bold text-(--color-key-800)',
+  'font-bold text-key-800',
 );
 const open = ref(false);
 const draft = ref('窓口の受付時間を確認する');
@@ -45,7 +45,7 @@ function deleteDraft() {
           <button type="button" :class="secondaryClass" @click="open = false">キャンセル</button>
           <button
             type="button"
-            class="min-h-11 rounded-8 bg-(--color-key-800) px-4 font-bold text-white"
+            class="min-h-11 rounded-8 bg-key-800 px-4 font-bold text-white"
             @click="deleteDraft"
           >
             消去する

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // TypeScript 7.1 rejects gunshi's declarations (TS2344, `keyof T` vs `Record<keyof T, unknown>`). 6 and 7.0 accept them. Do not copy this flag into another config.
+    "skipLibCheck": true
+  },
+  "include": ["src", "../../tests/unit/cli.test.ts"],
+  "exclude": []
+}

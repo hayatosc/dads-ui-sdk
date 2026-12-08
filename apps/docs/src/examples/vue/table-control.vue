@@ -62,7 +62,7 @@ function selectSize(value: number) {
       <caption class="pb-2 text-start text-xl font-bold">
         手続別の担当窓口一覧
       </caption>
-      <thead class="bg-(--color-neutral-solid-gray-100)">
+      <thead class="bg-solid-gray-100">
         <tr>
           <th scope="col">手続名</th>
           <th scope="col">担当窓口</th>

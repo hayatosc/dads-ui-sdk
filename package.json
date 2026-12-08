@@ -12,7 +12,7 @@
     "build": "bun run --cwd apps/docs build",
     "tokens": "bun scripts/tokens.ts",
     "fmt": "oxfmt",
-    "check": "tsrs --fast --noEmit && bun run --cwd packages/vue typecheck && bun run --cwd apps/docs typecheck && bun run lint",
+    "check": "tsrs --fast --noEmit && tsrs --fast --noEmit -p packages/cli/tsconfig.json && bun run --cwd packages/vue typecheck && bun run --cwd apps/docs typecheck && bun run lint",
     "lint": "TSRS_FAST=1 oxlint-vize -c oxlint.config.ts --deny-warnings --format stylish apps/docs/src packages scripts tests *.ts",
     "test": "bun test && bun run vitest run",
     "test:e2e": "bun run build && bun run playwright test"
