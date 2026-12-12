@@ -72,7 +72,7 @@ export function installPackages(cwd: string, agent: Agent, { runtime, dev }: Pac
     ...(dev.length ? [installCommand(agent, dev, true)] : []),
   ];
   for (const [step, { command, args }] of commands.entries()) {
-    // Windows resolves package manager shims (npm.cmd) only through a shell; specs are validated.
+    // Windows resolves package manager shims (npm.cmd) only through a shell; specs are exact `name@semver` (schema.ts).
     const result = spawnSync(command, args, {
       cwd,
       stdio: 'inherit',

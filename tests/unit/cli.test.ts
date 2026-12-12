@@ -174,6 +174,36 @@ await test('registry items cannot write outside their item directory', () => {
     );
 });
 
+await test('registry package specs must be exact name@semver pins', () => {
+  const item = (spec: string) =>
+    parseRegistryItem({
+      name: 'x',
+      framework: 'react',
+      kind: 'lib',
+      title: 'x',
+      description: 'x',
+      registryDependencies: [],
+      dependencies: [spec],
+      devDependencies: [],
+      files: [],
+    });
+  for (const spec of ['cn@0.5.2', '@ui-sdk/core@0.1.0-beta.17', 'a.b_c@1.2.3+build.5'])
+    assert.doesNotThrow(() => item(spec), spec);
+  for (const spec of [
+    'cn@1.0.0&calc',
+    'cn@1|whoami',
+    'cn@1.0.0;calc',
+    'cn@file:../evil',
+    'cn@npm:evil@1.0.0',
+    'cn@https://evil.test/e.tgz',
+    'cn@github:evil/evil',
+    'cn@^1.0.0',
+    'cn@latest',
+    'cn@1.0.0"',
+  ])
+    assert.throws(() => item(spec), /Invalid registry/, spec);
+});
+
 await test('init records the framework, installs the theme and wires the stylesheet and tests', async () => {
   const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
   try {
