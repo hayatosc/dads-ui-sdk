@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { frameworks, type Framework } from './schema.ts';
 
 export const configFile = 'dads.json';
-export const defaultRegistry = 'https://dads-ui.example.com/r';
+export const defaultRegistry = 'https://dads.hayatosc.dev/r';
 export const defaultComponentsDir = 'src/components/dads';
 
 export interface DadsConfig {

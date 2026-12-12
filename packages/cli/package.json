@@ -1,26 +1,46 @@
 {
   "name": "@dads-ui/cli",
   "version": "0.1.0",
-  "private": true,
   "description": "Copies DADS components and their contract tests into your app.",
+  "keywords": [
+    "dads",
+    "digital-agency",
+    "design-system",
+    "tailwindcss",
+    "react",
+    "vue",
+    "registry",
+    "cli"
+  ],
+  "license": "MIT",
+  "homepage": "https://dads.hayatosc.dev",
+  "bugs": "https://github.com/hayatosc/dads-ui-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hayatosc/dads-ui-sdk.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
   "bin": {
     "dads": "./dist/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
-  "exports": {
-    "./schema": "./src/schema.ts"
-  },
   "scripts": {
-    "build": "bun build src/cli.ts --target node --outfile dist/cli.js"
+    "build": "bun build src/cli.ts --target node --outfile dist/cli.js",
+    "prepack": "bun run build"
   },
   "engines": {
     "node": ">=22"
   },
-  "dependencies": {
+  "devDependencies": {
     "gunshi": "0.37.3",
     "package-manager-detector": "1.10.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

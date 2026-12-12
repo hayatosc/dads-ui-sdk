@@ -134,6 +134,7 @@ import { defineConfig } from 'oxlint';
 
 export default defineConfig({
   extends: [dads({ entryPoint: '${entryPoint}', components: '${components}' })],
+  ignorePatterns: ['dist/**', 'node_modules/**'],
 });
 `;
 }

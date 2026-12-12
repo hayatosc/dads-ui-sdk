@@ -1,8 +1,23 @@
 {
   "name": "@dads-ui/oxlint-config",
   "version": "0.1.0",
-  "private": true,
   "description": "Oxlint rules that keep Tailwind classes within the Digital Agency Design System.",
+  "keywords": [
+    "dads",
+    "digital-agency",
+    "design-system",
+    "tailwindcss",
+    "oxlint",
+    "oxlint-config"
+  ],
+  "license": "MIT",
+  "homepage": "https://dads.hayatosc.dev",
+  "bugs": "https://github.com/hayatosc/dads-ui-sdk/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hayatosc/dads-ui-sdk.git",
+    "directory": "packages/oxlint-config"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -11,7 +26,8 @@
     }
   },
   "files": [
-    "src"
+    "src",
+    "README.md"
   ],
   "engines": {
     "node": ">=22"
@@ -22,5 +38,9 @@
   "peerDependencies": {
     "oxlint": "1.95.0",
     "tailwindcss": "4.3.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

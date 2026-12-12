@@ -6,6 +6,8 @@ import { assertKnownItems, registryClient, resolveItems } from './registry-clien
 export interface AddOptions {
   cwd: string;
   names: readonly string[];
+  /** Adds every component in the registry, in addition to `names`. */
+  all?: boolean;
   overwrite?: boolean;
   install?: boolean;
   /** Prints what would change without writing files or installing packages. */
@@ -105,18 +107,30 @@ export async function copyItems({
 export async function add({
   cwd,
   names,
+  all = false,
   overwrite = false,
   install = true,
   dryRun = false,
   confirmOverwrite,
   log = console.log,
 }: AddOptions) {
-  if (!names.length) throw new Error('Name at least one component, e.g. `dads add button`');
+  if (!names.length && !all)
+    throw new Error('Name at least one component, e.g. `dads add button`, or pass --all');
   const config = readConfig(cwd);
+  const requested = all
+    ? [
+        ...new Set([
+          ...names,
+          ...(await registryClient(config.registry, config.framework, cwd).index()).items
+            .filter((item) => item.kind === 'component')
+            .map((item) => item.name),
+        ]),
+      ]
+    : names;
   const result = await copyItems({
     cwd,
     config,
-    names,
+    names: requested,
     requested: true,
     overwrite,
     dryRun,
