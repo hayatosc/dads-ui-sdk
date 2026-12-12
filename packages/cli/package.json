@@ -22,7 +22,7 @@
   },
   "type": "module",
   "bin": {
-    "dads": "./dist/cli.js"
+    "dads": "dist/cli.js"
   },
   "files": [
     "dist",
