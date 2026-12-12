@@ -1,10 +1,19 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const names = ['vue-ignore', 'vue-expect-error', 'ts-expect-error', 'ts-ignore'] as const;
-const banned = new RegExp(`@(${names.join('|')})\\b`, 'gu');
+const names = [
+  'vue-ignore',
+  'vue-expect-error',
+  'ts-expect-error',
+  'ts-ignore',
+  'ts-nocheck',
+] as const;
+const banned = new RegExp(
+  `@(?:${names.join('|')})\\b|\\b(?:oxlint|eslint)-disable(?:-next-line|-line)?\\b`,
+  'gu',
+);
 
 function suppressionComments(source: string) {
   return source.split('\n').flatMap((line, index) => {
@@ -17,12 +26,11 @@ function suppressionComments(source: string) {
   });
 }
 
+// Tracked files only: generated, gitignored files (routeTree.gen.ts, .source) carry their own pragmas.
 function filesUnder(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return filesUnder(path);
-    return /\.(?:vue|ts|tsx|mjs|js)$/u.test(entry.name) ? [path] : [];
-  });
+  return execFileSync('git', ['ls-files', dir], { encoding: 'utf8' })
+    .split('\n')
+    .filter((path) => /\.(?:vue|ts|tsx|mjs|js)$/u.test(path));
 }
 
 void test('source does not silence Vue or TypeScript diagnostics', () => {
@@ -41,5 +49,6 @@ void test('source does not silence Vue or TypeScript diagnostics', () => {
     suppressionComments(`<!-- @${'vue-expect-error'} the model -->`)[0] ?? '',
     /typedAttrs/,
   );
+  assert.equal(suppressionComments(`// ${'oxlint'}-disable-next-line no-explicit-any`).length, 1);
   assert.deepEqual(suppressionComments('const ignored = value;'), []);
 });
