@@ -491,6 +491,10 @@ await test('diff summarises installed items and prints a unified diff for named 
 await test('unified diffs count hunk lines on both sides', () => {
   assert.equal(unifiedDiff('a.ts', 'a\nb\nc\n', 'a\nb\nc\n'), '');
   assert.equal(
+    unifiedDiff('a.ts', 'a\nb\n', 'a\nc\n'),
+    ['--- a.ts (local)', '+++ a.ts (registry)', '@@ -1,2 +1,2 @@', ' a', '-b', '+c'].join('\n'),
+  );
+  assert.equal(
     unifiedDiff('a.ts', 'one\ntwo\nthree', 'one\n2\nthree\nfour'),
     [
       '--- a.ts (local)',

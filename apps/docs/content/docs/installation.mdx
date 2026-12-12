@@ -119,7 +119,7 @@ jobs:
 
 ## 4. コンポーネントの使い方
 
-取り込んだディレクトリの `index.ts` からインポートします。
+取り込んだディレクトリの `index.ts` からインポートします。次の例の `@/` は `src/` を指すエイリアスです。設定していない場合は、`vite.config.ts` の `resolve.alias` と `tsconfig.json` の `paths` で `@/*` を `src/*` に割り当てるか、相対パスでインポートしてください。
 
 ```tsx
 import { Button } from '@/components/dads/button';

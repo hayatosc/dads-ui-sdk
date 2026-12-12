@@ -15,13 +15,13 @@ description: 取り込んだコンポーネントを最新のレジストリに�
 
 <InstallCommand args="diff button" />
 
-レジストリの内容で置き換えます。自分の変更を残したい場合は、置き換えたあとにバージョン管理の差分から戻します。
+レジストリの内容で置き換えます。`--overwrite` は指定したコンポーネントだけでなく、依存アイテム（`dads-theme` の `tokens.css` など）で編集したファイルも置き換えます。先に `--dry-run` を付けて置き換わるファイルを確認し、変更をコミットしてから実行してください。自分の変更を残したい場合は、置き換えたあとにバージョン管理の差分から戻します。
 
 <InstallCommand args="add button --overwrite" />
 
 最後に `test:dads` で契約テストを実行し、DADS の要件を満たしているか確認します。
 
-依存アイテム（`dads-theme` など）で編集したファイルは、`add` で別のコンポーネントを追加したときには上書きされません。テーマも更新したいときは `dads add dads-theme --overwrite` を実行します。
+依存アイテム（`dads-theme` など）で編集したファイルは、`--overwrite` を付けずに `add` を実行したときには上書きされません。テーマも更新したいときは `dads add dads-theme --overwrite` を実行します。
 
 ## よくある問題
 

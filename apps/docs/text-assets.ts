@@ -126,7 +126,7 @@ export function buildTextAssets({ contentDir, siteUrl, readExample }: TextAssetO
         `トークンの値は ${siteUrl}/r/react/dads-theme.json の tokens.css を参照してください。`,
       )
       .replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${siteUrl}${path})`);
-    const prose = body.replace(/(`{3,})[\s\S]*?\1/g, '');
+    const prose = body.replace(/(`{3,})[\s\S]*?\1/g, '').replace(/(`+)[^`]*?\1/g, '');
     if (/<[A-Z]\w*/.test(prose)) throw Error(`${doc.url}: convert its MDX components to Markdown`);
     return `# ${doc.title}\n\n> ${doc.description}\n\nURL: ${siteUrl}${doc.url}\n\n${body.trim()}\n`;
   };

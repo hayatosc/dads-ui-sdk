@@ -21,10 +21,13 @@ export interface ItemDiff {
 
 type Line = { kind: ' ' | '-' | '+'; text: string };
 
+/** A final newline ends the last line rather than starting an empty one. */
+const splitLines = (text: string) => (text.endsWith('\n') ? text.slice(0, -1) : text).split('\n');
+
 /** Line diff from a longest common subsequence; item files are small enough for O(n·m). */
 export function diffLines(before: string, after: string): Line[] {
-  const a = before.split('\n');
-  const b = after.split('\n');
+  const a = splitLines(before);
+  const b = splitLines(after);
   const width = b.length + 1;
   const table = new Uint32Array((a.length + 1) * width);
   for (let i = a.length - 1; i >= 0; i--)

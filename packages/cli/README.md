@@ -27,7 +27,7 @@ Use `pnpm dlx`, `bunx` or `yarn dlx` in place of `npx` with other package manage
 | `dads list`                   | Lists the components in the registry and marks the installed ones (`--json` for scripts)                         |
 | `dads diff`                   | Lists installed items whose files differ from the registry                                                       |
 | `dads diff <name...>`         | Prints a unified diff between your files and the registry                                                        |
-| `dads add <name> --overwrite` | Replaces your copy with the registry version                                                                     |
+| `dads add <name> --overwrite` | Replaces your copy with the registry version, including edited files of its dependencies such as `tokens.css`    |
 
 Common options: `--cwd <dir>` runs in another directory, `--no-install` skips installing npm packages, `add --dry-run` shows the plan without changing anything.
 
