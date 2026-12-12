@@ -22,5 +22,5 @@
       "fumadocs-mdx:collections/*": ["./.source/*"]
     }
   },
-  "include": ["src", "source.config.ts", "vite.config.ts", ".source"]
+  "include": ["src", "source.config.ts", "vite.config.ts", "text-assets.ts", ".source"]
 }

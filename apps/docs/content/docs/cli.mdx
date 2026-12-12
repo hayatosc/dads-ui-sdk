@@ -1,0 +1,76 @@
+---
+title: CLI リファレンス
+description: dads CLI の init・add・list・diff コマンドと、dads.json の設定項目の一覧です。
+---
+
+`dads` CLI は npm の [`@dads-ui/cli`](https://www.npmjs.com/package/@dads-ui/cli) で配布しています。インストールせずに `npx`、`pnpm dlx`、`bunx`、`yarn dlx` で実行できます。Node.js 22 以上が必要です。
+
+## init
+
+<InstallCommand init />
+
+プロジェクトを初期化します。`package.json` から React か Vue かを判定し、テーマ、テスト用ヘルパー、`vitest.config.ts`、`oxlint.config.ts`、`test:dads` と `lint:dads` のスクリプト、`dads.json` を用意します。詳しくは[インストール](/docs/installation)を参照してください。
+
+| オプション               | 説明                                                                  |
+| :----------------------- | :-------------------------------------------------------------------- |
+| `--framework react\|vue` | フレームワークを明示します。省略すると `package.json` から判定します  |
+| `--registry <url\|dir>`  | レジストリの URL かローカルディレクトリ（既定は公開レジストリ）       |
+| `--components <dir>`     | コンポーネントを置くディレクトリ（既定は `src/components/dads`）      |
+| `--css <file>`           | Tailwind を読み込むグローバルスタイルシート。省略すると自動で探します |
+| `-f`, `--force`          | `dads.json` があっても確認せずにやり直します                          |
+| `--no-install`           | npm パッケージを導入せず、導入コマンドを表示します                    |
+| `-c`, `--cwd <dir>`      | 別のディレクトリで実行します                                          |
+
+## add
+
+<InstallCommand args="add button select" />
+
+コンポーネントを、依存するアイテムと契約テストと一緒にコピーします。名前は複数指定できます。存在しない名前を指定すると、何もダウンロードする前に近い名前を提案して止まります。
+
+<InstallCommand args="add --all" />
+
+`--all` を付けると、すべてのコンポーネントを取り込みます。
+
+| オプション          | 説明                                                                   |
+| :------------------ | :--------------------------------------------------------------------- |
+| `-a`, `--all`       | すべてのコンポーネントを追加します                                     |
+| `-o`, `--overwrite` | 手元で編集したファイルを確認せずにレジストリの内容で置き換えます       |
+| `--dry-run`         | 書き込むファイルと導入するパッケージを表示するだけで、何も変更しません |
+| `--no-install`      | npm パッケージを導入せず、導入コマンドを表示します                     |
+| `-c`, `--cwd <dir>` | 別のディレクトリで実行します                                           |
+
+## list
+
+<InstallCommand args="list" />
+
+レジストリにあるコンポーネントの一覧を表示し、取り込み済みのものに `✓` を付けます。`--json` を付けると JSON で出力するので、スクリプトから使えます。
+
+## diff
+
+<InstallCommand args="diff" />
+
+取り込んだアイテムのうち、レジストリと内容が異なるものを一覧にします。手元で編集したファイル（`changed`）と、レジストリにあって手元にないファイル（`missing`）を表示します。
+
+<InstallCommand args="diff button" />
+
+名前を指定すると、手元のファイル（`-`）とレジストリ（`+`）の差分を unified diff 形式で表示します。
+
+## dads.json
+
+`init` が書き込む設定ファイルです。
+
+```json
+{
+  "framework": "react",
+  "registry": "https://dads.hayatosc.dev/r",
+  "components": "src/components/dads"
+}
+```
+
+| キー         | 説明                                                                                     |
+| :----------- | :--------------------------------------------------------------------------------------- |
+| `framework`  | `react` または `vue`                                                                     |
+| `registry`   | レジストリのベース URL、またはプロジェクトからの相対パス・絶対パスで指定するディレクトリ |
+| `components` | コンポーネントを置くディレクトリ。プロジェクトルートからの相対パス                       |
+
+`registry` にディレクトリを指定すると、ネットワークなしで取り込めます。フォークしたリポジトリで `bun scripts/registry.ts <dir>` を実行すると、そのディレクトリにレジストリを書き出せます。

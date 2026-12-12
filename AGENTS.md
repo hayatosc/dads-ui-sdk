@@ -9,7 +9,7 @@ Unofficial source-owned DADS component registry for React and Vue (Tailwind CSS 
 - `packages/react` / `packages/vue` — Framework components, one directory per registry item (`src/<item>/` with an `index.ts` and co-located `*.test.ts(x)` contract tests that ship with the item)
 - `packages/testing` — Browser test helpers shipped to consumers as the `dads-testing` item
 - `packages/oxlint-config` — `@dads-ui/oxlint-config`: the DADS Tailwind class rules for apps, on the upstream `eslint-plugin-better-tailwindcss` only. This repository's `oxlint.config.ts` reuses the rules with its own Vue plugins in `scripts/tailwind`, which stay out of the package
-- `packages/cli` — The `dads` CLI (`init`, `add`) and the registry schema shared with `scripts/registry.ts`
+- `packages/cli` — The `dads` CLI (`init`, `add`, `list`, `diff`) and the registry schema shared with `scripts/registry.ts`; `scripts/registry-shadcn.ts` serves the same items in the shadcn registry format
 - `apps/docs` — Official catalogue, documentation site, and embedded React/Vue previews (TanStack Start, Fumadocs Core/MDX, Cloudflare Workers)
 
 ## Conventions
