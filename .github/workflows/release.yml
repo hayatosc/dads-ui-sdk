@@ -1,6 +1,7 @@
 name: release
 
-# Push a tag such as v0.2.0 after bumping the versions of @dads-ui/cli and @dads-ui/oxlint-config.
+# Push a tag such as v0.2.0 after bumping the version of @dads-ui/cli or @dads-ui/oxlint-config;
+# each package is published when its version is not on npm yet.
 on:
   push:
     tags: ['v*']
@@ -18,22 +19,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2
       - run: pnpm install --frozen-lockfile
-      - name: Check that the tag matches the package versions
-        run: |
-          set -euo pipefail
-          tag="${GITHUB_REF_NAME#v}"
-          for pkg in packages/cli packages/oxlint-config; do
-            version=$(node -p "require('./$pkg/package.json').version")
-            if [ "$version" != "$tag" ]; then
-              echo "$pkg is $version, not $tag" >&2
-              exit 1
-            fi
-          done
       - run: bun test tests/unit/cli.test.ts tests/unit/oxlint-config.test.ts
       # oxlint-config first: the registry pins it, so `dads init` installs the version released here.
-      - name: Publish @dads-ui/oxlint-config
-        working-directory: packages/oxlint-config
-        run: npm publish --access public
-      - name: Publish @dads-ui/cli
-        working-directory: packages/cli
-        run: npm publish --access public
+      - name: Publish the packages whose version is not on npm yet
+        run: |
+          set -euo pipefail
+          for pkg in packages/oxlint-config packages/cli; do
+            name=$(node -p "require('./$pkg/package.json').name")
+            version=$(node -p "require('./$pkg/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published"
+            else
+              (cd "$pkg" && npm publish --access public)
+            fi
+          done
