@@ -2,31 +2,31 @@
 
 Unofficial source-owned Tailwind CSS 4 component registry for the [Digital Agency Design System (DADS)](https://design.digital.go.jp/dads/), for React and Vue. The `dads` CLI copies each component into your app together with browser tests that check its DADS and accessibility contract.
 
-## Development
+**Docs and previews: <https://dads.hayatosc.dev>** · [llms.txt](https://dads.hayatosc.dev/llms.txt)
 
-Requires pnpm and Bun.
+This is an unofficial project; the Digital Agency does not provide it.
 
-```sh
-ni --frozen-lockfile
-nr dev
-```
-
-- React catalogue: `http://127.0.0.1:4321/`
-- Vue catalogue: `http://127.0.0.1:4321/vue/`
-- Registries: `/r/react/registry.json`, `/r/vue/registry.json`
-
-Run `nr build` to output static catalogues and registries to `dist/`.
-
-## Install
+## Quick start
 
 In a Vite app with Tailwind CSS 4 (React 19 or Vue 3):
 
 ```sh
-nlx @dads-ui/cli init --registry http://127.0.0.1:4321/r
-nlx playwright install chromium
-nlx @dads-ui/cli add button
-nr test:dads
+npx @dads-ui/cli@latest init
+npx playwright install chromium
+npx @dads-ui/cli@latest add button
+npm run test:dads
 ```
+
+Then `import { Button } from '@/components/dads/button'`. Other commands: `dads add --all`, `dads list`, `dads diff [name]` ([CLI reference](https://dads.hayatosc.dev/docs/cli), [updating](https://dads.hayatosc.dev/docs/updating)).
+
+Apps that already use shadcn/ui or shadcn-vue can add the same components without the contract tests ([guide](https://dads.hayatosc.dev/docs/shadcn)):
+
+```sh
+npx shadcn@latest add https://dads.hayatosc.dev/r/shadcn/react/button.json
+npx shadcn-vue@latest add https://dads.hayatosc.dev/r/shadcn/vue/button.json
+```
+
+## Details
 
 The theme uses the names of the official [`@digital-go-jp/tailwind-theme-plugin`](https://github.com/digital-go-jp/tailwind-theme-plugin) v4 theme, bound to the tokens in `tokens.css`: colours (`bg-key-900`, `text-solid-gray-800`), text styles that each set size, weight, line height and letter spacing (`text-std-16N-170`, `text-dns-16B-130`, `text-oln-16B-100` and the rest), weights (`font-700`), line heights (`leading-170`), radii (`rounded-8`) and elevation (`shadow-1`). The components use these names for their type instead of Tailwind's `text-base`, `font-bold` or `leading-normal`, so an app's own scales do not change them. In your app, the official colours replace Tailwind's palettes of the same names (`blue-500` and the rest); Tailwind's other palettes and its `950` shades stay. DADS has no spacing token: the components scope `--spacing` to their own default, which an app's `--spacing` declared with `@theme inline` still overrides. The components merge caller classes with a `cn` that knows these names; when your own code merges them with `cn` or `tailwind-merge`, register them as `dads-cn.ts` does, since otherwise `text-std-16N-170` and `shadow-1` are read as colours. `eslint-plugin-better-tailwindcss` reports the official `*-opacity-gray-*` colours as the removed `bg-opacity-*` utilities, so the components write those colours as `black/…`.
 
@@ -37,6 +37,22 @@ The theme uses the names of the official [`@digital-go-jp/tailwind-theme-plugin`
 `lint:dads` runs Oxlint with `eslint-plugin-better-tailwindcss` and the DADS class rules: unknown, conflicting or misordered Tailwind classes, colours outside the DADS tokens, and radii, shadows, font sizes or line heights outside the DADS scales fail everywhere, and application code also follows the DADS Foundations (14px minimum text, weights 400 and 700, contrast-safe greys, DADS radii and elevation). The installed components set their type only with the DADS text styles, weights and line heights, and skip the remaining Foundations rules, since some of their parts are sized by the component specs. Oxlint does not lint Vue templates yet, so in `.vue` files only classes in `<script>` are checked.
 
 The registry serves only the latest version. Run `bun scripts/registry.ts <dir>` to write it to a local directory, which `--registry` also accepts.
+
+## Development
+
+Requires pnpm and Bun (versions in `mise.toml`).
+
+```sh
+ni --frozen-lockfile
+nr dev
+```
+
+The docs run at `http://127.0.0.1:4322/`, with the registries at `/r/react/registry.json`, `/r/vue/registry.json` and the shadcn format at `/r/shadcn/<framework>/registry.json`. `nr build` writes the site, the registries, `llms.txt`, `llms-full.txt`, a Markdown copy of each page and `sitemap.xml` to `apps/docs/dist/`. The production URL lives in `scripts/site.ts` and the CLI's `defaultRegistry`; a unit test keeps them equal.
+
+## Deploy and release
+
+- **Docs and registry**: the `deploy` job in `.github/workflows/ci.yml` builds and runs `wrangler deploy` after CI passes on `main`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers Routes edit permission for the account and the `hayatosc.dev` zone) and `CLOUDFLARE_ACCOUNT_ID`. `wrangler.jsonc` binds the Worker to the custom domain `dads.hayatosc.dev`. To deploy by hand: `nr build && cd apps/docs && bunx wrangler deploy`.
+- **npm packages**: bump `version` in `packages/cli/package.json` and `packages/oxlint-config/package.json` together, merge, and push a `v<version>` tag. `.github/workflows/release.yml` publishes both with npm trusted publishing (configure `hayatosc/dads-ui-sdk`, workflow `release.yml`, environment `npm` as a trusted publisher of each package on npmjs.com).
 
 ## Scripts
 
