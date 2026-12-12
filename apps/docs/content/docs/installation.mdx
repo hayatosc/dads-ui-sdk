@@ -9,6 +9,9 @@ description: dads CLI を使い、React・Vue プロジェクトへ DADS コン�
 
 - Tailwind CSS v4 を導入した React 19 または Vue 3 の Vite プロジェクト
 - Node.js 22 以上
+- TypeScript を使う場合は `lib` が `ES2023` 以上
+
+shadcn/ui や shadcn-vue をすでに使っている場合は、[shadcn CLI で使う](/docs/shadcn)の手順でも追加できます。
 
 ## 1. プロジェクトの初期化
 
@@ -87,12 +90,36 @@ import { defineConfig } from 'oxlint';
 
 export default defineConfig({
   extends: [dads({ entryPoint: 'src/index.css', components: 'src/components/dads' })],
+  ignorePatterns: ['dist/**', 'node_modules/**'],
 });
+```
+
+### CI で実行する
+
+GitHub Actions では、次のように Chromium を導入してから実行します。
+
+```yaml
+# .github/workflows/dads.yml
+name: dads
+on: [push, pull_request]
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:dads
+      - run: npm run lint:dads
 ```
 
 ## 4. コンポーネントの使い方
 
-取り込んだディレクトリの `index.ts` からインポートします。
+取り込んだディレクトリの `index.ts` からインポートします。次の例の `@/` は `src/` を指すエイリアスです。設定していない場合は、`vite.config.ts` の `resolve.alias` と `tsconfig.json` の `paths` で `@/*` を `src/*` に割り当てるか、相対パスでインポートしてください。
 
 ```tsx
 import { Button } from '@/components/dads/button';
@@ -107,11 +134,18 @@ export function SubmitArea() {
 }
 ```
 
+## 次のステップ
+
+- [CLI リファレンス](/docs/cli)：`list`、`diff`、`add --all` などのコマンド
+- [更新とトラブルシューティング](/docs/updating)：レジストリの更新に追従する方法
+
 ## レジストリエンドポイント
 
-レジストリは常に最新版だけを配信します。
+レジストリは常に最新版だけを配信します。ベース URL は `https://dads.hayatosc.dev` です。
 
 | フレームワーク | レジストリ一覧 JSON      | 個別アイテム JSON           |
 | :------------- | :----------------------- | :-------------------------- |
 | React          | `/r/react/registry.json` | `/r/react/<component>.json` |
 | Vue            | `/r/vue/registry.json`   | `/r/vue/<component>.json`   |
+
+shadcn 形式のレジストリは `/r/shadcn/react/` と `/r/shadcn/vue/` で配信しています。AI アシスタント向けに、ドキュメント全体を Markdown にまとめた [`/llms.txt`](/llms.txt) と [`/llms-full.txt`](/llms-full.txt) も用意しています。

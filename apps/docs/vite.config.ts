@@ -9,6 +9,9 @@ import mdx from 'fumadocs-mdx/vite';
 import { codeToHtml } from 'shiki';
 import { defineConfig, type Plugin } from 'vite';
 import { buildRegistry } from '../../scripts/registry.ts';
+import { buildShadcnRegistry, shadcnDir } from '../../scripts/registry-shadcn.ts';
+import { siteUrl } from '../../scripts/site.ts';
+import { buildTextAssets } from './text-assets.ts';
 
 const docsRoot = import.meta.dirname;
 const demosRoot = resolve(docsRoot, 'src/demos');
@@ -47,6 +50,11 @@ function registryFiles(): Map<string, string> {
     for (const item of items) {
       files.set(`${dir}/${item.name}.json`, JSON.stringify(item));
     }
+    // Dependencies are absolute URLs; point them at a local server to try a build before deploying.
+    const shadcn = buildShadcnRegistry(framework, process.env.DADS_SITE_URL ?? siteUrl);
+    files.set(`${shadcnDir}/${framework}/registry.json`, JSON.stringify(shadcn.index));
+    for (const item of shadcn.items)
+      files.set(`${shadcnDir}/${framework}/${item.name}.json`, JSON.stringify(item));
   }
   return files;
 }
@@ -75,6 +83,11 @@ function collectExampleIds(): string[] {
   return [...ids].sort();
 }
 
+/** Demos import the workspace packages; apps import the copies `dads add` writes. */
+function asInstalled(code: string) {
+  return code.replace(/(['"])@dads-ui\/(?:react|vue)\/([a-z0-9-]+)\1/g, '$1@/components/dads/$2$1');
+}
+
 function readExampleSource(id: string): ExampleSource | null {
   if (!/^[a-z0-9-]+$/.test(id)) return null;
   const reactDemo = resolve(demosRoot, 'react', `${id}.tsx`);
@@ -86,21 +99,21 @@ function readExampleSource(id: string): ExampleSource | null {
   const reactFile = existsSync(reactDemo) ? reactDemo : reactFallback;
   if (existsSync(reactFile)) {
     source.react = {
-      code: readFileSync(reactFile, 'utf8'),
+      code: asInstalled(readFileSync(reactFile, 'utf8')),
       previewPath: `/preview/react/${id}`,
     };
   }
   const vueFile = existsSync(vueDemo) ? vueDemo : vueFallback;
   if (existsSync(vueFile)) {
     source.vue = {
-      code: readFileSync(vueFile, 'utf8'),
+      code: asInstalled(readFileSync(vueFile, 'utf8')),
       previewPath: `/preview/vue/${id}`,
     };
   } else if (id === 'combobox' || id === 'button') {
     const vueCatalogue = resolve(examplesRoot, 'vue/Catalogue.vue');
     if (existsSync(vueCatalogue)) {
       source.vue = {
-        code: readFileSync(vueCatalogue, 'utf8'),
+        code: asInstalled(readFileSync(vueCatalogue, 'utf8')),
         previewPath: `/preview/vue/${id}`,
       };
     }
@@ -151,6 +164,17 @@ async function renderExampleJson(id: string): Promise<string | null> {
   return JSON.stringify(payload);
 }
 
+function textAssets() {
+  return buildTextAssets({
+    contentDir,
+    siteUrl,
+    readExample: (id) => {
+      const source = readExampleSource(id);
+      return source && { react: source.react?.code, vue: source.vue?.code };
+    },
+  });
+}
+
 function dadsDocsPlugin(): Plugin {
   return {
     name: 'dads-docs-assets',
@@ -186,6 +210,29 @@ function dadsDocsPlugin(): Plugin {
         res.end(json ?? 'null');
       });
 
+      server.middlewares.use((req, res, next) => {
+        const path = req.url?.split('?')[0]?.slice(1) ?? '';
+        if (!/^(?:llms(?:-full)?\.txt|sitemap\.xml|robots\.txt|docs\/.+\.md)$/.test(path)) {
+          next();
+          return;
+        }
+        const text = textAssets().get(path);
+        if (!text) {
+          next();
+          return;
+        }
+        const type = path.endsWith('.xml')
+          ? 'application/xml'
+          : path.endsWith('.md')
+            ? 'text/markdown'
+            : 'text/plain';
+        res.writeHead(200, {
+          'Content-Type': `${type}; charset=utf-8`,
+          'Cache-Control': 'no-cache',
+        });
+        res.end(text);
+      });
+
       server.middlewares.use('/examples', async (req, res) => {
         if (req.method !== 'GET' && req.method !== 'HEAD') {
           res.writeHead(404).end();
@@ -218,6 +265,9 @@ function dadsDocsPlugin(): Plugin {
     async generateBundle() {
       if (this.environment?.name !== 'client') return;
       for (const [fileName, source] of registryFiles()) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
+      for (const [fileName, source] of textAssets()) {
         this.emitFile({ type: 'asset', fileName, source });
       }
       for (const id of collectExampleIds()) {

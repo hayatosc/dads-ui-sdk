@@ -1,0 +1,63 @@
+---
+title: 更新とトラブルシューティング
+description: 取り込んだコンポーネントを最新のレジストリに追従させる方法と、よくある問題の対処です。
+---
+
+## コンポーネントを更新する
+
+レジストリは常に最新版だけを配信します。取り込んだコンポーネントは自分のソースコードなので、自動では更新されません。次の手順で追従します。
+
+まず `dads diff` で、レジストリと内容が異なるアイテムを確認します。
+
+<InstallCommand args="diff" />
+
+次に、名前を指定して差分を確認します。`-` が手元、`+` がレジストリの内容です。
+
+<InstallCommand args="diff button" />
+
+レジストリの内容で置き換えます。`--overwrite` は指定したコンポーネントだけでなく、依存アイテム（`dads-theme` の `tokens.css` など）で編集したファイルも置き換えます。先に `--dry-run` を付けて置き換わるファイルを確認し、変更をコミットしてから実行してください。自分の変更を残したい場合は、置き換えたあとにバージョン管理の差分から戻します。
+
+<InstallCommand args="add button --overwrite" />
+
+最後に `test:dads` で契約テストを実行し、DADS の要件を満たしているか確認します。
+
+依存アイテム（`dads-theme` など）で編集したファイルは、`--overwrite` を付けずに `add` を実行したときには上書きされません。テーマも更新したいときは `dads add dads-theme --overwrite` を実行します。
+
+## よくある問題
+
+### `dads.json not found` と表示される
+
+`dads add`、`dads list`、`dads diff` は `dads.json` のあるディレクトリで実行します。先に `dads init` を実行するか、`--cwd` でアプリのルートを指定してください。
+
+### `Could not tell React from Vue` と表示される
+
+`package.json` に `react` と `vue` の両方がある、またはどちらもない場合に表示されます。`dads init --framework react` のように指定してください。
+
+### スタイルが当たらない、色が Tailwind 標準のまま
+
+グローバルスタイルシートで、`@import 'tailwindcss';` の後に `dads-theme.css` を読み込んでいるか確認してください。`init` が見つけられなかった場合は、`--css src/app.css` のように指定して実行し直すか、手動で追加します。
+
+```css
+@layer ui-sdk, theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import './components/dads/dads-theme/dads-theme.css';
+```
+
+先頭の `@layer` の行は、ヘッドレス部品のスタイルより Tailwind のユーティリティを優先させるために必要です。
+
+### `test:dads` でブラウザが起動しない
+
+テスト用の Chromium を導入してください。CI では `--with-deps` を付けると、必要な OS パッケージも導入されます。
+
+```sh
+npx playwright install chromium
+```
+
+### 型エラー `findLast does not exist`
+
+TypeScript の `lib` を `ES2023` 以上にしてください。
+
+### 社内ネットワークでレジストリに接続できない
+
+`dads.json` の `registry` にローカルディレクトリを指定できます。このリポジトリで `bun scripts/registry.ts ./registry` を実行して書き出したディレクトリを、プロジェクトに置いて指定してください。

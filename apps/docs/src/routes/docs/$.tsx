@@ -4,6 +4,7 @@ import { ComponentDirectoryContext } from '../../components/component-directory'
 import { DocsShell } from '../../components/docs-shell';
 import { getMDXComponents } from '../../components/mdx-components';
 import { getDocPage, type SerializedDocPage } from '../../lib/docs-data';
+import { siteUrl } from '../../../../../scripts/site';
 
 const mdxComponents = getMDXComponents();
 
@@ -29,16 +30,34 @@ export const Route = createFileRoute('/docs/$')({
     await clientLoader.preload(page.path);
     return { page };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData ? `${loaderData.page.title} | DADS UI` : 'ドキュメント | DADS UI',
-      },
-      ...(loaderData?.page.description
-        ? [{ name: 'description', content: loaderData.page.description }]
-        : []),
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const page = loaderData?.page;
+    const title = page ? `${page.title} | DADS UI` : 'ドキュメント | DADS UI';
+    const url = page ? `${siteUrl}${page.url}` : undefined;
+    return {
+      meta: [
+        { title },
+        { property: 'og:title', content: title },
+        ...(page?.description
+          ? [
+              { name: 'description', content: page.description },
+              { property: 'og:description', content: page.description },
+            ]
+          : []),
+        ...(url ? [{ property: 'og:url', content: url }] : []),
+      ],
+      links: url
+        ? [
+            { rel: 'canonical', href: url },
+            {
+              rel: 'alternate',
+              type: 'text/markdown',
+              href: `${siteUrl}${page?.url === '/docs' ? '/docs/index' : page?.url}.md`,
+            },
+          ]
+        : [],
+    };
+  },
   component: DocPage,
 });
 

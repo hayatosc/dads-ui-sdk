@@ -262,3 +262,44 @@ test('NotificationBanner preserves physical heading margins in vertical writing'
     localStorage.removeItem(noticeKey);
   }
 });
+
+test('NotificationBanner example follows dismissal in another tab without announcing or moving focus', async () => {
+  localStorage.removeItem(noticeKey);
+  // Another tab's write reaches this one only as a storage event, without the setItem call.
+  const fromAnotherTab = (key: string | null, value: string | null) => {
+    if (value === null) localStorage.removeItem(noticeKey);
+    else localStorage.setItem(noticeKey, value);
+    window.dispatchEvent(
+      new StorageEvent('storage', { key, newValue: value, storageArea: localStorage }),
+    );
+  };
+  try {
+    const view = await render(NotificationBannerExample);
+    const banner = view.getByRole('region', { name: /受付時間を変更します/ });
+    const restore = view.getByRole('button', { name: 'お知らせを再表示する' });
+    const status = view.getByRole('status');
+    const link = banner.getByRole('link', { name: '新しい受付時間を確認する' });
+    await expect.element(banner).toBeVisible();
+    link.element().focus();
+
+    fromAnotherTab(noticeKey, 'dismissed');
+    await expect.element(banner).not.toBeInTheDocument();
+    await expect.element(restore).toBeVisible();
+    await expect.element(status).toBeEmptyDOMElement();
+    expect(document.activeElement).toBe(document.body);
+
+    fromAnotherTab(noticeKey, null);
+    await expect.element(banner).toBeVisible();
+    await expect.element(restore).not.toBeInTheDocument();
+    await expect.element(status).toBeEmptyDOMElement();
+
+    fromAnotherTab(noticeKey, 'dismissed');
+    await expect.element(restore).toBeVisible();
+    localStorage.clear();
+    window.dispatchEvent(new StorageEvent('storage', { key: null, storageArea: localStorage }));
+    await expect.element(banner).toBeVisible();
+    await expect.element(status).toBeEmptyDOMElement();
+  } finally {
+    localStorage.removeItem(noticeKey);
+  }
+});

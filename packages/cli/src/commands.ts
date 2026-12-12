@@ -3,7 +3,9 @@ import { resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import manifest from '../package.json' with { type: 'json' };
 import { add } from './add.ts';
+import { diff } from './diff.ts';
 import { init } from './init.ts';
+import { list } from './list.ts';
 import { frameworks } from './schema.ts';
 
 /** Answers no without asking when nobody can answer, such as in CI. */
@@ -74,8 +76,12 @@ const addCommand = define({
     names: {
       type: 'positional',
       multiple: true,
-      required: true,
       description: 'Components to add, such as button',
+    },
+    all: {
+      type: 'boolean',
+      short: 'a',
+      description: 'Add every component in the registry',
     },
     overwrite: {
       type: 'boolean',
@@ -91,7 +97,8 @@ const addCommand = define({
   run: async ({ values }) => {
     await add({
       cwd: resolve(values.cwd ?? '.'),
-      names: values.names,
+      names: values.names ?? [],
+      all: values.all ?? false,
       overwrite: values.overwrite ?? false,
       dryRun: values['dry-run'] ?? false,
       install: values.install,
@@ -103,11 +110,43 @@ const addCommand = define({
   },
 });
 
+const cwdArg = { cwd: shared.cwd } as const;
+
+const listCommand = define({
+  name: 'list',
+  description: 'List the registry components and mark the installed ones',
+  args: {
+    json: { type: 'boolean', description: 'Print the list as JSON' },
+    ...cwdArg,
+  },
+  run: async ({ values }) => {
+    await list({ cwd: resolve(values.cwd ?? '.'), json: values.json ?? false });
+  },
+});
+
+const diffCommand = define({
+  name: 'diff',
+  description: 'Compare installed components with the registry',
+  args: {
+    names: {
+      type: 'positional',
+      multiple: true,
+      description: 'Components to show a line diff for (default: summarise every installed one)',
+    },
+    ...cwdArg,
+  },
+  run: async ({ values }) => {
+    await diff({ cwd: resolve(values.cwd ?? '.'), names: values.names ?? [] });
+  },
+});
+
 const entry = define({
   name: 'dads',
   internal: true,
   run: () => {
-    throw new Error('Specify a command: dads init or dads add <component...>. See dads --help.');
+    throw new Error(
+      'Specify a command: dads init, dads add <component...>, dads list or dads diff. See dads --help.',
+    );
   },
 });
 
@@ -116,7 +155,7 @@ export function runCli(argv: string[]) {
     name: 'dads',
     version: manifest.version,
     description: 'Copies DADS components into your app together with their contract tests.',
-    subCommands: { init: initCommand, add: addCommand },
+    subCommands: { init: initCommand, add: addCommand, list: listCommand, diff: diffCommand },
     renderHeader: null,
   });
 }

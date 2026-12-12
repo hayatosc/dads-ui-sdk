@@ -58,7 +58,11 @@ function HomePage() {
 
           <div className="pt-2">
             <p className="mb-2 text-sm font-bold text-solid-gray-900">
-              CLI で取り込む（ボタンの例）
+              1. プロジェクトを初期化する（Tailwind CSS 4 の Vite アプリで 1 回だけ）
+            </p>
+            <InstallCommand init />
+            <p className="mt-5 mb-2 text-sm font-bold text-solid-gray-900">
+              2. コンポーネントを追加する（ボタンの例）
             </p>
             <InstallCommand id="button" />
           </div>

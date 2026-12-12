@@ -14,6 +14,7 @@ import type { TOCItemType } from 'fumadocs-core/toc';
 import { Search } from 'lucide-react';
 import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import catalog from '../../../../packages/core/catalog.json';
+import { repoUrl } from '../../../../scripts/site';
 import type { SerializedDocPage, SidebarNode } from '../lib/docs-data';
 import { SearchDialog } from './search-dialog';
 
@@ -385,6 +386,14 @@ export function SiteHeader({
               >
                 DADS 公式
               </UtilityLink>
+              <UtilityLink
+                href={repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm whitespace-nowrap"
+              >
+                GitHub
+              </UtilityLink>
             </div>
           }
           mobileNavigation={mobileNavigation}
@@ -407,7 +416,8 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-solid-gray-420 bg-white">
       <div className="mx-auto flex max-w-360 flex-col gap-4 px-5 py-8 text-sm text-solid-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
         <p className="m-0">
-          DADS UI 非公式レジストリ（DADS β {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
+          デジタル庁が提供するものではない非公式プロジェクトです。DADS UI 非公式レジストリ（DADS β{' '}
+          {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <UtilityLink href="/r/react/registry.json" className="text-sm">
@@ -415,6 +425,12 @@ export function SiteFooter() {
           </UtilityLink>
           <UtilityLink href="/r/vue/registry.json" className="text-sm">
             Vue レジストリ JSON
+          </UtilityLink>
+          <UtilityLink href="/llms.txt" className="text-sm">
+            llms.txt
+          </UtilityLink>
+          <UtilityLink href={repoUrl} target="_blank" rel="noreferrer" className="text-sm">
+            GitHub
           </UtilityLink>
           <UtilityLink href={catalog.guide} target="_blank" rel="noreferrer" className="text-sm">
             デジタル庁デザインシステム公式

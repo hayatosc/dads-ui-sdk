@@ -1,4 +1,13 @@
 {
   "title": "ドキュメント",
-  "pages": ["---ガイド---", "index", "installation", "tokens", "components"]
+  "pages": [
+    "---ガイド---",
+    "index",
+    "installation",
+    "cli",
+    "shadcn",
+    "updating",
+    "tokens",
+    "components"
+  ]
 }

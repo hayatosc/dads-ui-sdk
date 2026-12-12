@@ -13,6 +13,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { add } from '../../packages/cli/src/add';
+import { diff, unifiedDiff } from '../../packages/cli/src/diff';
+import { list } from '../../packages/cli/src/list';
 import { runCli } from '../../packages/cli/src/commands';
 import { init, wireStylesheet } from '../../packages/cli/src/init';
 import { planInstall, writePlan } from '../../packages/cli/src/install';
@@ -393,7 +395,7 @@ await test('the command line maps add arguments and rejects a missing component 
     await runCli(['add', 'button', 'checkbox', '--no-install', '--cwd', cwd]);
     for (const path of ['button/Button.vue', 'checkbox/Checkbox.vue'])
       assert.ok(existsSync(join(cwd, 'src/components/dads', path)), path);
-    await assert.rejects(runCli(['add', '--cwd', cwd]), AggregateError);
+    await assert.rejects(runCli(['add', '--cwd', cwd]), /Name at least one component/);
     await assert.rejects(runCli(['init', '--framework', 'svelte', '--cwd', cwd]), AggregateError);
   } finally {
     console.log = log;
@@ -435,5 +437,74 @@ await test('packages install at exact versions with each package manager', () =>
   assert.throws(
     () => installCommand('deno', ['cn@0.5.2'], false),
     /cannot install packages with deno/,
+  );
+});
+
+await test('list marks installed components and add --all installs every component', async () => {
+  const cwd = project('react');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const listed = await list({ cwd, log: quiet });
+    assert.ok(listed.length > 40);
+    assert.ok(
+      listed.every((item) => item.name !== 'dads-theme'),
+      'libraries are not listed',
+    );
+    assert.deepEqual(
+      listed.filter((item) => item.installed).map((item) => item.name),
+      ['button'],
+    );
+
+    await add({ cwd, names: [], all: true, install: false, log: quiet });
+    assert.ok((await list({ cwd, log: quiet })).every((item) => item.installed));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('diff summarises installed items and prints a unified diff for named ones', async () => {
+  const cwd = project('vue');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    assert.ok((await diff({ cwd, names: [], log: quiet })).every((item) => !item.changed.length));
+
+    const source = join(cwd, 'src/components/dads/button/index.ts');
+    writeFileSync(source, `// edited\n${readFileSync(source, 'utf8')}`);
+    rmSync(join(cwd, 'src/components/dads/dads-theme/tokens.css'));
+    const summary = await diff({ cwd, names: [], log: quiet });
+    assert.deepEqual(summary.find((item) => item.name === 'button')?.changed, [
+      'src/components/dads/button/index.ts',
+    ]);
+    assert.deepEqual(summary.find((item) => item.name === 'dads-theme')?.missing, [
+      'src/components/dads/dads-theme/tokens.css',
+    ]);
+
+    const lines: string[] = [];
+    await diff({ cwd, names: ['button'], log: (line) => lines.push(line) });
+    assert.match(lines.join('\n'), /^-\/\/ edited$/m);
+    await assert.rejects(diff({ cwd, names: ['buton'], log: quiet }), /did you mean button/);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('unified diffs count hunk lines on both sides', () => {
+  assert.equal(unifiedDiff('a.ts', 'a\nb\nc\n', 'a\nb\nc\n'), '');
+  assert.equal(
+    unifiedDiff('a.ts', 'a\nb\n', 'a\nc\n'),
+    ['--- a.ts (local)', '+++ a.ts (registry)', '@@ -1,2 +1,2 @@', ' a', '-b', '+c'].join('\n'),
+  );
+  assert.equal(
+    unifiedDiff('a.ts', 'one\ntwo\nthree', 'one\n2\nthree\nfour'),
+    [
+      '--- a.ts (local)',
+      '+++ a.ts (registry)',
+      '@@ -1,3 +1,4 @@',
+      ' one',
+      '-two',
+      '+2',
+      ' three',
+      '+four',
+    ].join('\n'),
   );
 });

@@ -1,0 +1,71 @@
+---
+title: shadcn CLI で使う
+description: shadcn/ui（React）と shadcn-vue（Vue）の CLI から、DADS コンポーネントをレジストリ経由で追加する方法です。
+---
+
+このレジストリは shadcn のレジストリ形式でも配信しています。shadcn/ui や shadcn-vue をすでに使っているプロジェクトでは、それぞれの CLI でコンポーネントを追加できます。
+
+| フレームワーク | CLI                                               | レジストリ                                             |
+| :------------- | :------------------------------------------------ | :----------------------------------------------------- |
+| React          | [shadcn](https://ui.shadcn.com/docs/cli)          | `https://dads.hayatosc.dev/r/shadcn/react/<name>.json` |
+| Vue            | [shadcn-vue](https://www.shadcn-vue.com/docs/cli) | `https://dads.hayatosc.dev/r/shadcn/vue/<name>.json`   |
+
+shadcn 経由で取り込んだ場合、DADS とアクセシビリティの契約テストと、Tailwind のクラスを確かめる lint は付きません。必要な場合は [dads CLI](/docs/installation) を使ってください。
+
+## 前提条件
+
+- Tailwind CSS v4 を導入済みで、`components.json` がある（`shadcn init` または `shadcn-vue init` を実行済み）
+- TypeScript の `lib` が `ES2023` 以上（`Array.prototype.findLast` などを使います）
+
+## URL を指定して追加する
+
+```sh
+# React
+npx shadcn@latest add https://dads.hayatosc.dev/r/shadcn/react/button.json
+
+# Vue
+npx shadcn-vue@latest add https://dads.hayatosc.dev/r/shadcn/vue/button.json
+```
+
+ファイルは dads CLI と同じく `src/components/dads/<name>/` に置かれます。テーマ（`dads-theme`）とライセンス表記（`notices`）も依存アイテムとして一緒に取り込まれます。使うときは各ディレクトリの `index.ts` から読み込みます。
+
+```tsx
+import { Button } from '@/components/dads/button';
+```
+
+## 名前空間を登録する
+
+`components.json` に名前空間を登録すると、短い名前で追加できます。
+
+```json
+{
+  "registries": {
+    "@dads": "https://dads.hayatosc.dev/r/shadcn/react/{name}.json"
+  }
+}
+```
+
+```sh
+npx shadcn@latest add @dads/button @dads/select
+```
+
+Vue では URL の `react` を `vue` に置き換えます。名前空間を登録すると、shadcn の MCP サーバー（`npx shadcn@latest mcp`）から AI アシスタントがコンポーネントを検索・追加できるようになります。
+
+## スタイルシートの設定
+
+`dads-theme` を取り込むと、shadcn は `components.json` の `tailwind.css` に指定したスタイルシートへ次の行を追加します。
+
+```css
+@layer ui-sdk, theme, base, components, utilities;
+
+@import 'tailwindcss';
+@import './components/dads/dads-theme/dads-theme.css';
+```
+
+テーマの読み込みパスは、スタイルシートが `src/index.css` のようにソースのルートにある前提です。`src/styles/globals.css` などほかの場所にある場合は、相対パスを直してください。
+
+shadcn-vue は `@layer` の行を `@import` の後ろに書くため、Vue では `@layer` の行を追加しません。Vue のプロジェクトでは、スタイルシートの 1 行目に自分で追加してください。この行がないと、ヘッドレス部品のスタイルが Tailwind のユーティリティより優先されます。
+
+## 更新
+
+shadcn CLI に `--overwrite` を付けて追加し直すと、最新のレジストリの内容で置き換わります。手元で編集した部分も上書きされるため、差分はバージョン管理で確認してください。
