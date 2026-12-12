@@ -51,8 +51,8 @@ The docs run at `http://127.0.0.1:4322/`, with the registries at `/r/react/regis
 
 ## Deploy and release
 
-- **Docs and registry**: the `deploy` job in `.github/workflows/ci.yml` builds and runs `wrangler deploy` after CI passes on `main`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers Routes edit permission for the account and the `hayatosc.dev` zone) and `CLOUDFLARE_ACCOUNT_ID`. `wrangler.jsonc` binds the Worker to the custom domain `dads.hayatosc.dev`. To deploy by hand: `nr build && cd apps/docs && bunx wrangler deploy`.
-- **npm packages**: bump `version` in `packages/cli/package.json` or `packages/oxlint-config/package.json`, merge, and push a `v<version>` tag. `.github/workflows/release.yml` publishes each package whose version is not on npm yet with npm trusted publishing (configure `hayatosc/dads-ui-sdk`, workflow `release.yml`, environment `npm` as a trusted publisher of each package on npmjs.com).
+- **Docs and registry**: Cloudflare Workers Builds deploys every push to `main` (build `pnpm install --frozen-lockfile && pnpm run build`, deploy `cd apps/docs && pnpm exec wrangler deploy`; tool versions in its `NODE_VERSION`, `BUN_VERSION` and `PNPM_VERSION` build variables). Manage it with `cf builds workers get <tag>` or in the dashboard under the `dads-ui-docs` Worker > Settings > Builds. `wrangler.jsonc` binds the Worker to the custom domain `dads.hayatosc.dev`. To deploy by hand: `nr build && cd apps/docs && bunx wrangler deploy`.
+- **npm packages**: bump `version` in `packages/cli/package.json` or `packages/oxlint-config/package.json`, merge, and push a `v<version>` tag. `.github/workflows/release.yml` publishes each package whose version is not on npm yet with npm trusted publishing (each package trusts `hayatosc/dads-ui-sdk`, workflow `release.yml`, environment `npm`; see `npm trust list <package>`).
 
 ## Scripts
 
