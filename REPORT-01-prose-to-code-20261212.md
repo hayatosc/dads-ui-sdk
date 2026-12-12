@@ -26,3 +26,10 @@ Every condition also gets the same `CLAUDE.md` containing `@AGENTS.md`, so Claud
 - 3: a blinded judge from another model family (Codex) scores the diff 0–3 on correctness, minimality and fit with the repository. It sees only the neutrally labelled diff, not the condition.
 
 **Prune rule.** Sizes are C < B < A. Start from C. Move to B only if B's median beats C's by at least 2 points. Then move to A only if A's median beats the current choice by at least 2 points. Delete whatever text the chosen condition does not contain. The skill is only loaded on demand, and this task does not call for it. Whether a run opens it is recorded, but the skill's fate is decided by the same rule.
+
+## Status (interrupted by the usage limit)
+
+- Done: inventory; AGENTS.md "do not weaken or suppress checks" turned into tests (`type-suppression.test.ts`, `strict-config.test.ts`); CI check against tracked plan/archive folders; pruned text B drafted (AGENTS.md 2,938 → 1,276 B, skill 9,977 → 2,274 B, under `~/claude-ablation-20261212/dads-ui-sdk/text/B`); hidden probe validated (reference fix 2/2, unfixed 0/2).
+- Ablation: only 2 of 9 runs finished (T1-A-1, T1-B-1). Both were stopped by SIGTERM after 1,825 s for an unknown reason, then I stopped the rest when the usage limit hit. No grading was done, so the prune rule has not been applied and `AGENTS.md` and the skill are unchanged in the repository.
+- Found while auditing: the skill's `README.md#install` anchor does not exist, and its claim that `@dads-ui/oxlint-config` is not published is false (0.1.0 is on npm). PR #5, which fixed the `(?i:)` regexes (audit #2), was closed unmerged.
+- Left: rerun the 9 runs (with fewer parallel jobs, and find the cause of the SIGTERM), grade them with `harness/grade-one.sh` and the Codex judge, apply the prune rule, then prompt 02.
