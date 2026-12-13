@@ -3,6 +3,11 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+import {
+  componentRestrictions,
+  foundationsRestrictions,
+  restrictions,
+} from '@dads-ui/oxlint-config';
 
 await test(
   'an app extending @dads-ui/oxlint-config gets Foundations rules outside its DADS components and the DADS type inside them',
@@ -79,3 +84,22 @@ export default defineConfig({
     }
   },
 );
+
+await test('class restrictions match any letter case without (?i:) groups', () => {
+  // Node 24 compiles `(?i:…)` but then misses `#FFF`; Bun and Node 26 hide the bug.
+  for (const list of [restrictions, componentRestrictions, foundationsRestrictions])
+    for (const { pattern } of list) assert.ok(!pattern.includes('(?i:'), pattern);
+  const restricted = (name: string) =>
+    restrictions.some(({ pattern }) => new RegExp(pattern).test(name));
+  for (const name of [
+    'bg-[#FFF]',
+    'bg-[#AbCdEf]',
+    'text-[Red]',
+    '[Transition:all]',
+    'transition-[ALL]',
+    '[Font-Weight:700]',
+  ])
+    assert.ok(restricted(name), name);
+  assert.ok(!restricted('bg-key-900'));
+  assert.ok(!restricted('[font-family:inherit]'));
+});
