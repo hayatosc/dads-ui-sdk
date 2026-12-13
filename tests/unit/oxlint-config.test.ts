@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import {
@@ -102,4 +102,16 @@ await test('class restrictions match any letter case without (?i:) groups', () =
     assert.ok(restricted(name), name);
   assert.ok(!restricted('bg-key-900'));
   assert.ok(!restricted('[font-family:inherit]'));
+});
+
+await test('the published config accepts any compatible oxlint and Tailwind 4', () => {
+  // npm refuses to install next to a different patch release when a peer is pinned exactly.
+  const manifest: unknown = JSON.parse(readFileSync('packages/oxlint-config/package.json', 'utf8'));
+  assert.ok(typeof manifest === 'object' && manifest !== null && 'peerDependencies' in manifest);
+  const peers = manifest.peerDependencies;
+  assert.ok(typeof peers === 'object' && peers !== null);
+  for (const [name, range] of Object.entries(peers)) {
+    assert.match(String(range), /^\^\d/, name);
+  }
+  assert.ok('tailwindcss' in peers && String(peers.tailwindcss).startsWith('^4.'));
 });
