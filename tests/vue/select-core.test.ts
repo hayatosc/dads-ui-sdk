@@ -1,0 +1,181 @@
+import { expect, test } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { createSSRApp, defineComponent, h, nextTick, shallowRef } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+import { render } from 'vitest-browser-vue';
+import { Select } from '@dads-ui/vue/select';
+import { fieldName } from './field-name';
+
+const offices = () => [
+  h('option', { value: '' }, '選択してください'),
+  h('option', 'Online'),
+  h('option', 'Counter'),
+];
+
+function parts(view: Awaited<ReturnType<typeof render>>, name: string) {
+  const field = view.getByRole('combobox', { name: fieldName(name) });
+  const select = field.element();
+  if (!(select instanceof HTMLSelectElement) || !select.form) throw new Error('Expected a form');
+  return { field, select, form: select.form };
+}
+
+const afterReset = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+test('v-model follows the user and the owner, and a form reset restores the default to both', async () => {
+  const office = shallowRef('Counter');
+  const Form = defineComponent(
+    () => () =>
+      h('form', [
+        h(
+          Select<string>,
+          {
+            label: 'Office',
+            name: 'office',
+            modelValue: office.value,
+            'onUpdate:modelValue': (value: string) => (office.value = value),
+          },
+          { default: () => [h('option', 'Online'), h('option', { selected: true }, 'Counter')] },
+        ),
+      ]),
+  );
+  const view = await render(Form);
+  const { field, select, form } = parts(view, 'Office');
+  await expect.element(field).toHaveValue('Counter');
+
+  select.focus();
+  await userEvent.keyboard('{ArrowUp}');
+  await expect.element(field).toHaveValue('Online');
+  expect(office.value).toBe('Online');
+  expect(new FormData(form).get('office')).toBe('Online');
+
+  office.value = 'Counter';
+  await nextTick();
+  await expect.element(field).toHaveValue('Counter');
+
+  office.value = 'Online';
+  await nextTick();
+  form.reset();
+  await afterReset();
+  await expect.element(field).toHaveValue('Counter');
+  expect(office.value).toBe('Counter');
+});
+
+test('v-model.number emits numbers, and an undefined model selects the empty prompt', async () => {
+  const count = shallowRef<number>();
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<number>,
+            {
+              label: 'Count',
+              modelValue: count.value,
+              modelModifiers: { number: true },
+              'onUpdate:modelValue': (value: number) => (count.value = value),
+            },
+            {
+              default: () => [h('option', { value: '' }, '-'), h('option', '1'), h('option', '2')],
+            },
+          ),
+        ]),
+    ),
+  );
+  const { field, select } = parts(view, 'Count');
+  await expect.element(field).toHaveValue('');
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  expect(count.value).toBe(1);
+  await expect.element(field).toHaveValue('1');
+});
+
+test('without a model, defaultValue sets the initial choice and a form reset returns to it', async () => {
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(Select<string>, { label: 'Office', defaultValue: 'Counter' }, { default: offices }),
+        ]),
+    ),
+  );
+  const { field, select, form } = parts(view, 'Office');
+  await expect.element(field).toHaveValue('Counter');
+  select.focus();
+  await userEvent.keyboard('{ArrowUp}');
+  await expect.element(field).toHaveValue('Online');
+  form.reset();
+  await afterReset();
+  await expect.element(field).toHaveValue('Counter');
+});
+
+test('an aria-disabled select stays focusable but keeps its value; a disabled one is not submitted', async () => {
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<string>,
+            { label: 'Office', ariaDisabled: true, name: 'a' },
+            { default: offices },
+          ),
+          h(Select<string>, { label: 'Branch', disabled: true, name: 'b' }, { default: offices }),
+        ]),
+    ),
+  );
+  const office = parts(view, 'Office');
+  const branch = parts(view, 'Branch');
+  await userEvent.tab();
+  await expect.element(office.field).toHaveFocus();
+  await userEvent.keyboard('{ArrowDown}');
+  await expect.element(office.field).toHaveValue('');
+  await expect.element(branch.field).toBeDisabled();
+  expect(new FormData(office.form).has('b')).toBe(false);
+});
+
+test('server HTML selects the model, or the default value without a model', async () => {
+  const html = await renderToString(
+    createSSRApp(() =>
+      h('form', [
+        h(
+          Select<string>,
+          { label: 'Office', modelValue: 'Counter', 'onUpdate:modelValue': () => {} },
+          { default: offices },
+        ),
+        h(Select<string>, { label: 'Branch', defaultValue: 'Online' }, { default: offices }),
+      ]),
+    ),
+  );
+  expect(html.match(/<option[^>]*selected[^>]*>([^<]+)</g)).toEqual([
+    expect.stringContaining('Counter'),
+    expect.stringContaining('Online'),
+  ]);
+});
+
+test('a listener without modelValue observes edits and resets but leaves the choice to the browser', async () => {
+  const updates: string[] = [];
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<string>,
+            {
+              label: 'Office',
+              defaultValue: 'Counter',
+              'onUpdate:modelValue': (value: string) => updates.push(value),
+            },
+            { default: offices },
+          ),
+        ]),
+    ),
+  );
+  const { field, select, form } = parts(view, 'Office');
+  await expect.element(field).toHaveValue('Counter');
+  select.focus();
+  await userEvent.keyboard('{ArrowUp}');
+  await expect.element(field).toHaveValue('Online');
+  form.reset();
+  await afterReset();
+  await expect.element(field).toHaveValue('Counter');
+  expect(updates).toEqual(['Online', 'Counter']);
+});
