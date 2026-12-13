@@ -1,11 +1,16 @@
 <script setup lang="ts">
 import { cn } from '@dads-ui/styles/dads-cn';
-import { computed, normalizeClass, useTemplateRef, type InputHTMLAttributes } from 'vue';
+import {
+  computed,
+  mergeProps,
+  normalizeClass,
+  useTemplateRef,
+  type InputHTMLAttributes,
+} from 'vue';
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { styles } from '@dads-ui/styles/input-text';
 import { FieldParts } from '../field-parts';
-import { useNativeTextEdit } from '../field-parts';
-import { useTextFieldReset } from '../field-parts';
+import { useTextModel } from '../field-parts';
 import { typedAttrs } from '../typed-attrs';
 
 interface InputTextProps {
@@ -40,20 +45,10 @@ defineSlots<{ label?: () => unknown }>();
 const input = useTemplateRef<HTMLInputElement>('input');
 defineExpose({ input });
 
-const hasModelConsumer = (): boolean =>
-  controlled.value || props['onUpdate:modelValue'] !== undefined;
-const { controlled, vNativeTextEdit } = useNativeTextEdit({
+const { controlled, listeners, serverValue } = useTextModel(input, {
   value: () => props.modelValue,
   trim: () => props.modelModifiers?.trim,
-  update: (value) => updateModel(value),
-  beforeReconcile: () => captureReset(),
-  needsCompositionFallback: hasModelConsumer,
-});
-const { captureReset, updateModel } = useTextFieldReset(input, {
-  bound: hasModelConsumer,
-  controlled: () => controlled.value,
-  read: () => props.modelValue,
-  write: (value) => emit('update:modelValue', value),
+  update: (value) => emit('update:modelValue', value),
 });
 // DADS keeps an aria-disabled field focusable and read-only rather than natively disabled.
 const inert = computed(() => isAriaDisabled(props.ariaDisabled));
@@ -65,8 +60,7 @@ const inputProps = computed(() => ({
   readonly: props.readonly || inert.value,
   required: props.required,
   'aria-disabled': props.ariaDisabled,
-  // Omit the key when controlled so hydration leaves the server's reset default intact.
-  ...(controlled.value ? {} : { '^value': props.defaultValue }),
+  ...(controlled.value ? serverValue() : { '^value': props.defaultValue }),
 }));
 </script>
 
@@ -86,11 +80,7 @@ const inputProps = computed(() => ({
     <template #default="control">
       <span :class="styles.root">
         <Attrs v-slot="native" v-bind="$attrs">
-          <input
-            v-native-text-edit="modelValue"
-            ref="input"
-            v-bind="{ ...native, ...control, ...inputProps }"
-          />
+          <input ref="input" v-bind="mergeProps(native, control, inputProps, listeners)" />
         </Attrs>
       </span>
     </template>

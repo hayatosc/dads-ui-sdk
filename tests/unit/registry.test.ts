@@ -500,9 +500,9 @@ await test('InputText gets its own copy of the field parts it uses in both regis
       ),
     );
     assert.equal(
-      fileOf(input, 'field-parts.text-edit.ts'),
+      fileOf(input, 'field-parts.text-model.ts'),
       index.framework === 'vue'
-        ? text('packages/vue/src/field-parts/field-parts.text-edit.ts')
+        ? text('packages/vue/src/field-parts/field-parts.text-model.ts')
         : undefined,
     );
   }
@@ -538,13 +538,13 @@ await test('Vue Select installs its native adapter with private field chevron an
     text('packages/vue/src/field-parts/field-parts.reset.ts'),
   );
   assert.equal(
-    fileOf(input, 'field-parts.text-reset.ts'),
-    text('packages/vue/src/field-parts/field-parts.text-reset.ts'),
+    fileOf(input, 'field-parts.text-model.ts'),
+    text('packages/vue/src/field-parts/field-parts.text-model.ts'),
   );
   for (const [item, adapterPath, helper] of [
     [select, 'Select.vue', './field-parts.reset'],
-    [input, 'InputText.vue', './field-parts.text-reset'],
-    [search, 'SearchBox.vue', './field-parts.text-reset'],
+    [input, 'InputText.vue', './field-parts.text-model'],
+    [search, 'SearchBox.vue', './field-parts.text-model'],
   ] as const) {
     const adapter = fileOf(item, adapterPath);
     const fieldIndex = fileOf(item, 'field-parts.ts');
@@ -552,7 +552,7 @@ await test('Vue Select installs its native adapter with private field chevron an
     assert.ok(sourceImports(adapterPath, adapter).some(({ name }) => name === './field-parts'));
     assert.ok(sourceImports('field-parts.ts', fieldIndex).some(({ name }) => name === helper));
   }
-  for (const privateModule of ['./field-parts.reset', './field-parts.text-reset']) {
+  for (const privateModule of ['./field-parts.reset', './field-parts.text-model']) {
     assert.ok(
       react.items.every(({ files }) =>
         files.every(({ path }) => !path.endsWith(`${privateModule.slice(2)}.ts`)),
@@ -632,11 +632,11 @@ await test('Vue SearchBox installs its native scope and icon with its own field 
   assert.ok(sourceImports('SearchBox.vue', adapter).some(({ name }) => name === './field-parts'));
   assert.match(
     fileOf(searchBox, 'field-parts.ts') ?? '',
-    /export \* from '\.\/field-parts\.text-edit';/,
+    /export \* from '\.\/field-parts\.text-model';/,
   );
   assert.equal(
-    fileOf(searchBox, 'field-parts.text-edit.ts'),
-    text('packages/vue/src/field-parts/field-parts.text-edit.ts'),
+    fileOf(searchBox, 'field-parts.text-model.ts'),
+    text('packages/vue/src/field-parts/field-parts.text-model.ts'),
   );
 });
 
