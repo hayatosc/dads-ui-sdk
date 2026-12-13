@@ -1233,7 +1233,12 @@ await test('bundling keeps only the shared declarations an item uses and pastes 
   assert.ok(reactButton && vueButton);
 
   const recipe = fileOf(reactButton, 'button.styles.ts') ?? '';
-  assert.match(recipe, /import \{ createCn \} from 'cn\/config';/);
+  // The shared cn configuration is pasted in; only the cn package stays an import.
+  assert.deepEqual(
+    sourceImports('button.styles.ts', recipe).map(({ name }) => name),
+    ['cn/config'],
+  );
+  assert.match(recipe, /\bcreateCn\b/);
   assert.match(recipe, /const focusHalo = cn\(/);
   assert.doesNotMatch(recipe, /choiceValidity|from '\.\/dads-cn'|from '\.\/presets\.styles'/);
   assert.match(fileOf(reactButton, 'button.tsx') ?? '', /^function isAriaDisabled\(/m);
