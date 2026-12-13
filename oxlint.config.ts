@@ -11,7 +11,7 @@ const entryPoint = 'apps/docs/src/styles/preview/catalogue.css';
 const shared = tailwindRules({ entryPoint, restrict: restrictions });
 
 /** Applies each rule to TS/JSX, Vue templates (Vize) and Vue script class assignments. */
-function everyClassPlugin(rules: Record<string, TailwindRuleSetting>) {
+function everyClassPlugin(rules: Record<string, TailwindRuleSetting | 'off'>) {
   return Object.fromEntries(
     Object.entries(rules).flatMap(([name, setting]) =>
       ['better-tailwindcss/', 'vize/tailwind/', 'vue-classes/'].map((prefix) => [
@@ -101,6 +101,14 @@ export default defineConfig({
           },
         ],
       },
+    },
+    {
+      // cn tests must feed it arbitrary and non-canonical classes to check how they merge.
+      files: ['tests/unit/**'],
+      rules: everyClassPlugin({
+        'no-restricted-classes': 'off',
+        'enforce-canonical-classes': 'off',
+      }),
     },
     {
       files: ['apps/docs/src/{components,routes,demos}/**'],
