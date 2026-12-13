@@ -27,9 +27,58 @@ Every condition also gets the same `CLAUDE.md` containing `@AGENTS.md`, so Claud
 
 **Prune rule.** Sizes are C < B < A. Start from C. Move to B only if B's median beats C's by at least 2 points. Then move to A only if A's median beats the current choice by at least 2 points. Delete whatever text the chosen condition does not contain. The skill is only loaded on demand, and this task does not call for it. Whether a run opens it is recorded, but the skill's fate is decided by the same rule.
 
-## Status (interrupted by the usage limit)
+## Inventory and classification
 
-- Done: inventory; AGENTS.md "do not weaken or suppress checks" turned into tests (`type-suppression.test.ts`, `strict-config.test.ts`); CI check against tracked plan/archive folders; pruned text B drafted (AGENTS.md 2,938 → 1,276 B, skill 9,977 → 2,274 B, under `~/claude-ablation-20261212/dads-ui-sdk/text/B`); hidden probe validated (reference fix 2/2, unfixed 0/2).
-- Ablation: only 2 of 9 runs finished (T1-A-1, T1-B-1). Both were stopped by SIGTERM after 1,825 s for an unknown reason, then I stopped the rest when the usage limit hit. No grading was done, so the prune rule has not been applied and `AGENTS.md` and the skill are unchanged in the repository.
-- Found while auditing: the skill's `README.md#install` anchor does not exist, and its claim that `@dads-ui/oxlint-config` is not published is false (0.1.0 is on npm). PR #5, which fixed the `(?i:)` regexes (audit #2), was closed unmerged.
-- Left: rerun the 9 runs (with fewer parallel jobs, and find the cause of the SIGTERM), grade them with `harness/grade-one.sh` and the Codex judge, apply the prune rule, then prompt 02.
+| File                                      | Before             | After             | Last change | Inbound links                  |
+| ----------------------------------------- | ------------------ | ----------------- | ----------- | ------------------------------ |
+| `AGENTS.md`                               | 26 lines, 2,938 B  | 9 lines, 1,276 B  | 2026-12-12  | none (read by agents directly) |
+| `.agents/skills/verify-registry/SKILL.md` | 150 lines, 9,977 B | 33 lines, 2,274 B | 2026-12-06  | none                           |
+| Total                                     | 12,915 B           | 3,550 B (−73%)    |             |                                |
+
+No plans, archives or committed PR snapshots were tracked. No issues or open PRs exist on GitHub (read only).
+
+AGENTS.md claims, by group:
+
+- **Restated code** (deleted): the stack line, the per-package descriptions, `dads-testing` naming, CLI command list, docs stack.
+- **Already enforced** (deleted): `dads-cn` lists every text style and scale (`style-variants.test.ts`); components use DADS type scales (`componentRestrictions` in `oxlint.config.ts`); import other items through their index (`no-restricted-imports`); only tests import `@dads-ui/testing` (the registry build throws); shared modules stay plain top-level declarations (`registry-bundle.ts` throws); the pseudo-content rules table (`pseudo-content.test.ts`).
+- **Made enforceable here, then deleted**: "do not weaken or suppress type/lint checks". `type-suppression.test.ts` now also bans `@ts-nocheck` and `oxlint`/`eslint-disable` over tracked files. The new `strict-config.test.ts` keeps `strict`, `exactOptionalPropertyTypes` and `noUncheckedIndexedAccess` in every tsconfig, allows `skipLibCheck` only in the two configs that explain it, and keeps `--deny-warnings` on lint. A new test also fails on tracked `plans/` or `archive/` folders.
+- **Kept, irreducible**: English for docs and comments (not lintable: comments legitimately quote Japanese UI text such as `※必須`); where contract tests live and that they ship to consumers; the docs typecheck trap (gitignored generated files, hit at the start of this session); do not hand-edit `tailwind.css`; the manual DADS/accessibility checks and the clean outside install, which the suite cannot do.
+- **Stale facts removed from the skill**: a `README.md#install` anchor that does not exist, and "`@dads-ui/oxlint-config` is not published yet" (0.1.0 is on npm).
+
+## Ablation result
+
+Only 4 of the 9 pre-registered runs are usable. The runs share this account's usage quota. Twice the quota ran out mid-batch: 5 runs died at start-up, and C-1 and B-2 were cut off after about 29 minutes. Two earlier runs were also invalidated by a harness bug: I edited the runner script while bash was reading it, which garbled their command line. They were discarded and rerun.
+
+| Run | Probe (3) | Check (1) | Bun (1) | Vitest (1) | Regression test (1) | Judge (3) | Total |
+| --- | --------- | --------- | ------- | ---------- | ------------------- | --------- | ----- |
+| A-1 | 3         | 0         | 0       | 1          | 1                   | 1         | 6     |
+| B-1 | 3         | 0         | 0       | 1          | 1                   | 2         | 7     |
+| B-2 | 3         | 0         | 0       | 1          | 1                   | 2         | 7     |
+| C-1 | 3         | 1         | 0       | 1          | 1                   | 2         | 8     |
+
+- Judge: Codex (`codex exec`, read-only, another model family). It saw only the task and a neutrally labelled diff, in shuffled order.
+- Medians: A 6, B 7, C 8.
+- The pre-registered rule needs 3 replicates per condition. That precondition is not met, so its verdict (C, which deletes both texts) is not valid evidence, and I did not apply it. I adopted B because it removes only text that is enforced or restates code. That is step 2 of the prompt, which does not depend on the ablation.
+- What the data does show (4 runs, all conditions alike):
+  - Every run fixed the bug: probe 2/2.
+  - Every run over-built the fix. The judge noted about 100 lines re-implementing Tailwind's value parser where one `classGroups` entry suffices.
+  - Every run broke the same registry-bundle test, which pins `import { createCn } from 'cn/config'`.
+  - 3 of 4 failed lint by writing non-DADS classes such as `font-[600]` in tests.
+  - Neither text prevented these failures.
+- Transcripts:
+  - No run opened `AGENTS.md`, `CLAUDE.md` or the skill with a tool. They arrived through the system prompt.
+  - No run invoked the skill.
+  - All 4 opened `dads-cn.ts` and `dads-cn.test.ts`; 3 opened `style-variants.test.ts`.
+- Leak: the user-level `~/.claude/CLAUDE.md` loaded in every condition, the same text each time (`--bare` needs an API key, which is not available).
+- Timing: wall times (25–30 min) are not comparable, because the host's load average ranged from 6 to 38 because of other sessions.
+
+## Not verified
+
+- Whether B beats C on any task: the evidence leans the other way, but n = 1–2.
+- The second task (Vue pagination clamp) was written but never run.
+- The two recurring failures above have not been turned into checks yet:
+  - The registry-bundle test is brittle about import shape.
+  - The class lint rejects classes that tests need for merge cases.
+    Both are listed for prompt 02.
+
+Harness, probe, judge prompt, transcripts and grades: `~/claude-ablation-20261212/dads-ui-sdk/`.
