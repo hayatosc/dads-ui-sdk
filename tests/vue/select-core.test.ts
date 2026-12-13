@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { createSSRApp, defineComponent, h, nextTick, shallowRef } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -178,4 +178,42 @@ test('a listener without modelValue observes edits and resets but leaves the cho
   await afterReset();
   await expect.element(field).toHaveValue('Counter');
   expect(updates).toEqual(['Online', 'Counter']);
+});
+
+test('server HTML hydrates without mismatches and the hydrated select updates its owner', async () => {
+  const office = shallowRef('Counter');
+  const app = () =>
+    createSSRApp(() =>
+      h('form', [
+        h(
+          Select<string>,
+          {
+            label: 'Office',
+            modelValue: office.value,
+            'onUpdate:modelValue': (value: string) => (office.value = value),
+          },
+          { default: offices },
+        ),
+      ]),
+    );
+  const host = document.createElement('div');
+  host.innerHTML = await renderToString(app());
+  document.body.append(host);
+  const warnings: unknown[] = [];
+  const warn = vi.spyOn(console, 'warn').mockImplementation((...args) => warnings.push(args));
+  const error = vi.spyOn(console, 'error').mockImplementation((...args) => warnings.push(args));
+  try {
+    app().mount(host);
+    const select = host.querySelector('select');
+    if (!select) throw new Error('Expected a select');
+    expect(select.value).toBe('Counter');
+    select.focus();
+    await userEvent.keyboard('{ArrowUp}');
+    expect(office.value).toBe('Online');
+    expect(warnings).toEqual([]);
+  } finally {
+    warn.mockRestore();
+    error.mockRestore();
+    host.remove();
+  }
 });
