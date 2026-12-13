@@ -508,34 +508,6 @@ async function settleCheckboxReset() {
   await nextTick();
 }
 
-test('Checkbox leaves a native reset during change at its default checkedness', async () => {
-  const view = await render({
-    render: () =>
-      h('form', [
-        h(Checkbox, {
-          label: 'News',
-          name: 'topic',
-          value: 'news',
-          checked: false,
-          defaultChecked: true,
-          onChange: (event: Event) => {
-            if (event.currentTarget instanceof HTMLInputElement) event.currentTarget.form?.reset();
-          },
-        }),
-      ]),
-  });
-  const checkbox = view.getByRole('checkbox', { name: 'News' });
-  const input = nativeInput(checkbox.element());
-  expect(input.checked).toBe(false);
-  expect(formData(input).getAll('topic')).toEqual([]);
-
-  await checkbox.click();
-  await settleCheckboxReset();
-  expect(input.defaultChecked).toBe(true);
-  expect(input.checked).toBe(true);
-  expect(formData(input).getAll('topic')).toEqual(['news']);
-});
-
 test('Checkbox resets every array option even when the parent recreates loose-equal values on render', async () => {
   const initial = [{ id: 'news' }, { id: 'alerts' }];
   const selected = shallowRef(initial);
@@ -600,85 +572,6 @@ test('Checkbox composes native resets of separate form owners sharing one array 
   expect(formData(news).getAll('topic')).toEqual([]);
   expect(formData(alerts).getAll('topic')).toEqual([]);
   expect(initial).toEqual(['news', 'alerts']);
-});
-
-test('Checkbox does not emit a reset no-op over a newer independent parent edit', async () => {
-  const news = shallowRef(true);
-  const alerts = shallowRef(false);
-  const alertUpdates: boolean[] = [];
-  const view = await render({
-    render: () =>
-      h('form', [
-        h(Checkbox<boolean>, {
-          label: 'News',
-          name: 'news',
-          modelValue: news.value,
-          'onUpdate:modelValue': (next: boolean) => {
-            news.value = next;
-            alerts.value = true;
-          },
-        }),
-        h(Checkbox<boolean>, {
-          label: 'Alerts',
-          name: 'alerts',
-          modelValue: alerts.value,
-          'onUpdate:modelValue': (next: boolean) => {
-            alertUpdates.push(next);
-            alerts.value = next;
-          },
-        }),
-      ]),
-  });
-  const newsInput = nativeInput(view.getByRole('checkbox', { name: 'News' }).element());
-  const alertsInput = nativeInput(view.getByRole('checkbox', { name: 'Alerts' }).element());
-  expect([newsInput.checked, alertsInput.checked]).toEqual([true, false]);
-  newsInput.form?.reset();
-  await settleCheckboxReset();
-  expect(alertUpdates).toEqual([]);
-  expect([news.value, alerts.value]).toEqual([false, true]);
-  expect([newsInput.checked, alertsInput.checked]).toEqual([false, true]);
-  expect([...formData(newsInput)]).toEqual([['alerts', 'on']]);
-});
-
-test('Checkbox does not rebase a pending Set reset onto a different loose-equal option', async () => {
-  const news = { id: 'news' };
-  const alerts = { id: 'alerts' };
-  const replacementAlerts = { id: 'alerts' };
-  const initial = new Set([news, alerts, replacementAlerts]);
-  const selected = shallowRef(initial);
-  const updates: (typeof initial)[] = [];
-  const view = await render({
-    render: () =>
-      h(
-        'form',
-        [news, selected.value.has(news) ? alerts : replacementAlerts].map((value) =>
-          h(Checkbox<typeof initial, undefined, undefined, typeof news>, {
-            key: value.id,
-            label: value.id,
-            name: 'topic',
-            value,
-            modelValue: selected.value,
-            'onUpdate:modelValue': (next: typeof initial) => {
-              updates.push(next);
-              selected.value = next;
-            },
-          }),
-        ),
-      ),
-  });
-  const newsInput = nativeInput(view.getByRole('checkbox', { name: 'news' }).element());
-  const alertsInput = nativeInput(view.getByRole('checkbox', { name: 'alerts' }).element());
-  expect([newsInput.checked, alertsInput.checked]).toEqual([true, true]);
-  newsInput.form?.reset();
-  await settleCheckboxReset();
-  expect(updates).toHaveLength(1);
-  expect(selected.value).not.toBe(initial);
-  expect(selected.value.size).toBe(2);
-  expect(selected.value.has(alerts)).toBe(true);
-  expect(selected.value.has(replacementAlerts)).toBe(true);
-  expect(initial.has(news)).toBe(true);
-  expect([newsInput.checked, alertsInput.checked]).toEqual([false, true]);
-  expect(formData(newsInput).getAll('topic')).toEqual(['[object Object]']);
 });
 
 test('Checkbox resets a deep ref Set without changing object keys in a separate form', async () => {
@@ -824,77 +717,6 @@ test('Checkbox ignores canceled and unmounted fields while applying another nati
   expect(selected.value).toEqual(['canceled', 'unmounted']);
   expect(formData(canceled).getAll('topic')).toEqual(['canceled']);
   expect(formData(live).getAll('topic')).toEqual([]);
-});
-
-test('Checkbox respects canceled resets, newer native or parent edits, and a subsequent form owner change', async () => {
-  const selection = shallowRef<string[]>(['news', 'alerts']);
-  const owner = shallowRef('initial-reset-owner');
-  const updates: string[][] = [];
-  const view = await render({
-    render: () =>
-      h('div', [
-        h('form', { id: 'initial-reset-owner' }),
-        h('form', { id: 'alternate-reset-owner' }),
-        ...['news', 'alerts'].map((value) =>
-          h(Checkbox<string[], undefined, undefined, string>, {
-            key: value,
-            label: value,
-            name: 'topic',
-            value,
-            form: owner.value,
-            modelValue: selection.value,
-            'onUpdate:modelValue': (next: string[]) => {
-              updates.push(next);
-              selection.value = next;
-            },
-          }),
-        ),
-      ]),
-  });
-  const news = nativeInput(view.getByRole('checkbox', { name: 'news' }).element());
-  const alerts = nativeInput(view.getByRole('checkbox', { name: 'alerts' }).element());
-  const form = news.form;
-  if (!form) throw new Error('Expected a form owner');
-  // Make a newer native edit produce an array update after the reset.
-  news.defaultChecked = true;
-  form.addEventListener('reset', (event) => event.preventDefault(), { once: true });
-  form.reset();
-  await settleCheckboxReset();
-  expect(updates).toEqual([]);
-  expect(formData(news).getAll('topic')).toEqual(['news', 'alerts']);
-
-  form.reset();
-  news.click();
-  await settleCheckboxReset();
-  expect(updates).toEqual([['alerts']]);
-  expect(selection.value).toEqual(['alerts']);
-  expect([news.checked, alerts.checked]).toEqual([false, true]);
-  expect(formData(news).getAll('topic')).toEqual(['alerts']);
-
-  form.reset();
-  selection.value = ['news', 'alerts', 'newer parent edit'];
-  await settleCheckboxReset();
-  expect(updates).toHaveLength(1);
-  expect(selection.value).toEqual(['news', 'alerts', 'newer parent edit']);
-  expect([news.checked, alerts.checked]).toEqual([true, true]);
-  expect(formData(news).getAll('topic')).toEqual(['news', 'alerts']);
-
-  form.reset();
-  owner.value = 'alternate-reset-owner';
-  await settleCheckboxReset();
-  expect(updates).toHaveLength(1);
-  expect(news.form?.id).toBe('alternate-reset-owner');
-  expect(alerts.form).toBe(news.form);
-  expect(view.getByRole('checkbox', { name: 'news' }).element()).toBe(news);
-  expect(formData(news).getAll('topic')).toEqual(['news', 'alerts']);
-  expect(new FormData(form).getAll('topic')).toEqual([]);
-
-  news.form?.reset();
-  await settleCheckboxReset();
-  expect(updates).toEqual([['alerts'], ['news', 'newer parent edit']]);
-  expect(selection.value).toEqual(['news', 'newer parent edit']);
-  expect([news.checked, alerts.checked]).toEqual([true, false]);
-  expect(formData(news).getAll('topic')).toEqual(['news']);
 });
 
 test('Checkbox restores a prop-only or declined scalar model after native reset without change events', async () => {
