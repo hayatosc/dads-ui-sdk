@@ -11,6 +11,7 @@
     "src/**/*.vue",
     "src/**/*.ts",
     "../../apps/docs/src/examples/vue/**/*.vue",
+    "../../apps/docs/src/demos/vue/**/*.vue",
     "../../tests/vue/**/*.ts",
     "../../tests/vue/**/*.vue"
   ],

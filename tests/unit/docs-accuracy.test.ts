@@ -48,3 +48,11 @@ await test('the installation tree shows every directory that init and add button
     [...installed].sort((a, b) => a.localeCompare(b)),
   );
 });
+
+await test('every sample the docs show is type-checked against the real props', () => {
+  // The docs show demos first and examples as a fallback, for both frameworks.
+  const vue = readFileSync('packages/vue/tsconfig.json', 'utf8');
+  for (const dir of ['demos', 'examples'])
+    assert.ok(vue.includes(`"../../apps/docs/src/${dir}/vue/**/*.vue"`), `vue ${dir}`);
+  assert.match(readFileSync('apps/docs/tsconfig.json', 'utf8'), /"include": \[[^\]]*"src"/u);
+});
