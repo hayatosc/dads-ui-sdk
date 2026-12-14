@@ -11,6 +11,7 @@ import {
 import { SiteFooter, SiteHeader, skipLinkClass } from '../components/docs-shell';
 import type { ReactNode } from 'react';
 import appCss from '../styles/app.css?url';
+import { siteUrl } from '../../../../scripts/site';
 
 // A URL no route matches leaves the root as the only match; a loader's notFound() marks its match.
 function isNotFoundPage(matches: readonly { routeId: string; status: string; error: unknown }[]) {
@@ -37,7 +38,14 @@ export const Route = createRootRoute({
       { property: 'og:site_name', content: 'DADS UI' },
       { property: 'og:type', content: 'website' },
       { property: 'og:locale', content: 'ja_JP' },
-      { name: 'twitter:card', content: 'summary' },
+      { property: 'og:image', content: `${siteUrl}/og.png` },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      {
+        property: 'og:image:alt',
+        content: 'DADS UI：ソースコードごと取り込む DADS コンポーネント',
+      },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
     links: [
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
