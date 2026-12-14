@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { findNeighbour } from 'fumadocs-core/page-tree';
 import type { Node as TreeNode } from 'fumadocs-core/page-tree';
+import type { SearchIndexEntry } from './search';
 import { source } from './source';
 
 export type SidebarNode =
@@ -15,14 +16,6 @@ export interface ComponentDirectoryEntry {
   group: 'display' | 'forms' | 'interaction';
   description: string;
   url: string;
-}
-
-export interface SearchIndexEntry {
-  title: string;
-  url: string;
-  category: string;
-  description: string;
-  keywords: string[];
 }
 
 export interface SerializedDocPage {
@@ -115,10 +108,19 @@ export const getComponentDirectory = createServerFn({ method: 'GET' }).handler(
   async (): Promise<ComponentDirectoryEntry[]> => collectComponentEntries(),
 );
 
+// structuredData keeps MDX components as tags; they are markup, not words to search.
+function plainText(content: string): string {
+  return content
+    .replace(/<\/?[A-Z][^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const getSearchEntries = createServerFn({ method: 'GET' }).handler(
   async (): Promise<SearchIndexEntry[]> => {
-    return source.getPages().map((page) => {
-      const { title, description, componentId, group } = page.data;
+    const entries: SearchIndexEntry[] = [];
+    for (const page of source.getPages()) {
+      const { title, description, componentId, group, structuredData } = page.data;
       const category = group
         ? GROUP_LABELS[group]
         : page.url.startsWith('/docs/components')
@@ -127,14 +129,32 @@ export const getSearchEntries = createServerFn({ method: 'GET' }).handler(
       const keywords: string[] = [];
       if (componentId) keywords.push(componentId);
       if (group) keywords.push(group);
-      return {
+      const body = structuredData.contents.map((content) => plainText(content.content)).join(' ');
+      entries.push({
         title,
         url: page.url,
         category,
-        description: description ?? '',
+        text: [description ?? '', body].join(' '),
+        ...(description ? { description } : {}),
         keywords,
-      };
-    });
+      });
+      for (const heading of structuredData.headings) {
+        const text = structuredData.contents
+          .filter((content) => content.heading === heading.id)
+          .map((content) => plainText(content.content))
+          .join(' ')
+          .trim();
+        entries.push({
+          title: heading.content,
+          url: `${page.url}#${heading.id}`,
+          page: title,
+          category,
+          text,
+          keywords: [],
+        });
+      }
+    }
+    return entries;
   },
 );
 

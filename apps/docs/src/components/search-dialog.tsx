@@ -1,22 +1,29 @@
-import { MenuList, MenuListButton } from '@dads-ui/react/menu-list';
+import { MenuList, MenuListLink } from '@dads-ui/react/menu-list';
 import { ModalDialog } from '@dads-ui/react/modal-dialog';
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { SearchBox } from '@dads-ui/react/search-box';
-import { useNavigate } from '@tanstack/react-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { getSearchEntries, type SearchIndexEntry } from '../lib/docs-data';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { getSearchEntries } from '../lib/docs-data';
+import {
+  searchEntries,
+  searchExcerpt,
+  type SearchIndexEntry,
+  type SearchResult,
+} from '../lib/search';
 
 export interface SearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
+const RESULT_LIMIT = 30;
+
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [entries, setEntries] = useState<SearchIndexEntry[]>([]);
   const [query, setQuery] = useState('');
   const [loaded, setLoaded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const navigate = useNavigate();
+  const listRef = useRef<HTMLUListElement>(null);
 
   function handleOpenChange(nextOpen: boolean) {
     if (!nextOpen) setQuery('');
@@ -24,7 +31,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   }
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    function onKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.isComposing) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         if (open) setQuery('');
@@ -49,28 +57,43 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     return () => window.cancelAnimationFrame(raf);
   }, [open, loaded]);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return entries.slice(0, 12);
-    return entries
-      .filter((entry) => {
-        const haystack = [entry.title, entry.category, entry.description, ...entry.keywords]
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(q);
-      })
-      .slice(0, 20);
-  }, [entries, query]);
+  const trimmed = query.trim();
+  const results = useMemo<SearchResult[]>(
+    () =>
+      trimmed
+        ? searchEntries(entries, trimmed, RESULT_LIMIT)
+        : entries
+            .filter((entry) => !entry.page && entry.category === 'ガイド')
+            .map((entry) => ({ entry, score: 0 })),
+    [entries, trimmed],
+  );
 
-  function selectResult(url: string) {
-    handleOpenChange(false);
-    if (url === '/docs') {
-      void navigate({ to: '/docs/$', params: { _splat: '' } });
-    } else if (url.startsWith('/docs/')) {
-      void navigate({ to: '/docs/$', params: { _splat: url.slice('/docs/'.length) } });
+  function resultLinks(): HTMLAnchorElement[] {
+    return Array.from(listRef.current?.querySelectorAll('a') ?? []);
+  }
+
+  // Arrow keys move between the box and the results, as in a combobox list.
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    const links = resultLinks();
+    if (links.length === 0) return;
+    const active = document.activeElement;
+    const index = links.findIndex((link) => link === active);
+    event.preventDefault();
+    if (event.key === 'ArrowDown') {
+      links[Math.min(index + 1, links.length - 1)]?.focus();
+    } else if (index <= 0) {
+      inputRef.current?.focus();
     } else {
-      void navigate({ to: '/' });
+      links[index - 1]?.focus();
     }
+  }
+
+  let status = '検索インデックスを読み込み中…';
+  if (loaded) {
+    if (!trimmed) status = 'キーワードを入力してください。下はガイドの一覧です。';
+    else if (results.length >= RESULT_LIMIT) status = `上位 ${results.length} 件を表示`;
+    else status = `${results.length} 件`;
   }
 
   return (
@@ -91,36 +114,57 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             ref: inputRef,
             value: query,
             onChange: (event) => setQuery(event.target.value),
-            placeholder: '例：ボタン、button、テーブル、トークン',
+            onKeyDown: handleKeyDown,
+            placeholder: '例：ボタン、button、aria-current、トークン',
           }}
           onSubmit={(event) => {
             event.preventDefault();
-            const first = results[0];
-            if (first) selectResult(first.url);
+            // Read the box itself: Enter can arrive before the list re-renders for the last keystroke.
+            const first = searchEntries(entries, inputRef.current?.value ?? '', 1)[0];
+            if (!first) return;
+            handleOpenChange(false);
+            window.location.assign(first.entry.url);
           }}
         />
 
-        <p role="status" className="m-0 font-mono text-sm text-solid-gray-600">
-          {loaded ? `${results.length} 件表示` : '検索インデックスを読み込み中…'}
+        <p role="status" className="m-0 text-sm text-solid-gray-600">
+          {status}
         </p>
 
         {results.length > 0 ? (
-          <MenuList className="max-h-80 divide-y divide-solid-gray-420 overflow-y-auto rounded-6 border border-solid-gray-420">
-            {results.map((item) => (
-              <li key={item.url}>
-                <MenuListButton
+          <MenuList
+            ref={listRef}
+            aria-label="検索結果"
+            onKeyDown={handleKeyDown}
+            className="max-h-96 divide-y divide-solid-gray-420 overflow-y-auto rounded-6 border border-solid-gray-420"
+          >
+            {results.map(({ entry }) => (
+              <li key={entry.url}>
+                <MenuListLink
+                  href={entry.url}
                   variant="box"
-                  onClick={() => selectResult(item.url)}
+                  onClick={() => handleOpenChange(false)}
                   className="flex-col items-start gap-1 py-3"
                 >
-                  <div className="flex w-full items-baseline justify-between gap-2">
-                    <span className="font-bold text-solid-gray-900">{item.title}</span>
-                    <span className="shrink-0 text-sm text-solid-gray-600">{item.category}</span>
-                  </div>
-                  <span className="line-clamp-1 text-sm font-normal text-solid-gray-700">
-                    {item.description}
+                  <span className="flex w-full items-baseline justify-between gap-2">
+                    <span className="font-bold text-solid-gray-900">
+                      {entry.page && (
+                        <span className="font-normal text-solid-gray-700">{entry.page} › </span>
+                      )}
+                      {entry.title}
+                    </span>
+                    <span className="shrink-0 text-sm font-normal text-solid-gray-600">
+                      {entry.category}
+                    </span>
                   </span>
-                </MenuListButton>
+                  {entry.text && (
+                    <span className="line-clamp-2 text-sm font-normal text-solid-gray-700">
+                      {entry.page || !entry.description
+                        ? searchExcerpt(entry.text, trimmed)
+                        : entry.description}
+                    </span>
+                  )}
+                </MenuListLink>
               </li>
             ))}
           </MenuList>
@@ -128,7 +172,8 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           loaded && (
             <NoticeBlock color="gray" variant="border-rounded">
               <p className="m-0 text-sm text-solid-gray-700">
-                一致するページが見つかりませんでした。コンポーネント名や英語 ID で試してください。
+                一致するページが見つかりませんでした。別の言葉や英語のコンポーネント
+                ID（例：checkbox）で試してください。
               </p>
             </NoticeBlock>
           )

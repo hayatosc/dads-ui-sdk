@@ -12,7 +12,15 @@ import { UtilityLink } from '@dads-ui/react/utility-link';
 import { Link } from '@tanstack/react-router';
 import type { TOCItemType } from 'fumadocs-core/toc';
 import { Search } from 'lucide-react';
-import { isValidElement, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  isValidElement,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import catalog from '../../../../packages/core/catalog.json';
 import { repoUrl } from '../../../../scripts/site';
 import type { SerializedDocPage, SidebarNode } from '../lib/docs-data';
@@ -298,6 +306,10 @@ function DocsToc({
   );
 }
 
+function subscribeNever() {
+  return () => {};
+}
+
 export function SiteHeader({
   currentUrl,
   sidebarNodes,
@@ -305,8 +317,14 @@ export function SiteHeader({
   currentUrl?: string;
   sidebarNodes?: readonly SidebarNode[];
 }) {
-  const [searchOpen, setSearchOpen] = useState(false);
   const currentNavHref = resolveNavHref(currentUrl);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const shortcutLabel = useSyncExternalStore(
+    subscribeNever,
+    () => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'),
+    // The server cannot know the platform; Apple devices switch to ⌘ after hydration.
+    () => 'Ctrl K',
+  );
 
   const mobileNavigation = (
     <div className="space-y-4">
@@ -373,12 +391,16 @@ export function SiteHeader({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
+                aria-keyshortcuts="Control+K Meta+K"
                 className="hidden min-h-10 items-center gap-2 rounded-6 border border-solid-gray-420 bg-white px-3 text-sm font-normal text-solid-gray-700 hover:bg-solid-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 md:inline-flex"
               >
                 <Search className="size-4 text-solid-gray-600" aria-hidden="true" />
                 <span className="dads-text-box-trim">検索</span>
-                <kbd className="rounded-4 border border-solid-gray-420 bg-solid-gray-50 px-1.5 py-0.5 font-mono text-oln-14N-100 text-solid-gray-700 dads-text-box-trim">
-                  ⌘K
+                <kbd
+                  aria-hidden="true"
+                  className="rounded-4 border border-solid-gray-420 bg-solid-gray-50 px-1.5 py-0.5 font-mono text-oln-14N-100 text-solid-gray-700 dads-text-box-trim"
+                >
+                  {shortcutLabel}
                 </kbd>
               </button>
               <UtilityLink
