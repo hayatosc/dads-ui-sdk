@@ -1,11 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import type { Component } from 'vue';
+import { usePreviewHeight } from '../../lib/preview-height';
 
 const vueDemos = import.meta.glob<{ default: Component }>('../../demos/vue/*.vue');
 const vueExamples = import.meta.glob<{ default: Component }>('../../examples/vue/*.vue');
 
 export const Route = createFileRoute('/preview/vue/$id')({
+  head: ({ params }) => ({
+    meta: [
+      { title: `${params.id}（Vue）のプレビュー | DADS UI` },
+      { name: 'robots', content: 'noindex' },
+    ],
+  }),
   component: VuePreviewPage,
 });
 
@@ -47,28 +54,7 @@ function VuePreviewPage() {
     };
   }, [id]);
 
-  useEffect(() => {
-    if (window.parent === window) return;
-    const root = rootRef.current;
-    if (!root) return;
-    const notify = () => {
-      const height = Math.ceil(root.getBoundingClientRect().height);
-      if (height <= 0) return;
-      window.parent.postMessage(
-        { type: 'dads-preview-height', framework: 'vue', component: id, height },
-        window.location.origin,
-      );
-    };
-    const resizeObserver = new ResizeObserver(notify);
-    resizeObserver.observe(root);
-    const mutationObserver = new MutationObserver(notify);
-    mutationObserver.observe(root, { childList: true, subtree: true, attributes: true });
-    notify();
-    return () => {
-      resizeObserver.disconnect();
-      mutationObserver.disconnect();
-    };
-  }, [id]);
+  usePreviewHeight(rootRef, 'vue', id);
 
   return (
     <div ref={rootRef} className="bg-white">

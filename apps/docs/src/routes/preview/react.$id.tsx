@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { createElement, lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
+import { createElement, lazy, Suspense, useRef, type ComponentType } from 'react';
+import { usePreviewHeight } from '../../lib/preview-height';
 
 const reactDemos = import.meta.glob<{ default: ComponentType }>('../../demos/react/*.tsx');
 const reactExamples = import.meta.glob<{ default: ComponentType }>('../../examples/react/*.tsx');
@@ -20,6 +21,12 @@ function buildComponentMap(): Map<string, ComponentType> {
 const reactComponents = buildComponentMap();
 
 export const Route = createFileRoute('/preview/react/$id')({
+  head: ({ params }) => ({
+    meta: [
+      { title: `${params.id}（React）のプレビュー | DADS UI` },
+      { name: 'robots', content: 'noindex' },
+    ],
+  }),
   component: ReactPreviewPage,
 });
 
@@ -28,28 +35,7 @@ function ReactPreviewPage() {
   const exampleComponent = reactComponents.get(id) ?? null;
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (window.parent === window) return;
-    const root = rootRef.current;
-    if (!root) return;
-    const notify = () => {
-      const height = Math.ceil(root.getBoundingClientRect().height);
-      if (height <= 0) return;
-      window.parent.postMessage(
-        { type: 'dads-preview-height', framework: 'react', component: id, height },
-        window.location.origin,
-      );
-    };
-    const resizeObserver = new ResizeObserver(notify);
-    resizeObserver.observe(root);
-    const mutationObserver = new MutationObserver(notify);
-    mutationObserver.observe(root, { childList: true, subtree: true, attributes: true });
-    notify();
-    return () => {
-      resizeObserver.disconnect();
-      mutationObserver.disconnect();
-    };
-  }, [id]);
+  usePreviewHeight(rootRef, 'react', id);
 
   return (
     <div ref={rootRef} className="bg-white">
