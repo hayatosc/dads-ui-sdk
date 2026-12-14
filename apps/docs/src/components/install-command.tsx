@@ -1,10 +1,8 @@
 import { Disclosure } from '@dads-ui/react/disclosure';
 import { Tab } from '@dads-ui/react/tab';
-import { useState } from 'react';
 import { siteUrl } from '../../../../scripts/site';
+import { packageManagerPreference, usePreference, type PackageManager } from '../lib/preferences';
 import { CopyButton } from './copy-button';
-
-type PackageManager = 'pnpm' | 'npm' | 'bun' | 'yarn';
 
 const CLI_PACKAGE = '@dads-ui/cli@latest';
 
@@ -51,7 +49,7 @@ function CommandLine({ command, subject }: { command: string; subject: string })
 
 export function InstallCommand(props: InstallCommandProps) {
   const args = 'init' in props ? 'init' : 'id' in props ? `add ${props.id}` : props.args;
-  const [manager, setManager] = useState<PackageManager>('pnpm');
+  const [manager, setManager] = usePreference(packageManagerPreference);
 
   return (
     <div className="my-4 space-y-3">

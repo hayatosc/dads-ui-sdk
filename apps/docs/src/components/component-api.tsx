@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react';
 import type { FrameworkApiReference } from '../lib/api-types';
 import { repoUrl } from '../../../../scripts/site';
 import { importLine } from '../lib/api-import';
+import { labelCode } from '../lib/code-label';
 import { frameworkPreference, usePreference, type Framework } from '../lib/preferences';
 import { CopyButton } from './copy-button';
 
@@ -28,6 +29,7 @@ function FrameworkApiPanel({ id, api }: { id: string; api: FrameworkApiReference
         >
           <pre
             tabIndex={0}
+            role="region"
             aria-label="インポート文"
             className="m-0 min-w-0 flex-1 overflow-x-auto p-3 font-mono text-sm"
           >
@@ -79,10 +81,8 @@ function FrameworkApiPanel({ id, api }: { id: string; api: FrameworkApiReference
           <p className={subheadingClass}>型定義</p>
           <div
             data-docs-code=""
-            role="region"
-            aria-label="型定義"
             className="overflow-hidden rounded-6 border border-solid-gray-420 bg-solid-gray-50 [&_pre]:max-h-120"
-            dangerouslySetInnerHTML={{ __html: api.typesHtml }}
+            dangerouslySetInnerHTML={{ __html: labelCode(api.typesHtml, '型定義') }}
           />
         </div>
       )}

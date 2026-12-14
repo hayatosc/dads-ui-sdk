@@ -21,6 +21,12 @@ const examplesRoot = resolve(docsRoot, 'src/examples');
 const contentDir = resolve(docsRoot, 'content/docs');
 const isStaticExport = process.env.DOCS_PRERENDER !== '0';
 
+// Code sits on solid-gray-50; the theme's comment grey is 4.49:1 there, just under AA.
+const codeTheme = {
+  theme: 'github-light-high-contrast',
+  colorReplacements: { '#66707b': '#57606a' },
+} as const;
+
 const VIRTUAL_EXAMPLE_META_ID = 'virtual:dads-example-meta';
 const RESOLVED_VIRTUAL_EXAMPLE_META_ID = `\0${VIRTUAL_EXAMPLE_META_ID}`;
 const VIRTUAL_API_ID = 'virtual:dads-api-reference';
@@ -154,14 +160,14 @@ async function renderExampleJson(id: string): Promise<string | null> {
   if (source.react) {
     payload.react = {
       code: source.react.code,
-      html: await codeToHtml(source.react.code.trimEnd(), { lang: 'tsx', theme: 'github-light' }),
+      html: await codeToHtml(source.react.code.trimEnd(), { lang: 'tsx', ...codeTheme }),
       previewPath: source.react.previewPath,
     };
   }
   if (source.vue) {
     payload.vue = {
       code: source.vue.code,
-      html: await codeToHtml(source.vue.code.trimEnd(), { lang: 'vue', theme: 'github-light' }),
+      html: await codeToHtml(source.vue.code.trimEnd(), { lang: 'vue', ...codeTheme }),
       previewPath: source.vue.previewPath,
     };
   }
@@ -180,7 +186,7 @@ async function buildApiReference() {
         .join('\n\n');
       entry[framework] = {
         ...api,
-        typesHtml: types ? await codeToHtml(types, { lang: 'ts', theme: 'github-light' }) : '',
+        typesHtml: types ? await codeToHtml(types, { lang: 'ts', ...codeTheme }) : '',
       };
     }
     reference[id] = entry;

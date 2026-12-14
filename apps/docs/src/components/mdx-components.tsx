@@ -21,12 +21,17 @@ function CodeBlock(props: ComponentPropsWithoutRef<'pre'>) {
   return (
     <div
       data-docs-code=""
-      className="relative my-4 overflow-hidden rounded-6 border border-solid-gray-420 bg-solid-gray-50"
+      className="my-4 flex items-start overflow-hidden rounded-6 border border-solid-gray-420 bg-solid-gray-50"
     >
-      <div className="absolute inset-e-2 top-2 z-10">
+      <pre
+        ref={preRef}
+        tabIndex={0}
+        {...props}
+        className={`min-w-0 flex-1 ${props.className ?? ''}`}
+      />
+      <div className="shrink-0 p-2">
         <CopyButton text={() => preRef.current?.innerText ?? ''} subject="コードブロック" />
       </div>
-      <pre ref={preRef} tabIndex={0} {...props} />
     </div>
   );
 }

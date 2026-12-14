@@ -2,6 +2,8 @@ import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { Tab } from '@dads-ui/react/tab';
 import { useEffect, useRef, useState } from 'react';
 import exampleMeta from 'virtual:dads-example-meta';
+import { frameworkPreference, usePreference, type Framework } from '../lib/preferences';
+import { labelCode } from '../lib/code-label';
 import { isTrustedSameOrigin } from '../lib/origin';
 import { CopyButton } from './copy-button';
 
@@ -16,7 +18,6 @@ interface ExampleBundle {
   vue?: FrameworkCode;
 }
 
-type Framework = 'react' | 'vue';
 type ViewMode = 'preview' | 'code';
 
 export interface ComponentShowcaseProps {
@@ -58,7 +59,8 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   const hasReact = Boolean(meta?.react);
   const hasVue = Boolean(meta?.vue);
 
-  const [framework, setFramework] = useState<Framework>(hasReact ? 'react' : 'vue');
+  const [preferred, setFramework] = usePreference(frameworkPreference);
+  const framework: Framework = (preferred === 'vue' && hasVue) || !hasReact ? 'vue' : 'react';
   const [viewMode, setViewMode] = useState<ViewMode>('preview');
   const [height, setHeight] = useState<number>(320);
   const [bundleState, setBundleState] = useState<{
@@ -132,10 +134,15 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
     };
   }, [framework]);
 
-  function handleFrameworkChange(next: Framework) {
-    if (next === framework) return;
-    setFramework(next);
+  // The iframe is keyed by framework, so a new one starts at the default height.
+  const [heightFramework, setHeightFramework] = useState(framework);
+  if (heightFramework !== framework) {
+    setHeightFramework(framework);
     setHeight(320);
+  }
+
+  function handleFrameworkChange(next: Framework) {
+    if (next !== framework) setFramework(next);
   }
 
   if (!activeMeta) {
@@ -174,8 +181,8 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
       {activeCode ? (
         <div
           data-docs-code=""
-          className="max-h-120 overflow-auto"
-          dangerouslySetInnerHTML={{ __html: activeCode.html }}
+          className="[&_pre]:max-h-120"
+          dangerouslySetInnerHTML={{ __html: labelCode(activeCode.html, `${label} のコード`) }}
         />
       ) : bundleState.error ? (
         <p className="m-0 p-4 text-sm text-solid-gray-700">
