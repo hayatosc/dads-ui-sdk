@@ -52,12 +52,13 @@ Pick: 2 now, decide 4 once there is any usage data, and add a 10–30 line contr
 
 ## 5. Simplification: done and planned
 
-| Slice                                                                                 | Before      | After                             | Status  |
-| ------------------------------------------------------------------------------------- | ----------- | --------------------------------- | ------- |
-| Vue `Select.vue`                                                                      | 671         | 185                               | done    |
-| Vue Select tests (`select.test.ts` + SSR Playwright spec + 4 fixtures + client entry) | 1,596 + 786 | 135 + 181 (`select-core.test.ts`) | done    |
-| Vue InputText + text-edit/text-reset helpers                                          | 495         | about 120 (est.)                  | planned |
-| Vue InputText/Textarea/SearchBox/Checkbox tests                                       | 5,538       | about 800 (est.)                  | planned |
+| Slice                                                                                 | Before      | After                             | Status |
+| ------------------------------------------------------------------------------------- | ----------- | --------------------------------- | ------ |
+| Vue `Select.vue`                                                                      | 671         | 185                               | done   |
+| Vue Select tests (`select.test.ts` + SSR Playwright spec + 4 fixtures + client entry) | 1,596 + 786 | 135 + 181 (`select-core.test.ts`) | done   |
+| Vue InputText/Textarea/SearchBox + text-edit/text-reset helpers                       | 1,046       | 486 (one `useTextModel`)          | done   |
+| Vue Checkbox                                                                          | 307         | 199                               | done   |
+| Vue InputText/Textarea/SearchBox/Checkbox tests (+ text-edit helper test)             | 5,801       | 3,048 (incl. two core specs)      | done   |
 
 The Select slice keeps the public API (`label`, `supportText`, `errorText`, `v-model` with `.number`, `defaultValue`, `blockSize`, `disabled`, `required`, `aria-*`, attribute fallthrough, `label` slot). It keeps this behaviour:
 
@@ -78,8 +79,7 @@ One real bug surfaced while rewriting, which the old code worked around without 
 - Proven: the first 4 tests of `select-core.test.ts` passed against the **old** `Select.vue` before the rewrite, and the whole spec (6 tests) passes against the new one, with the kept attribute and docs-example tests and the existing `aria-disabled` and search-box suites.
 - Proven: the first rewrite failed `tests/vue/aria-disabled.test.ts`. It treated a listener without `modelValue` as an empty controlled model. Fixed, and pinned by a new listener-only test.
 - Proven: `nr fmt --check`, `nr check`, `nr test` (bun 131 pass; vitest 102 files, 646 tests) and `nr build` pass after the rewrite. Repository totals went from 77,073 to about 74,500 tracked lines.
-- Not run: `nr test:e2e` (Playwright over the built site). The deleted SSR Playwright spec is replaced by a `renderToString` assertion.
-- Guessed: the estimates for the planned slices are proportional to the Select result.
+- Proven later (section 9): `nr test:e2e` passes, and a browser hydration test replaces the deleted SSR Playwright spec.
 
 ## 7. Questions (answered by default, as the rules say)
 
@@ -104,3 +104,52 @@ Not verified:
 - SSR hydration of the new Select in a real Nuxt app: the server HTML is checked, but client hydration only through the existing docs build.
 
 or should i just go ahead and fix everything?
+
+## 9. Follow-up (2026-12-13 to 12-14): what was done
+
+Each item is its own commit, newest last, on this branch only. Nothing was pushed.
+
+1. Audit P1 #2 is fixed in `a3d09f5`.
+   - Node 24.21 compiles `(?i:…)` groups but then misses upper-case colours such as `bg-[#FFF]`.
+   - Node 22.24 and 26 matched them, so the audit's "Node 22 crash" did not reproduce.
+   - The patterns now spell out case with character classes. A test bans `(?i:` and checks mixed-case classes; the existing probe test caught `bg-[RGB(…)]` along the way.
+2. Audit P1 #3 is fixed in `a8119f9`. The peers are now `oxlint ^1.95.0` and `tailwindcss ^4.1.17`, which is what `eslint-plugin-better-tailwindcss` itself accepts. A test requires caret ranges.
+3. `nr test:e2e` passes: 27 Playwright tests, 2 workers.
+   - `49b196b` adds a browser test: server-render Select, hydrate it, fail on any Vue warning, then change the value.
+   - A deliberately mismatched variant made the test fail, so the check is real.
+4. InputText, Textarea and SearchBox were rebuilt in `1d0878b`, spec first.
+   - `text-fields-core.test.ts` has 17 cases: v-model, `.trim`, IME, listener-only, reset, server HTML and hydration, aria-disabled, and the counter.
+   - Against the old code, 16 passed. The one failure was a real bug: a controlled Textarea left its text out of server HTML. It is fixed.
+   - One 116-line `useTextModel` replaces 397 lines of helpers plus Textarea's own copy of them.
+   - Kept: rejected edits and resets show the owner's value again. Vue's compositionend `input` event is still dispatched when a model is bound.
+   - Dropped: pre-hydration edits, same-turn reset races, and deduplicating a second identical IME proposal.
+5. Checkbox was rebuilt in `c026619`, spec first: `checkbox-core.test.ts`, 5 tests, all passing on the old code.
+   - Reset now reads `defaultChecked` when the reset event fires, because that is what the browser restores.
+   - Each field rebases its own option on the current model in a timer task. Vue flushes between tasks, so peers that share an array or Set compose without the old module-level batch.
+6. The two failures every ablation run hit are now checks:
+   - `ca8c5e0`: `cn` unit tests may merge non-DADS classes. `lint-scope.test.ts` runs the real lint and checks that components are still restricted. It fails without the fix.
+   - `388fca4`: the registry test checks the bundled recipe's import source, not its exact text. Run C-1's real change fails the old assertion and passes the new one.
+7. The ablation now has 3 runs per condition. The pre-registered rule picked C, applied in `276ac91`. See REPORT-01.
+
+Numbers:
+
+| Measure                                   | Before (8deaa50) | After  |
+| ----------------------------------------- | ---------------- | ------ |
+| Tracked lines                             | about 74,500     | 71,286 |
+| Vue text fields + Checkbox source (lines) | 1,353            | 685    |
+| Their tests (lines)                       | 5,801            | 3,048  |
+| bun tests                                 | 131              | 134    |
+| vitest browser tests                      | 646              | 551    |
+| Playwright e2e                            | not run          | 27/27  |
+
+- The vitest count fell because tests pinning the dropped edge cases were deleted.
+- The last full gate run at `388fca4` passed `nr fmt --check`, `nr check`, `nr test` (bun 134, vitest 103 files and 551 tests) and `nr build`.
+- The two later commits change documentation only; fmt, check and bun were rerun after them.
+
+Not verified:
+
+- Manual DADS and accessibility checks of the rebuilt Vue fields: screen readers, real IME input on macOS and Windows, and forced colours. Only Chromium under Playwright was used. The IME tests dispatch synthetic composition events.
+- Hydration in a real Nuxt app. Only `createSSRApp` with `renderToString` in the browser test runner was used.
+- Behaviour that changed on purpose, and could affect a consumer:
+  - A Textarea with only an update listener now reports a form reset to it, as InputText and Select already did.
+  - A second identical IME proposal is no longer suppressed.
