@@ -141,6 +141,19 @@ test('TableControlPagination updates the owner model when the page count shrinks
   expect(view.emitted('pageUpdate')).toEqual([[1]]);
 });
 
+test('TableControlPagination moves an owner page beyond the count back on mount', async () => {
+  const view = await render(TableControlModel, {
+    props: { rows: ['First request', 'Second request'] },
+  });
+  await expect.element(view.getByText('Page model: 2')).toBeVisible();
+  await expect
+    .element(
+      view.getByRole('table', { name: 'Requests' }).getByRole('cell', { name: 'Second request' }),
+    )
+    .toBeVisible();
+  expect(view.emitted('pageUpdate')).toEqual([[2]]);
+});
+
 test('TableControlPageSize does not emit select from a disabled fieldset', async () => {
   const view = await render(TableControlModel, { props: { rows: [], loading: true } });
   const group = view.getByRole('group', { name: '1ページあたりの表示件数' });
