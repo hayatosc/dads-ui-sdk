@@ -1,6 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { findNeighbour } from 'fumadocs-core/page-tree';
+import apiReference from 'virtual:dads-api-reference';
+import type { FrameworkApiReference } from './api-types';
 import type { Node as TreeNode } from 'fumadocs-core/page-tree';
 import type { SearchIndexEntry } from './search';
 import { source } from './source';
@@ -32,6 +34,7 @@ export interface SerializedDocPage {
   next?: { name: string; url: string };
   sidebar: SidebarNode[];
   components: ComponentDirectoryEntry[];
+  api?: { react?: FrameworkApiReference; vue?: FrameworkApiReference };
 }
 
 const GROUP_LABELS: Record<'display' | 'forms' | 'interaction', string> = {
@@ -175,7 +178,11 @@ export const getDocPage = createServerFn({ method: 'GET' })
       components: page.url === '/docs/components' ? collectComponentEntries() : [],
     };
     if (data.description !== undefined) response.description = data.description;
-    if (data.componentId !== undefined) response.componentId = data.componentId;
+    if (data.componentId !== undefined) {
+      response.componentId = data.componentId;
+      const api = apiReference[data.componentId];
+      if (api) response.api = api;
+    }
     if (data.group !== undefined) response.group = data.group;
     if (data.guideUrl !== undefined) response.guideUrl = data.guideUrl;
     if (neighbour.previous) {

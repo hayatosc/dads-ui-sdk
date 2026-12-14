@@ -11,7 +11,9 @@ import { defineConfig, type Plugin } from 'vite';
 import { buildRegistry } from '../../scripts/registry.ts';
 import { buildShadcnRegistry, shadcnDir } from '../../scripts/registry-shadcn.ts';
 import { siteUrl } from '../../scripts/site.ts';
+import { clearApiCache, readComponentApi } from './api-reference.ts';
 import { buildTextAssets } from './text-assets.ts';
+import catalog from '../../packages/core/catalog.json';
 
 const docsRoot = import.meta.dirname;
 const demosRoot = resolve(docsRoot, 'src/demos');
@@ -21,6 +23,8 @@ const isStaticExport = process.env.DOCS_PRERENDER !== '0';
 
 const VIRTUAL_EXAMPLE_META_ID = 'virtual:dads-example-meta';
 const RESOLVED_VIRTUAL_EXAMPLE_META_ID = `\0${VIRTUAL_EXAMPLE_META_ID}`;
+const VIRTUAL_API_ID = 'virtual:dads-api-reference';
+const RESOLVED_VIRTUAL_API_ID = `\0${VIRTUAL_API_ID}`;
 
 function collectDocPaths(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -164,10 +168,31 @@ async function renderExampleJson(id: string): Promise<string | null> {
   return JSON.stringify(payload);
 }
 
+async function buildApiReference() {
+  const reference: Record<string, Partial<Record<'react' | 'vue', unknown>>> = {};
+  for (const { id } of catalog.components) {
+    const entry: Partial<Record<'react' | 'vue', unknown>> = {};
+    for (const framework of ['react', 'vue'] as const) {
+      const api = readComponentApi(framework, id);
+      if (!api) continue;
+      const types = [api.declarations, ...api.components.flatMap((component) => component.extras)]
+        .filter(Boolean)
+        .join('\n\n');
+      entry[framework] = {
+        ...api,
+        typesHtml: types ? await codeToHtml(types, { lang: 'ts', theme: 'github-light' }) : '',
+      };
+    }
+    reference[id] = entry;
+  }
+  return reference;
+}
+
 function textAssets() {
   return buildTextAssets({
     contentDir,
     siteUrl,
+    readApi: (id, framework) => readComponentApi(framework, id),
     readExample: (id) => {
       const source = readExampleSource(id);
       return source && { react: source.react?.code, vue: source.vue?.code };
@@ -180,11 +205,15 @@ function dadsDocsPlugin(): Plugin {
     name: 'dads-docs-assets',
     resolveId(id) {
       if (id === VIRTUAL_EXAMPLE_META_ID) return RESOLVED_VIRTUAL_EXAMPLE_META_ID;
+      if (id === VIRTUAL_API_ID) return RESOLVED_VIRTUAL_API_ID;
       return undefined;
     },
-    load(id) {
+    async load(id) {
       if (id === RESOLVED_VIRTUAL_EXAMPLE_META_ID) {
         return `export default ${JSON.stringify(buildExampleMeta())};`;
+      }
+      if (id === RESOLVED_VIRTUAL_API_ID) {
+        return `export default ${JSON.stringify(await buildApiReference())};`;
       }
       return undefined;
     },
@@ -194,6 +223,13 @@ function dadsDocsPlugin(): Plugin {
 
       server.watcher.on('all', (_event, filePath) => {
         if (/\/(packages|licenses)\//.test(filePath)) cachedRegistry = undefined;
+        if (/\/packages\/(react|vue|styles)\/src\//.test(filePath)) {
+          clearApiCache();
+          for (const environment of Object.values(server.environments)) {
+            const module = environment.moduleGraph.getModuleById(RESOLVED_VIRTUAL_API_ID);
+            if (module) environment.moduleGraph.invalidateModule(module);
+          }
+        }
         if (/\/src\/(demos|examples)\//.test(filePath)) cachedExamples.clear();
       });
 

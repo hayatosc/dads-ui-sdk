@@ -17,3 +17,13 @@ declare module '*.vue' {
   const component: Component;
   export default component;
 }
+
+declare module 'virtual:dads-api-reference' {
+  import type { FrameworkApiReference } from './lib/api-types';
+
+  const apiReference: Record<
+    string,
+    { react?: FrameworkApiReference; vue?: FrameworkApiReference }
+  >;
+  export default apiReference;
+}

@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { readComponentApi } from '../../apps/docs/api-reference';
+import catalog from '../../packages/core/catalog.json' with { type: 'json' };
+
+await test('the API reference reads exports, defaults and prop types', () => {
+  const react = readComponentApi('react', 'button');
+  assert.ok(react);
+  assert.deepEqual(
+    react.exports.filter((entry) => entry.type).map((entry) => entry.name),
+    ['ButtonProps'],
+  );
+  assert.deepEqual(react.components.find((c) => c.name === 'Button')?.defaults, [
+    { name: 'variant', value: "'solid-fill'" },
+    { name: 'size', value: "'md'" },
+    { name: 'type', value: "'button'" },
+  ]);
+  // Style tables are spelled out, so readers see the allowed values.
+  assert.match(react.declarations, /variant\?: 'solid-fill' \| 'outline' \| 'text'/);
+
+  const vue = readComponentApi('vue', 'tab');
+  assert.ok(vue);
+  assert.match(vue.declarations, /interface ApplicationTabProps/);
+  assert.ok(vue.components[0]?.extras.some((extra) => extra.includes("'update:modelValue'")));
+});
+
+await test('every component has an API reference in both frameworks', () => {
+  for (const { id } of catalog.components) {
+    for (const framework of ['react', 'vue'] as const) {
+      const api = readComponentApi(framework, id);
+      assert.ok(api && api.components.length > 0, `${framework} ${id}`);
+      assert.ok(api.declarations, `${framework} ${id}`);
+      assert.doesNotMatch(api.declarations, /keyof typeof/, `${framework} ${id}`);
+    }
+  }
+});
