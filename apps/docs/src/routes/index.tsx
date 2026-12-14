@@ -7,8 +7,21 @@ import { ComponentDirectory } from '../components/component-directory';
 import { SiteFooter, SiteHeader, skipLinkClass } from '../components/docs-shell';
 import { InstallCommand } from '../components/install-command';
 import { getComponentDirectory } from '../lib/docs-data';
+import { siteUrl } from '../../../../scripts/site';
+
+const homeTitle = 'DADS UI | 非公式 React / Vue コンポーネントレジストリ';
+const homeDescription =
+  'デジタル庁デザインシステム（DADS）準拠のコンポーネントを React / Vue プロジェクトへソースコードごと取り込める非公式レジストリ。';
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { property: 'og:title', content: homeTitle },
+      { property: 'og:description', content: homeDescription },
+      { property: 'og:url', content: `${siteUrl}/` },
+    ],
+    links: [{ rel: 'canonical', href: `${siteUrl}/` }],
+  }),
   loader: async () => {
     const components = await getComponentDirectory();
     return { components };

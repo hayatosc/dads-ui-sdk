@@ -22,6 +22,11 @@
     scroll-padding-top: 5rem;
   }
 
+  /* A modal locks scrolling; keep the scrollbar's space so the page does not shift under it. */
+  html:has(#home-main, #docs-main, #not-found-main) {
+    scrollbar-gutter: stable;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

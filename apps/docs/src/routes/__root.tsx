@@ -25,7 +25,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', content: '#0017c1' },
+      { name: 'theme-color', content: '#ffffff' },
       ...(isNotFoundPage(matches)
         ? [{ title: 'ページが見つかりません | DADS UI' }, { name: 'robots', content: 'noindex' }]
         : [{ title: 'DADS UI | 非公式 React / Vue コンポーネントレジストリ' }]),
