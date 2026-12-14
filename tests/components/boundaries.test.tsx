@@ -3,9 +3,11 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { createSSRApp, h } from 'vue';
 import { renderToString as renderVue } from 'vue/server-renderer';
+import { FileUpload } from '@dads-ui/react/file-upload';
 import { SearchBox } from '@dads-ui/react/search-box';
 import { Select } from '@dads-ui/react/select';
 import { Toc } from '@dads-ui/react/toc';
+import VueFileUpload from '../../packages/vue/src/file-upload/FileUpload.vue';
 import VueSearchBox from '../../packages/vue/src/search-box/SearchBox.vue';
 import VueSelect from '../../packages/vue/src/select/Select.vue';
 import VueToc from '../../packages/vue/src/toc/Toc.vue';
@@ -174,5 +176,47 @@ test('server HTML selects a default option inside an optgroup', async () => {
         (o) => o.value,
       ),
     ).toEqual(['express']);
+  }
+});
+
+test('a file drag that leaves, ends, loses the window or goes quiet clears the drop indicator', async () => {
+  const exits: Record<string, (zone: Element) => void> = {
+    dragleave: (zone) => drag(zone, 'dragleave'),
+    dragend: () => window.dispatchEvent(new DragEvent('dragend')),
+    blur: () => window.dispatchEvent(new FocusEvent('blur')),
+    // Without dragover the drag expires; browsers send dragover every few hundred milliseconds.
+    expire: () => {},
+  };
+  const transfer = new DataTransfer();
+  transfer.items.add(new File(['x'], 'scan.pdf', { type: 'application/pdf' }));
+  function drag(target: EventTarget, type: string) {
+    target.dispatchEvent(
+      new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: transfer }),
+    );
+  }
+  for (const [exit, leave] of Object.entries(exits)) {
+    await inBoth(
+      <FileUpload label="添付" name="attachment" />,
+      () => h(VueFileUpload, { label: '添付', name: 'attachment' }),
+      async (scope, framework) => {
+        const zone = scope.container.querySelector('fieldset > div:has(> div > p)');
+        if (!zone) throw new Error(`${framework}: expected the drop area`);
+        const ready = scope.getByText('ここにドロップできます。', { exact: true });
+        // Vue attaches the drop listeners in a watcher after mount.
+        await new Promise(requestAnimationFrame);
+        drag(zone, 'dragenter');
+        drag(zone, 'dragover');
+        await expect.element(ready, { timeout: 500 }).toBeInTheDocument();
+        leave(zone);
+        await expect
+          .poll(() => ready.elements().length, {
+            // Shorter than the 1.2 s expiry, so only the exit under test can clear it.
+            timeout: exit === 'expire' ? 3000 : 600,
+            message: `${framework} ${exit}`,
+          })
+          .toBe(0);
+        await expect.poll(() => getComputedStyle(zone).outlineWidth).not.toBe('4px');
+      },
+    );
   }
 });
