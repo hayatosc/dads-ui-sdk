@@ -49,7 +49,9 @@ export function useTextModel(
     const node = control.value;
     if (!node || composing) return;
     const value = model.value() ?? '';
-    const focused = node.getRootNode() instanceof Document && document.activeElement === node;
+    // The field's own root: a shadow root, or a document that can belong to another frame.
+    const root = node.getRootNode();
+    const focused = 'activeElement' in root && root.activeElement === node;
     // Like v-model.trim, leave the untrimmed draft alone while the user is still typing.
     if (
       controlled.value &&

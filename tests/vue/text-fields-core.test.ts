@@ -1,6 +1,14 @@
 import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { createSSRApp, defineComponent, h, nextTick, shallowRef, type Component } from 'vue';
+import {
+  createApp,
+  createSSRApp,
+  defineComponent,
+  h,
+  nextTick,
+  shallowRef,
+  type Component,
+} from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { render } from 'vitest-browser-vue';
 import { InputText } from '@dads-ui/vue/input-text';
@@ -187,4 +195,35 @@ test('Textarea counts characters as the user types and reports going over the li
   await userEvent.fill(element, 'ab');
   await expect.element(view.getByText('2 / 3', { exact: false })).toBeVisible();
   expect(element.validity.valid).toBe(true);
+});
+
+test('InputText v-model.trim keeps a focused draft inside a shadow root', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const container = document.createElement('div');
+  host.attachShadow({ mode: 'open' }).append(container);
+  const model = shallowRef('');
+  const app = createApp(() =>
+    h(InputText, {
+      label: 'Name',
+      modelValue: model.value,
+      modelModifiers: { trim: true },
+      'onUpdate:modelValue': (value: string) => (model.value = value),
+    }),
+  );
+  app.mount(container);
+  try {
+    const input = container.querySelector('input');
+    if (!input) throw new Error('Expected an input');
+    input.focus();
+    await userEvent.keyboard('山田 ');
+    await nextTick();
+    await nextTick();
+    expect(model.value).toBe('山田');
+    // Trimming the focused field would drop the space the user is about to type past.
+    expect(input.value).toBe('山田 ');
+  } finally {
+    app.unmount();
+    host.remove();
+  }
 });
