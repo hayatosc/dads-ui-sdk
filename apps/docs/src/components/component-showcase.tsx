@@ -1,22 +1,15 @@
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { Tab } from '@dads-ui/react/tab';
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import exampleMeta from 'virtual:dads-example-meta';
 import { frameworkPreference, usePreference, type Framework } from '../lib/preferences';
 import { labelCode } from '../lib/code-label';
+import type { ExampleBundle, FrameworkCode } from '../lib/example-code';
 import { isTrustedSameOrigin } from '../lib/origin';
 import { CopyButton } from './copy-button';
 
-interface FrameworkCode {
-  code: string;
-  html: string;
-  previewPath: string;
-}
-
-interface ExampleBundle {
-  react?: FrameworkCode;
-  vue?: FrameworkCode;
-}
+/** The page's example code, rendered on the server so the code tab works before hydration. */
+export const ComponentExampleContext = createContext<ExampleBundle | undefined>(undefined);
 
 type ViewMode = 'preview' | 'code';
 
@@ -63,10 +56,11 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   const framework: Framework = (preferred === 'vue' && hasVue) || !hasReact ? 'vue' : 'react';
   const [viewMode, setViewMode] = useState<ViewMode>('preview');
   const [height, setHeight] = useState<number>(320);
+  const pageExamples = useContext(ComponentExampleContext);
   const [bundleState, setBundleState] = useState<{
     bundle: ExampleBundle | null;
     error: boolean;
-  }>({ bundle: null, error: false });
+  }>(() => ({ bundle: pageExamples ?? null, error: false }));
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const activeMeta = framework === 'vue' && meta?.vue ? meta.vue : meta?.react;
@@ -76,6 +70,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
       : bundleState.bundle?.react;
 
   useEffect(() => {
+    if (pageExamples) return;
     let cancelled = false;
     fetch(`/examples/${id}.json`)
       .then((res) => {
@@ -94,7 +89,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, pageExamples]);
 
   function updateHeight(rawHeight: number) {
     if (!Number.isFinite(rawHeight) || rawHeight <= 0) return;

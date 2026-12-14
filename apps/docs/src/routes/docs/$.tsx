@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router';
 import browserCollections from 'fumadocs-mdx:collections/browser';
 import { ComponentApiContext } from '../../components/component-api';
 import { ComponentDirectoryContext } from '../../components/component-directory';
+import { ComponentExampleContext } from '../../components/component-showcase';
 import { DocsShell } from '../../components/docs-shell';
 import { getMDXComponents } from '../../components/mdx-components';
 import { getDocPage, type SerializedDocPage } from '../../lib/docs-data';
@@ -16,9 +17,11 @@ const clientLoader = browserCollections.docs.createClientLoader({
     return (
       <ComponentDirectoryContext.Provider value={props.page.components}>
         <ComponentApiContext.Provider value={props.page.api}>
-          <DocsShell page={props.page} toc={loaded.toc}>
-            <MDX components={mdxComponents} />
-          </DocsShell>
+          <ComponentExampleContext.Provider value={props.page.examples}>
+            <DocsShell page={props.page} toc={loaded.toc}>
+              <MDX components={mdxComponents} />
+            </DocsShell>
+          </ComponentExampleContext.Provider>
         </ComponentApiContext.Provider>
       </ComponentDirectoryContext.Provider>
     );

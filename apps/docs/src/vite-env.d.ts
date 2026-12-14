@@ -27,3 +27,10 @@ declare module 'virtual:dads-api-reference' {
   >;
   export default apiReference;
 }
+
+declare module 'virtual:dads-example-code' {
+  import type { ExampleBundle } from './lib/example-code';
+
+  const exampleCode: Record<string, ExampleBundle>;
+  export default exampleCode;
+}

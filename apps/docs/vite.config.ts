@@ -31,6 +31,8 @@ const VIRTUAL_EXAMPLE_META_ID = 'virtual:dads-example-meta';
 const RESOLVED_VIRTUAL_EXAMPLE_META_ID = `\0${VIRTUAL_EXAMPLE_META_ID}`;
 const VIRTUAL_API_ID = 'virtual:dads-api-reference';
 const RESOLVED_VIRTUAL_API_ID = `\0${VIRTUAL_API_ID}`;
+const VIRTUAL_EXAMPLE_CODE_ID = 'virtual:dads-example-code';
+const RESOLVED_VIRTUAL_EXAMPLE_CODE_ID = `\0${VIRTUAL_EXAMPLE_CODE_ID}`;
 
 function collectDocPaths(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -212,11 +214,20 @@ function dadsDocsPlugin(): Plugin {
     resolveId(id) {
       if (id === VIRTUAL_EXAMPLE_META_ID) return RESOLVED_VIRTUAL_EXAMPLE_META_ID;
       if (id === VIRTUAL_API_ID) return RESOLVED_VIRTUAL_API_ID;
+      if (id === VIRTUAL_EXAMPLE_CODE_ID) return RESOLVED_VIRTUAL_EXAMPLE_CODE_ID;
       return undefined;
     },
     async load(id) {
       if (id === RESOLVED_VIRTUAL_EXAMPLE_META_ID) {
         return `export default ${JSON.stringify(buildExampleMeta())};`;
+      }
+      if (id === RESOLVED_VIRTUAL_EXAMPLE_CODE_ID) {
+        const entries: string[] = [];
+        for (const exampleId of collectExampleIds()) {
+          const json = await renderExampleJson(exampleId);
+          if (json) entries.push(`${JSON.stringify(exampleId)}: ${json}`);
+        }
+        return `export default {${entries.join(',')}};`;
       }
       if (id === RESOLVED_VIRTUAL_API_ID) {
         return `export default ${JSON.stringify(await buildApiReference())};`;
@@ -236,7 +247,13 @@ function dadsDocsPlugin(): Plugin {
             if (module) environment.moduleGraph.invalidateModule(module);
           }
         }
-        if (/\/src\/(demos|examples)\//.test(filePath)) cachedExamples.clear();
+        if (/\/src\/(demos|examples)\//.test(filePath)) {
+          cachedExamples.clear();
+          for (const environment of Object.values(server.environments)) {
+            const module = environment.moduleGraph.getModuleById(RESOLVED_VIRTUAL_EXAMPLE_CODE_ID);
+            if (module) environment.moduleGraph.invalidateModule(module);
+          }
+        }
       });
 
       server.middlewares.use('/r', (req, res) => {
