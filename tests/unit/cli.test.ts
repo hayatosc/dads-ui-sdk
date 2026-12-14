@@ -5,6 +5,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
@@ -170,6 +171,33 @@ await test('a CRLF checkout of unedited files is neither a diff nor a conflict',
     assert.match(edited, /^-old$/mu);
   } finally {
     rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('init refuses a components directory outside the project before writing anything', async () => {
+  const outside = mkdtempSync(join(tmpdir(), 'dads-outside-'));
+  try {
+    for (const components of [outside, '../escape', 'a/../../escape', 'C:\\dads', '.']) {
+      const cwd = project('react');
+      rmSync(join(cwd, 'dads.json'));
+      try {
+        await assert.rejects(
+          init({ cwd, framework: 'react', registry, components, install: false, log: quiet }),
+          /components must be a relative directory inside the project/u,
+          components,
+        );
+        assert.deepEqual(readdirSync(cwd), ['package.json'], components);
+      } finally {
+        rmSync(cwd, { recursive: true, force: true });
+      }
+    }
+    assert.deepEqual(readdirSync(outside), []);
+    assert.deepEqual(
+      readdirSync(join(outside, '..')).filter((name) => name === 'escape'),
+      [],
+    );
+  } finally {
+    rmSync(outside, { recursive: true, force: true });
   }
 });
 

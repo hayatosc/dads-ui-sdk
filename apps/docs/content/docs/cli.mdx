@@ -11,15 +11,15 @@ description: dads CLI の init・add・list・diff コマンドと、dads.json �
 
 プロジェクトを初期化します。`package.json` から React か Vue かを判定し、テーマ、テスト用ヘルパー、`vitest.config.ts`、`oxlint.config.ts`、`test:dads` と `lint:dads` のスクリプト、`dads.json` を用意します。詳しくは[インストール](/docs/installation)を参照してください。
 
-| オプション               | 説明                                                                  |
-| :----------------------- | :-------------------------------------------------------------------- |
-| `--framework react\|vue` | フレームワークを明示します。省略すると `package.json` から判定します  |
-| `--registry <url\|dir>`  | レジストリの URL かローカルディレクトリ（既定は公開レジストリ）       |
-| `--components <dir>`     | コンポーネントを置くディレクトリ（既定は `src/components/dads`）      |
-| `--css <file>`           | Tailwind を読み込むグローバルスタイルシート。省略すると自動で探します |
-| `-f`, `--force`          | `dads.json` があっても確認せずにやり直します                          |
-| `--no-install`           | npm パッケージを導入せず、導入コマンドを表示します                    |
-| `-c`, `--cwd <dir>`      | 別のディレクトリで実行します                                          |
+| オプション               | 説明                                                                             |
+| :----------------------- | :------------------------------------------------------------------------------- |
+| `--framework react\|vue` | フレームワークを明示します。省略すると `package.json` から判定します             |
+| `--registry <url\|dir>`  | レジストリの URL かローカルディレクトリ（既定は公開レジストリ）                  |
+| `--components <dir>`     | コンポーネントを置くプロジェクト内のディレクトリ（既定は `src/components/dads`） |
+| `--css <file>`           | Tailwind を読み込むグローバルスタイルシート。省略すると自動で探します            |
+| `-f`, `--force`          | `dads.json` があっても確認せずにやり直します                                     |
+| `--no-install`           | npm パッケージを導入せず、導入コマンドを表示します                               |
+| `-c`, `--cwd <dir>`      | 別のディレクトリで実行します                                                     |
 
 ## add
 

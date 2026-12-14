@@ -5,6 +5,7 @@ import {
   configFile,
   defaultComponentsDir,
   defaultRegistry,
+  parseConfig,
   readConfig,
   writeConfig,
   type DadsConfig,
@@ -168,11 +169,12 @@ export async function init({
     previous = previousConfig(cwd);
   }
   if (css !== undefined && !existsSync(join(cwd, css))) throw new Error(`${css} does not exist`);
-  const config: DadsConfig = {
+  // Validate before writing anything, so a bad --components cannot leave files behind.
+  const config = parseConfig({
     framework: framework ?? previous?.framework ?? detectFramework(cwd),
     registry: registry ?? previous?.registry ?? defaultRegistry,
     components: components ?? previous?.components ?? defaultComponentsDir,
-  };
+  });
 
   const copied = await copyItems({
     cwd,

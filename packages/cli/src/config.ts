@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix, win32 } from 'node:path';
 import { frameworks, type Framework } from './schema.ts';
 
 export const configFile = 'dads.json';
@@ -18,6 +18,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function insideProject(dir: string) {
+  if (!dir || posix.isAbsolute(dir) || win32.isAbsolute(dir)) return false;
+  const normalized = posix.normalize(dir.replaceAll('\\', '/'));
+  return normalized !== '.' && normalized !== '..' && !normalized.startsWith('../');
+}
+
 export function parseConfig(value: unknown): DadsConfig {
   if (!isRecord(value)) throw new Error(`${configFile} must contain an object`);
   const framework = frameworks.find((option) => option === value.framework);
@@ -26,8 +32,8 @@ export function parseConfig(value: unknown): DadsConfig {
   const { registry = defaultRegistry, components = defaultComponentsDir } = value;
   if (typeof registry !== 'string' || !registry)
     throw new Error(`${configFile}: registry must be a string`);
-  if (typeof components !== 'string' || !components || components.startsWith('/'))
-    throw new Error(`${configFile}: components must be a relative directory`);
+  if (typeof components !== 'string' || !insideProject(components))
+    throw new Error(`${configFile}: components must be a relative directory inside the project`);
   return { framework, registry, components };
 }
 
