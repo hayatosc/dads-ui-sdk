@@ -1,17 +1,34 @@
 import { ButtonLink } from '@dads-ui/react/button';
 import { Heading } from '@dads-ui/react/heading';
-import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
-import { SiteFooter, SiteHeader } from '../components/docs-shell';
+import {
+  createRootRoute,
+  HeadContent,
+  isNotFound,
+  Outlet,
+  rootRouteId,
+  Scripts,
+} from '@tanstack/react-router';
+import { SiteFooter, SiteHeader, skipLinkClass } from '../components/docs-shell';
 import type { ReactNode } from 'react';
 import appCss from '../styles/app.css?url';
 
+// A URL no route matches leaves the root as the only match; a loader's notFound() marks its match.
+function isNotFoundPage(matches: readonly { routeId: string; status: string; error: unknown }[]) {
+  return (
+    matches.at(-1)?.routeId === rootRouteId ||
+    matches.some((match) => match.status === 'notFound' || isNotFound(match.error))
+  );
+}
+
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#0017c1' },
-      { title: 'DADS UI | 非公式 React / Vue コンポーネントレジストリ' },
+      ...(isNotFoundPage(matches)
+        ? [{ title: 'ページが見つかりません | DADS UI' }, { name: 'robots', content: 'noindex' }]
+        : [{ title: 'DADS UI | 非公式 React / Vue コンポーネントレジストリ' }]),
       {
         name: 'description',
         content:
@@ -62,8 +79,14 @@ function RootDocument({ children }: { children: ReactNode }) {
 function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col bg-white dads-component-defaults text-solid-gray-800">
+      <a href="#not-found-main" className={skipLinkClass}>
+        本文へ移動
+      </a>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-5 py-14 sm:px-6">
+      <main
+        id="not-found-main"
+        className="mx-auto w-full max-w-3xl flex-1 space-y-6 px-5 py-14 sm:px-6"
+      >
         <Heading level="h1" size={32} className="m-0 text-solid-gray-900">
           ページが見つかりません
         </Heading>

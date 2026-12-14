@@ -32,30 +32,30 @@ export const Route = createFileRoute('/docs/$')({
   },
   head: ({ loaderData }) => {
     const page = loaderData?.page;
-    const title = page ? `${page.title} | DADS UI` : 'ドキュメント | DADS UI';
-    const url = page ? `${siteUrl}${page.url}` : undefined;
+    // Without a page the root route's not-found title applies.
+    if (!page) return {};
+    const title = `${page.title} | DADS UI`;
+    const url = `${siteUrl}${page.url}`;
     return {
       meta: [
         { title },
         { property: 'og:title', content: title },
-        ...(page?.description
+        ...(page.description
           ? [
               { name: 'description', content: page.description },
               { property: 'og:description', content: page.description },
             ]
           : []),
-        ...(url ? [{ property: 'og:url', content: url }] : []),
+        { property: 'og:url', content: url },
       ],
-      links: url
-        ? [
-            { rel: 'canonical', href: url },
-            {
-              rel: 'alternate',
-              type: 'text/markdown',
-              href: `${siteUrl}${page?.url === '/docs' ? '/docs/index' : page?.url}.md`,
-            },
-          ]
-        : [],
+      links: [
+        { rel: 'canonical', href: url },
+        {
+          rel: 'alternate',
+          type: 'text/markdown',
+          href: `${siteUrl}${page.url === '/docs' ? '/docs/index' : page.url}.md`,
+        },
+      ],
     };
   },
   component: DocPage,

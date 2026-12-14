@@ -4,7 +4,7 @@ import { Heading } from '@dads-ui/react/heading';
 import { createFileRoute } from '@tanstack/react-router';
 import catalog from '../../../../packages/core/catalog.json';
 import { ComponentDirectory } from '../components/component-directory';
-import { SiteFooter, SiteHeader } from '../components/docs-shell';
+import { SiteFooter, SiteHeader, skipLinkClass } from '../components/docs-shell';
 import { InstallCommand } from '../components/install-command';
 import { getComponentDirectory } from '../lib/docs-data';
 
@@ -20,10 +20,7 @@ function HomePage() {
   const { components } = Route.useLoaderData();
   return (
     <div className="flex min-h-dvh flex-col bg-white dads-component-defaults text-solid-gray-800">
-      <a
-        href="#home-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-4 focus:bg-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
-      >
+      <a href="#home-main" className={skipLinkClass}>
         本文へ移動
       </a>
 

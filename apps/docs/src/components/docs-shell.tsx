@@ -24,6 +24,9 @@ const GROUP_LABELS: Record<'display' | 'forms' | 'interaction', string> = {
   interaction: '操作・移動',
 };
 
+export const skipLinkClass =
+  'sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-4 focus:bg-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2';
+
 const NAV_ITEMS: readonly HorizontalMenuLink[] = [
   { href: '/docs', label: 'ドキュメント' },
   { href: '/docs/components', label: 'コンポーネント' },
@@ -459,10 +462,7 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-white dads-component-defaults text-solid-gray-800">
-      <a
-        href="#docs-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-4 focus:bg-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
-      >
+      <a href="#docs-main" className={skipLinkClass}>
         本文へ移動
       </a>
 
