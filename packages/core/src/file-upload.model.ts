@@ -41,10 +41,13 @@ export function localFiles(rows: readonly UploadRow[]) {
 
 const units = ['B', 'KB', 'MB', 'GB'] as const;
 export function formatBytes(bytes: number) {
-  const exponent = Math.min(
+  let exponent = Math.min(
     units.length - 1,
     Math.floor(Math.log(Math.max(1, bytes)) / Math.log(1024)),
   );
+  // Two decimals can round 1,023.999KB up to "1,024KB", which the next unit shows as 1MB.
+  if (exponent < units.length - 1 && Math.round((bytes / 1024 ** exponent) * 100) >= 1024 * 100)
+    exponent += 1;
   return `${(bytes / 1024 ** exponent).toLocaleString('ja-JP', { maximumFractionDigits: 2 })}${units[exponent]}`;
 }
 

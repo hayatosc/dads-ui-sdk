@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
   defaultUploadMultiple,
   fileSizeLabel,
+  formatBytes,
   localFiles,
   selectFiles,
   storedRows,
@@ -35,4 +36,11 @@ await test('FileUpload selection appends or replaces rows without mutating input
   assert.equal(replaced.serial, 5);
   assert.equal(stored.length, 1);
   assert.deepEqual(incoming, [first, second]);
+});
+
+await test('a size that rounds up to the next unit is shown in that unit', () => {
+  assert.equal(formatBytes(1023), '1,023B');
+  assert.equal(formatBytes(1048575), '1MB');
+  assert.equal(formatBytes(1073741823), '1GB');
+  assert.equal(formatBytes(1536), '1.5KB');
 });
