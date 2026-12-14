@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import catalog from '../../packages/core/catalog.json';
 
 /**
  * Plain-text views of the docs for AI assistants and crawlers: llms.txt, llms-full.txt, one
@@ -103,6 +104,12 @@ export function buildTextAssets({ contentDir, siteUrl, readExample }: TextAssetO
             `npx shadcn@latest add ${siteUrl}/r/shadcn/react/${id}.json\nnpx shadcn-vue@latest add ${siteUrl}/r/shadcn/vue/${id}.json`,
           )}`,
       )
+      .replace(/<ComponentAccessibility id="([a-z0-9-]+)"\s*\/>/g, (_, id: string) => {
+        const entry = catalog.components.find((component) => component.id === id);
+        return entry
+          ? `${entry.behavior}\n\n${entry.verify.map((item) => `- ${item}`).join('\n')}`
+          : '';
+      })
       .replace(/<InstallCommand init\s*\/>/g, fence('sh', 'npx @dads-ui/cli@latest init'))
       .replace(/<InstallCommand args="([^"]+)"\s*\/>/g, (_, args: string) =>
         fence('sh', `npx @dads-ui/cli@latest ${args}`),

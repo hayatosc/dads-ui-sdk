@@ -7,6 +7,7 @@ import { Table } from '@dads-ui/react/table';
 import { UtilityLink } from '@dads-ui/react/utility-link';
 import type { MDXComponents } from 'mdx/types';
 import { useRef, type ComponentPropsWithoutRef } from 'react';
+import { ComponentAccessibility } from './component-accessibility';
 import { ComponentDirectory } from './component-directory';
 import { ComponentShowcase } from './component-showcase';
 import { CopyButton } from './copy-button';
@@ -105,6 +106,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     },
     pre: CodeBlock,
     ComponentShowcase,
+    ComponentAccessibility,
     InstallCommand,
     ComponentDirectory,
     TokenSwatchGrid,
