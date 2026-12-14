@@ -130,7 +130,11 @@ test('component page switches between React/Vue iframe previews, code tab, and s
 
   await page.getByRole('button', { name: /検索/ }).click();
   await page.getByRole('searchbox', { name: '検索キーワード' }).fill('date-picker');
-  await page.getByRole('button', { name: /日付ピッカー/ }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('link', { name: /日付ピッカー/ })
+    .first()
+    .click();
   await expect(page.locator('h1')).toHaveText('日付ピッカー／カレンダー');
 });
 
