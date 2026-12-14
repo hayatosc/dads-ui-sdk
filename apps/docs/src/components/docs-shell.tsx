@@ -485,7 +485,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-360 flex-col gap-4 px-5 py-8 text-sm text-solid-gray-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6">
         <p className="m-0">
           デジタル庁が提供するものではない非公式プロジェクトです。DADS UI 非公式レジストリ（DADS β{' '}
-          {catalog.version} / React 19・Vue 3・Tailwind CSS 4）
+          {catalog.version} / React 19・Vue 3・Tailwind CSS v4）
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <UtilityLink href="/r/react/registry.json" className="text-sm">

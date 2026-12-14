@@ -43,7 +43,7 @@ function HomePage() {
         <section className="max-w-3xl space-y-6">
           <p className="m-0 text-sm text-solid-gray-600">
             デジタル庁デザインシステム β {catalog.version} 非公式レジストリ（React 19 / Vue 3 /
-            Tailwind CSS 4）
+            Tailwind CSS v4）
           </p>
 
           <Heading level="h1" size={32} className="m-0 text-solid-gray-900">
@@ -68,7 +68,7 @@ function HomePage() {
 
           <div className="pt-2">
             <p className="mb-2 text-sm font-bold text-solid-gray-900">
-              1. プロジェクトを初期化する（Tailwind CSS 4 の Vite アプリで 1 回だけ）
+              1. プロジェクトを初期化する（Tailwind CSS v4 の Vite アプリで 1 回だけ）
             </p>
             <InstallCommand init />
             <p className="mt-5 mb-2 text-sm font-bold text-solid-gray-900">

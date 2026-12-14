@@ -19,9 +19,11 @@ description: 取り込んだコンポーネントを最新のレジストリに�
 
 <InstallCommand args="add button --overwrite" />
 
-最後に `test:dads` で契約テストを実行し、DADS の要件を満たしているか確認します。
+最後に `npm run test:dads`（または使っているパッケージマネージャの同等のコマンド）で契約テストを実行し、DADS の要件を満たしているか確認します。
 
-依存アイテム（`dads-theme` など）で編集したファイルは、`--overwrite` を付けずに `add` を実行したときには上書きされません。テーマも更新したいときは `dads add dads-theme --overwrite` を実行します。
+依存アイテム（`dads-theme` など）で編集したファイルは、`--overwrite` を付けずに `add` を実行したときには上書きされません。テーマも更新したいときは次を実行します。
+
+<InstallCommand args="add dads-theme --overwrite" />
 
 ## よくある問題
 
@@ -31,7 +33,9 @@ description: 取り込んだコンポーネントを最新のレジストリに�
 
 ### `Could not tell React from Vue` と表示される
 
-`package.json` に `react` と `vue` の両方がある、またはどちらもない場合に表示されます。`dads init --framework react` のように指定してください。
+`package.json` に `react` と `vue` の両方がある、またはどちらもない場合に表示されます。次のように `--framework` で指定してください。
+
+<InstallCommand args="init --framework react" />
 
 ### スタイルが当たらない、色が Tailwind 標準のまま
 
