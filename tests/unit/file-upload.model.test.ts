@@ -8,6 +8,7 @@ import {
   selectFiles,
   storedRows,
   uploadSelectionSummary,
+  validateFiles,
 } from '../../packages/core/src/file-upload.model';
 
 await test('FileUpload derives its native multiple default and Japanese size labels', () => {
@@ -43,4 +44,42 @@ await test('a size that rounds up to the next unit is shown in that unit', () =>
   assert.equal(formatBytes(1048575), '1MB');
   assert.equal(formatBytes(1073741823), '1GB');
   assert.equal(formatBytes(1536), '1.5KB');
+});
+
+await test('validateFiles checks type, per-file size, count and total, and keeps stored errors', () => {
+  const rows = [
+    ...selectFiles(
+      [],
+      [
+        new File(['x'.repeat(10)], 'scan.PDF', { type: 'application/pdf' }),
+        new File(['x'.repeat(30)], 'photo.png', { type: 'image/png' }),
+        new File(['x'], 'tool.exe', { type: 'application/x-msdownload' }),
+      ],
+      true,
+      0,
+    ).rows,
+    ...storedRows([{ id: 'old', name: 'old.pdf', size: 5, errors: ['保存済みの理由'] }]),
+  ];
+  const { entries, errors, total } = validateFiles(rows, {
+    accept: '.pdf, image/*',
+    maxFiles: 3,
+    maxFileBytes: 20,
+    maxTotalBytes: 40,
+  });
+  assert.deepEqual(
+    entries.map(({ errors: fileErrors }) => fileErrors),
+    [
+      [],
+      ['ファイルサイズは20B以下にしてください。'],
+      ['指定のファイル形式を選択してください。'],
+      ['保存済みの理由'],
+    ],
+  );
+  assert.equal(total, 46);
+  assert.deepEqual(errors, [
+    '選択したファイルにエラーがあります。該当ファイルを確認してください。',
+    '選択できるファイル数は3件までです（現在4件）。',
+    'ファイルサイズの合計は40B以下にしてください（現在46バイト）。',
+  ]);
+  assert.deepEqual(validateFiles(rows.slice(0, 1), { accept: 'application/pdf' }).errors, []);
 });
