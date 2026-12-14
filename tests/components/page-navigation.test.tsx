@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { PageNavigation } from '@dads-ui/react/page-navigation';
 import { render } from 'vitest-browser-react';
 import PageNavigationExample from '../../apps/docs/src/examples/react/page-navigation';
 
@@ -50,5 +51,21 @@ test('page navigation follows real page URLs and omits unavailable controls', as
     await expect.element(nav.getByText('2 / 3', { exact: true })).toBeVisible();
   } finally {
     window.history.replaceState(window.history.state, '', originalUrl);
+  }
+});
+
+test('an out-of-range page is announced as the nearest real page, as the controls treat it', async () => {
+  const screen = await render(
+    <>
+      <PageNavigation label="結果A" page={12} pageCount={10} onPageChange={() => {}} />
+      <PageNavigation label="結果B" page={0} pageCount={10} onPageChange={() => {}} />
+    </>,
+  );
+  for (const [name, counter] of [
+    ['結果A', '10 / 10'],
+    ['結果B', '1 / 10'],
+  ] as const) {
+    const nav = screen.getByRole('navigation', { name });
+    await expect.element(nav.getByText(counter, { exact: true })).toBeVisible();
   }
 });
