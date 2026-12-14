@@ -154,6 +154,25 @@ await test('a failed write rolls back the files and directories it created', () 
   }
 });
 
+await test('a CRLF checkout of unedited files is neither a diff nor a conflict', async () => {
+  const cwd = project('react');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const file = join(cwd, 'src/components/dads/button/button.tsx');
+    writeFileSync(file, readFileSync(file, 'utf8').replaceAll('\n', '\r\n'));
+    const lines: string[] = [];
+    const results = await diff({ cwd, names: ['button'], log: (line) => lines.push(line) });
+    assert.deepEqual(results[0]?.changed, [], lines.join('\n'));
+    const again = await add({ cwd, names: ['button'], install: false, log: quiet });
+    assert.deepEqual(again.written, []);
+    const edited = unifiedDiff('x.ts', 'keep\r\nold\r\n', 'keep\nnew\n');
+    assert.doesNotMatch(edited, /^[-+]keep/mu);
+    assert.match(edited, /^-old$/mu);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
 await test('registry items cannot write outside their item directory', () => {
   for (const path of ['../escape.ts', '/abs.ts', 'a/../../b.ts', 'a\\b.ts'])
     assert.throws(

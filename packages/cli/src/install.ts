@@ -15,6 +15,10 @@ export interface PlannedFile {
   requested: boolean;
 }
 
+// Git for Windows checks out with CRLF by default (core.autocrlf=true).
+const sameText = (a: string, b: string) =>
+  a.replaceAll('\r\n', '\n') === b.replaceAll('\r\n', '\n');
+
 export function planInstall(
   cwd: string,
   componentsDir: string,
@@ -35,7 +39,11 @@ export function planInstall(
         absolute,
         content: file.content,
         state:
-          current === undefined ? 'create' : current === file.content ? 'unchanged' : 'conflict',
+          current === undefined
+            ? 'create'
+            : sameText(current, file.content)
+              ? 'unchanged'
+              : 'conflict',
         requested: requested.has(item.name),
       } satisfies PlannedFile;
     }),

@@ -21,8 +21,11 @@ export interface ItemDiff {
 
 type Line = { kind: ' ' | '-' | '+'; text: string };
 
-/** A final newline ends the last line rather than starting an empty one. */
-const splitLines = (text: string) => (text.endsWith('\n') ? text.slice(0, -1) : text).split('\n');
+/** A final newline ends the last line rather than starting an empty one; CRLF reads as LF. */
+const splitLines = (text: string) => {
+  const lf = text.replaceAll('\r\n', '\n');
+  return (lf.endsWith('\n') ? lf.slice(0, -1) : lf).split('\n');
+};
 
 /** Line diff from a longest common subsequence; item files are small enough for O(n·m). */
 export function diffLines(before: string, after: string): Line[] {
