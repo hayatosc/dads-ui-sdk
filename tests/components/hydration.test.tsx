@@ -5,12 +5,13 @@ import { expect, test, vi } from 'vitest';
 
 // Every documented React example must hydrate its own server HTML without a mismatch.
 const examples = import.meta.glob<{ default: ComponentType }>(
-  '../../apps/docs/src/examples/react/*.tsx',
+  // The docs pages show a demo when one exists and the example otherwise.
+  ['../../apps/docs/src/demos/react/*.tsx', '../../apps/docs/src/examples/react/*.tsx'],
   { eager: true },
 );
 
 for (const [path, { default: Example }] of Object.entries(examples)) {
-  const name = path.split('/').at(-1)?.replace('.tsx', '') ?? path;
+  const name = path.replace(/^.*\/src\/(demos|examples)\/react\/(.*)\.tsx$/, '$1/$2');
   test(`${name} example hydrates without mismatches`, async () => {
     const host = document.createElement('div');
     host.innerHTML = renderToString(<Example />);
