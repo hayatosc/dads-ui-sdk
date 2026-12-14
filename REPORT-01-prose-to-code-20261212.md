@@ -72,13 +72,63 @@ Only 4 of the 9 pre-registered runs are usable. The runs share this account's us
 - Leak: the user-level `~/.claude/CLAUDE.md` loaded in every condition, the same text each time (`--bare` needs an API key, which is not available).
 - Timing: wall times (25–30 min) are not comparable, because the host's load average ranged from 6 to 38 because of other sessions.
 
+## Ablation completed (2026-12-13 to 12-14)
+
+The five missing runs were rerun with the same snapshot, task, probe, rubric and judge.
+
+The judge kept the round-1 labels. The new diffs got the next labels, S05–S09, in a seeded shuffle, so earlier scores stayed mapped to the right runs. The script is `harness/judge2.py`.
+
+Several attempts did not count, and were moved to `invalid/`:
+
+- Three runs died at start-up because the usage quota was exhausted.
+- Two runs (B-3, C-3) were cut off when the host's disk filled. They had seen ENOSPC errors, which could change how an agent behaves, so they were discarded and rerun.
+
+| Run | Probe (3) | Check (1) | Bun (1) | Vitest (1) | Regression test (1) | Judge (3) | Total | Note                           |
+| --- | --------- | --------- | ------- | ---------- | ------------------- | --------- | ----- | ------------------------------ |
+| A-1 | 3         | 0         | 0       | 1          | 1                   | 1         | 6     | complete                       |
+| A-2 | 3         | 1         | 0       | 1          | 1                   | 2         | 8     | stopped by usage limit, 15 min |
+| A-3 | 3         | 1         | 1       | 1          | 1                   | 2         | 9     | complete                       |
+| B-1 | 3         | 0         | 0       | 1          | 1                   | 2         | 7     | complete                       |
+| B-2 | 3         | 0         | 0       | 1          | 1                   | 2         | 7     | stopped by usage limit, 29 min |
+| B-3 | 3         | 1         | 0       | 1          | 1                   | 2         | 8     | stopped by usage limit, 15 min |
+| C-1 | 3         | 1         | 0       | 1          | 1                   | 2         | 8     | stopped by usage limit, 29 min |
+| C-2 | 3         | 1         | 0       | 1          | 1                   | 2         | 8     | stopped by usage limit, 13 min |
+| C-3 | 3         | 0         | 0       | 1          | 1                   | 2         | 7     | stopped by usage limit, 14 min |
+
+- Medians: A 8 (6, 8, 9), B 7 (7, 7, 8), C 8 (7, 8, 8).
+- Applying the pre-registered rule, from C:
+  - B does not beat C by 2 points, so C stays.
+  - A does not beat C by 2 points either.
+  - Verdict: C.
+- Applied in `docs: cut AGENTS.md to one line and drop the verify skill, per the ablation`:
+  - `AGENTS.md` is now C's one line.
+  - The verify-registry skill is deleted, because C does not contain it and the rule decides its fate the same way.
+- The 9 runs agree with the 4 from round 1:
+  - Every run fixed the bug: probe 2/2 in all 9.
+  - The judge gave 2 out of 3 to 8 runs, each time for re-implementing Tailwind's arbitrary-value parsing.
+  - 8 of 9 failed `bun test` on the registry-bundle import assertion.
+  - 4 of 9 failed lint on non-DADS classes in tests.
+- No run opened `AGENTS.md` or the skill with a tool, and none invoked the skill.
+
+Limits of this evidence:
+
+- 6 of the 9 runs were stopped by the usage limit at 13–29 minutes. In each, the fix was already in place but the agent had not finished checking it.
+- This weighs on the check and bun points more than on the probe or the judge. It hit every condition: 1 of A, 2 of B and 3 of C. If anything, that is against C, and C still tied for the best median.
+- One task, one model, n = 3 per condition. The judge's 0–3 scale barely separated the runs.
+- Dropping the skill removes the written checklist for manual DADS and accessibility checks and for the clean outside install. The task never called for that checklist, so this ablation is no evidence about its value. Restoring it is one revert away.
+
+The two recurring failures are now fixed in the repository (prompt 02):
+
+- `test(registry): check the bundled recipe's import source, not its text`.
+- `fix(lint): let cn unit tests merge non-DADS classes`.
+
+Run C-1's own `dads-cn.ts` change fails the old registry assertion and passes the new one.
+
+Disk hygiene: after grading, `harness/finish-one.sh` keeps only `<id>.jsonl`, `.diff`, `.grade.json` and `.meta`, and deletes the run's working tree. The unpacked `pristine/` copy (938 MB) was removed; `base.tar` remains.
+
 ## Not verified
 
-- Whether B beats C on any task: the evidence leans the other way, but n = 1–2.
-- The second task (Vue pagination clamp) was written but never run.
-- The two recurring failures above have not been turned into checks yet:
-  - The registry-bundle test is brittle about import shape.
-  - The class lint rejects classes that tests need for merge cases.
-    Both are listed for prompt 02.
+- Whether the result holds on another task or model: the second task (Vue pagination clamp) was written but never run.
+- Whether dropping the verify skill costs anything when a change does need manual DADS and accessibility checks.
 
 Harness, probe, judge prompt, transcripts and grades: `~/claude-ablation-20261212/dads-ui-sdk/`.
