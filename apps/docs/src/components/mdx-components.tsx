@@ -36,13 +36,33 @@ function CodeBlock(props: ComponentPropsWithoutRef<'pre'>) {
   );
 }
 
+/** A link to the heading itself, shown on hover and focus, for sharing a section. */
+function HeadingAnchor({ id }: { id: string | undefined }) {
+  if (!id) return null;
+  return (
+    <a
+      href={`#${id}`}
+      aria-label="この見出しへのリンク"
+      className="ms-2 inline-block font-normal text-solid-gray-600 no-underline opacity-0 group-hover:opacity-100 hover:text-blue-900 hover:underline focus-visible:rounded-4 focus-visible:bg-yellow-300 focus-visible:opacity-100 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 [@media(hover:none)]:opacity-100"
+    >
+      #
+    </a>
+  );
+}
+
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
-    h2: ({ className = '', ...props }) => (
-      <Heading level="h2" size={24} className={`mt-10 mb-3 ${className}`} {...props} />
+    h2: ({ className = '', id, children, ...props }) => (
+      <Heading level="h2" size={24} id={id} className={`group mt-10 mb-3 ${className}`} {...props}>
+        {children}
+        <HeadingAnchor id={id} />
+      </Heading>
     ),
-    h3: ({ className = '', ...props }) => (
-      <Heading level="h3" size={20} className={`mt-7 mb-2 ${className}`} {...props} />
+    h3: ({ className = '', id, children, ...props }) => (
+      <Heading level="h3" size={20} id={id} className={`group mt-7 mb-2 ${className}`} {...props}>
+        {children}
+        <HeadingAnchor id={id} />
+      </Heading>
     ),
     h4: ({ className = '', ...props }) => (
       <Heading level="h4" size={18} className={`mt-6 mb-2 ${className}`} {...props} />
