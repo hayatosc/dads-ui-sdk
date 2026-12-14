@@ -14,6 +14,8 @@ import {
   onUpdated,
   ssrContextKey,
   onBeforeUnmount,
+  onBeforeUpdate,
+  shallowRef,
   useTemplateRef,
   type SelectHTMLAttributes,
   type VNode,
@@ -53,11 +55,14 @@ const slots = defineSlots<{ default?: () => VNodeArrayChildren; label?: () => un
 
 // Controlled only when modelValue itself is passed (v-model passes it even while undefined);
 // a listener alone just observes the browser's own selection.
+// The raw vnode props are not reactive, so read them again before each update.
 const instance = getCurrentInstance();
-const controlled = computed(() => {
+const isControlled = () => {
   const raw = instance?.vnode.props;
   return raw != null && ('modelValue' in raw || 'model-value' in raw);
-});
+};
+const controlled = shallowRef(isControlled());
+onBeforeUpdate(() => (controlled.value = isControlled()));
 const selected = computed(() => {
   if (controlled.value) return String(props.modelValue ?? '');
   return props.defaultValue === undefined ? undefined : String(props.defaultValue);
@@ -128,9 +133,10 @@ onMounted(() => {
   const initial = props.defaultValue ?? (controlled.value ? props.modelValue : undefined);
   if (initial !== undefined) setSelectDefaultValue(field, initial);
   syncToModel();
-  stopReset = observeFormReset(field, () => {
+  stopReset = observeFormReset(field, (event) => {
     // The browser restores the default option after the reset event's listeners run.
     setTimeout(() => {
+      if (event.defaultPrevented) return;
       const option = field.selectedOptions[0];
       if (!option) return;
       const value = optionModelValue(option);

@@ -217,3 +217,55 @@ test('server HTML hydrates without mismatches and the hydrated select updates it
     host.remove();
   }
 });
+
+test('a canceled form reset changes nothing and reports nothing', async () => {
+  const updates: string[] = [];
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', { onReset: (event: Event) => event.preventDefault() }, [
+          h(
+            Select<string>,
+            {
+              label: 'Office',
+              defaultValue: 'Counter',
+              'onUpdate:modelValue': (value: string) => updates.push(value),
+            },
+            { default: offices },
+          ),
+        ]),
+    ),
+  );
+  const { field, select, form } = parts(view, 'Office');
+  select.focus();
+  await userEvent.keyboard('{ArrowUp}');
+  form.reset();
+  await afterReset();
+  await expect.element(field).toHaveValue('Online');
+  expect(updates).toEqual(['Online']);
+});
+
+test('a parent that starts passing modelValue takes control of the select', async () => {
+  const bound = shallowRef(false);
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<string>,
+            {
+              label: 'Office',
+              defaultValue: 'Online',
+              ...(bound.value && { modelValue: 'Counter' }),
+            },
+            { default: offices },
+          ),
+        ]),
+    ),
+  );
+  const { field } = parts(view, 'Office');
+  await expect.element(field).toHaveValue('Online');
+  bound.value = true;
+  await nextTick();
+  await expect.element(field).toHaveValue('Counter');
+});
