@@ -99,12 +99,7 @@ export function Table({
       )}
       {scrollable ? (
         <ScrollArea className={styles.scroll}>
-          <ScrollAreaViewport
-            className={styles.viewport}
-            role="region"
-            aria-labelledby={captionId}
-            tabIndex={0}
-          >
+          <ScrollAreaViewport className={styles.viewport} role="region" aria-labelledby={captionId}>
             <ScrollAreaContent>{table}</ScrollAreaContent>
           </ScrollAreaViewport>
         </ScrollArea>

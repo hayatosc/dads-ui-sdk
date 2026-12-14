@@ -2,6 +2,7 @@ import { afterEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import TableExample from '../../apps/docs/src/examples/react/table';
+import { Table } from '@dads-ui/react/table';
 
 afterEach(async () => {
   await page.viewport(1280, 900);
@@ -222,4 +223,23 @@ test('mixed selection, sortable headers and column actions work by keyboard', as
   expect(readRowHeaderNames()).toEqual(initialOrder);
   await expect.element(hall).toBeChecked();
   await expect.poll(() => document.documentElement.scrollWidth).toBe(320);
+});
+
+test('Tab goes directly to a link when the scrollable table fits, as in Vue', async () => {
+  await page.viewport(1280, 900);
+  const screen = await render(
+    <Table scrollable caption="Requests">
+      <tbody>
+        <tr>
+          <td>
+            <a href="#request">Request</a>
+          </td>
+        </tr>
+      </tbody>
+    </Table>,
+  );
+  const region = screen.getByRole('region', { name: 'Requests' }).element();
+  await expect.poll(() => region.scrollWidth).toBe(region.clientWidth);
+  await userEvent.tab();
+  await expect.element(screen.getByRole('link', { name: 'Request' })).toHaveFocus();
 });
