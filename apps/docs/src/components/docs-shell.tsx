@@ -6,7 +6,6 @@ import { HeaderContainer } from '@dads-ui/react/header-container';
 import { Heading } from '@dads-ui/react/heading';
 import { HorizontalMenu, type HorizontalMenuLink } from '@dads-ui/react/horizontal-menu';
 import { MenuList, MenuListDisclosure, MenuListLink } from '@dads-ui/react/menu-list';
-import { PageNavigation } from '@dads-ui/react/page-navigation';
 import { Toc, type TocItem } from '@dads-ui/react/toc';
 import { UtilityLink } from '@dads-ui/react/utility-link';
 import { Link } from '@tanstack/react-router';
@@ -306,6 +305,44 @@ function DocsToc({
   );
 }
 
+const pagerLinkClass =
+  'block rounded-8 border border-solid-gray-420 px-4 py-3 text-solid-gray-900 no-underline hover:bg-solid-gray-50 hover:underline focus-visible:bg-yellow-300 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2';
+
+/** A scrolling navigation that brings the current page's link into view when it mounts. */
+function CurrentScroller({
+  className,
+  children,
+  ...props
+}: {
+  'aria-label': string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+    // The mobile menu mounts hidden, so wait until the container first has a size.
+    const observer = new ResizeObserver(() => {
+      if (container.clientHeight === 0) return;
+      observer.disconnect();
+      const current = container.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!current) return;
+      const offset = current.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      if (offset < 0 || offset > container.clientHeight - current.offsetHeight) {
+        container.scrollTop += offset - container.clientHeight / 3;
+      }
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <nav ref={ref} className={className} {...props}>
+      {children}
+    </nav>
+  );
+}
+
 function subscribeNever() {
   return () => {};
 }
@@ -336,7 +373,13 @@ export function SiteHeader({
                 href={item.href}
                 variant="box"
                 size="small"
-                aria-current={item.href === currentNavHref ? 'page' : undefined}
+                aria-current={
+                  item.href === currentUrl
+                    ? 'page'
+                    : item.href === currentNavHref
+                      ? 'true'
+                      : undefined
+                }
               >
                 {item.label}
               </MenuListLink>
@@ -347,13 +390,13 @@ export function SiteHeader({
       {sidebarNodes && sidebarNodes.length > 0 && (
         <>
           <Divider color="solid-gray-420" />
-          <div className="max-h-[55dvh] overflow-y-auto pe-1">
+          <CurrentScroller aria-label="ドキュメント" className="max-h-[55dvh] overflow-y-auto pe-1">
             <SidebarTree
               nodes={sidebarNodes}
               currentUrl={currentUrl ?? '/docs'}
               defaultExpandAll={false}
             />
-          </div>
+          </CurrentScroller>
         </>
       )}
     </div>
@@ -480,8 +523,6 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
     .filter((crumb): crumb is { label: string; url: string } => Boolean(crumb.url))
     .map((crumb) => ({ href: crumb.url, label: crumb.label }));
 
-  const pagePosition = page.pagePosition;
-
   return (
     <div className="flex min-h-dvh flex-col bg-white dads-component-defaults text-solid-gray-800">
       <a href="#docs-main" className={skipLinkClass}>
@@ -497,32 +538,32 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
         title="ドキュメント一覧"
         placement="left"
       >
-        <div className="py-2">
+        <nav aria-label="ドキュメント" className="py-2">
           <SidebarTree
             nodes={page.sidebar}
             currentUrl={page.url}
             defaultExpandAll={false}
             onNavigate={() => setDrawerOpen(false)}
           />
-        </div>
+        </nav>
       </Drawer>
 
       <div className="mx-auto grid w-full max-w-360 flex-1 grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_14rem]">
-        <aside
-          aria-label="サイドバーナビゲーション"
-          className="hidden border-e border-solid-gray-420 lg:block"
-        >
-          <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-3 py-6">
+        <div className="hidden border-e border-solid-gray-420 lg:block">
+          <CurrentScroller
+            aria-label="ドキュメント"
+            className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-3 py-6"
+          >
             <SidebarTree nodes={page.sidebar} currentUrl={page.url} defaultExpandAll />
-          </div>
-        </aside>
+          </CurrentScroller>
+        </div>
 
         <main id="docs-main" className="min-w-0 px-5 py-6 sm:p-8 lg:px-10">
           <article className="mx-auto max-w-2xl">
             <div className="mb-4 hidden md:flex lg:hidden">
               <HamburgerMenuButton
                 expanded={drawerOpen}
-                label="ページ一覧"
+                label="ドキュメント一覧"
                 aria-controls="docs-tablet-drawer"
                 onClick={() => setDrawerOpen(true)}
               />
@@ -560,33 +601,38 @@ export function DocsShell({ page, toc, children }: DocsShellProps) {
 
             <div className="space-y-6">{children}</div>
 
-            {pagePosition && (page.previous || page.next) && (
-              <>
-                <Divider color="solid-gray-420" className="mt-12 mb-6" />
-                <PageNavigation
-                  label="前後のページ"
-                  variant="text"
-                  page={pagePosition.current}
-                  pageCount={pagePosition.total}
-                  previousLabel={page.previous ? `前へ：${page.previous.name}` : '前のページ'}
-                  nextLabel={page.next ? `次へ：${page.next.name}` : '次のページ'}
-                  getHref={(targetPage) =>
-                    targetPage < pagePosition.current
-                      ? (page.previous?.url ?? '/docs')
-                      : (page.next?.url ?? '/docs')
-                  }
-                  className="justify-between"
-                />
-              </>
+            {(page.previous || page.next) && (
+              <nav
+                aria-label="前後のページ"
+                className="mt-12 grid gap-3 border-t border-solid-gray-420 pt-6 sm:grid-cols-2"
+              >
+                {page.previous && (
+                  <a href={page.previous.url} className={pagerLinkClass}>
+                    <span className="block text-sm text-solid-gray-600">前へ</span>
+                    <span className="block font-bold">{page.previous.name}</span>
+                  </a>
+                )}
+                {page.next && (
+                  <a
+                    href={page.next.url}
+                    className={`${pagerLinkClass} sm:col-start-2 sm:text-end`}
+                  >
+                    <span className="block text-sm text-solid-gray-600">次へ</span>
+                    <span className="block font-bold">{page.next.name}</span>
+                  </a>
+                )}
+              </nav>
             )}
           </article>
         </main>
 
-        <aside aria-label="目次" className="hidden xl:block">
-          <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-4 py-8">
-            <DocsToc items={toc} />
+        {toc.length > 0 && (
+          <div className="hidden xl:block">
+            <div className="sticky top-17 max-h-[calc(100dvh-4.25rem)] overflow-y-auto px-4 py-8">
+              <DocsToc items={toc} />
+            </div>
           </div>
-        </aside>
+        )}
       </div>
 
       <SiteFooter />

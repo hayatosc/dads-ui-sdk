@@ -30,7 +30,6 @@ export interface SerializedDocPage {
   breadcrumbs: { label: string; url?: string }[];
   previous?: { name: string; url: string };
   next?: { name: string; url: string };
-  pagePosition?: { current: number; total: number };
   sidebar: SidebarNode[];
   components: ComponentDirectoryEntry[];
 }
@@ -72,19 +71,6 @@ function serializeNodes(nodes: readonly TreeNode[]): SidebarNode[] {
     }
   }
   return result;
-}
-
-function flattenTreeUrls(nodes: readonly TreeNode[]): string[] {
-  const urls: string[] = [];
-  for (const node of nodes) {
-    if (node.type === 'page') {
-      urls.push(node.url);
-    } else if (node.type === 'folder') {
-      if (node.index) urls.push(node.index.url);
-      urls.push(...flattenTreeUrls(node.children));
-    }
-  }
-  return urls;
 }
 
 function collectComponentEntries(): ComponentDirectoryEntry[] {
@@ -178,8 +164,6 @@ export const getDocPage = createServerFn({ method: 'GET' })
       .filter((item): item is { label: string; url?: string } => item !== null);
 
     const neighbour = findNeighbour(tree, page.url);
-    const orderedUrls = flattenTreeUrls(tree.children);
-    const pageIndex = orderedUrls.indexOf(page.url);
     const data = page.data;
     const response: SerializedDocPage = {
       slugs: page.slugs,
@@ -190,9 +174,6 @@ export const getDocPage = createServerFn({ method: 'GET' })
       sidebar: serializeNodes(tree.children),
       components: page.url === '/docs/components' ? collectComponentEntries() : [],
     };
-    if (pageIndex >= 0 && orderedUrls.length > 1) {
-      response.pagePosition = { current: pageIndex + 1, total: orderedUrls.length };
-    }
     if (data.description !== undefined) response.description = data.description;
     if (data.componentId !== undefined) response.componentId = data.componentId;
     if (data.group !== undefined) response.group = data.group;
