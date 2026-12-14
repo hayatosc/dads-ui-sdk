@@ -27,18 +27,19 @@ function CharacterCounter({
   limit: number;
   composing: boolean;
 }) {
-  const previous = useRef(count);
+  const announced = useRef({ count, limit });
   const [announcement, setAnnouncement] = useState({ exceeded: false, text: '' });
   const remaining = limit - count;
   useEffect(() => {
-    if (composing || count === previous.current) return;
+    if (composing || (count === announced.current.count && limit === announced.current.limit))
+      return;
     const { exceeded, text, delay } = textareaCounterAnnouncement(remaining);
     const timer = window.setTimeout(() => {
-      previous.current = count;
+      announced.current = { count, limit };
       setAnnouncement({ exceeded, text });
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [count, remaining, composing]);
+  }, [count, limit, remaining, composing]);
   return (
     <span className={styles.counter} data-exceeded={remaining < 0 || undefined}>
       {count} / {limit}

@@ -132,3 +132,14 @@ test('disabled textarea skips Tab and refuses a physical click and typing; only 
   expect(data.get('note')).toBe('転居\n届出');
   expect(data.has('followup')).toBe(false);
 });
+
+test('announces when a changed limit is exceeded without new typing, as in Vue', async () => {
+  const screen = await render(<Note limit={10} />);
+  const field = screen.getByRole('textbox', { name: 'メモ' });
+  const live = screen.container.querySelector('[aria-live="assertive"]');
+  const polite = screen.container.querySelector('[aria-live="polite"]');
+  await field.fill('12345');
+  await expect.poll(() => polite?.textContent, { timeout: 3000 }).toBe('残り5文字');
+  await screen.rerender(<Note limit={3} />);
+  await expect.poll(() => live?.textContent).toBe('2文字超過');
+});
