@@ -98,14 +98,21 @@ export function FileUpload({
   );
   useEffect(() => {
     const form = chooser.current?.form;
-    const reset = (event: Event) =>
-      queueMicrotask(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // A trusted reset runs microtasks between listeners, before a later one can cancel it.
+    const reset = (event: Event) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
         if (event.defaultPrevented || !chooser.current) return;
         collapse();
         commit(storedRows(defaultExistingFiles));
       });
+    };
     form?.addEventListener('reset', reset);
-    return () => form?.removeEventListener('reset', reset);
+    return () => {
+      clearTimeout(timer);
+      form?.removeEventListener('reset', reset);
+    };
   }, [collapse, commit, defaultExistingFiles]);
 
   function remove(key: string) {

@@ -289,3 +289,21 @@ test('ancestor fieldset blocks drops and chooser changes without retaining files
     new FormData(form).getAll('documents').filter((value) => value instanceof File && value.name),
   ).toEqual([]);
 });
+
+test('a reset the app cancels in its own onReset keeps the chosen files', async () => {
+  const screen = await render(
+    <form onReset={(event) => event.preventDefault()}>
+      <FileUpload label="添付" name="attachment" dropArea="none" />
+      <button type="reset">取り消す</button>
+    </form>,
+  );
+  const group = screen.getByRole('group', { name: '添付' });
+  await group
+    .getByRole('button', { name: /ファイルを選択/ })
+    .upload(new File(['data'], 'kept.pdf', { type: 'application/pdf' }));
+  await expect.element(group.getByRole('button', { name: 'kept.pdfを解除' })).toBeVisible();
+  // A real click makes a trusted reset, which runs microtasks between its listeners.
+  await screen.getByRole('button', { name: '取り消す' }).click();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  await expect.element(group.getByRole('button', { name: 'kept.pdfを解除' })).toBeVisible();
+});
