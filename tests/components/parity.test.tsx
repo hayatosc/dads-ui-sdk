@@ -1,8 +1,6 @@
-import type { ReactNode } from 'react';
 import { expect, test } from 'vitest';
-import { page, userEvent, type LocatorSelectors } from 'vitest/browser';
-import { render } from 'vitest-browser-react';
-import { createApp, h, type VNodeChild } from 'vue';
+import { page, userEvent } from 'vitest/browser';
+import { h } from 'vue';
 import { FileUpload } from '@dads-ui/react/file-upload';
 import { PageNavigation } from '@dads-ui/react/page-navigation';
 import { SearchBox } from '@dads-ui/react/search-box';
@@ -17,31 +15,7 @@ import VueSelect from '../../packages/vue/src/select/Select.vue';
 import VueSwitch from '../../packages/vue/src/switch/Switch.vue';
 import VueTable from '../../packages/vue/src/table/Table.vue';
 import VueToc from '../../packages/vue/src/toc/Toc.vue';
-
-type Scope = LocatorSelectors & { container: HTMLElement };
-
-/** Runs one scenario against the React and the Vue adapter, one after the other. */
-async function inBoth(
-  react: ReactNode,
-  vue: () => VNodeChild,
-  scenario: (scope: Scope, framework: 'react' | 'vue') => Promise<void>,
-) {
-  const reactScreen = await render(<>{react}</>);
-  await scenario(reactScreen, 'react');
-  await reactScreen.unmount();
-  // vitest-browser-vue and vitest-browser-react declare conflicting page.render types.
-  const container = document.body.appendChild(document.createElement('div'));
-  // elementLocator would match the container by its text, which the scenarios change.
-  container.dataset.testid = 'vue-parity';
-  const app = createApp({ render: vue });
-  app.mount(container);
-  try {
-    await scenario(Object.assign(page.getByTestId('vue-parity'), { container }), 'vue');
-  } finally {
-    app.unmount();
-    container.remove();
-  }
-}
+import { inBoth } from '../support/in-both';
 
 test('an out-of-range page is shown as the page the controls use', async () => {
   await inBoth(
