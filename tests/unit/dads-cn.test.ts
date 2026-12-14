@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { styles as carouselStyles } from '@dads-ui/styles/carousel';
 import { cn } from '@dads-ui/styles/dads-cn';
 
 const focusHalo = [
@@ -26,4 +27,11 @@ await test('a focus halo and an unvarianted shadow do not cancel each other', ()
     cn('focus-visible:dads-focus-halo', 'shadow-none'),
     'focus-visible:dads-focus-halo shadow-none',
   );
+});
+
+await test('font-[inherit] merges as a font family, not a weight', () => {
+  assert.equal(cn('font-[inherit] text-oln-16B-100'), 'font-[inherit] text-oln-16B-100');
+  assert.equal(cn('font-[inherit] font-700'), 'font-[inherit] font-700');
+  assert.equal(cn('font-[inherit] font-sans'), 'font-sans');
+  assert.match(carouselStyles.number, /(?:^| )font-\[inherit\](?: |$)/u);
 });

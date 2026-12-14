@@ -30,6 +30,8 @@ export const cn = createCn<'text-style'>({
     },
     classGroups: {
       shadow: [...focusHaloUtilities],
+      // Tailwind compiles it to font-family; tailwind-merge would read it as a font weight.
+      'font-family': ['font-[inherit]'],
       'text-style': [{ text: textStyles }],
     },
     // A text style sets all four properties, so it replaces any earlier one of them.
