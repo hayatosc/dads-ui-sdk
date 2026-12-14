@@ -54,7 +54,8 @@ src/components/dads/
 │   ├── dads-theme.css    # 読み込みの入口と、このライブラリ独自の値・ユーティリティ
 │   ├── tokens.css        # DADS のデザイントークン
 │   └── tailwind.css      # トークンの Tailwind クラス名
-└── dads-testing/
+├── dads-testing/         # テスト用ヘルパー
+└── notices/              # ライセンス表記
 ```
 
 色などのトークンは `tokens.css` の値を書き換えると、すべてのコンポーネントに反映されます。ファイルを編集せずに、自分の CSS で `:root { --color-key-900: …; }` のように上書きすることもできます。アプリ側で `--color-*: initial` のように Tailwind の名前空間をリセットするときは、DADS のテーマより前に書きます。後に書くと DADS のクラス名も消えます。

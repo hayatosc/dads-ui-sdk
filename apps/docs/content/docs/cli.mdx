@@ -43,7 +43,7 @@ description: dads CLI の init・add・list・diff コマンドと、dads.json �
 
 <InstallCommand args="list" />
 
-レジストリにあるコンポーネントの一覧を表示し、取り込み済みのものに `✓` を付けます。`--json` を付けると JSON で出力するので、スクリプトから使えます。
+レジストリにあるコンポーネントの一覧を表示し、取り込み済みのものに `✓` を付けます。`--json` を付けると JSON で出力するので、スクリプトから使えます。`-c`, `--cwd <dir>` で別のディレクトリを対象にできます。
 
 ## diff
 
@@ -53,7 +53,7 @@ description: dads CLI の init・add・list・diff コマンドと、dads.json �
 
 <InstallCommand args="diff button" />
 
-名前を指定すると、手元のファイル（`-`）とレジストリ（`+`）の差分を unified diff 形式で表示します。
+名前を指定すると、手元のファイル（`-`）とレジストリ（`+`）の差分を unified diff 形式で表示します。`-c`, `--cwd <dir>` で別のディレクトリを対象にできます。
 
 ## dads.json
 
