@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { exampleCode, parseExampleBundle } from '../../apps/docs/src/lib/example-bundle';
 import { createRetryingLoader, filterSearchEntries } from '../../apps/docs/src/lib/search';
 
 const entry = (title: string, keywords: string[] = []) => ({
@@ -36,4 +37,16 @@ await test('a failed search index load is tried again on the next request', asyn
   // A loaded index is kept, not fetched again.
   assert.deepEqual(await load(), ['index']);
   assert.equal(calls, 2);
+});
+
+await test('an example bundle without usable code is a failure, not a pending load', () => {
+  const code = { code: 'x', html: '<pre>x</pre>', previewPath: '/preview/x' };
+  assert.equal(parseExampleBundle(null), null);
+  assert.equal(parseExampleBundle({}), null);
+  assert.equal(parseExampleBundle({ react: { code: 1 } }), null);
+  const reactOnly = parseExampleBundle({ react: code });
+  assert.deepEqual(reactOnly, { react: code });
+  assert.equal(exampleCode(reactOnly, 'react'), code);
+  // The Vue tab must not show the React source under a .vue name.
+  assert.equal(exampleCode(reactOnly, 'vue'), undefined);
 });
