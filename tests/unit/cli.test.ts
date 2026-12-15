@@ -331,6 +331,34 @@ await test('init finds every Vitest and Vite config extension Vitest itself load
   }
 });
 
+await test('init keeps the package.json byte order mark, indentation and line endings', async () => {
+  for (const [label, before] of [
+    ['bom and tabs', '\uFEFF{\n\t"name": "app",\n\t"dependencies": {\n\t\t"react": "*"\n\t}\n}\n'],
+    [
+      'four spaces and CRLF',
+      '{\r\n    "name": "app",\r\n    "dependencies": {\r\n        "react": "*"\r\n    }\r\n}\r\n',
+    ],
+  ] as const) {
+    const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+    try {
+      writeFileSync(join(cwd, 'package.json'), before);
+      await init({ cwd, registry, install: false, log: quiet });
+      const after = readFileSync(join(cwd, 'package.json'), 'utf8');
+      const scripts = { 'test:dads': 'vitest run src/components/dads' };
+      const newline = before.includes('\r\n') ? '\r\n' : '\n';
+      const indent = before.includes('\t') ? '\t' : '    ';
+      const expected = `${before.startsWith('\uFEFF') ? '\uFEFF' : ''}${JSON.stringify(
+        { name: 'app', dependencies: { react: '*' }, scripts },
+        null,
+        indent,
+      ).replaceAll('\n', newline)}${newline}`;
+      assert.equal(after, expected, label);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  }
+});
+
 await test('an interrupted init leaves no dads.json and can simply run again', async () => {
   const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
   const partial = mkdtempSync(join(tmpdir(), 'dads-partial-'));

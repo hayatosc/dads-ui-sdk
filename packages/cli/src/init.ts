@@ -10,6 +10,7 @@ import {
   writeConfig,
   type DadsConfig,
 } from './config.ts';
+import { readManifest, writeManifest } from './manifest.ts';
 import { resolveCommand } from 'package-manager-detector';
 import { detectPackageManager, installPackages, missingPackages } from './package-manager.ts';
 import type { Framework } from './schema.ts';
@@ -42,15 +43,6 @@ const cssCandidates = [
 const cascadeLayers = '@layer ui-sdk, theme, base, components, utilities;';
 const tailwindImport = /^@import\s+(?:url\()?['"]tailwindcss['"]\)?[^;]*;\s*$/m;
 
-function readManifest(cwd: string): Record<string, unknown> {
-  const path = join(cwd, 'package.json');
-  if (!existsSync(path)) throw new Error('package.json not found; run dads in your app root');
-  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed))
-    throw new Error('package.json must contain an object');
-  return { ...parsed };
-}
-
 function listedPackages(manifest: Record<string, unknown>) {
   const names = new Set<string>();
   for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
@@ -62,7 +54,7 @@ function listedPackages(manifest: Record<string, unknown>) {
 }
 
 export function detectFramework(cwd: string): Framework {
-  const names = listedPackages(readManifest(cwd));
+  const names = listedPackages(readManifest(cwd).data);
   const found = (['react', 'vue'] as const).filter((name) => names.has(name));
   if (found.length === 1 && found[0]) return found[0];
   throw new Error('Could not tell React from Vue in package.json; pass --framework react|vue');
@@ -235,18 +227,18 @@ export async function init({
 
   const manifest = readManifest(cwd);
   const scripts =
-    typeof manifest.scripts === 'object' && manifest.scripts !== null
-      ? { ...manifest.scripts }
+    typeof manifest.data.scripts === 'object' && manifest.data.scripts !== null
+      ? { ...manifest.data.scripts }
       : {};
   const added = Object.entries({
     'test:dads': `vitest run ${posix(config.components)}`,
     'lint:dads': lintScript,
   }).filter((entry): entry is [string, string] => entry[1] !== undefined && !(entry[0] in scripts));
   if (added.length) {
-    writeFileSync(
-      join(cwd, 'package.json'),
-      `${JSON.stringify({ ...manifest, scripts: { ...scripts, ...Object.fromEntries(added) } }, null, 2)}\n`,
-    );
+    writeManifest(cwd, {
+      ...manifest,
+      data: { ...manifest.data, scripts: { ...scripts, ...Object.fromEntries(added) } },
+    });
     log(
       `Added the ${added.map(([name]) => name).join(' and ')} script${added.length > 1 ? 's' : ''}.`,
     );
