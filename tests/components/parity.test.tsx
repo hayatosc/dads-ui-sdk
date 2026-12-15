@@ -13,6 +13,7 @@ import { Switch } from '@dads-ui/react/switch';
 import { Table } from '@dads-ui/react/table';
 import { Textarea } from '@dads-ui/react/textarea';
 import { Toc } from '@dads-ui/react/toc';
+import { UtilityLink } from '@dads-ui/react/utility-link';
 import VueFileUpload from '../../packages/vue/src/file-upload/FileUpload.vue';
 import VueModalDialog from '../../packages/vue/src/modal-dialog/ModalDialog.vue';
 import VuePageNavigation from '../../packages/vue/src/page-navigation/PageNavigation.vue';
@@ -22,6 +23,7 @@ import VueSwitch from '../../packages/vue/src/switch/Switch.vue';
 import VueTable from '../../packages/vue/src/table/Table.vue';
 import VueTextarea from '../../packages/vue/src/textarea/Textarea.vue';
 import VueToc from '../../packages/vue/src/toc/Toc.vue';
+import VueUtilityLink from '../../packages/vue/src/utility-link/UtilityLink.vue';
 import { inBoth } from '../support/in-both';
 
 test('an out-of-range page is shown as the page the controls use', async () => {
@@ -270,6 +272,20 @@ test('a modal whose owner accepts a native close stays closed', async () => {
       await scope.getByRole('button', { name: '保存して閉じる' }).click();
       await new Promise((resolve) => setTimeout(resolve, 50));
       await expect.element(dialog).not.toBeInTheDocument();
+    },
+  );
+});
+
+test('a utility link opening a new tab says so whatever the case of _blank', async () => {
+  await inBoth(
+    <UtilityLink href="/guide" target="_BLANK">
+      手引き
+    </UtilityLink>,
+    () => h(VueUtilityLink, { href: '/guide', target: '_BLANK' }, () => '手引き'),
+    async (scope) => {
+      await expect
+        .element(scope.getByRole('link'))
+        .toHaveAccessibleName('手引き 新規タブで開きます');
     },
   );
 });
