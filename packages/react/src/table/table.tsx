@@ -75,11 +75,13 @@ export function Table({
   ...props
 }: TableProps) {
   const captionId = useId();
-  const Root = caption == null ? 'div' : 'figure';
+  // `cond && node` passes false, which React renders as nothing.
+  const captioned = caption != null && typeof caption !== 'boolean';
+  const Root = captioned ? 'figure' : 'div';
   const table = (
     <table
       className={tableClasses(size === 'dense', !!striped, !!highlightRows, className)}
-      aria-labelledby={caption == null ? undefined : captionId}
+      aria-labelledby={captioned ? captionId : undefined}
       data-cell-border={cellBorder === 'all' ? '' : cellBorder}
       data-selectable={selectable ? '' : undefined}
       {...props}
@@ -92,7 +94,7 @@ export function Table({
       data-row-stripe={striped ? '' : undefined}
       data-row-hover-highlight={highlightRows ? '' : undefined}
     >
-      {caption != null && (
+      {captioned && (
         <figcaption className={styles.caption} id={captionId}>
           {caption}
         </figcaption>

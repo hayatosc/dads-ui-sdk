@@ -243,3 +243,20 @@ test('Tab goes directly to a link when the scrollable table fits, as in Vue', as
   await userEvent.tab();
   await expect.element(screen.getByRole('link', { name: 'Request' })).toHaveFocus();
 });
+
+test('a false caption leaves the table without an empty caption', async () => {
+  const titled = false as boolean;
+  const screen = await render(
+    <Table caption={titled && '一覧'}>
+      <tbody>
+        <tr>
+          <td>行</td>
+        </tr>
+      </tbody>
+    </Table>,
+  );
+  const table = screen.getByRole('table');
+  await expect.element(table).toBeVisible();
+  expect(table.element().hasAttribute('aria-labelledby')).toBe(false);
+  expect(screen.container.querySelector('figure, figcaption')).toBeNull();
+});
