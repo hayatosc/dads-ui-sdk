@@ -42,6 +42,24 @@ await test('list defaults show the shared spacing value in both frameworks', () 
   }
 });
 
+await test('choice groups expose shared props and defaults under their public aliases', () => {
+  for (const framework of ['react', 'vue'] as const) {
+    for (const [id, name] of [
+      ['checkbox', 'CheckboxGroup'],
+      ['radio', 'RadioGroup'],
+    ] as const) {
+      const api = readComponentApi(framework, id);
+      assert.ok(api);
+      const group = api.components.find((component) => component.name === name);
+      assert.ok(group, `${framework} ${name}`);
+      assert.deepEqual(group.defaults, [{ name: 'size', value: "'md'" }]);
+      assert.ok(api.declarations.includes(`type ${name}Props = FieldGroupProps;`));
+      assert.match(api.declarations, /(?:type|interface) FieldGroupProps\b/);
+      assert.ok(api.sources.some((path) => path.includes('/field-parts/')));
+    }
+  }
+});
+
 await test('every component has an API reference in both frameworks', () => {
   for (const { id } of catalog.components) {
     for (const framework of ['react', 'vue'] as const) {

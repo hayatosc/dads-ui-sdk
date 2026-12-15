@@ -115,16 +115,21 @@ function findReexport(
 ): { path: string; imported: string } | undefined {
   for (const block of file.blocks) {
     for (const statement of block.program.body) {
-      if (statement.type === 'ExportNamedDeclaration' && statement.source) {
+      if (statement.type === 'ExportNamedDeclaration') {
         for (const specifier of statement.specifiers) {
           if (exportName(specifier.exported) !== name) continue;
+          const imported = exportName(specifier.local);
+          if (!statement.source) return findImport(file, imported);
           const path = resolveImport(file.path, statement.source.value);
-          return path ? { path, imported: exportName(specifier.local) } : undefined;
+          return path ? { path, imported } : undefined;
         }
       }
       if (statement.type === 'ExportAllDeclaration' && !statement.exported) {
         const path = resolveImport(file.path, statement.source.value);
-        if (path && findTypeDeclaration(parseFile(path), name)) return { path, imported: name };
+        if (!path) continue;
+        const target = parseFile(path);
+        if (findTypeDeclaration(target, name) || findFunction(target, name))
+          return { path, imported: name };
       }
     }
   }
@@ -253,43 +258,45 @@ function isComponentName(name: string) {
   return /^[A-Z]/.test(name);
 }
 
-/** React: exported function components, their prop types and destructuring defaults. */
-function reactComponents(file: ParsedFile, names: Set<string>, collector: DeclarationCollector) {
-  const components: ComponentApi[] = [];
+function findFunction(file: ParsedFile, name: string) {
   for (const block of file.blocks) {
     for (const statement of block.program.body) {
-      const declaration = unwrapExport(statement);
-      if (
-        statement.type !== 'ExportNamedDeclaration' ||
-        declaration.type !== 'FunctionDeclaration' ||
-        !declaration.id ||
-        !isComponentName(declaration.id.name) ||
-        !names.has(declaration.id.name)
-      )
-        continue;
-      const [param] = declaration.params;
-      const annotation =
-        (param?.type === 'ObjectPattern' || param?.type === 'Identifier') && param.typeAnnotation
-          ? param.typeAnnotation.typeAnnotation
-          : undefined;
-      if (annotation) {
-        // An inline annotation such as ComponentProps<'blockquote'> has no name to show it under.
-        if (
-          annotation.type !== 'TSTypeReference' ||
-          annotation.typeName.type !== 'Identifier' ||
-          !isRepoType(file, annotation.typeName.name)
-        )
-          collector.texts.push(`type ${declaration.id.name}Props = ${text(block, annotation)};`);
-        collector.addReferences(file, annotation);
-      }
-      components.push({
-        name: declaration.id.name,
-        defaults: defaultsOf(file, block, param),
-        extras: [],
-      });
+      if (statement.type !== 'ExportNamedDeclaration') continue;
+      const declaration = statement.declaration;
+      if (declaration?.type === 'FunctionDeclaration' && declaration.id?.name === name)
+        return { block, declaration };
     }
   }
-  return components;
+  return undefined;
+}
+
+/** React: exported function components, their prop types and destructuring defaults. */
+function reactComponent(
+  file: ParsedFile,
+  imported: string,
+  name: string,
+  collector: DeclarationCollector,
+) {
+  const found = findFunction(file, imported);
+  if (!found) return undefined;
+  const { block, declaration } = found;
+  const [param] = declaration.params;
+  const annotation =
+    (param?.type === 'ObjectPattern' || param?.type === 'Identifier') && param.typeAnnotation
+      ? param.typeAnnotation.typeAnnotation
+      : undefined;
+  if (annotation) {
+    // An inline annotation such as ComponentProps<'blockquote'> has no name to show it under.
+    if (
+      name !== imported ||
+      annotation.type !== 'TSTypeReference' ||
+      annotation.typeName.type !== 'Identifier' ||
+      !isRepoType(file, annotation.typeName.name)
+    )
+      collector.texts.push(`type ${name}Props = ${text(block, annotation)};`);
+    collector.addReferences(file, annotation);
+  }
+  return { name, defaults: defaultsOf(file, block, param), extras: [] };
 }
 
 function calleeName(node: Node): string | undefined {
@@ -303,6 +310,7 @@ function vueComponent(
   file: ParsedFile,
   name: string,
   collector: DeclarationCollector,
+  aliased: boolean,
 ): ComponentApi {
   const api: ComponentApi = { name, defaults: [], extras: [] };
   for (const block of file.blocks) {
@@ -320,7 +328,7 @@ function vueComponent(
           else api.defaults.push({ name: '…', value: defaults.name });
         }
       } else if (callee === 'defineProps' && typeArgument) {
-        if (typeArgument.type === 'TSTypeLiteral')
+        if (aliased || typeArgument.type === 'TSTypeLiteral')
           collector.texts.push(`type ${name}Props = ${text(block, typeArgument)};`);
         collector.addReferences(file, typeArgument);
       } else if (callee === 'defineEmits' && typeArgument) {
@@ -346,6 +354,28 @@ export function readComponentApi(framework: 'react' | 'vue', id: string): Framew
   const components: ComponentApi[] = [];
   const sources = new Set<string>();
 
+  function collect(file: ParsedFile, imported: string, name: string) {
+    const seen = new Set<string>();
+    let aliased = imported !== 'default' && imported !== name;
+    while (!seen.has(file.path)) {
+      seen.add(file.path);
+      const component =
+        file.path.endsWith('.vue') && imported === 'default'
+          ? vueComponent(file, name, collector, aliased)
+          : reactComponent(file, imported, name, collector);
+      if (component) {
+        sources.add(file.path);
+        components.push(component);
+        return;
+      }
+      const target = findReexport(file, imported);
+      if (!target) return;
+      file = parseFile(target.path);
+      imported = target.imported;
+      aliased = true;
+    }
+  }
+
   for (const block of index.blocks) {
     for (const statement of block.program.body) {
       if (statement.type === 'ExportAllDeclaration' && !statement.exported) {
@@ -357,6 +387,7 @@ export function readComponentApi(framework: 'react' | 'vue', id: string): Framew
           if (names.has(name)) return;
           names.add(name);
           exports.push({ name, type });
+          if (!type && isComponentName(name)) collect(file, name, name);
         };
         for (const fileBlock of file.blocks) {
           for (const exported of fileBlock.program.body) {
@@ -377,21 +408,14 @@ export function readComponentApi(framework: 'react' | 'vue', id: string): Framew
               );
           }
         }
-        const found = reactComponents(file, names, collector);
-        if (found.length) sources.add(path);
-        components.push(...found);
       } else if (statement.type === 'ExportNamedDeclaration' && statement.source) {
         const path = resolveImport(indexPath, statement.source.value);
         for (const specifier of statement.specifiers) {
           const name = exportName(specifier.exported);
-          exports.push({
-            name,
-            type: statement.exportKind === 'type' || specifier.exportKind === 'type',
-          });
-          if (path?.endsWith('.vue') && exportName(specifier.local) === 'default') {
-            sources.add(path);
-            components.push(vueComponent(parseFile(path), name, collector));
-          }
+          const type = statement.exportKind === 'type' || specifier.exportKind === 'type';
+          exports.push({ name, type });
+          if (path && !type && isComponentName(name))
+            collect(parseFile(path), exportName(specifier.local), name);
         }
       }
     }
