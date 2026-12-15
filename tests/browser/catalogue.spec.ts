@@ -129,12 +129,28 @@ test('component page switches between React/Vue iframe previews, code tab, and s
   await expect(page.locator('[data-docs-code] pre').first()).toBeVisible();
 
   await page.getByRole('button', { name: /検索/ }).click();
-  await page.getByRole('searchbox', { name: '検索キーワード' }).fill('date-picker');
-  await page
+  const input = page.getByRole('searchbox', { name: '検索キーワード' });
+  await input.fill('date-picker');
+  const first = page
     .getByRole('dialog')
     .getByRole('link', { name: /日付ピッカー/ })
-    .first()
-    .click();
+    .first();
+  await expect(first).toBeVisible();
+  const accepted = await input.evaluate((el) =>
+    el.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'ArrowDown',
+        isComposing: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    ),
+  );
+  expect(accepted).toBe(true);
+  await expect(input).toBeFocused();
+  await input.press('ArrowDown');
+  await expect(first).toBeFocused();
+  await first.click();
   await expect(page.locator('h1')).toHaveText('日付ピッカー／カレンダー');
 });
 

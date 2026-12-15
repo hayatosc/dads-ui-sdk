@@ -74,6 +74,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
 
   // Arrow keys move between the box and the results, as in a combobox list.
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.nativeEvent.isComposing) return;
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
     const links = resultLinks();
     if (links.length === 0) return;
