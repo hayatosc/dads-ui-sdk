@@ -258,7 +258,7 @@ export async function init({
   } else log('Lint classes against DADS by extending dads() from @dads-ui/oxlint-config.');
 
   const manifest = readManifest(cwd);
-  const scripts =
+  const scripts: Record<string, unknown> =
     typeof manifest.data.scripts === 'object' && manifest.data.scripts !== null
       ? { ...manifest.data.scripts }
       : {};
