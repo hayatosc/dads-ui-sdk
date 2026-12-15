@@ -153,6 +153,8 @@ onMounted(() => {
       if (!option) return;
       if (controlled.value && matchesModel(option)) return;
       emit('update:modelValue', optionModelValue(option));
+      // An owner that declines the reset does not rerender, so restore its value.
+      void nextTick(syncToModel);
     }, 0);
   });
 });

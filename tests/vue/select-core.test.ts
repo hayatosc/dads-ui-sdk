@@ -327,3 +327,37 @@ test('v-model.number keeps an option whose text differs from the number selected
   await nextTick();
   await expect.poll(() => select.value).toBe('02');
 });
+
+test('an owner that declines a reset gets its own value back on the screen', async () => {
+  const office = shallowRef('Counter');
+  let locked = false;
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<string>,
+            {
+              label: 'Office',
+              name: 'office',
+              modelValue: office.value,
+              'onUpdate:modelValue': (value: string) => {
+                if (!locked) office.value = value;
+              },
+            },
+            { default: () => [h('option', 'Online'), h('option', 'Counter')] },
+          ),
+        ]),
+    ),
+  );
+  const { select, form } = parts(view, 'Office');
+  office.value = 'Online';
+  await nextTick();
+  await expect.poll(() => select.value).toBe('Online');
+  locked = true;
+  form.reset();
+  await afterReset();
+  await nextTick();
+  expect(office.value).toBe('Online');
+  await expect.poll(() => select.value).toBe('Online');
+});
