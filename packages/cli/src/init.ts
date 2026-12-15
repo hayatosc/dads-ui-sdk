@@ -180,15 +180,26 @@ export async function init({
     log,
   });
 
+  // A forced init into another directory updates only what an earlier init wrote unchanged.
+  const moved =
+    previous && previous.components !== config.components ? previous.components : undefined;
   const stylesheet = css ?? cssCandidates.find((path) => existsSync(join(cwd, path)));
-  const theme = posix(join(config.components, 'dads-theme', 'dads-theme.css'));
+  const themeOf = (dir: string) => posix(join(dir, 'dads-theme', 'dads-theme.css'));
+  const theme = themeOf(config.components);
   if (stylesheet) {
     const path = join(cwd, stylesheet);
-    let specifier = posix(relative(dirname(path), join(cwd, theme)));
-    if (!specifier.startsWith('.')) specifier = `./${specifier}`;
-    const current = readFileSync(path, 'utf8');
-    const wired = wireStylesheet(current, `@import '${specifier}';`);
-    if (wired === current) log(`${stylesheet} already imports the DADS theme.`);
+    const themeImport = (dir: string) => {
+      const specifier = posix(relative(dirname(path), join(cwd, themeOf(dir))));
+      return `@import '${specifier.startsWith('.') ? specifier : `./${specifier}`}';`;
+    };
+    let current = readFileSync(path, 'utf8');
+    const original = current;
+    if (moved) current = current.replace(themeImport(moved), themeImport(config.components));
+    const wired = wireStylesheet(current, themeImport(config.components));
+    if (wired !== undefined && wired !== original && wired === current) {
+      writeFileSync(path, wired);
+      log(`Moved the DADS theme import in ${stylesheet}.`);
+    } else if (wired === original) log(`${stylesheet} already imports the DADS theme.`);
     else if (wired) {
       writeFileSync(path, wired);
       log(`Imported the DADS theme in ${stylesheet}.`);
@@ -197,22 +208,43 @@ export async function init({
   } else log(`Import ${theme} after \`@import 'tailwindcss';\` in your global stylesheet.`);
 
   const existingVitest = configFiles('vitest.config').find((file) => existsSync(join(cwd, file)));
-  const include = `${posix(config.components)}/**/*.test.{ts,tsx}`;
-  if (existingVitest) {
+  const includeOf = (dir: string) => `${posix(dir)}/**/*.test.{ts,tsx}`;
+  const include = includeOf(config.components);
+  const viteConfig = configFiles('vite.config').find((file) => existsSync(join(cwd, file)));
+  const ownVitest =
+    existingVitest === 'vitest.config.ts' &&
+    moved !== undefined &&
+    readFileSync(join(cwd, existingVitest), 'utf8') ===
+      vitestConfig(viteConfig, includeOf(moved), stylesheet);
+  if (ownVitest) {
+    writeFileSync(join(cwd, 'vitest.config.ts'), vitestConfig(viteConfig, include, stylesheet));
+    log(`Pointed vitest.config.ts at ${posix(config.components)}.`);
+  } else if (existingVitest) {
     log(
       `${existingVitest} exists; enable browser mode with Playwright and include '${include}'${
         stylesheet ? ` with setupFiles ['./${stylesheet}']` : ''
       }.`,
     );
   } else {
-    const viteConfig = configFiles('vite.config').find((file) => existsSync(join(cwd, file)));
     writeFileSync(join(cwd, 'vitest.config.ts'), vitestConfig(viteConfig, include, stylesheet));
     log('Wrote vitest.config.ts (browser mode, Chromium).');
   }
 
   const existingOxlint = oxlintConfigs.find((file) => existsSync(join(cwd, file)));
   let lintScript: string | undefined;
-  if (existingOxlint)
+  if (
+    existingOxlint === 'oxlint.config.ts' &&
+    moved !== undefined &&
+    stylesheet &&
+    readFileSync(join(cwd, existingOxlint), 'utf8') ===
+      oxlintConfig(posix(stylesheet), posix(moved))
+  ) {
+    writeFileSync(
+      join(cwd, 'oxlint.config.ts'),
+      oxlintConfig(posix(stylesheet), posix(config.components)),
+    );
+    log(`Pointed oxlint.config.ts at ${posix(config.components)}.`);
+  } else if (existingOxlint)
     log(
       `${existingOxlint} exists; extend it with dads() from @dads-ui/oxlint-config to lint classes against DADS.`,
     );
@@ -230,6 +262,7 @@ export async function init({
     typeof manifest.data.scripts === 'object' && manifest.data.scripts !== null
       ? { ...manifest.data.scripts }
       : {};
+  if (moved && scripts['test:dads'] === `vitest run ${posix(moved)}`) delete scripts['test:dads'];
   const added = Object.entries({
     'test:dads': `vitest run ${posix(config.components)}`,
     'lint:dads': lintScript,

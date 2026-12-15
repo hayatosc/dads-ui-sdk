@@ -419,6 +419,50 @@ await test('a forced init keeps dads.json values and the edited theme', async ()
   }
 });
 
+await test('a forced init into a new directory moves what init wrote and keeps what the app edited', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+  try {
+    writeFileSync(
+      join(cwd, 'package.json'),
+      JSON.stringify({ name: 'app', dependencies: { react: '*' } }),
+    );
+    mkdirSync(join(cwd, 'src'));
+    writeFileSync(join(cwd, 'src/index.css'), "@import 'tailwindcss';\n");
+    await init({ cwd, registry, install: false, log: quiet });
+    await init({ cwd, registry, components: 'src/ui', force: true, install: false, log: quiet });
+
+    const read = (path: string) => readFileSync(join(cwd, path), 'utf8');
+    assert.equal(
+      read('src/index.css'),
+      "@layer ui-sdk, theme, base, components, utilities;\n@import 'tailwindcss';\n@import './ui/dads-theme/dads-theme.css';\n",
+    );
+    assert.match(read('vitest.config.ts'), /include: \['src\/ui\/\*\*\/\*\.test\.\{ts,tsx\}'\]/u);
+    assert.doesNotMatch(read('vitest.config.ts'), /components\/dads/u);
+    assert.match(read('oxlint.config.ts'), /components: 'src\/ui'/u);
+    const manifest: unknown = JSON.parse(read('package.json'));
+    assert.deepEqual(manifest, {
+      name: 'app',
+      dependencies: { react: '*' },
+      scripts: { 'test:dads': 'vitest run src/ui', 'lint:dads': 'oxlint -c oxlint.config.ts' },
+    });
+
+    writeFileSync(join(cwd, 'vitest.config.ts'), `// edited\n${read('vitest.config.ts')}`);
+    const lines: string[] = [];
+    await init({
+      cwd,
+      registry,
+      components: 'src/dads',
+      force: true,
+      install: false,
+      log: (line) => lines.push(line),
+    });
+    assert.match(read('vitest.config.ts'), /^\/\/ edited\n/u);
+    assert.ok(lines.some((line) => line.includes("include 'src/dads/**/*.test.{ts,tsx}'")));
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
 await test('unknown component names fail before any download and suggest close names', async () => {
   const cwd = project('react');
   try {
