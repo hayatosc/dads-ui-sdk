@@ -33,6 +33,15 @@ await test('upload props include the referenced core model', () => {
   }
 });
 
+await test('list defaults show the shared spacing value in both frameworks', () => {
+  for (const framework of ['react', 'vue'] as const) {
+    const api = readComponentApi(framework, 'list');
+    assert.deepEqual(api?.components.find((c) => c.name === 'List')?.defaults, [
+      { name: 'spacing', value: '4' },
+    ]);
+  }
+});
+
 await test('every component has an API reference in both frameworks', () => {
   for (const { id } of catalog.components) {
     for (const framework of ['react', 'vue'] as const) {

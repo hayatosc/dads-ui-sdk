@@ -131,10 +131,12 @@ function findReexport(
   return undefined;
 }
 
-/** Top-level `const name = { ... }` keys, to spell out `keyof typeof name`. */
-function objectKeys(file: ParsedFile, name: string): string[] | undefined {
+function findObject(
+  file: ParsedFile,
+  name: string,
+): { block: ScriptBlock; object: ESTree.ObjectExpression } | undefined {
   const imported = findImport(file, name);
-  if (imported) return objectKeys(parseFile(imported.path), imported.imported);
+  if (imported) return findObject(parseFile(imported.path), imported.imported);
   for (const block of file.blocks) {
     for (const statement of block.program.body) {
       const declaration = unwrapExport(statement);
@@ -144,22 +146,34 @@ function objectKeys(file: ParsedFile, name: string): string[] | undefined {
         let init = declarator.init;
         while (init && (init.type === 'TSAsExpression' || init.type === 'TSSatisfiesExpression'))
           init = init.expression;
-        if (init?.type !== 'ObjectExpression') return undefined;
-        return init.properties.flatMap((property) => {
-          if (property.type !== 'Property') return [];
-          if (property.key.type === 'Identifier') return [`'${property.key.name}'`];
-          if (property.key.type === 'Literal')
-            return [
-              typeof property.key.value === 'number'
-                ? String(property.key.value)
-                : `'${String(property.key.value)}'`,
-            ];
-          return [];
-        });
+        return init?.type === 'ObjectExpression' ? { block, object: init } : undefined;
       }
     }
   }
   return undefined;
+}
+
+/** Top-level `const name = { ... }` keys, to spell out `keyof typeof name`. */
+function objectKeys(file: ParsedFile, name: string) {
+  return findObject(file, name)?.object.properties.flatMap((property) => {
+    if (property.type !== 'Property') return [];
+    if (property.key.type === 'Identifier') return [`'${property.key.name}'`];
+    if (property.key.type === 'Literal')
+      return [
+        typeof property.key.value === 'number'
+          ? String(property.key.value)
+          : `'${String(property.key.value)}'`,
+      ];
+    return [];
+  });
+}
+
+function objectDefaults(block: ScriptBlock, object: ESTree.ObjectExpression) {
+  return object.properties.flatMap((property) =>
+    property.type === 'Property' && !property.computed && property.key.type === 'Identifier'
+      ? [{ name: property.key.name, value: text(block, property.value) }]
+      : [],
+  );
 }
 
 class DeclarationCollector {
@@ -199,7 +213,24 @@ class DeclarationCollector {
   }
 }
 
-function defaultsOf(block: ScriptBlock, pattern: Node | undefined) {
+function defaultValue(file: ParsedFile, block: ScriptBlock, node: Node) {
+  if (
+    node.type === 'MemberExpression' &&
+    !node.computed &&
+    node.object.type === 'Identifier' &&
+    node.property.type === 'Identifier'
+  ) {
+    const found = findObject(file, node.object.name);
+    const key = node.property.name;
+    if (found) {
+      const entry = objectDefaults(found.block, found.object).find((entry) => entry.name === key);
+      if (entry) return entry.value;
+    }
+  }
+  return text(block, node);
+}
+
+function defaultsOf(file: ParsedFile, block: ScriptBlock, pattern: Node | undefined) {
   if (pattern?.type !== 'ObjectPattern') return [];
   return pattern.properties.flatMap((property) => {
     if (
@@ -210,7 +241,7 @@ function defaultsOf(block: ScriptBlock, pattern: Node | undefined) {
       property.key.name === 'className'
     )
       return [];
-    return [{ name: property.key.name, value: text(block, property.value.right) }];
+    return [{ name: property.key.name, value: defaultValue(file, block, property.value.right) }];
   });
 }
 
@@ -253,7 +284,7 @@ function reactComponents(file: ParsedFile, names: Set<string>, collector: Declar
       }
       components.push({
         name: declaration.id.name,
-        defaults: defaultsOf(block, param),
+        defaults: defaultsOf(file, block, param),
         extras: [],
       });
     }
@@ -282,12 +313,11 @@ function vueComponent(
       if (callee === 'withDefaults') {
         const defaults = node.arguments[1];
         if (defaults?.type === 'ObjectExpression') {
-          for (const property of defaults.properties) {
-            if (property.type === 'Property' && property.key.type === 'Identifier')
-              api.defaults.push({ name: property.key.name, value: text(block, property.value) });
-          }
+          api.defaults.push(...objectDefaults(block, defaults));
         } else if (defaults?.type === 'Identifier') {
-          api.defaults.push({ name: '…', value: defaults.name });
+          const found = findObject(file, defaults.name);
+          if (found) api.defaults.push(...objectDefaults(found.block, found.object));
+          else api.defaults.push({ name: '…', value: defaults.name });
         }
       } else if (callee === 'defineProps' && typeArgument) {
         if (typeArgument.type === 'TSTypeLiteral')
