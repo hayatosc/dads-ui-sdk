@@ -41,7 +41,7 @@ const alternatives = (values) => values.join('|').replaceAll('.', '\\.');
 const tailwindPalettes =
   '(?:slate|gray|zinc|neutral|stone|amber|emerald|teal|sky|indigo|violet|fuchsia|pink|rose)-|(?:red|orange|yellow|lime|green|cyan|blue|purple)-950';
 const colorUtility =
-  '(?:bg|text|border(?:-[xytrblse]|-b[se])?|divide|ring|outline|decoration|fill|stroke|accent|caret|placeholder|shadow|inset-shadow|from|via|to)';
+  '(?:bg|text|border(?:-[xytrblse]|-b[se])?|divide|ring|ring-offset|inset-ring|outline|decoration|fill|stroke|accent|caret|placeholder|shadow|inset-shadow|drop-shadow|text-shadow|from|via|to)';
 
 export const restrictions = [
   {
@@ -95,7 +95,7 @@ export const restrictions = [
   },
   {
     pattern:
-      '(?:^|:)!?(?:bg|text|border|divide|ring|outline|decoration|fill|stroke|accent|caret|placeholder|from|via|to|shadow)-(?:\\(--color-[\\w-]+\\)|\\[var\\(--color-[\\w-]+\\)\\])!?$',
+      '(?:^|:)!?(?:bg|text|border|divide|ring|ring-offset|inset-ring|outline|decoration|fill|stroke|accent|caret|placeholder|from|via|to|shadow|inset-shadow|drop-shadow|text-shadow)-(?:\\(--color-[\\w-]+\\)|\\[var\\(--color-[\\w-]+\\)\\])!?$',
     message:
       'Use the official DADS color utility (such as bg-key-800 or text-solid-gray-800) instead of a --color-* variable.',
   },

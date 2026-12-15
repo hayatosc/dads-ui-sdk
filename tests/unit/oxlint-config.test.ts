@@ -115,3 +115,14 @@ await test('the published config accepts any compatible oxlint and Tailwind 4', 
   }
   assert.ok('tailwindcss' in peers && String(peers.tailwindcss).startsWith('^4.'));
 });
+
+await test('the palette and color-variable rules cover every Tailwind color utility', () => {
+  const restricted = (name: string) =>
+    restrictions.some(({ pattern }) => new RegExp(pattern).test(name));
+  for (const utility of ['ring-offset', 'inset-ring', 'drop-shadow', 'text-shadow']) {
+    assert.ok(restricted(`${utility}-slate-500`), `${utility} palette`);
+    assert.ok(restricted(`hover:${utility}-blue-950`), `${utility} 950`);
+    assert.ok(restricted(`${utility}-(--color-key-900)`), `${utility} variable`);
+    assert.ok(!restricted(`${utility}-key-900`), `${utility} DADS color`);
+  }
+});
