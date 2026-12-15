@@ -3,6 +3,8 @@ import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { findNeighbour } from 'fumadocs-core/page-tree';
 import apiReference from 'virtual:dads-api-reference';
 import exampleCode from 'virtual:dads-example-code';
+import catalog from '../../../../packages/core/catalog.json';
+import { importLine } from './api-import';
 import type { ExampleBundle } from './example-code';
 import type { FrameworkApiReference } from './api-types';
 import type { Node as TreeNode } from 'fumadocs-core/page-tree';
@@ -100,10 +102,33 @@ export const getComponentDirectory = createServerFn({ method: 'GET' }).handler(
   async (): Promise<ComponentDirectoryEntry[]> => collectComponentEntries(),
 );
 
-// structuredData keeps MDX components as tags; they are markup, not words to search.
-function plainText(content: string): string {
+function apiText(id: string): string {
+  const reference = apiReference[id];
+  if (!reference) return '';
+  return Object.values<FrameworkApiReference>(reference)
+    .flatMap((api) => [
+      importLine(id, api.exports),
+      api.declarations,
+      ...api.components.flatMap(({ name, defaults, extras }) => [
+        ...defaults.map((entry) => `${name} ${entry.name} ${entry.value}`),
+        ...extras,
+      ]),
+    ])
+    .join(' ');
+}
+
+// structuredData keeps MDX components as tags. Expand generated sections in place
+// so their text belongs to the same heading as it does on the page.
+function plainText(content: string, id: string | undefined): string {
   return content
-    .replace(/<\/?[A-Z][^>]*>/g, ' ')
+    .replace(/<\/?[A-Z][^>]*>/g, (tag) => {
+      if (id && tag.startsWith('<ComponentApi ')) return apiText(id);
+      if (id && tag.startsWith('<ComponentAccessibility ')) {
+        const entry = catalog.components.find((component) => component.id === id);
+        if (entry) return [entry.behavior, ...entry.verify].join(' ');
+      }
+      return ' ';
+    })
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -121,7 +146,11 @@ export const getSearchEntries = createServerFn({ method: 'GET' }).handler(
       const keywords: string[] = [];
       if (componentId) keywords.push(componentId);
       if (group) keywords.push(group);
-      const body = structuredData.contents.map((content) => plainText(content.content)).join(' ');
+      const contents = structuredData.contents.map(({ heading, content }) => ({
+        heading,
+        text: plainText(content, componentId),
+      }));
+      const body = contents.map((content) => content.text).join(' ');
       entries.push({
         title,
         url: page.url,
@@ -131,9 +160,9 @@ export const getSearchEntries = createServerFn({ method: 'GET' }).handler(
         keywords,
       });
       for (const heading of structuredData.headings) {
-        const text = structuredData.contents
+        const text = contents
           .filter((content) => content.heading === heading.id)
-          .map((content) => plainText(content.content))
+          .map((content) => content.text)
           .join(' ')
           .trim();
         entries.push({

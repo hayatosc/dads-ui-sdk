@@ -154,6 +154,23 @@ test('component page switches between React/Vue iframe previews, code tab, and s
   await expect(page.locator('h1')).toHaveText('日付ピッカー／カレンダー');
 });
 
+test('search finds generated content on both the component page and its section', async ({
+  page,
+}) => {
+  await page.goto('/docs', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /検索/ }).click();
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('searchbox');
+  const url = '/docs/components/divider';
+  await input.fill('DividerProps');
+  await expect(dialog.locator(`a[href="${url}"]`)).toBeVisible();
+  await expect(dialog.locator(`a[href="${url}#api"]`)).toBeVisible();
+  await input.fill('separator semantics');
+  await expect(dialog.locator(`a[href="${url}"]`)).toBeVisible();
+  await expect(dialog.locator(`a[href="${url}#アクセシビリティ"]`)).toBeVisible();
+  await expect(dialog.locator(`a[href="${url}#api"]`)).toHaveCount(0);
+});
+
 test('framework choices survive a failed write until storage works again', async ({ page }) => {
   await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
   const vue = page.getByRole('button', { name: 'Vue', exact: true });
