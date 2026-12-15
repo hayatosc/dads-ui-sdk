@@ -109,13 +109,25 @@ function optionModelValue(option: HTMLOptionElement): Value {
   return (typeof bound === 'string' || typeof bound === 'number' ? bound : option.value) as Value;
 }
 
+// Compares as v-model does: .number reads "02" as 2.
+function matchesModel(option: HTMLOptionElement) {
+  const value = optionModelValue(option);
+  // An empty model selects the empty prompt, as the docs promise.
+  if (props.modelValue === undefined || props.modelValue === null) return String(value) === '';
+  if (props.modelModifiers?.number) {
+    const number = Number.parseFloat(String(value));
+    return (Number.isNaN(number) ? value : number) === props.modelValue;
+  }
+  return String(value) === String(props.modelValue ?? '');
+}
+
 function syncToModel() {
   const field = select.value;
   if (!field || !controlled.value) return;
-  const option = Array.from(field.options).find(
-    (candidate) => String(optionModelValue(candidate)) === String(props.modelValue ?? ''),
-  );
+  const option = Array.from(field.options).find(matchesModel);
+  // Like native v-model, a model no option matches selects nothing rather than a stale choice.
   if (option) option.selected = true;
+  else field.selectedIndex = -1;
 }
 
 function onChange(event: Event) {
@@ -139,9 +151,8 @@ onMounted(() => {
       if (event.defaultPrevented) return;
       const option = field.selectedOptions[0];
       if (!option) return;
-      const value = optionModelValue(option);
-      if (!controlled.value || String(value) !== String(props.modelValue ?? ''))
-        emit('update:modelValue', value);
+      if (controlled.value && matchesModel(option)) return;
+      emit('update:modelValue', optionModelValue(option));
     }, 0);
   });
 });

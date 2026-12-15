@@ -269,3 +269,61 @@ test('a parent that starts passing modelValue takes control of the select', asyn
   await nextTick();
   await expect.element(field).toHaveValue('Counter');
 });
+
+test('a controlled select shows no option when the model matches none, as native v-model does', async () => {
+  const office = shallowRef('Online');
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<string>,
+            {
+              label: 'Office',
+              modelValue: office.value,
+              'onUpdate:modelValue': (value: string) => (office.value = value),
+            },
+            { default: () => [h('option', 'Online'), h('option', 'Counter')] },
+          ),
+        ]),
+    ),
+  );
+  const { select } = parts(view, 'Office');
+  await expect.poll(() => select.value).toBe('Online');
+  office.value = 'Closed';
+  await nextTick();
+  await expect.poll(() => select.selectedIndex).toBe(-1);
+});
+
+test('v-model.number keeps an option whose text differs from the number selected', async () => {
+  const count = shallowRef<number>();
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(
+            Select<number>,
+            {
+              label: 'Count',
+              modelValue: count.value,
+              modelModifiers: { number: true },
+              'onUpdate:modelValue': (value: number) => (count.value = value),
+            },
+            {
+              default: () => [
+                h('option', { value: '' }, '-'),
+                h('option', { value: '01' }, 'one'),
+                h('option', { value: '02' }, 'two'),
+              ],
+            },
+          ),
+        ]),
+    ),
+  );
+  const { select } = parts(view, 'Count');
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+  expect(count.value).toBe(2);
+  await nextTick();
+  await expect.poll(() => select.value).toBe('02');
+});
