@@ -1,9 +1,11 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { renderToString } from 'react-dom/server.browser';
-import { createSSRApp, h } from 'vue';
+import { createSSRApp, defineComponent, h, shallowRef } from 'vue';
+import { useState } from 'react';
 import { renderToString as renderVueToString } from 'vue/server-renderer';
 import { FileUpload } from '@dads-ui/react/file-upload';
+import { ModalDialog } from '@dads-ui/react/modal-dialog';
 import { PageNavigation } from '@dads-ui/react/page-navigation';
 import { SearchBox } from '@dads-ui/react/search-box';
 import { Select } from '@dads-ui/react/select';
@@ -12,6 +14,7 @@ import { Table } from '@dads-ui/react/table';
 import { Textarea } from '@dads-ui/react/textarea';
 import { Toc } from '@dads-ui/react/toc';
 import VueFileUpload from '../../packages/vue/src/file-upload/FileUpload.vue';
+import VueModalDialog from '../../packages/vue/src/modal-dialog/ModalDialog.vue';
 import VuePageNavigation from '../../packages/vue/src/page-navigation/PageNavigation.vue';
 import VueSearchBox from '../../packages/vue/src/search-box/SearchBox.vue';
 import VueSelect from '../../packages/vue/src/select/Select.vue';
@@ -207,4 +210,66 @@ test('a textarea counts a CRLF line break as the one character the field shows',
   );
   for (const html of [reactHtml, vueHtml])
     expect(new DOMParser().parseFromString(html, 'text/html').body.textContent).toContain('3 / 10');
+});
+
+test('a modal whose owner declines a native close stays open', async () => {
+  // An owner that asks before discarding changes keeps open=true; a dialog form still closes it.
+  const form = (submit: string) => [h('form', { method: 'dialog' }, [h('button', submit)])];
+  await inBoth(
+    <ModalDialog open title="編集" onOpenChange={() => {}}>
+      <form method="dialog">
+        <button>保存して閉じる</button>
+      </form>
+    </ModalDialog>,
+    () =>
+      h(
+        VueModalDialog,
+        { open: true, 'onUpdate:open': () => {} },
+        { title: () => '編集', default: () => form('保存して閉じる') },
+      ),
+    async (scope) => {
+      const dialog = scope.getByRole('dialog', { name: '編集' });
+      await expect.element(dialog).toBeVisible();
+      await scope.getByRole('button', { name: '保存して閉じる' }).click();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      await expect.element(dialog).toBeVisible();
+      expect(dialog.element()).toHaveProperty('open', true);
+    },
+  );
+});
+
+test('a modal whose owner accepts a native close stays closed', async () => {
+  function ReactOwner() {
+    const [open, setOpen] = useState(true);
+    return (
+      <ModalDialog open={open} title="編集" onOpenChange={setOpen}>
+        <form method="dialog">
+          <button>保存して閉じる</button>
+        </form>
+      </ModalDialog>
+    );
+  }
+  const VueOwner = defineComponent(() => {
+    const open = shallowRef(true);
+    return () =>
+      h(
+        VueModalDialog,
+        { open: open.value, 'onUpdate:open': (value: boolean) => (open.value = value) },
+        {
+          title: () => '編集',
+          default: () => [h('form', { method: 'dialog' }, [h('button', '保存して閉じる')])],
+        },
+      );
+  });
+  await inBoth(
+    <ReactOwner />,
+    () => h(VueOwner),
+    async (scope) => {
+      const dialog = scope.getByRole('dialog', { name: '編集' });
+      await expect.element(dialog).toBeVisible();
+      await scope.getByRole('button', { name: '保存して閉じる' }).click();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      await expect.element(dialog).not.toBeInTheDocument();
+    },
+  );
 });
