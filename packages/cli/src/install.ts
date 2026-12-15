@@ -57,9 +57,14 @@ export interface WriteResult {
 
 /**
  * Writes every planned file or none of them. Conflicting files of requested items are
- * replaced only when `overwrite` is set; a dependency's edited files are kept as they are.
+ * replaced only when `overwrite` is set; a dependency's edited files only when
+ * `overwriteDependencies` is, which `--overwrite` sets and a confirmation does not.
  */
-export function writePlan(plan: readonly PlannedFile[], overwrite: boolean): WriteResult {
+export function writePlan(
+  plan: readonly PlannedFile[],
+  overwrite: boolean,
+  overwriteDependencies = overwrite,
+): WriteResult {
   const blocked = plan.filter((file) => file.state === 'conflict' && file.requested && !overwrite);
   if (blocked.length)
     throw new Error(
@@ -67,7 +72,9 @@ export function writePlan(plan: readonly PlannedFile[], overwrite: boolean): Wri
         .map((file) => `  ${file.path}`)
         .join('\n')}`,
     );
-  const kept = plan.filter((file) => file.state === 'conflict' && !file.requested && !overwrite);
+  const kept = plan.filter(
+    (file) => file.state === 'conflict' && !file.requested && !overwriteDependencies,
+  );
   const pending = plan.filter(
     (file) => file.state === 'create' || (file.state === 'conflict' && !kept.includes(file)),
   );

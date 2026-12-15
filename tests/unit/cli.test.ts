@@ -133,6 +133,37 @@ await test('edited dependency files are kept when another component is added', a
   }
 });
 
+await test('confirming the listed files replaces only those, not edited dependency files', async () => {
+  const cwd = project('vue');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const theme = join(cwd, 'src/components/dads/dads-theme/dads-theme.css');
+    const button = join(cwd, 'src/components/dads/button/index.ts');
+    writeFileSync(theme, '/* customised */\n');
+    writeFileSync(button, '// edited\n');
+    let asked: readonly string[] = [];
+    const result = await add({
+      cwd,
+      names: ['button'],
+      install: false,
+      log: quiet,
+      confirmOverwrite: async (paths) => {
+        asked = paths;
+        return true;
+      },
+    });
+    assert.deepEqual(asked, ['src/components/dads/button/index.ts']);
+    assert.notEqual(readFileSync(button, 'utf8'), '// edited\n');
+    assert.equal(readFileSync(theme, 'utf8'), '/* customised */\n');
+    assert.deepEqual(
+      result.kept.map((file) => file.path),
+      ['src/components/dads/dads-theme/dads-theme.css'],
+    );
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
 await test('a failed write rolls back the files and directories it created', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'dads-rollback-'));
   try {

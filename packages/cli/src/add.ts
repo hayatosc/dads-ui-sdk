@@ -87,7 +87,8 @@ export async function copyItems({
   const asked = conflicts.filter((file) => file.requested);
   if (asked.length && !replace && confirmOverwrite)
     replace = await confirmOverwrite(asked.map((file) => file.path));
-  const { written, kept } = writePlan(plan, replace);
+  // The question lists only the requested files, so a yes does not cover the dependencies.
+  const { written, kept } = writePlan(plan, replace, overwrite);
 
   report(
     log,
