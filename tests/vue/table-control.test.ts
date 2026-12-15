@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-vue';
 import { defineComponent, h, ref } from 'vue';
-import { TableControl } from '@dads-ui/vue/table-control';
+import { TableControl, TableControlPagination } from '@dads-ui/vue/table-control';
 import TableControlExample from '../../apps/docs/src/examples/vue/table-control.vue';
 import TableControlModel from './TableControlModel.vue';
 
@@ -152,6 +152,30 @@ test('TableControlPagination moves an owner page beyond the count back on mount'
     )
     .toBeVisible();
   expect(view.emitted('pageUpdate')).toEqual([[2]]);
+});
+
+test('TableControlPagination moves an owner page set beyond the same count back', async () => {
+  const Owner = defineComponent({
+    setup() {
+      const page = ref(1);
+      return () => [
+        h(TableControlPagination, {
+          pageCount: 3,
+          page: page.value,
+          'onUpdate:page': (value: number) => (page.value = value),
+        }),
+        h('button', { type: 'button', onClick: () => (page.value = 9) }, 'Jump'),
+        h('output', null, `Owner page: ${page.value}`),
+      ];
+    },
+  });
+  const view = await render(Owner);
+  const pagination = view.getByRole('navigation', { name: '一覧のページ' });
+  await expect.element(pagination.getByText('1 / 3')).toBeVisible();
+
+  await view.getByRole('button', { name: 'Jump' }).click();
+  await expect.element(view.getByText('Owner page: 3')).toBeVisible();
+  await expect.element(pagination.getByText('3 / 3')).toBeVisible();
 });
 
 test('TableControlPageSize does not emit select from a disabled fieldset', async () => {
