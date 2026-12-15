@@ -669,13 +669,18 @@ export function buildRegistry(framework: Framework): {
 }
 
 if (import.meta.main) {
-  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const { mkdirSync, readdirSync, rmSync, writeFileSync } = await import('node:fs');
   const out = resolve(process.argv[2] ?? 'dist/r');
   for (const framework of ['react', 'vue'] as const) {
     const { index, items } = buildRegistry(framework);
-    mkdirSync(resolve(out, framework), { recursive: true });
-    writeFileSync(resolve(out, framework, 'registry.json'), JSON.stringify(index));
+    const dir = resolve(out, framework);
+    mkdirSync(dir, { recursive: true });
+    const written = new Set(['registry.json', ...items.map((item) => `${item.name}.json`)]);
+    writeFileSync(resolve(dir, 'registry.json'), JSON.stringify(index));
     for (const item of items)
-      writeFileSync(resolve(out, framework, `${item.name}.json`), JSON.stringify(item));
+      writeFileSync(resolve(dir, `${item.name}.json`), JSON.stringify(item));
+    // A removed or renamed item would otherwise stay downloadable. Only JSON is ours to remove.
+    for (const file of readdirSync(dir))
+      if (file.endsWith('.json') && !written.has(file)) rmSync(resolve(dir, file));
   }
 }

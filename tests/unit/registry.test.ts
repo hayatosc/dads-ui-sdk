@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, join, posix } from 'node:path';
@@ -1259,4 +1268,21 @@ await test('bundling keeps only the shared declarations an item uses and pastes 
     ([, name]) => name,
   );
   assert.deepEqual(exported, ['typedAttrs']);
+});
+
+await test('writing the registry to a directory removes item JSON it no longer builds', () => {
+  const out = mkdtempSync(join(tmpdir(), 'dads-registry-out-'));
+  try {
+    mkdirSync(join(out, 'react'));
+    writeFileSync(join(out, 'react/removed-item.json'), '{}');
+    writeFileSync(join(out, 'react/notes.txt'), 'kept');
+    const run = spawnSync(process.execPath, ['scripts/registry.ts', out], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(existsSync(join(out, 'react/removed-item.json')), false);
+    assert.ok(existsSync(join(out, 'react/notes.txt')));
+    assert.ok(existsSync(join(out, 'react/button.json')));
+    assert.ok(existsSync(join(out, 'vue/registry.json')));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
