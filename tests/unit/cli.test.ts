@@ -299,6 +299,38 @@ await test('init records the framework, installs the theme and wires the stylesh
   }
 });
 
+await test('init finds every Vitest and Vite config extension Vitest itself loads', async () => {
+  for (const [file, expect] of [
+    ['vitest.config.mjs', undefined],
+    ['vitest.config.cjs', undefined],
+    ['vitest.config.cts', undefined],
+    ['vite.config.cjs', "import viteConfig from './vite.config.cjs';"],
+    ['vite.config.cts', "import viteConfig from './vite.config.cts';"],
+  ] as const) {
+    const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+    try {
+      writeFileSync(
+        join(cwd, 'package.json'),
+        JSON.stringify({ name: 'app', dependencies: { react: '*' } }),
+      );
+      writeFileSync(join(cwd, file), 'module.exports = {};\n');
+      const lines: string[] = [];
+      await init({ cwd, registry, install: false, log: (line) => lines.push(line) });
+      const written = join(cwd, 'vitest.config.ts');
+      if (expect === undefined) {
+        // A new vitest.config.ts would take precedence over the app's own config.
+        assert.equal(existsSync(written), false, file);
+        assert.ok(
+          lines.some((line) => line.startsWith(`${file} exists`)),
+          file,
+        );
+      } else assert.ok(readFileSync(written, 'utf8').includes(expect), file);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  }
+});
+
 await test('an interrupted init leaves no dads.json and can simply run again', async () => {
   const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
   const partial = mkdtempSync(join(tmpdir(), 'dads-partial-'));

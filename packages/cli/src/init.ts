@@ -120,6 +120,10 @@ ${indent(test, 4)}
 `;
 }
 
+// Vitest's own lookup order; a vitest.config of any of these takes precedence over vite.config.
+const configFiles = (name: string) =>
+  ['.ts', '.mts', '.cts', '.js', '.mjs', '.cjs'].map((extension) => `${name}${extension}`);
+
 const oxlintConfigs = [
   'oxlint.config.ts',
   'oxlint.config.mts',
@@ -200,9 +204,7 @@ export async function init({
       log(`${stylesheet} has no \`@import 'tailwindcss';\`; import ${theme} after it yourself.`);
   } else log(`Import ${theme} after \`@import 'tailwindcss';\` in your global stylesheet.`);
 
-  const existingVitest = ['vitest.config.ts', 'vitest.config.mts', 'vitest.config.js'].find(
-    (file) => existsSync(join(cwd, file)),
-  );
+  const existingVitest = configFiles('vitest.config').find((file) => existsSync(join(cwd, file)));
   const include = `${posix(config.components)}/**/*.test.{ts,tsx}`;
   if (existingVitest) {
     log(
@@ -211,12 +213,7 @@ export async function init({
       }.`,
     );
   } else {
-    const viteConfig = [
-      'vite.config.ts',
-      'vite.config.mts',
-      'vite.config.js',
-      'vite.config.mjs',
-    ].find((file) => existsSync(join(cwd, file)));
+    const viteConfig = configFiles('vite.config').find((file) => existsSync(join(cwd, file)));
     writeFileSync(join(cwd, 'vitest.config.ts'), vitestConfig(viteConfig, include, stylesheet));
     log('Wrote vitest.config.ts (browser mode, Chromium).');
   }
