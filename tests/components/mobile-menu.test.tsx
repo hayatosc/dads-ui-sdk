@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
+import { MobileMenu } from '@dads-ui/react/mobile-menu';
 import MobileMenuExample from '../../apps/docs/src/examples/react/mobile-menu';
 
 beforeEach(async () => {
@@ -90,4 +91,47 @@ test('refreshing item data keeps focus on the same link in the active section', 
   } finally {
     history.replaceState(history.state, '', originalUrl);
   }
+});
+
+test('removing the open section returns to the root without losing focus or reopening it later', async () => {
+  const section = {
+    id: 'services',
+    label: '窓口サービス',
+    links: [{ id: 'moving', label: '引越しの届出', href: '#moving' }],
+  };
+  const access = { id: 'access', label: '交通アクセス', href: '#access' };
+  const screen = await render(<MobileMenu items={[section, access]} />);
+  await screen.getByRole('button', { name: 'メニュー' }).click();
+  const drawer = screen.getByRole('dialog', { name: 'メニュー' });
+  await drawer.getByRole('button', { name: '窓口サービス' }).click();
+  await userEvent.tab();
+  await expect.element(drawer.getByRole('link', { name: '引越しの届出' })).toHaveFocus();
+
+  await screen.rerender(<MobileMenu items={[access]} />);
+  await expect.element(drawer.getByRole('link', { name: '交通アクセス' })).toBeVisible();
+  // Focus stays in the drawer rather than falling to the page behind the modal.
+  await expect.poll(() => drawer.element().contains(document.activeElement)).toBe(true);
+
+  await screen.rerender(<MobileMenu items={[section, access]} />);
+  await expect.element(drawer.getByRole('button', { name: '窓口サービス' })).toBeVisible();
+  await expect.element(drawer.getByRole('button', { name: '戻る' })).not.toBeInTheDocument();
+});
+
+test('switching to inline mode while a section is open shows the inline list', async () => {
+  const items = [
+    {
+      id: 'services',
+      label: '窓口サービス',
+      links: [{ id: 'moving', label: '引越しの届出', href: '#moving' }],
+    },
+  ];
+  const screen = await render(<MobileMenu items={items} />);
+  await screen.getByRole('button', { name: 'メニュー' }).click();
+  const drawer = screen.getByRole('dialog', { name: 'メニュー' });
+  await drawer.getByRole('button', { name: '窓口サービス' }).click();
+  await screen.rerender(<MobileMenu items={items} mode="inline" />);
+  const disclosure = drawer.getByRole('button', { name: '窓口サービス' });
+  await expect.element(disclosure).toBeVisible();
+  await expect.element(disclosure).toHaveAttribute('aria-expanded', 'false');
+  await expect.element(drawer.getByRole('button', { name: '戻る' })).not.toBeInTheDocument();
 });

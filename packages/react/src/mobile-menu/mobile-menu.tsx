@@ -37,14 +37,29 @@ function Navigation({
   close: () => void;
 }) {
   const [sectionId, setSectionId] = useState<string | null>(null);
-  const section = findMobileMenuSection(items, sectionId);
+  const section = mode === 'drill-down' ? findMobileMenuSection(items, sectionId) : undefined;
+  const navigation = useRef<HTMLElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const origin = useRef<HTMLButtonElement | null>(null);
   const activeSectionId = section?.id;
   useLayoutEffect(() => {
-    if (activeSectionId !== undefined) backButton.current?.focus();
-    else origin.current?.focus();
-  }, [activeSectionId]);
+    if (activeSectionId !== undefined) {
+      backButton.current?.focus();
+      return;
+    }
+    if (sectionId === null) {
+      origin.current?.focus();
+      origin.current = null;
+      return;
+    }
+    // The open section left the data or the mode changed: return to the root for good.
+    setSectionId(null);
+    origin.current = null;
+    const document = navigation.current?.ownerDocument;
+    // Its removal dropped focus to the page behind the modal; Close outside keeps its focus.
+    if (document && (!document.activeElement || document.activeElement === document.body))
+      navigation.current?.focus();
+  }, [activeSectionId, sectionId]);
 
   function link(item: MobileMenuLink) {
     return (
@@ -63,7 +78,7 @@ function Navigation({
     );
   }
   return (
-    <nav className={parts.root} aria-label={label}>
+    <nav ref={navigation} className={parts.root} aria-label={label} tabIndex={-1}>
       <MenuList hidden={Boolean(section)}>
         {items.map((item) => {
           if ('href' in item) return link(item);
