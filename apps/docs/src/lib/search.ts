@@ -10,17 +10,21 @@ export interface SearchIndexEntry {
 // NFKC folds full-width letters, digits and spaces into the forms people also type.
 const fold = (text: string) => text.normalize('NFKC').toLowerCase();
 
+const queryWords = (query: string) => fold(query).split(/\s+/u).filter(Boolean);
+
+/** Whether the fields together contain every word of the query; an empty query matches all. */
+export function matchesQuery(fields: readonly string[], query: string) {
+  const haystack = fold(fields.join(' '));
+  return queryWords(query).every((word) => haystack.includes(word));
+}
+
 /** Entries that contain every word of the query; an empty query lists the first twelve. */
 export function filterSearchEntries(entries: readonly SearchIndexEntry[], query: string) {
-  const words = fold(query).split(/\s+/u).filter(Boolean);
-  if (!words.length) return entries.slice(0, 12);
+  if (!queryWords(query).length) return entries.slice(0, 12);
   return entries
-    .filter((entry) => {
-      const haystack = fold(
-        [entry.title, entry.category, entry.description, ...entry.keywords].join(' '),
-      );
-      return words.every((word) => haystack.includes(word));
-    })
+    .filter((entry) =>
+      matchesQuery([entry.title, entry.category, entry.description, ...entry.keywords], query),
+    )
     .slice(0, 20);
 }
 

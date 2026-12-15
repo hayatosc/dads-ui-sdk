@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { exampleCode, parseExampleBundle } from '../../apps/docs/src/lib/example-bundle';
-import { createRetryingLoader, filterSearchEntries } from '../../apps/docs/src/lib/search';
+import {
+  createRetryingLoader,
+  filterSearchEntries,
+  matchesQuery,
+} from '../../apps/docs/src/lib/search';
 
 const entry = (title: string, keywords: string[] = []) => ({
   title,
@@ -23,6 +27,14 @@ await test('site search matches every word of a query, in any order and width', 
   assert.deepEqual(titles('ＴＡＢＬＥ'), ['テーブル']);
   assert.deepEqual(titles('button table'), []);
   assert.deepEqual(titles('  '), ['ボタン', 'テーブル', 'ラジオ']);
+});
+
+await test('the component directory filter matches every word across its fields', () => {
+  const fields = ['日付ピッカー', 'date-picker', 'カレンダーから日付を選ぶ'];
+  assert.equal(matchesQuery(fields, 'date カレンダー'), true);
+  assert.equal(matchesQuery(fields, 'ＤＡＴＥ'), true);
+  assert.equal(matchesQuery(fields, 'date button'), false);
+  assert.equal(matchesQuery(fields, '　'), true);
 });
 
 await test('a failed search index load is tried again on the next request', async () => {
