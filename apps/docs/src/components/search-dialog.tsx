@@ -5,8 +5,8 @@ import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { SearchBox } from '@dads-ui/react/search-box';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getSearchEntries, type SearchIndexEntry } from '../lib/docs-data';
-import { createRetryingLoader, filterSearchEntries } from '../lib/search';
+import { getSearchEntries } from '../lib/docs-data';
+import { createRetryingLoader, filterSearchEntries, type SearchIndexEntry } from '../lib/search';
 
 // Shared by every mount: a loaded index is fetched once, a failed one again on the next open.
 const loadSearchEntries = createRetryingLoader(() => getSearchEntries());

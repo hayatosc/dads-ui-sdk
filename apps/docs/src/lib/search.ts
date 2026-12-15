@@ -1,4 +1,11 @@
-import type { SearchIndexEntry } from './docs-data';
+// Kept here, not in docs-data, so this module type-checks without the docs build's modules.
+export interface SearchIndexEntry {
+  title: string;
+  url: string;
+  category: string;
+  description: string;
+  keywords: string[];
+}
 
 // NFKC folds full-width letters, digits and spaces into the forms people also type.
 const fold = (text: string) => text.normalize('NFKC').toLowerCase();
