@@ -227,3 +227,28 @@ test('InputText v-model.trim keeps a focused draft inside a shadow root', async 
     host.remove();
   }
 });
+
+test('a v-model.trim Textarea counts the trimmed text once change trims the field', async () => {
+  const model = shallowRef('');
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(Textarea, {
+            label: 'Note',
+            characterLimit: 10,
+            modelValue: model.value,
+            modelModifiers: { trim: true },
+            'onUpdate:modelValue': (value: string) => (model.value = value),
+          }),
+        ]),
+    ),
+  );
+  const { element } = control(view.container);
+  element.focus();
+  await userEvent.keyboard('ab  ');
+  await expect.element(view.getByText('4 / 10', { exact: false })).toBeVisible();
+  element.blur();
+  await expect.poll(() => element.value).toBe('ab');
+  await expect.element(view.getByText('2 / 10', { exact: false })).toBeVisible();
+});

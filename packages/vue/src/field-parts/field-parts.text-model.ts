@@ -105,6 +105,7 @@ export function useTextModel(
       const node = target(event);
       if (node && controlled.value && model.trim() && node.value !== node.value.trim()) {
         node.value = node.value.trim();
+        text.value = node.value;
       }
       finishComposition(event);
     },
