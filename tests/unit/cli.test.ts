@@ -12,6 +12,7 @@ import {
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { add } from '../../packages/cli/src/add';
 import { diff, unifiedDiff } from '../../packages/cli/src/diff';
@@ -19,6 +20,7 @@ import { list } from '../../packages/cli/src/list';
 import { runCli } from '../../packages/cli/src/commands';
 import { init, wireStylesheet } from '../../packages/cli/src/init';
 import { planInstall, writePlan } from '../../packages/cli/src/install';
+import { registryClient } from '../../packages/cli/src/registry-client';
 import { detectPackageManager, installCommand } from '../../packages/cli/src/package-manager';
 import { parseRegistryItem } from '../../packages/cli/src/schema';
 import { buildRegistry } from '../../scripts/registry';
@@ -531,11 +533,26 @@ await test('remote registry failures name the URL and the cause', async () => {
     await assert.rejects(at('html'), /did not return JSON/);
     const result = await at('ok');
     assert.equal(result.items[0], 'button');
+    // URL schemes are case-insensitive.
+    const upper = await registryClient(`HTTP://127.0.0.1:${port}/ok`, 'react', cwd).index();
+    assert.equal(upper.framework, 'react');
     server.closeAllConnections();
     server.close();
     await assert.rejects(at('ok'), /Could not reach the registry/);
   } finally {
     server.close();
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('a file: registry URL reads the directory and other schemes are refused', async () => {
+  const cwd = project('react');
+  try {
+    const index = await registryClient(pathToFileURL(registry).href, 'react', cwd).index();
+    assert.equal(index.framework, 'react');
+    for (const base of ['ftp://example.com/r', 'git+https://example.com/r'])
+      assert.throws(() => registryClient(base, 'react', cwd), /Unsupported registry URL/u, base);
+  } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
 });
