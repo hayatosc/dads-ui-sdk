@@ -10,7 +10,7 @@ import {
   type TextareaHTMLAttributes,
 } from 'vue';
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
-import { textareaLengthError } from '@dads-ui/core/textarea.model';
+import { textareaLength, textareaLengthError } from '@dads-ui/core/textarea.model';
 import { styles } from '@dads-ui/styles/textarea';
 import { useTextModel } from '../field-parts';
 import { FieldParts } from '../field-parts';
@@ -66,7 +66,7 @@ const { controlled, text, listeners, serverValue } = useTextModel(textarea, {
   trim: () => props.modelModifiers?.trim,
   update: (value) => emit('update:modelValue', value),
 });
-const count = computed(() => text.value.length);
+const count = computed(() => textareaLength(text.value));
 const lengthError = computed(() =>
   props.characterLimit === undefined
     ? undefined

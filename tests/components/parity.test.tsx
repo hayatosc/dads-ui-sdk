@@ -1,12 +1,15 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { h } from 'vue';
+import { renderToString } from 'react-dom/server.browser';
+import { createSSRApp, h } from 'vue';
+import { renderToString as renderVueToString } from 'vue/server-renderer';
 import { FileUpload } from '@dads-ui/react/file-upload';
 import { PageNavigation } from '@dads-ui/react/page-navigation';
 import { SearchBox } from '@dads-ui/react/search-box';
 import { Select } from '@dads-ui/react/select';
 import { Switch } from '@dads-ui/react/switch';
 import { Table } from '@dads-ui/react/table';
+import { Textarea } from '@dads-ui/react/textarea';
 import { Toc } from '@dads-ui/react/toc';
 import VueFileUpload from '../../packages/vue/src/file-upload/FileUpload.vue';
 import VuePageNavigation from '../../packages/vue/src/page-navigation/PageNavigation.vue';
@@ -14,6 +17,7 @@ import VueSearchBox from '../../packages/vue/src/search-box/SearchBox.vue';
 import VueSelect from '../../packages/vue/src/select/Select.vue';
 import VueSwitch from '../../packages/vue/src/switch/Switch.vue';
 import VueTable from '../../packages/vue/src/table/Table.vue';
+import VueTextarea from '../../packages/vue/src/textarea/Textarea.vue';
 import VueToc from '../../packages/vue/src/toc/Toc.vue';
 import { inBoth } from '../support/in-both';
 
@@ -183,4 +187,24 @@ test('a scrollable table that fits adds no tab stop before its first link', asyn
       await expect.element(scope.getByRole('link', { name: 'Request' })).toHaveFocus();
     },
   );
+});
+
+test('a textarea counts a CRLF line break as the one character the field shows', async () => {
+  // Submitted forms send CRLF, so a model loaded from one commonly carries it.
+  const note = 'a\r\nb';
+  await inBoth(
+    <Textarea label="メモ" characterLimit={10} value={note} onChange={() => {}} />,
+    () => h(VueTextarea, { label: 'メモ', characterLimit: 10, modelValue: note }),
+    async (scope) => {
+      await expect.element(scope.getByText('3 / 10', { exact: false })).toBeVisible();
+    },
+  );
+  const reactHtml = renderToString(
+    <Textarea label="メモ" characterLimit={10} value={note} onChange={() => {}} />,
+  );
+  const vueHtml = await renderVueToString(
+    createSSRApp(() => h(VueTextarea, { label: 'メモ', characterLimit: 10, modelValue: note })),
+  );
+  for (const html of [reactHtml, vueHtml])
+    expect(new DOMParser().parseFromString(html, 'text/html').body.textContent).toContain('3 / 10');
 });

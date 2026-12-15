@@ -4,7 +4,11 @@ import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from '@dads-ui/styles/dads-cn';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
-import { textareaCounterAnnouncement, textareaLengthError } from '@dads-ui/core/textarea.model';
+import {
+  textareaCounterAnnouncement,
+  textareaLength,
+  textareaLengthError,
+} from '@dads-ui/core/textarea.model';
 import { Field } from '../field-parts';
 import type { FieldText } from '../field-parts';
 import { styles, parts } from '@dads-ui/styles/textarea';
@@ -67,7 +71,8 @@ export function Textarea({
   const inert = isAriaDisabled(textarea['aria-disabled']);
   const [compositionStartCount, setCompositionStartCount] = useState<number | null>(null);
   const count =
-    compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);
+    compositionStartCount ??
+    (typeof textarea.value === 'string' ? textareaLength(textarea.value) : 0);
   const lengthError =
     characterLimit === undefined ? undefined : textareaLengthError(characterLimit - count);
   return (

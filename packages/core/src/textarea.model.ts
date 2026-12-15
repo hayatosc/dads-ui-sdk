@@ -1,3 +1,8 @@
+/** Characters as the field shows them: a CRLF or CR line break is one LF, as in the textarea. */
+export function textareaLength(text: string) {
+  return text.replace(/\r\n?/g, '\n').length;
+}
+
 export function textareaLengthError(remaining: number) {
   return remaining < 0 ? `${-remaining}文字超過しています。` : undefined;
 }
