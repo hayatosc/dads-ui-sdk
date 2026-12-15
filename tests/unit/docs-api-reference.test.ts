@@ -24,6 +24,14 @@ await test('the API reference reads exports, defaults and prop types', () => {
   assert.ok(vue.components[0]?.extras.some((extra) => extra.includes("'update:modelValue'")));
 });
 
+await test('upload props include the referenced core model', () => {
+  for (const framework of ['react', 'vue'] as const) {
+    const api = readComponentApi(framework, 'file-upload');
+    assert.ok(api);
+    assert.match(api.declarations, /interface ExistingUpload\b/);
+  }
+});
+
 await test('every component has an API reference in both frameworks', () => {
   for (const { id } of catalog.components) {
     for (const framework of ['react', 'vue'] as const) {

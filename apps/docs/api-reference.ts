@@ -58,6 +58,8 @@ function resolveImport(from: string, specifier: string): string | undefined {
   if (specifier.startsWith('.')) base = resolve(dirname(from), specifier);
   const styles = /^@dads-ui\/styles\/(.+)$/.exec(specifier);
   if (styles) base = resolve(repoRoot, 'packages/styles/src', `${styles[1]}.styles`);
+  const core = /^@dads-ui\/core\/(.+)$/.exec(specifier);
+  if (core?.[1]) base = resolve(repoRoot, 'packages/core/src', core[1]);
   if (!base) return undefined;
   for (const candidate of [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`]) {
     if (existsSync(candidate) && /\.(ts|tsx|vue)$/.test(candidate)) return candidate;
