@@ -85,3 +85,15 @@ test('DescriptionList bullet mode also styles raw terms in nested lists', async 
     expect(term?.nextElementSibling).toHaveStyle({ marginLeft: '32px' });
   }
 });
+
+test('a false marker adds no empty marker element', async () => {
+  const numbered = false as boolean;
+  const screen = await render(
+    <DescriptionList>
+      <DescriptionListItem term="期限" marker={numbered && '1.'}>
+        三月末
+      </DescriptionListItem>
+    </DescriptionList>,
+  );
+  expect(screen.container.querySelector('dt span')).toBeNull();
+});

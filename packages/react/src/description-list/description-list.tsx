@@ -23,7 +23,7 @@ export function DescriptionListItem({
   return (
     <div {...props}>
       <dt>
-        {marker != null && <span>{marker}</span>}
+        {marker != null && typeof marker !== 'boolean' && <span>{marker}</span>}
         {term}
       </dt>
       <dd>{children}</dd>
