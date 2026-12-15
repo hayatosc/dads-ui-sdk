@@ -313,3 +313,32 @@ test('text typed before hydration is offered to the model owner, who may decline
     }
   }
 });
+
+test('a Textarea counter error cleared inside a disabled fieldset is gone once it is enabled', async () => {
+  const model = shallowRef('abcd');
+  const disabled = shallowRef(false);
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h('fieldset', { disabled: disabled.value }, [
+            h(Textarea, {
+              label: 'Note',
+              characterLimit: 3,
+              modelValue: model.value,
+              'onUpdate:modelValue': (value: string) => (model.value = value),
+            }),
+          ]),
+        ]),
+    ),
+  );
+  const { element } = control(view.container);
+  await expect.poll(() => element.validity.customError).toBe(true);
+  disabled.value = true;
+  await nextTick();
+  model.value = 'ab';
+  await nextTick();
+  disabled.value = false;
+  await nextTick();
+  await expect.poll(() => element.validity.valid).toBe(true);
+});

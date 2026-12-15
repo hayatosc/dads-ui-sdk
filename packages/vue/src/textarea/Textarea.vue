@@ -80,7 +80,10 @@ watch(
   [textarea, lengthError, () => props.errorText],
   ([node, error]) => {
     if (!node) return;
-    const owned = counterError !== undefined && node.validationMessage === counterError;
+    // A field barred from validation, as in a disabled fieldset, reports no message to compare.
+    const owned =
+      counterError !== undefined &&
+      (node.willValidate ? node.validationMessage === counterError : node.validity.customError);
     if (owned || (error && !node.validity.customError)) {
       node.setCustomValidity(error ?? '');
       counterError = error;
