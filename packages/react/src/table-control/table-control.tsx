@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@dads-ui/styles/dads-cn';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { tablePaginationStatus } from '@dads-ui/core/table-control.model';
 import { searchIconPath } from '@dads-ui/styles/icons';
@@ -101,26 +101,31 @@ export function TableControlPagination({
   onPageChange,
   label = '一覧のページ',
 }: TableControlPaginationProps) {
+  // A filter can shrink the count below the owner's page; show and report the last page instead.
+  const current = pageCount > 0 ? Math.min(page, pageCount) : page;
+  useEffect(() => {
+    if (pageCount > 0 && page > pageCount) onPageChange(pageCount);
+  }, [page, pageCount, onPageChange]);
   return (
     <nav aria-label={label} className={styles.pagination}>
       <button
         type="button"
         aria-label="前のページ"
-        disabled={page <= 1 || pageCount === 0}
-        onClick={() => onPageChange(page - 1)}
+        disabled={current <= 1 || pageCount === 0}
+        onClick={() => onPageChange(current - 1)}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
           <path d="m7.9 12 8-8-1.4-1.4L5.1 12l9.4 9.4 1.4-1.4z" fill="currentColor" />
         </svg>
       </button>
       <span aria-live="polite" aria-atomic="true">
-        {tablePaginationStatus(page, pageCount)}
+        {tablePaginationStatus(current, pageCount)}
       </span>
       <button
         type="button"
         aria-label="次のページ"
-        disabled={page >= pageCount}
-        onClick={() => onPageChange(page + 1)}
+        disabled={current >= pageCount}
+        onClick={() => onPageChange(current + 1)}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M9 2.6 7.6 4l8 8-8 8L9 21.4l9.4-9.4z" fill="currentColor" />
