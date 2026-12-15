@@ -29,6 +29,7 @@ await test('upload props include the referenced core model', () => {
     const api = readComponentApi(framework, 'file-upload');
     assert.ok(api);
     assert.match(api.declarations, /interface ExistingUpload\b/);
+    if (framework === 'react') assert.match(api.declarations, /interface FileLimits\b/);
   }
 });
 

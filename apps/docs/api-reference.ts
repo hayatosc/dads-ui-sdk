@@ -186,6 +186,8 @@ class DeclarationCollector {
     walk(node, (child) => {
       if (child.type === 'TSTypeReference' && child.typeName.type === 'Identifier')
         this.addType(file, child.typeName.name);
+      else if (child.type === 'TSInterfaceHeritage' && child.expression.type === 'Identifier')
+        this.addType(file, child.expression.name);
     });
   }
 
