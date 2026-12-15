@@ -11,7 +11,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { buildRegistry } from '../../scripts/registry.ts';
 import { buildShadcnRegistry, shadcnDir } from '../../scripts/registry-shadcn.ts';
 import { siteUrl } from '../../scripts/site.ts';
-import { clearApiCache, readComponentApi } from './api-reference.ts';
+import { invalidateApiCache, readComponentApi } from './api-reference.ts';
 import { buildTextAssets } from './text-assets.ts';
 import catalog from '../../packages/core/catalog.json';
 
@@ -240,8 +240,7 @@ function dadsDocsPlugin(): Plugin {
 
       server.watcher.on('all', (_event, filePath) => {
         if (/\/(packages|licenses)\//.test(filePath)) cachedRegistry = undefined;
-        if (/\/packages\/(react|vue|styles)\/src\//.test(filePath)) {
-          clearApiCache();
+        if (invalidateApiCache(filePath)) {
           for (const environment of Object.values(server.environments)) {
             const module = environment.moduleGraph.getModuleById(RESOLVED_VIRTUAL_API_ID);
             if (module) environment.moduleGraph.invalidateModule(module);

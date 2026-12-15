@@ -16,9 +16,11 @@ interface ParsedFile {
 const repoRoot = resolve(import.meta.dirname, '../..');
 const parsedFiles = new Map<string, ParsedFile>();
 
-/** Forgets parsed sources, for the dev server after a component changes. */
-export function clearApiCache() {
+/** Returns whether the dev server must also invalidate the API virtual module. */
+export function invalidateApiCache(filePath: string): boolean {
+  if (!/\/packages\/(react|vue|styles|core)\/src\//.test(filePath)) return false;
   parsedFiles.clear();
+  return true;
 }
 
 function parseFile(path: string): ParsedFile {

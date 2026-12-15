@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readComponentApi } from '../../apps/docs/api-reference';
+import { invalidateApiCache, readComponentApi } from '../../apps/docs/api-reference';
 import catalog from '../../packages/core/catalog.json' with { type: 'json' };
 
 await test('the API reference reads exports, defaults and prop types', () => {
@@ -22,6 +22,11 @@ await test('the API reference reads exports, defaults and prop types', () => {
   assert.ok(vue);
   assert.match(vue.declarations, /interface ApplicationTabProps/);
   assert.ok(vue.components[0]?.extras.some((extra) => extra.includes("'update:modelValue'")));
+});
+
+await test('core model changes invalidate the API reference', () => {
+  assert.equal(invalidateApiCache('/repo/packages/core/src/file-upload.model.ts'), true);
+  assert.equal(invalidateApiCache('/repo/packages/core/catalog.json'), false);
 });
 
 await test('upload props include the referenced core model', () => {
