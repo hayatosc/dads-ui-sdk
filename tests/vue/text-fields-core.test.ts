@@ -283,3 +283,33 @@ test('a text field hydrated inside an iframe updates its model from the frame’
     frame.remove();
   }
 });
+
+test('text typed before hydration is offered to the model owner, who may decline it', async () => {
+  for (const accept of [true, false]) {
+    const model = shallowRef('山田');
+    const root = () =>
+      h(InputText, {
+        label: 'Name',
+        modelValue: model.value,
+        'onUpdate:modelValue': (value: string) => {
+          if (accept) model.value = value;
+        },
+      });
+    const container = document.body.appendChild(document.createElement('div'));
+    container.innerHTML = await renderToString(createSSRApp(root));
+    const input = container.querySelector('input');
+    if (!input) throw new Error('Expected an input');
+    input.value = '山田太郎';
+    const app = createSSRApp(root);
+    app.mount(container);
+    try {
+      await nextTick();
+      await nextTick();
+      expect(model.value).toBe(accept ? '山田太郎' : '山田');
+      expect(input.value).toBe(accept ? '山田太郎' : '山田');
+    } finally {
+      app.unmount();
+      container.remove();
+    }
+  }
+});

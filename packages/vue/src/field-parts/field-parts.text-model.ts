@@ -45,10 +45,20 @@ export function useTextModel(
     if (controlled.value) void nextTick(sync);
   }
 
+  let bound: TextControl | undefined;
   function sync() {
     const node = control.value;
     if (!node || composing) return;
     const value = model.value() ?? '';
+    if (node !== bound) {
+      bound = node;
+      // Server HTML carries the model as the default; a different value is text the user typed
+      // before hydration, so offer it to the owner instead of overwriting it.
+      if (controlled.value && node.defaultValue === value && node.value !== value) {
+        propose(node);
+        return;
+      }
+    }
     // The field's own root: a shadow root, or a document that can belong to another frame.
     const root = node.getRootNode();
     const focused = 'activeElement' in root && root.activeElement === node;
