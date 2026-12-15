@@ -361,3 +361,38 @@ test('an owner that declines a reset gets its own value back on the screen', asy
   expect(office.value).toBe('Online');
   await expect.poll(() => select.value).toBe('Online');
 });
+
+test('options that arrive after mount get the default and follow the model', async () => {
+  const loaded = shallowRef<string[]>([]);
+  const office = shallowRef('Counter');
+  const view = await render(
+    defineComponent(
+      () => () =>
+        h('form', [
+          h(Select<string>, { label: 'Office', name: 'office', defaultValue: 'Counter' }, () => [
+            h('option', { value: '' }, '選択してください'),
+            ...loaded.value.map((name) => h('option', name)),
+          ]),
+          h(
+            Select<string>,
+            {
+              label: 'Desk',
+              modelValue: office.value,
+              'onUpdate:modelValue': (value: string) => (office.value = value),
+            },
+            () => loaded.value.map((name) => h('option', name)),
+          ),
+        ]),
+    ),
+  );
+  const { select, form } = parts(view, 'Office');
+  const desk = parts(view, 'Desk').select;
+  loaded.value = ['Online', 'Counter'];
+  await nextTick();
+  await expect.poll(() => select.value).toBe('Counter');
+  await expect.poll(() => desk.value).toBe('Counter');
+  select.value = 'Online';
+  form.reset();
+  await afterReset();
+  expect(select.value).toBe('Counter');
+});

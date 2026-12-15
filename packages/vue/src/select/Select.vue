@@ -138,13 +138,34 @@ function onChange(event: Event) {
   void nextTick(syncToModel);
 }
 
+// Options can arrive after mount, so the default applies once its option exists.
+let defaultApplied = false;
+function applyDefault() {
+  const field = select.value;
+  const initial = props.defaultValue ?? (controlled.value ? props.modelValue : undefined);
+  if (!field || defaultApplied || initial === undefined) return;
+  defaultApplied = setSelectDefaultValue(field, initial);
+}
+
 let stopReset: (() => void) | undefined;
+let stopOptions: (() => void) | undefined;
 onMounted(() => {
   const field = select.value;
   if (!field) return;
-  const initial = props.defaultValue ?? (controlled.value ? props.modelValue : undefined);
-  if (initial !== undefined) setSelectDefaultValue(field, initial);
+  applyDefault();
   syncToModel();
+  // The slot renders inside its own component, whose updates do not run this one's onUpdated.
+  const options = new MutationObserver(() => {
+    applyDefault();
+    syncToModel();
+  });
+  options.observe(field, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['value'],
+  });
+  stopOptions = () => options.disconnect();
   stopReset = observeFormReset(field, (event) => {
     // The browser restores the default option after the reset event's listeners run.
     setTimeout(() => {
@@ -158,9 +179,15 @@ onMounted(() => {
     }, 0);
   });
 });
-onBeforeUnmount(() => stopReset?.());
+onBeforeUnmount(() => {
+  stopReset?.();
+  stopOptions?.();
+});
 // Options can arrive or change with the slot, so select the model's option after every render.
-onUpdated(syncToModel);
+onUpdated(() => {
+  applyDefault();
+  syncToModel();
+});
 
 // DADS keeps an aria-disabled select focusable, so only cancel what would change or open it.
 const inert = computed(() => isAriaDisabled(props.ariaDisabled));
