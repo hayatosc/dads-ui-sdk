@@ -154,6 +154,30 @@ test('component page switches between React/Vue iframe previews, code tab, and s
   await expect(page.locator('h1')).toHaveText('日付ピッカー／カレンダー');
 });
 
+test('framework choices survive a failed write until storage works again', async ({ page }) => {
+  await page.goto('/docs/components/button', { waitUntil: 'networkidle' });
+  const vue = page.getByRole('button', { name: 'Vue', exact: true });
+  await page.evaluate(() => {
+    localStorage.setItem('dads-docs-framework', 'react');
+    const descriptor = Object.getOwnPropertyDescriptor(Storage.prototype, 'setItem');
+    if (!descriptor) throw new Error('Missing Storage.setItem');
+    Storage.prototype.setItem = () => {
+      Object.defineProperty(Storage.prototype, 'setItem', descriptor);
+      throw new DOMException('Storage full', 'QuotaExceededError');
+    };
+  });
+  await vue.click();
+  await expect(vue).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'React', exact: true }).click();
+  await expect(vue).toHaveAttribute('aria-pressed', 'false');
+  await page.evaluate(() => {
+    const key = 'dads-docs-framework';
+    localStorage.setItem(key, 'vue');
+    window.dispatchEvent(new StorageEvent('storage', { key, newValue: 'vue' }));
+  });
+  await expect(vue).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('publishes valid React and Vue registry JSON endpoints', async ({ request }) => {
   for (const framework of ['react', 'vue'] as const) {
     const response = await request.get(`/r/${framework}/registry.json`);

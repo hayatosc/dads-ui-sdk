@@ -6,6 +6,7 @@ export type PackageManager = 'pnpm' | 'npm' | 'bun' | 'yarn';
 const CHANGE_EVENT = 'dads-docs-preference';
 // Holds the choice when storage is unavailable (private mode, blocked cookies).
 const memory = new Map<string, string>();
+const unsaved = new Set<string>();
 
 interface Preference<T extends string> {
   key: string;
@@ -37,7 +38,9 @@ function subscribe(onChange: () => void) {
 function read<T extends string>(preference: Preference<T>): T {
   let stored: string | null | undefined;
   try {
-    stored = window.localStorage.getItem(preference.key);
+    stored = unsaved.has(preference.key)
+      ? memory.get(preference.key)
+      : window.localStorage.getItem(preference.key);
   } catch {
     stored = memory.get(preference.key);
   }
@@ -61,8 +64,10 @@ export function usePreference<T extends string>(
       memory.set(preference.key, next);
       try {
         window.localStorage.setItem(preference.key, next);
+        unsaved.delete(preference.key);
       } catch {
-        // Without storage the choice lasts until the page unloads.
+        // A full store can still return the previous choice.
+        unsaved.add(preference.key);
       }
       window.dispatchEvent(new Event(CHANGE_EVENT));
     },
