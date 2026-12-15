@@ -20,7 +20,7 @@ const textStyles = Object.entries({
   mono: '17B-150 16B-150 14B-150 17N-150 16N-150 14N-150',
 }).flatMap(([family, styles]) => styles.split(/\s+/).map((style) => `${family}-${style}`));
 
-export const cn = createCn<'text-style'>({
+export const cn = createCn<'text-style' | 'dads-outline'>({
   extend: {
     // The official scales from tailwind.css that Tailwind's defaults do not name.
     theme: {
