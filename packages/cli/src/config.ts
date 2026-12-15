@@ -19,7 +19,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function insideProject(dir: string) {
-  if (!dir || posix.isAbsolute(dir) || win32.isAbsolute(dir)) return false;
+  // `C:dir` is relative to drive C's current directory on Windows, not to the project.
+  if (!dir || posix.isAbsolute(dir) || win32.isAbsolute(dir) || /^[a-z]:/iu.test(dir)) return false;
   const normalized = posix.normalize(dir.replaceAll('\\', '/'));
   return normalized !== '.' && normalized !== '..' && !normalized.startsWith('../');
 }

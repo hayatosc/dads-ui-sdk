@@ -218,6 +218,8 @@ await test('init refuses a components directory outside the project before writi
       '../escape',
       'a/../../escape',
       'C:\\dads',
+      'C:../escape',
+      'c:escape',
       '.',
     ]) {
       const cwd = join(sandbox, 'app');
