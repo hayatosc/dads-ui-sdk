@@ -96,16 +96,26 @@ export function FileUpload({
     disabled,
     add,
   );
+  // A re-render while a reset is pending must not drop it, so the listener reads the latest values.
+  const resetTo = useRef({ collapse, commit, defaultExistingFiles });
+  useLayoutEffect(() => {
+    resetTo.current = { collapse, commit, defaultExistingFiles };
+  });
   useEffect(() => {
     const form = chooser.current?.form;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let events: Event[] = [];
     // A trusted reset runs microtasks between listeners, before a later one can cancel it.
     const reset = (event: Event) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (event.defaultPrevented || !chooser.current) return;
-        collapse();
-        commit(storedRows(defaultExistingFiles));
+      events.push(event);
+      timer ??= setTimeout(() => {
+        timer = undefined;
+        const accepted = events.some((pending) => !pending.defaultPrevented);
+        events = [];
+        if (!accepted || !chooser.current) return;
+        const latest = resetTo.current;
+        latest.collapse();
+        latest.commit(storedRows(latest.defaultExistingFiles));
       });
     };
     form?.addEventListener('reset', reset);
@@ -113,7 +123,7 @@ export function FileUpload({
       clearTimeout(timer);
       form?.removeEventListener('reset', reset);
     };
-  }, [collapse, commit, defaultExistingFiles]);
+  }, []);
 
   function remove(key: string) {
     if (!chooser.current?.matches(':enabled')) return;
