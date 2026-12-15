@@ -38,6 +38,8 @@ function Navigation({
 }) {
   const [sectionId, setSectionId] = useState<string | null>(null);
   const section = mode === 'drill-down' ? findMobileMenuSection(items, sectionId) : undefined;
+  // The open section left the data or the mode changed: return to the root for good.
+  if (sectionId !== null && !section) setSectionId(null);
   const navigation = useRef<HTMLElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const origin = useRef<HTMLButtonElement | null>(null);
@@ -47,19 +49,18 @@ function Navigation({
       backButton.current?.focus();
       return;
     }
-    if (sectionId === null) {
-      origin.current?.focus();
-      origin.current = null;
+    const opener = origin.current;
+    origin.current = null;
+    if (!opener) return;
+    if (opener.isConnected) {
+      opener.focus();
       return;
     }
-    // The open section left the data or the mode changed: return to the root for good.
-    setSectionId(null);
-    origin.current = null;
     const document = navigation.current?.ownerDocument;
-    // Its removal dropped focus to the page behind the modal; Close outside keeps its focus.
+    // The section went away with focus inside it; Close outside the navigation keeps its focus.
     if (document && (!document.activeElement || document.activeElement === document.body))
       navigation.current?.focus();
-  }, [activeSectionId, sectionId]);
+  }, [activeSectionId]);
 
   function link(item: MobileMenuLink) {
     return (
