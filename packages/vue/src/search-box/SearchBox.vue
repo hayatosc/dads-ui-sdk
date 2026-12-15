@@ -15,7 +15,7 @@ interface SearchBoxProps {
   label: string;
   supportText?: string | undefined;
   errorText?: string | undefined;
-  blockSize?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
   modelValue?: string | undefined;
   modelModifiers?: { trim?: boolean } | undefined;
   'onUpdate:modelValue'?: ((value: string) => void) | undefined;
@@ -32,7 +32,7 @@ interface SearchBoxProps {
 defineOptions({ inheritAttrs: false });
 const Attrs = typedAttrs<Omit<FormHTMLAttributes, keyof SearchBoxProps | 'role'>>();
 const props = withDefaults(defineProps<SearchBoxProps>(), {
-  blockSize: 'lg',
+  size: 'lg',
   detailLabel: '詳細検索',
   submitLabel: '検索',
   resetLabel: '検索条件をクリア',
@@ -78,7 +78,7 @@ const { controlled, listeners, serverValue } = useTextModel(input, {
       >
         <template v-if="$slots.label" #label><slot name="label" /></template>
         <template #default="control">
-          <div :class="styles.root" v-bind="{ 'data-size': blockSize }">
+          <div :class="styles.root" v-bind="{ 'data-size': size }">
             <div :class="styles.fields">
               <SearchBoxScope v-if="scope && $slots.scope" v-bind="scope" v-slot="selection">
                 <slot name="scope" v-bind="selection" />
@@ -114,14 +114,14 @@ const { controlled, listeners, serverValue } = useTextModel(input, {
               </summary>
               <div :class="styles.detailContent"><slot name="detail" /></div>
               <div :class="styles.detailActions">
-                <Button type="submit" :size="blockSize">
+                <Button type="submit" :size="size">
                   <SearchBoxIcon />
                   {{ submitLabel }}
                 </Button>
                 <Button type="reset" variant="text" size="sm">{{ resetLabel }}</Button>
               </div>
             </details>
-            <Button type="submit" :size="blockSize">{{ submitLabel }}</Button>
+            <Button type="submit" :size="size">{{ submitLabel }}</Button>
           </div>
         </template>
       </FieldParts>

@@ -259,7 +259,7 @@ test('SearchBox labels a native search field and submits the same named value by
       label: 'Search',
       supportText: 'Enter a document title.',
       errorText: 'Try a more specific title.',
-      blockSize: 'sm',
+      size: 'sm',
       query: {
         id: 'term',
         name: 'term',
@@ -660,4 +660,18 @@ test('the SearchBox example reports an empty query and submits scoped and detail
   await expect.element(scope).toHaveValue('');
   await expect.element(results).not.toBeInTheDocument();
   expect(details.open).toBe(true);
+});
+
+test('SearchBox takes the DADS size prop', async () => {
+  const height = async (props: Record<string, unknown>) => {
+    const view = await render(SearchBox, { props: { label: 'Search', ...props } });
+    const field = view.getByRole('searchbox', { name: 'Search' }).element();
+    const root = field.closest('[data-size]');
+    const result = [root?.getAttribute('data-size'), field.getBoundingClientRect().height];
+    await view.unmount();
+    return result;
+  };
+  expect(await height({})).toEqual(['lg', 56]);
+  expect(await height({ size: 'sm' })).toEqual(['sm', 36]);
+  expect(await height({ size: 'md' })).toEqual(['md', 48]);
 });

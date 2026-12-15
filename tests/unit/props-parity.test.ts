@@ -22,10 +22,10 @@ const intentional: Record<string, { react?: string[]; vue?: string[] }> = {
   // React passes the SDK switch props through; Vue binds the model instead.
   switch: { react: ['style', 'controller', 'debug'] },
   // Vue splits the detail object into props and a slot, and emits the shortcut instead of
-  // calling back. size/blockSize awaits a maintainer decision (#59).
+  // calling back.
   'search-box': {
-    react: ['size', 'detail'],
-    vue: ['blockSize', 'detailLabel', 'resetLabel', 'onSelect-shortcut'],
+    react: ['detail'],
+    vue: ['detailLabel', 'resetLabel', 'onSelect-shortcut'],
   },
   // v-model's own true and false values.
   checkbox: { vue: ['trueValue', 'falseValue'] },
