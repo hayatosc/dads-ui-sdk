@@ -56,3 +56,15 @@ await test('every sample the docs show is type-checked against the real props', 
     assert.ok(vue.includes(`"../../apps/docs/src/${dir}/vue/**/*.vue"`), `vue ${dir}`);
   assert.match(readFileSync('apps/docs/tsconfig.json', 'utf8'), /"include": \[[^\]]*"src"/u);
 });
+
+await test('the init and install docs describe what the CLI does', () => {
+  // init writes oxlint.config.ts and lint:dads only for a stylesheet it found (the lint entry point).
+  for (const page of ['cli', 'installation'])
+    assert.match(docs(page), /スタイルシートが見つかったときは[^。\n]*`oxlint\.config\.ts`/u, page);
+  // --no-install prints the packages to install, not commands.
+  for (const row of docs('cli').matchAll(/^\| `--no-install` +\|([^|]+)\|$/gmu))
+    assert.match(row[1] ?? '', /導入するパッケージを表示/u);
+  // A configured project only sets up again with --force outside a terminal.
+  assert.doesNotMatch(docs('updating'), /`--css src\/app\.css` のように指定して実行し直す/u);
+  assert.match(docs('updating'), /`dads init --force --css src\/app\.css`/u);
+});

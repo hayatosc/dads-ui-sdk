@@ -9,7 +9,7 @@ description: dads CLI の init・add・list・diff コマンドと、dads.json �
 
 <InstallCommand init />
 
-プロジェクトを初期化します。`package.json` から React か Vue かを判定し、テーマ、テスト用ヘルパー、`vitest.config.ts`、`oxlint.config.ts`、`test:dads` と `lint:dads` のスクリプト、`dads.json` を用意します。詳しくは[インストール](/docs/installation)を参照してください。
+プロジェクトを初期化します。`package.json` から React か Vue かを判定し、テーマ、テスト用ヘルパー、`vitest.config.ts`、`test:dads` スクリプト、`dads.json` を用意します。グローバルスタイルシートが見つかったときは `oxlint.config.ts` と `lint:dads` スクリプトも用意します。詳しくは[インストール](/docs/installation)を参照してください。
 
 | オプション               | 説明                                                                             |
 | :----------------------- | :------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@ description: dads CLI の init・add・list・diff コマンドと、dads.json �
 | `--components <dir>`     | コンポーネントを置くプロジェクト内のディレクトリ（既定は `src/components/dads`） |
 | `--css <file>`           | Tailwind を読み込むグローバルスタイルシート。省略すると自動で探します            |
 | `-f`, `--force`          | `dads.json` があっても確認せずにやり直します                                     |
-| `--no-install`           | npm パッケージを導入せず、導入コマンドを表示します                               |
+| `--no-install`           | npm パッケージを導入せず、導入するパッケージを表示します                         |
 | `-c`, `--cwd <dir>`      | 別のディレクトリで実行します                                                     |
 
 ## add
@@ -36,7 +36,7 @@ description: dads CLI の init・add・list・diff コマンドと、dads.json �
 | `-a`, `--all`       | すべてのコンポーネントを追加します                                                                               |
 | `-o`, `--overwrite` | 手元で編集したファイルを確認せずにレジストリの内容で置き換えます。依存アイテムで編集したファイルも置き換わります |
 | `--dry-run`         | 書き込むファイルと導入するパッケージを表示するだけで、何も変更しません                                           |
-| `--no-install`      | npm パッケージを導入せず、導入コマンドを表示します                                                               |
+| `--no-install`      | npm パッケージを導入せず、導入するパッケージを表示します                                                         |
 | `-c`, `--cwd <dir>` | 別のディレクトリで実行します                                                                                     |
 
 ## list
