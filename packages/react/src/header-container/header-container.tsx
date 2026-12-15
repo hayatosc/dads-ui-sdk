@@ -49,7 +49,8 @@ export function HeaderContainer({
   const wide = useSyncExternalStore(subscribeToLayout, isWideLayout, () => true);
   if (wide && open) setOpen(false);
 
-  const mobile = !wide && mobileNavigation != null;
+  // `cond && node` passes false, which React renders as nothing.
+  const mobile = !wide && mobileNavigation != null && typeof mobileNavigation !== 'boolean';
   const navigation = mobile ? mobileNavigation : children;
   const hasPanel = Boolean(utilities || navigation);
   const utilitySlot = utilities && <div className={styles.utilities}>{utilities}</div>;
