@@ -749,3 +749,27 @@ await test('unified diffs count hunk lines on both sides', () => {
     ].join('\n'),
   );
 });
+
+await test('unified diffs show a missing final newline and an empty file', () => {
+  // planInstall reports these files as changed, so the diff must not come out empty.
+  assert.equal(
+    unifiedDiff('a.ts', 'a\nb', 'a\nb\n'),
+    [
+      '--- a.ts (local)',
+      '+++ a.ts (registry)',
+      '@@ -1,2 +1,2 @@',
+      ' a',
+      '-b',
+      '\\ No newline at end of file',
+      '+b',
+    ].join('\n'),
+  );
+  assert.equal(
+    unifiedDiff('a.ts', '', 'a\n'),
+    ['--- a.ts (local)', '+++ a.ts (registry)', '@@ -0,0 +1,1 @@', '+a'].join('\n'),
+  );
+  assert.equal(
+    unifiedDiff('a.ts', 'a\r\n', ''),
+    ['--- a.ts (local)', '+++ a.ts (registry)', '@@ -1,1 +0,0 @@', '-a'].join('\n'),
+  );
+});
