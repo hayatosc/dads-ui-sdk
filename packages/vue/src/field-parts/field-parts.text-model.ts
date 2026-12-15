@@ -81,10 +81,9 @@ export function useTextModel(
     { flush: 'post' },
   );
 
+  // Compare with the bound control: hydrated frame nodes fail this window's instanceof checks.
   const target = (event: Event) =>
-    event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement
-      ? event.target
-      : undefined;
+    control.value && event.target === control.value ? control.value : undefined;
   // Like Vue's v-model, end a composition with an input event that listeners also see.
   const finishComposition = (event: Event) => {
     if (!composing) return;

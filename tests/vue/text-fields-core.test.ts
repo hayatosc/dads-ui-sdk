@@ -252,3 +252,34 @@ test('a v-model.trim Textarea counts the trimmed text once change trims the fiel
   await expect.poll(() => element.value).toBe('ab');
   await expect.element(view.getByText('2 / 10', { exact: false })).toBeVisible();
 });
+
+test('a text field hydrated inside an iframe updates its model from the frame’s own nodes', async () => {
+  const frame = document.createElement('iframe');
+  document.body.append(frame);
+  const doc = frame.contentDocument;
+  if (!doc) throw new Error('Expected a frame document');
+  const model = shallowRef('');
+  const root = () =>
+    h(InputText, {
+      label: 'Name',
+      modelValue: model.value,
+      'onUpdate:modelValue': (value: string) => (model.value = value),
+    });
+  const container = doc.body.appendChild(doc.createElement('div'));
+  // Parsed by the frame, so the nodes belong to the frame's HTMLInputElement, not this window's.
+  container.innerHTML = await renderToString(createSSRApp(root));
+  const app = createSSRApp(root);
+  app.mount(container);
+  try {
+    const input = container.querySelector('input');
+    if (!input) throw new Error('Expected an input');
+    expect(input instanceof HTMLInputElement).toBe(false);
+    input.value = '山田';
+    input.dispatchEvent(new (doc.defaultView?.Event ?? Event)('input', { bubbles: true }));
+    await nextTick();
+    expect(model.value).toBe('山田');
+  } finally {
+    app.unmount();
+    frame.remove();
+  }
+});
