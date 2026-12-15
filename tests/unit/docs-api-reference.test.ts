@@ -24,6 +24,13 @@ await test('the API reference reads exports, defaults and prop types', () => {
   assert.ok(vue.components[0]?.extras.some((extra) => extra.includes("'update:modelValue'")));
 });
 
+await test('Vue slots include types referenced only by slot parameters', () => {
+  const api = readComponentApi('vue', 'search-box');
+  assert.ok(api);
+  assert.match(api.declarations, /interface SearchBoxScopeSlotProps\b/);
+  assert.match(api.declarations, /initialValue: string \| undefined/);
+});
+
 await test('core model changes invalidate the API reference', () => {
   assert.equal(invalidateApiCache('/repo/packages/core/src/file-upload.model.ts'), true);
   assert.equal(invalidateApiCache('/repo/packages/core/catalog.json'), false);

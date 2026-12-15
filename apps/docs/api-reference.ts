@@ -338,6 +338,7 @@ function vueComponent(
         collector.addReferences(file, typeArgument);
       } else if (callee === 'defineSlots' && typeArgument) {
         api.extras.push(`type ${name}Slots = ${text(block, typeArgument)};`);
+        collector.addReferences(file, typeArgument);
       } else if (callee === 'defineModel') {
         api.extras.push(`// v-model: ${text(block, node)}`);
       }
