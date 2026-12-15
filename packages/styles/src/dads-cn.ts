@@ -32,11 +32,15 @@ export const cn = createCn<'text-style'>({
       shadow: [...focusHaloUtilities],
       // Tailwind compiles it to font-family; tailwind-merge would read it as a font weight.
       'font-family': ['font-[inherit]'],
+      'border-w': ['dads-border-3'],
+      // Outline shorthands: each sets the width, style and color together.
+      'dads-outline': ['dads-focus-outline', 'dads-focus-outline-fixed', 'dads-outline-none'],
       'text-style': [{ text: textStyles }],
     },
     // A text style sets all four properties, so it replaces any earlier one of them.
     conflictingClassGroups: {
       'text-style': ['font-size', 'font-weight', 'leading', 'tracking'],
+      'dads-outline': ['outline-w', 'outline-style', 'outline-color'],
     },
   },
 });
