@@ -126,3 +126,16 @@ await test('the palette and color-variable rules cover every Tailwind color util
     assert.ok(!restricted(`${utility}-key-900`), `${utility} DADS color`);
   }
 });
+
+await test('equivalent spellings of DADS sizes, line heights and elevations are restricted', () => {
+  const message = (name: string) =>
+    restrictions.find(({ pattern }) => new RegExp(pattern).test(name))?.message ?? '';
+  for (const name of ['text-[.875rem]', 'text-[0.8750rem]', 'text-[1.0rem]', 'text-[01rem]/7'])
+    assert.match(message(name), /text styles/u, name);
+  for (const name of ['leading-[1.50]', 'leading-[1.0]', 'text-xs/[1.750]', 'leading-[01.2]'])
+    assert.match(message(name), /line heights/u, name);
+  for (const name of ['shadow-[var(--elevation-1)]', 'hover:shadow-(--elevation-3)'])
+    assert.match(message(name), /elevation scale/u, name);
+  for (const name of ['text-[0.9rem]', 'leading-[1.55]', 'leading-[11.2]', 'text-[10.875rem]'])
+    assert.equal(message(name), '', name);
+});
