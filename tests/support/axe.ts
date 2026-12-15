@@ -20,7 +20,7 @@ export async function axeViolations(context: Element) {
 }
 
 /**
- * Violations recorded in AUDIT-20261212.md and awaiting a decision, by example name.
+ * Known violations awaiting a maintainer decision, by example name.
  * Each must still occur, so that a fix also removes its entry here.
  */
 export const knownViolations: Record<string, readonly string[]> = {

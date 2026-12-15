@@ -22,7 +22,7 @@ const intentional: Record<string, { react?: string[]; vue?: string[] }> = {
   // React passes the SDK switch props through; Vue binds the model instead.
   switch: { react: ['style', 'controller', 'debug'] },
   // Vue splits the detail object into props and a slot, and emits the shortcut instead of
-  // calling back. size/blockSize is recorded in AUDIT-20261212.md #59.
+  // calling back. size/blockSize awaits a maintainer decision (#59).
   'search-box': {
     react: ['size', 'detail'],
     vue: ['blockSize', 'detailLabel', 'resetLabel', 'onSelect-shortcut'],
