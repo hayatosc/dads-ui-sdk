@@ -1,30 +1,3 @@
-<script lang="ts">
-import { nextTick } from 'vue';
-
-type ApplyCheckboxReset = () => void | Promise<void>;
-type PrepareCheckboxReset = () => ApplyCheckboxReset | undefined;
-let pendingCheckboxResets: PrepareCheckboxReset[] | undefined;
-
-function queueCheckboxReset(prepare: PrepareCheckboxReset) {
-  if (pendingCheckboxResets) {
-    pendingCheckboxResets.push(prepare);
-    return;
-  }
-  const batch = [prepare];
-  pendingCheckboxResets = batch;
-  setTimeout(async () => {
-    await nextTick();
-    pendingCheckboxResets = undefined;
-    // Prepare across form owners before any update can re-render shared-model peers.
-    const prepared = batch.map((field) => field());
-    for (const apply of prepared) {
-      const flush = apply?.();
-      if (flush) await flush;
-    }
-  }, 0);
-}
-</script>
-
 <script
   setup
   lang="ts"
@@ -32,8 +5,8 @@ function queueCheckboxReset(prepare: PrepareCheckboxReset) {
 >
 import {
   computed,
+  nextTick,
   normalizeClass,
-  onBeforeUpdate,
   toRaw,
   useAttrs,
   useTemplateRef,
@@ -137,26 +110,15 @@ function resetModelValue(value: unknown, checked: boolean): unknown {
   return modelValues.value[checked ? 'true-value' : 'false-value'];
 }
 
-// The browser clears the dirty checkedness flag on reset; cloning preserves it.
-function hasDirtyCheckedness(element: HTMLInputElement) {
-  const probe = element.cloneNode();
-  if (!(probe instanceof HTMLInputElement)) return true;
-  probe.defaultChecked = !probe.checked;
-  return probe.checked !== probe.defaultChecked;
-}
-
 function reconcileAfterChange(event: Event) {
   const element = event.currentTarget;
   if (!(element instanceof HTMLInputElement) || (!hasModel.value && props.checked === undefined)) {
     return;
   }
+  // An owner that declines the change leaves its value unchanged; show it again.
   const reconcile = () => {
     if (input.value !== element) return;
-    const checked = hasModel.value ? modelChecked(props.modelValue) : props.checked;
-    // Leave a newer native reset to the reset path, which owns clean checkedness.
-    if (checked !== undefined && element.checked !== checked && hasDirtyCheckedness(element)) {
-      element.checked = checked;
-    }
+    element.checked = hasModel.value ? modelChecked(props.modelValue) : Boolean(props.checked);
   };
   void nextTick(() => {
     // Trusted events can run microtasks between listeners. Let change finish bubbling first.
@@ -165,95 +127,25 @@ function reconcileAfterChange(event: Event) {
   });
 }
 
-let capturePendingReset: (() => void) | undefined;
-onBeforeUpdate(() => capturePendingReset?.());
-
 watch(
   [input, hasModel],
   ([element, bound], _previous, onCleanup) => {
     if (!element || !bound) return;
-    let revision = 0;
-    const noteEdit = () => {
-      revision++;
-    };
     const stop = observeFormReset(element, (event) => {
-      capturePendingReset?.();
-      const owner = element.form;
-      const previousModel = props.modelValue;
-      const previousModelChecked = modelChecked(previousModel);
-      const previousOption = optionValue.value;
-      const previousValues = modelValues.value;
-      const wasDirty = hasDirtyCheckedness(element);
-      let capturedRevision = revision;
-      let resetChecked: boolean | undefined;
-      const isCurrent = () => input.value === element && capturedRevision === revision;
-      const captureReset = () => {
-        if (capturePendingReset !== captureReset || event.eventPhase !== Event.NONE) return;
-        capturePendingReset = undefined;
-        if (!isCurrent() || hasDirtyCheckedness(element)) return;
-        if (!event.defaultPrevented || wasDirty) {
-          resetChecked = element.checked;
-          capturedRevision = ++revision;
+      // Reset restores defaultChecked. Read it now: a re-render can move checked before the task.
+      const checked = element.defaultChecked;
+      // Vue flushes between tasks, so each peer rebases its option on the updated shared model.
+      setTimeout(() => {
+        if (event.defaultPrevented || input.value !== element) return;
+        if (checked !== modelChecked(props.modelValue)) {
+          model.value = resetModelValue(props.modelValue, checked);
         }
-      };
-      capturePendingReset = captureReset;
-      queueMicrotask(captureReset);
-      const canApplyReset = (currentModel: T | undefined) => {
-        if (element.form !== owner || props['onUpdate:modelValue'] === undefined) return false;
-        if (Array.isArray(previousModel)) {
-          return Array.isArray(currentModel) && looseEqual(previousOption, optionValue.value);
-        }
-        if (isSet(previousModel)) {
-          const currentOption = optionValue.value;
-          // SameValueZero also equates signed zeros, unlike Object.is alone.
-          return (
-            isSet(currentModel) &&
-            (previousOption === currentOption || Object.is(previousOption, currentOption))
-          );
-        }
-        return Object.is(previousModel, currentModel) && previousValues === modelValues.value;
-      };
-      const restoreCheckedness = () => {
-        if (!isCurrent()) return;
-        const modelState = modelChecked(props.modelValue);
-        if (element.checked !== modelState) element.checked = modelState;
-      };
-      queueCheckboxReset(() => {
-        captureReset();
-        const checked = resetChecked;
-        if (checked === undefined || !isCurrent()) return;
-        const preparedModel = props.modelValue;
-        // A native no-op cannot become a write because another update changed its model.
-        const needsUpdate =
-          checked !== previousModelChecked &&
-          Object.is(previousModel, preparedModel) &&
-          previousModelChecked === modelChecked(preparedModel) &&
-          canApplyReset(preparedModel);
-        return () => {
-          if (!isCurrent()) return;
-          const currentModel = props.modelValue;
-          if (
-            needsUpdate &&
-            canApplyReset(currentModel) &&
-            checked !== modelChecked(currentModel)
-          ) {
-            // Rebase the eligible change on the current collection after each Vue flush.
-            model.value = resetModelValue(currentModel, checked);
-            return nextTick(restoreCheckedness);
-          }
-          restoreCheckedness();
-        };
+        void nextTick(() => {
+          if (input.value === element) element.checked = modelChecked(props.modelValue);
+        });
       });
     });
-    element.addEventListener('input', noteEdit, true);
-    element.addEventListener('change', noteEdit, true);
-    onCleanup(() => {
-      noteEdit();
-      capturePendingReset = undefined;
-      element.removeEventListener('input', noteEdit, true);
-      element.removeEventListener('change', noteEdit, true);
-      stop();
-    });
+    onCleanup(stop);
   },
   { flush: 'post' },
 );

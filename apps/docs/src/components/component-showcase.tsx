@@ -2,45 +2,20 @@ import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { Tab } from '@dads-ui/react/tab';
 import { useEffect, useRef, useState } from 'react';
 import exampleMeta from 'virtual:dads-example-meta';
+import {
+  exampleCode,
+  parseExampleBundle,
+  type ExampleBundle,
+  type Framework,
+} from '../lib/example-bundle';
 import { isTrustedSameOrigin } from '../lib/origin';
 import { CopyButton } from './copy-button';
 
-interface FrameworkCode {
-  code: string;
-  html: string;
-  previewPath: string;
-}
-
-interface ExampleBundle {
-  react?: FrameworkCode;
-  vue?: FrameworkCode;
-}
-
-type Framework = 'react' | 'vue';
 type ViewMode = 'preview' | 'code';
 
 export interface ComponentShowcaseProps {
   id: string;
   label: string;
-}
-
-function isFrameworkCode(value: unknown): value is FrameworkCode {
-  if (typeof value !== 'object' || value === null) return false;
-  return (
-    typeof Reflect.get(value, 'code') === 'string' &&
-    typeof Reflect.get(value, 'html') === 'string' &&
-    typeof Reflect.get(value, 'previewPath') === 'string'
-  );
-}
-
-function parseExampleBundle(value: unknown): ExampleBundle | null {
-  if (typeof value !== 'object' || value === null) return null;
-  const react = Reflect.get(value, 'react');
-  const vue = Reflect.get(value, 'vue');
-  const bundle: ExampleBundle = {};
-  if (isFrameworkCode(react)) bundle.react = react;
-  if (isFrameworkCode(vue)) bundle.vue = vue;
-  return bundle;
 }
 
 const frameworkToggleActiveClass =
@@ -68,10 +43,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const activeMeta = framework === 'vue' && meta?.vue ? meta.vue : meta?.react;
-  const activeCode =
-    framework === 'vue' && bundleState.bundle?.vue
-      ? bundleState.bundle.vue
-      : bundleState.bundle?.react;
+  const activeCode = exampleCode(bundleState.bundle, framework);
 
   useEffect(() => {
     let cancelled = false;
@@ -82,9 +54,8 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
       })
       .then((data: unknown) => {
         const parsed = parseExampleBundle(data);
-        if (!cancelled && parsed) {
-          setBundleState({ bundle: parsed, error: false });
-        }
+        if (!parsed) throw new Error('No example code');
+        if (!cancelled) setBundleState({ bundle: parsed, error: false });
       })
       .catch(() => {
         if (!cancelled) setBundleState({ bundle: null, error: true });
@@ -177,7 +148,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
           className="max-h-120 overflow-auto"
           dangerouslySetInnerHTML={{ __html: activeCode.html }}
         />
-      ) : bundleState.error ? (
+      ) : bundleState.error || bundleState.bundle ? (
         <p className="m-0 p-4 text-sm text-solid-gray-700">
           サンプルコードを読み込めませんでした。ページを再読み込みしてください。
         </p>

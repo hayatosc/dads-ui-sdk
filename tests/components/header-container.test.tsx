@@ -2,6 +2,7 @@ import { afterEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import HeaderContainerExample from '../../apps/docs/src/examples/react/header-container';
+import { HeaderContainer } from '@dads-ui/react/header-container';
 
 const originalUrl = window.location.href;
 
@@ -129,4 +130,21 @@ test('only displaced header slots have a compact disclosure', async () => {
   await variant.selectOptions('utilities');
   await header.getByRole('button', { name: 'メニュー' }).click();
   await expect.element(header.getByRole('link', { name: 'お問い合わせ' })).toBeVisible();
+});
+
+test('a false mobileNavigation keeps the desktop navigation in the narrow menu', async () => {
+  await page.viewport(375, 667);
+  const mobile = false as boolean;
+  const screen = await render(
+    <HeaderContainer
+      brand={<a href="/">ホーム</a>}
+      mobileNavigation={mobile && <nav aria-label="モバイル">別メニュー</nav>}
+    >
+      <nav aria-label="サイト">
+        <a href="#guide">手続き</a>
+      </nav>
+    </HeaderContainer>,
+  );
+  await screen.getByRole('button', { name: 'メニュー' }).click();
+  await expect.element(screen.getByRole('link', { name: '手続き' })).toBeVisible();
 });

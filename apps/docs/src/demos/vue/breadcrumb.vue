@@ -12,7 +12,7 @@ const ancestors = [
   <div class="space-y-8">
     <section class="space-y-3">
       <h2 class="text-base font-bold text-solid-gray-800">基本</h2>
-      <Breadcrumb :ancestors="ancestors" current="住民票の写しの請求" />
+      <Breadcrumb :ancestors="ancestors" current="住民票の写しの請求" label="現在位置（基本）" />
     </section>
 
     <section class="space-y-3">
@@ -22,7 +22,11 @@ const ancestors = [
 
     <section class="space-y-3">
       <h2 class="text-base font-bold text-solid-gray-800">ホームアイコン付き</h2>
-      <Breadcrumb :ancestors="ancestors" current="住民票の写しの請求">
+      <Breadcrumb
+        :ancestors="ancestors"
+        current="住民票の写しの請求"
+        label="現在位置（ホームアイコン付き）"
+      >
         <template #ancestor="{ ancestor }">
           <template v-if="ancestor.href === '#home'">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

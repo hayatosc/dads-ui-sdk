@@ -21,13 +21,25 @@ export interface ItemDiff {
 
 type Line = { kind: ' ' | '-' | '+'; text: string };
 
-/** A final newline ends the last line rather than starting an empty one. */
-const splitLines = (text: string) => (text.endsWith('\n') ? text.slice(0, -1) : text).split('\n');
+/** A final newline ends the last line rather than starting an empty one; CRLF reads as LF. */
+const splitLines = (text: string) => {
+  const lf = text.replaceAll('\r\n', '\n');
+  const lines = lf ? (lf.endsWith('\n') ? lf.slice(0, -1) : lf).split('\n') : [];
+  return { lines, terminated: !lf || lf.endsWith('\n') };
+};
+
+// Lines never contain a newline, so this suffix also keeps the marked line unequal.
+const noFinalNewline = '\n\\ No newline at end of file';
 
 /** Line diff from a longest common subsequence; item files are small enough for O(n·m). */
 export function diffLines(before: string, after: string): Line[] {
-  const a = splitLines(before);
-  const b = splitLines(after);
+  const local = splitLines(before);
+  const registry = splitLines(after);
+  // Install planning tells these files apart, so show which side lacks the final newline.
+  for (const side of local.terminated === registry.terminated ? [] : [local, registry])
+    if (!side.terminated) side.lines.push(`${side.lines.pop() ?? ''}${noFinalNewline}`);
+  const a = local.lines;
+  const b = registry.lines;
   const width = b.length + 1;
   const table = new Uint32Array((a.length + 1) * width);
   for (let i = a.length - 1; i >= 0; i--)
@@ -69,11 +81,12 @@ export function unifiedDiff(path: string, local: string, registry: string, conte
   const out = [`--- ${path} (local)`, `+++ ${path} (registry)`];
   for (const [start, end] of hunks) {
     const before = lines.slice(0, start);
-    const oldStart = before.filter((line) => line.kind !== '+').length + 1;
-    const newStart = before.filter((line) => line.kind !== '-').length + 1;
     const body = lines.slice(start, end);
     const oldCount = body.filter((line) => line.kind !== '+').length;
     const newCount = body.filter((line) => line.kind !== '-').length;
+    // An empty range starts at the line before it, as in `diff -u`.
+    const oldStart = before.filter((line) => line.kind !== '+').length + (oldCount ? 1 : 0);
+    const newStart = before.filter((line) => line.kind !== '-').length + (newCount ? 1 : 0);
     out.push(`@@ -${oldStart},${oldCount} +${newStart},${newCount} @@`);
     for (const line of body) out.push(`${line.kind}${line.text}`);
   }

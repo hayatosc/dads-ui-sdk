@@ -3,6 +3,7 @@ import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { findNeighbour } from 'fumadocs-core/page-tree';
 import type { Node as TreeNode } from 'fumadocs-core/page-tree';
 import { source } from './source';
+import type { SearchIndexEntry } from './search';
 
 export type SidebarNode =
   | { kind: 'separator'; label: string }
@@ -15,14 +16,6 @@ export interface ComponentDirectoryEntry {
   group: 'display' | 'forms' | 'interaction';
   description: string;
   url: string;
-}
-
-export interface SearchIndexEntry {
-  title: string;
-  url: string;
-  category: string;
-  description: string;
-  keywords: string[];
 }
 
 export interface SerializedDocPage {

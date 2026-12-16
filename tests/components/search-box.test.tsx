@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
+import { SearchBox } from '@dads-ui/react/search-box';
 import SearchBoxExample from '../../apps/docs/src/examples/react/search-box';
 
 afterEach(async () => {
@@ -119,4 +120,17 @@ test('React: keyword shortcuts search without submitting or replacing the draft'
   query.element().focus();
   await userEvent.keyboard('{Enter}');
   await expect.poll(resultTexts).toEqual(['申請書様式', '旧申請書様式']);
+});
+
+test('a disabled or read-only query says so in its label, like the Vue SearchBox', async () => {
+  const screen = await render(
+    <>
+      <SearchBox label="資料を検索" query={{ disabled: true }} />
+      <SearchBox label="履歴を検索" query={{ readOnly: true }} />
+    </>,
+  );
+  await expect.element(screen.getByRole('searchbox', { name: '資料を検索 無効' })).toBeDisabled();
+  await expect
+    .element(screen.getByRole('searchbox', { name: '履歴を検索 編集不可' }))
+    .toHaveAttribute('readonly');
 });

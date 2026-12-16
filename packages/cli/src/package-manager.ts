@@ -1,7 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { detect, getUserAgent, resolveCommand, type Agent } from 'package-manager-detector';
+import { readManifest } from './manifest.ts';
 
 export type { Agent };
 
@@ -45,15 +44,12 @@ function packageName(spec: string) {
 
 /** Specs whose package the project's package.json does not list yet. */
 export function missingPackages(cwd: string, specs: Iterable<string>) {
-  const manifestPath = join(cwd, 'package.json');
-  if (!existsSync(manifestPath)) throw new Error('package.json not found');
-  const manifest: unknown = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const manifest = readManifest(cwd).data;
   const listed = new Set<string>();
-  if (isRecord(manifest))
-    for (const field of ['dependencies', 'devDependencies', 'peerDependencies'] as const) {
-      const entries = manifest[field];
-      if (isRecord(entries)) for (const name of Object.keys(entries)) listed.add(name);
-    }
+  for (const field of ['dependencies', 'devDependencies', 'peerDependencies'] as const) {
+    const entries = manifest[field];
+    if (isRecord(entries)) for (const name of Object.keys(entries)) listed.add(name);
+  }
   return [...new Set(specs)].filter((spec) => !listed.has(packageName(spec))).sort();
 }
 
@@ -72,7 +68,7 @@ export function installPackages(cwd: string, agent: Agent, { runtime, dev }: Pac
     ...(dev.length ? [installCommand(agent, dev, true)] : []),
   ];
   for (const [step, { command, args }] of commands.entries()) {
-    // Windows resolves package manager shims (npm.cmd) only through a shell; specs are validated.
+    // Windows resolves package manager shims (npm.cmd) only through a shell; specs are exact `name@semver` (schema.ts).
     const result = spawnSync(command, args, {
       cwd,
       stdio: 'inherit',

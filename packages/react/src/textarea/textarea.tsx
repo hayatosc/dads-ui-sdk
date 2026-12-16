@@ -4,7 +4,11 @@ import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from '@dads-ui/styles/dads-cn';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps } from 'react';
-import { textareaCounterAnnouncement, textareaLengthError } from '@dads-ui/core/textarea.model';
+import {
+  textareaCounterAnnouncement,
+  textareaLength,
+  textareaLengthError,
+} from '@dads-ui/core/textarea.model';
 import { Field } from '../field-parts';
 import type { FieldText } from '../field-parts';
 import { styles, parts } from '@dads-ui/styles/textarea';
@@ -27,18 +31,19 @@ function CharacterCounter({
   limit: number;
   composing: boolean;
 }) {
-  const previous = useRef(count);
+  const announced = useRef({ count, limit });
   const [announcement, setAnnouncement] = useState({ exceeded: false, text: '' });
   const remaining = limit - count;
   useEffect(() => {
-    if (composing || count === previous.current) return;
+    if (composing || (count === announced.current.count && limit === announced.current.limit))
+      return;
     const { exceeded, text, delay } = textareaCounterAnnouncement(remaining);
     const timer = window.setTimeout(() => {
-      previous.current = count;
+      announced.current = { count, limit };
       setAnnouncement({ exceeded, text });
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [count, remaining, composing]);
+  }, [count, limit, remaining, composing]);
   return (
     <span className={styles.counter} data-exceeded={remaining < 0 || undefined}>
       {count} / {limit}
@@ -66,7 +71,8 @@ export function Textarea({
   const inert = isAriaDisabled(textarea['aria-disabled']);
   const [compositionStartCount, setCompositionStartCount] = useState<number | null>(null);
   const count =
-    compositionStartCount ?? (typeof textarea.value === 'string' ? textarea.value.length : 0);
+    compositionStartCount ??
+    (typeof textarea.value === 'string' ? textareaLength(textarea.value) : 0);
   const lengthError =
     characterLimit === undefined ? undefined : textareaLengthError(characterLimit - count);
   return (

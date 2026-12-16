@@ -42,7 +42,10 @@ export interface RegistryIndex {
 }
 
 const itemName = /^[a-z][a-z0-9-]*$/;
-const pinnedPackage = /^(?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*@[^\s@]+$/;
+// Exact semver only: the specs are passed to package managers (through cmd.exe on Windows), so
+// ranges, tags, `file:`/`npm:`/URL sources and shell metacharacters must not get through.
+const pinnedPackage =
+  /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*@(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const pathSegment = /^[\w.-]+$/;
 
 function fail(where: string, message: string): never {

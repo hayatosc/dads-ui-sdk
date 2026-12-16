@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { isAbsolute, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import manifest from '../package.json' with { type: 'json' };
 import {
   parseRegistryIndex,
@@ -62,12 +63,24 @@ async function readJson(path: string): Promise<unknown> {
   }
 }
 
-export function registryClient(base: string, framework: Framework, cwd: string): RegistryClient {
+function loader(base: string, framework: Framework, cwd: string) {
   const root = base.replace(/\/+$/, '');
-  const load = /^https?:\/\//.test(root)
-    ? (file: string) => fetchJson(`${root}/${framework}/${file}`)
-    : (file: string) =>
-        readJson(resolve(isAbsolute(root) ? root : resolve(cwd, root), framework, file));
+  // A scheme needs two letters, so a Windows drive path such as C:\r stays a path.
+  const scheme = /^([a-z][a-z\d+.-]+):/iu.exec(root)?.[1]?.toLowerCase();
+  if (scheme === 'http' || scheme === 'https')
+    return (file: string) => fetchJson(`${root}/${framework}/${file}`);
+  if (scheme === 'file') {
+    const dir = fileURLToPath(root);
+    return (file: string) => readJson(resolve(dir, framework, file));
+  }
+  if (scheme !== undefined)
+    throw new Error(`Unsupported registry URL ${base}; use https://, http:// or a directory`);
+  return (file: string) =>
+    readJson(resolve(isAbsolute(root) ? root : resolve(cwd, root), framework, file));
+}
+
+export function registryClient(base: string, framework: Framework, cwd: string): RegistryClient {
+  const load = loader(base, framework, cwd);
   let index: Promise<RegistryIndex> | undefined;
   const items = new Map<string, Promise<RegistryItem>>();
   return {

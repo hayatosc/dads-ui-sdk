@@ -31,6 +31,8 @@ export function PageNavigation({
   ...action
 }: PageNavigationProps) {
   if (pageCount <= 1) return null;
+  // The SDK clamps navigation to the range, so the counter must show the same page.
+  const current = Math.min(Math.max(page, 1), pageCount);
   const renderControl = (direction: 'prev' | 'next') => {
     const previous = direction === 'prev';
     const Control = previous ? PaginationPrevious : PaginationNext;
@@ -71,14 +73,14 @@ export function PageNavigation({
       {...action}
       aria-label={label}
       pageCount={pageCount}
-      page={page}
+      page={current}
       className={cn(styles.root, className)}
     >
-      {page > 1 && renderControl('prev')}
+      {current > 1 && renderControl('prev')}
       <span className={styles.counter} aria-live="polite" aria-atomic="true">
-        {formatPageNumber(page)} / {formatPageNumber(pageCount)}
+        {formatPageNumber(current)} / {formatPageNumber(pageCount)}
       </span>
-      {page < pageCount && renderControl('next')}
+      {current < pageCount && renderControl('next')}
     </Pagination>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@dads-ui/styles/dads-cn';
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode, RefObject } from 'react';
 import { styles, parts } from '@dads-ui/styles/modal-dialog';
 import '@dads-ui/styles/theme.css';
@@ -24,13 +24,15 @@ export function NativeModal({
   ...props
 }: NativeModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  // A dialog form or the browser can close it natively; an owner that keeps it open reopens it.
+  const [nativeCloses, setNativeCloses] = useState(0);
   useLayoutEffect(() => {
     const dialog = ref.current;
     if (!open || !dialog) return;
     dialog.showModal();
     initialFocus?.current?.focus();
     return () => dialog.close();
-  }, [open, initialFocus]);
+  }, [open, initialFocus, nativeCloses]);
   return (
     <dialog
       {...props}
@@ -42,8 +44,10 @@ export function NativeModal({
         onOpenChange(false);
       }}
       onClose={(event) => {
-        if (event.target === event.currentTarget && open && !event.currentTarget.open)
+        if (event.target === event.currentTarget && open && !event.currentTarget.open) {
+          setNativeCloses((count) => count + 1);
           onOpenChange(false);
+        }
       }}
     />
   );

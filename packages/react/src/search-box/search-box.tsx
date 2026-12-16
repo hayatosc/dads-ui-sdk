@@ -77,6 +77,8 @@ export function SearchBox({
         errorText={errorText}
         id={query.id}
         required={query.required}
+        disabled={query.disabled}
+        readOnly={query.readOnly}
         aria-describedby={query['aria-describedby']}
         aria-invalid={query['aria-invalid']}
       >

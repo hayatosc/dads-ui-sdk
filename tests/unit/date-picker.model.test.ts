@@ -9,6 +9,7 @@ import {
   calendarHeadingMonth,
   calendarHeadingYear,
   calendarLabels,
+  dateFieldsMonth,
   datePickerAvailability,
   datePickerCalendarLabels,
   calendarMonthInBounds,
@@ -125,4 +126,12 @@ await test('calendar controls and the field-specific popup retain their visible 
 await test('calendar year labels include the Japanese era on January 1', () => {
   assert.equal(calendarYearLabel(2019), '2019年(平成31年)');
   assert.equal(calendarYearLabel(2020), '2020年(令和2年)');
+});
+
+await test('full-width digits from a Japanese IME are read as the same date', () => {
+  assert.deepEqual(validateDate({ year: '２０２６', month: '１', day: '９' }, true), {
+    value: '2026-01-09',
+    problem: '',
+  });
+  assert.equal(dateFieldsMonth({ year: '２０２６', month: '１２', day: '' }), '2026-12');
 });

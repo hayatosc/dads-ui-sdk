@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 import SwitchExample from '../../apps/docs/src/examples/react/switch';
+import { Switch } from '@dads-ui/react/switch';
 import FormValidityFixture from '../fixtures/browser/form-validity-fixture';
 import SwitchFixture from '../fixtures/browser/switch.fixture';
 
@@ -83,7 +84,7 @@ test('a locked unchecked preference remains off without blocking submission', as
 test('a disabled preference stays on but only its read-only peer is focusable and successful', async () => {
   const screen = await render(<SwitchFixture />);
   const form = nativeForm(screen.container);
-  const disabled = screen.getByRole('switch', { name: '自動更新' });
+  const disabled = screen.getByRole('switch', { name: '自動更新 無効' });
   const readOnly = screen.getByRole('switch', { name: '通知 編集不可' });
   await expect.element(disabled).toBeDisabled();
   await expect.element(disabled).toBeChecked();
@@ -95,4 +96,9 @@ test('a disabled preference stays on but only its read-only peer is focusable an
   await disabled.click({ force: true });
   await expect.element(disabled).toBeChecked();
   expect([...new FormData(form).keys()]).toEqual(['notifications']);
+});
+
+test('a disabled Switch says so in its label, like the other DADS fields', async () => {
+  const screen = await render(<Switch label="通知" disabled />);
+  await expect.element(screen.getByRole('switch')).toHaveAccessibleName('通知 無効');
 });

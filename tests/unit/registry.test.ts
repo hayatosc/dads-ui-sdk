@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, join, posix } from 'node:path';
@@ -500,9 +509,9 @@ await test('InputText gets its own copy of the field parts it uses in both regis
       ),
     );
     assert.equal(
-      fileOf(input, 'field-parts.text-edit.ts'),
+      fileOf(input, 'field-parts.text-model.ts'),
       index.framework === 'vue'
-        ? text('packages/vue/src/field-parts/field-parts.text-edit.ts')
+        ? text('packages/vue/src/field-parts/field-parts.text-model.ts')
         : undefined,
     );
   }
@@ -538,13 +547,13 @@ await test('Vue Select installs its native adapter with private field chevron an
     text('packages/vue/src/field-parts/field-parts.reset.ts'),
   );
   assert.equal(
-    fileOf(input, 'field-parts.text-reset.ts'),
-    text('packages/vue/src/field-parts/field-parts.text-reset.ts'),
+    fileOf(input, 'field-parts.text-model.ts'),
+    text('packages/vue/src/field-parts/field-parts.text-model.ts'),
   );
   for (const [item, adapterPath, helper] of [
     [select, 'Select.vue', './field-parts.reset'],
-    [input, 'InputText.vue', './field-parts.text-reset'],
-    [search, 'SearchBox.vue', './field-parts.text-reset'],
+    [input, 'InputText.vue', './field-parts.text-model'],
+    [search, 'SearchBox.vue', './field-parts.text-model'],
   ] as const) {
     const adapter = fileOf(item, adapterPath);
     const fieldIndex = fileOf(item, 'field-parts.ts');
@@ -552,7 +561,7 @@ await test('Vue Select installs its native adapter with private field chevron an
     assert.ok(sourceImports(adapterPath, adapter).some(({ name }) => name === './field-parts'));
     assert.ok(sourceImports('field-parts.ts', fieldIndex).some(({ name }) => name === helper));
   }
-  for (const privateModule of ['./field-parts.reset', './field-parts.text-reset']) {
+  for (const privateModule of ['./field-parts.reset', './field-parts.text-model']) {
     assert.ok(
       react.items.every(({ files }) =>
         files.every(({ path }) => !path.endsWith(`${privateModule.slice(2)}.ts`)),
@@ -632,11 +641,11 @@ await test('Vue SearchBox installs its native scope and icon with its own field 
   assert.ok(sourceImports('SearchBox.vue', adapter).some(({ name }) => name === './field-parts'));
   assert.match(
     fileOf(searchBox, 'field-parts.ts') ?? '',
-    /export \* from '\.\/field-parts\.text-edit';/,
+    /export \* from '\.\/field-parts\.text-model';/,
   );
   assert.equal(
-    fileOf(searchBox, 'field-parts.text-edit.ts'),
-    text('packages/vue/src/field-parts/field-parts.text-edit.ts'),
+    fileOf(searchBox, 'field-parts.text-model.ts'),
+    text('packages/vue/src/field-parts/field-parts.text-model.ts'),
   );
 });
 
@@ -1233,7 +1242,12 @@ await test('bundling keeps only the shared declarations an item uses and pastes 
   assert.ok(reactButton && vueButton);
 
   const recipe = fileOf(reactButton, 'button.styles.ts') ?? '';
-  assert.match(recipe, /import \{ createCn \} from 'cn\/config';/);
+  // The shared cn configuration is pasted in; only the cn package stays an import.
+  assert.deepEqual(
+    sourceImports('button.styles.ts', recipe).map(({ name }) => name),
+    ['cn/config'],
+  );
+  assert.match(recipe, /\bcreateCn\b/);
   assert.match(recipe, /const focusHalo = cn\(/);
   assert.doesNotMatch(recipe, /choiceValidity|from '\.\/dads-cn'|from '\.\/presets\.styles'/);
   assert.match(fileOf(reactButton, 'button.tsx') ?? '', /^function isAriaDisabled\(/m);
@@ -1254,4 +1268,21 @@ await test('bundling keeps only the shared declarations an item uses and pastes 
     ([, name]) => name,
   );
   assert.deepEqual(exported, ['typedAttrs']);
+});
+
+await test('writing the registry to a directory removes item JSON it no longer builds', () => {
+  const out = mkdtempSync(join(tmpdir(), 'dads-registry-out-'));
+  try {
+    mkdirSync(join(out, 'react'));
+    writeFileSync(join(out, 'react/removed-item.json'), '{}');
+    writeFileSync(join(out, 'react/notes.txt'), 'kept');
+    const run = spawnSync(process.execPath, ['scripts/registry.ts', out], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(existsSync(join(out, 'react/removed-item.json')), false);
+    assert.ok(existsSync(join(out, 'react/notes.txt')));
+    assert.ok(existsSync(join(out, 'react/button.json')));
+    assert.ok(existsSync(join(out, 'vue/registry.json')));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });

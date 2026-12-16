@@ -36,8 +36,8 @@
     "eslint-plugin-better-tailwindcss": "4.11.0"
   },
   "peerDependencies": {
-    "oxlint": "1.95.0",
-    "tailwindcss": "4.3.5"
+    "oxlint": "^1.95.0",
+    "tailwindcss": "^4.1.17"
   },
   "publishConfig": {
     "access": "public",

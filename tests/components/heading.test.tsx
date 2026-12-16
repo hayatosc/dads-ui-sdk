@@ -38,3 +38,16 @@ test('changing the decoration preserves the requested heading rank', async () =>
   );
   await expect.element(heading).toHaveStyle({ borderBottomWidth: '4px' });
 });
+
+test('a false shoulder or icon renders the plain heading', async () => {
+  const draft = false as boolean;
+  const screen = await render(
+    <Heading level="h2" shoulder={draft && '第1章'} icon={draft && <svg />}>
+      概要
+    </Heading>,
+  );
+  const heading = screen.getByRole('heading', { name: '概要' });
+  await expect.element(heading).toBeVisible();
+  expect(screen.container.querySelector('hgroup')).toBeNull();
+  expect(heading.element().querySelector('[aria-hidden]')).toBeNull();
+});

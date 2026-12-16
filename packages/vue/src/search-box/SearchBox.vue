@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { cn } from '@dads-ui/styles/dads-cn';
-import { normalizeClass, shallowRef, useId, useTemplateRef } from 'vue';
+import { mergeProps, normalizeClass, useId, useTemplateRef } from 'vue';
 import type { FormHTMLAttributes, InputHTMLAttributes } from 'vue';
 import { styles } from '@dads-ui/styles/search-box';
 import { Button } from '../button';
 import { FieldParts } from '../field-parts';
-import { useNativeTextEdit } from '../field-parts';
-import { useTextFieldReset } from '../field-parts';
+import { useTextModel } from '../field-parts';
 import SearchBoxIcon from './SearchBoxIcon.vue';
 import SearchBoxScope from './SearchBoxScope.vue';
 import type { SearchBoxScopeProps, SearchBoxScopeSlotProps } from './SearchBoxScope.vue';
@@ -16,7 +15,7 @@ interface SearchBoxProps {
   label: string;
   supportText?: string | undefined;
   errorText?: string | undefined;
-  blockSize?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
   modelValue?: string | undefined;
   modelModifiers?: { trim?: boolean } | undefined;
   'onUpdate:modelValue'?: ((value: string) => void) | undefined;
@@ -33,7 +32,7 @@ interface SearchBoxProps {
 defineOptions({ inheritAttrs: false });
 const Attrs = typedAttrs<Omit<FormHTMLAttributes, keyof SearchBoxProps | 'role'>>();
 const props = withDefaults(defineProps<SearchBoxProps>(), {
-  blockSize: 'lg',
+  size: 'lg',
   detailLabel: '詳細検索',
   submitLabel: '検索',
   resetLabel: '検索条件をクリア',
@@ -49,59 +48,14 @@ defineSlots<{
   detail?: () => unknown;
 }>();
 
-const localQuery = shallowRef<string>();
 const input = useTemplateRef<HTMLInputElement>('input');
 defineExpose({ input });
 
-function getQueryValue(): string | undefined {
-  return (controlled.value ? props.modelValue : localQuery.value) ?? props.defaultValue;
-}
-
-const { controlled, vNativeTextEdit } = useNativeTextEdit({
-  value: getQueryValue,
+const { controlled, listeners, serverValue } = useTextModel(input, {
+  value: () => props.modelValue,
   trim: () => props.modelModifiers?.trim,
-  trimUncontrolledOnChange: true,
-  restoreUncontrolledValue: true,
-  shouldSyncUncontrolledValueOnChange: () => localQuery.value === undefined,
-  update: (query) => updateModel(query),
-  beforeReconcile: () => captureReset(),
+  update: (query) => emit('update:modelValue', query),
 });
-const { captureReset, updateModel } = useTextFieldReset(input, {
-  read: () => getQueryValue() ?? '',
-  write(query) {
-    if (!controlled.value) localQuery.value = query;
-    emit('update:modelValue', query);
-  },
-  normalize: (value) => (props.modelModifiers?.trim ? value.trim() : value),
-});
-
-const hydratingQueries = new WeakSet<HTMLInputElement>();
-const vQueryModel: typeof vNativeTextEdit = {
-  ...vNativeTextEdit,
-  getSSRProps({ value }) {
-    return { value: value ?? '' };
-  },
-  created(...args) {
-    const [field] = args;
-    // Vue calls created before insertion on CSR and on the existing node in hydration.
-    if (field.parentNode) hydratingQueries.add(field);
-    vNativeTextEdit.created?.(...args);
-  },
-  mounted(...args) {
-    vNativeTextEdit.mounted?.(...args);
-    const [field, { value }] = args;
-    if (hydratingQueries.delete(field)) {
-      // Native Vue v-model initializes a search input without proposing its pre-mount draft.
-      const query = value ?? '';
-      if (field.value !== query) field.value = query;
-    }
-  },
-  beforeUpdate(...args) {
-    // FieldParts can patch the input without patching SearchBox itself.
-    captureReset();
-    vNativeTextEdit.beforeUpdate?.(...args);
-  },
-};
 </script>
 
 <template>
@@ -124,7 +78,7 @@ const vQueryModel: typeof vNativeTextEdit = {
       >
         <template v-if="$slots.label" #label><slot name="label" /></template>
         <template #default="control">
-          <div :class="styles.root" v-bind="{ 'data-size': blockSize }">
+          <div :class="styles.root" v-bind="{ 'data-size': size }">
             <div :class="styles.fields">
               <SearchBoxScope v-if="scope && $slots.scope" v-bind="scope" v-slot="selection">
                 <slot name="scope" v-bind="selection" />
@@ -133,11 +87,13 @@ const vQueryModel: typeof vNativeTextEdit = {
                 <SearchBoxIcon />
                 <input
                   ref="input"
-                  v-bind="{ ...query, ...control }"
-                  :name="query?.name ?? 'q'"
-                  type="search"
-                  :value.attr="defaultValue"
-                  v-query-model="getQueryValue()"
+                  v-bind="
+                    mergeProps(query ?? {}, control, listeners, {
+                      name: query?.name ?? 'q',
+                      type: 'search',
+                      ...(controlled ? serverValue() : { '^value': defaultValue }),
+                    })
+                  "
                 />
               </div>
             </div>
@@ -158,14 +114,14 @@ const vQueryModel: typeof vNativeTextEdit = {
               </summary>
               <div :class="styles.detailContent"><slot name="detail" /></div>
               <div :class="styles.detailActions">
-                <Button type="submit" :size="blockSize">
+                <Button type="submit" :size="size">
                   <SearchBoxIcon />
                   {{ submitLabel }}
                 </Button>
                 <Button type="reset" variant="text" size="sm">{{ resetLabel }}</Button>
               </div>
             </details>
-            <Button type="submit" :size="blockSize">{{ submitLabel }}</Button>
+            <Button type="submit" :size="size">{{ submitLabel }}</Button>
           </div>
         </template>
       </FieldParts>

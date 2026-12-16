@@ -1,10 +1,15 @@
+import { Button } from '@dads-ui/react/button';
 import { MenuList, MenuListButton } from '@dads-ui/react/menu-list';
 import { ModalDialog } from '@dads-ui/react/modal-dialog';
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { SearchBox } from '@dads-ui/react/search-box';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getSearchEntries, type SearchIndexEntry } from '../lib/docs-data';
+import { getSearchEntries } from '../lib/docs-data';
+import { createRetryingLoader, filterSearchEntries, type SearchIndexEntry } from '../lib/search';
+
+// Shared by every mount: a loaded index is fetched once, a failed one again on the next open.
+const loadSearchEntries = createRetryingLoader(() => getSearchEntries());
 
 export interface SearchDialogProps {
   open: boolean;
@@ -14,7 +19,7 @@ export interface SearchDialogProps {
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [entries, setEntries] = useState<SearchIndexEntry[]>([]);
   const [query, setQuery] = useState('');
-  const [loaded, setLoaded] = useState(false);
+  const [index, setIndex] = useState<'loading' | 'loaded' | 'failed'>('loading');
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
@@ -35,32 +40,36 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onOpenChange]);
 
+  function loadIndex() {
+    loadSearchEntries().then(
+      (data) => {
+        setEntries(data);
+        setIndex('loaded');
+      },
+      () => setIndex('failed'),
+    );
+  }
+
   useEffect(() => {
     if (!open) return;
     const raf = window.requestAnimationFrame(() => inputRef.current?.focus());
-    if (!loaded) {
-      getSearchEntries()
-        .then((data) => {
-          setEntries(data);
-          setLoaded(true);
-        })
-        .catch(() => setLoaded(true));
-    }
-    return () => window.cancelAnimationFrame(raf);
-  }, [open, loaded]);
+    let current = true;
+    // Opening again after a failure tries again; a loaded index resolves from the cache.
+    loadSearchEntries().then(
+      (data) => {
+        if (!current) return;
+        setEntries(data);
+        setIndex('loaded');
+      },
+      () => current && setIndex('failed'),
+    );
+    return () => {
+      current = false;
+      window.cancelAnimationFrame(raf);
+    };
+  }, [open]);
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return entries.slice(0, 12);
-    return entries
-      .filter((entry) => {
-        const haystack = [entry.title, entry.category, entry.description, ...entry.keywords]
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(q);
-      })
-      .slice(0, 20);
-  }, [entries, query]);
+  const results = useMemo(() => filterSearchEntries(entries, query), [entries, query]);
 
   function selectResult(url: string) {
     handleOpenChange(false);
@@ -101,8 +110,24 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         />
 
         <p role="status" className="m-0 font-mono text-sm text-solid-gray-600">
-          {loaded ? `${results.length} 件表示` : '検索インデックスを読み込み中…'}
+          {index === 'loaded'
+            ? `${results.length} 件表示`
+            : index === 'failed'
+              ? '検索インデックスを読み込めませんでした。'
+              : '検索インデックスを読み込み中…'}
         </p>
+        {index === 'failed' && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setIndex('loading');
+              loadIndex();
+            }}
+          >
+            再試行
+          </Button>
+        )}
 
         {results.length > 0 ? (
           <MenuList className="max-h-80 divide-y divide-solid-gray-420 overflow-y-auto rounded-6 border border-solid-gray-420">
@@ -125,7 +150,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             ))}
           </MenuList>
         ) : (
-          loaded && (
+          index === 'loaded' && (
             <NoticeBlock color="gray" variant="border-rounded">
               <p className="m-0 text-sm text-solid-gray-700">
                 一致するページが見つかりませんでした。コンポーネント名や英語 ID で試してください。

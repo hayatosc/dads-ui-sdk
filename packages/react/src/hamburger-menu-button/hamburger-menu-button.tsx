@@ -1,3 +1,5 @@
+'use client';
+
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { cn } from '@dads-ui/styles/dads-cn';
 import type { ComponentProps } from 'react';

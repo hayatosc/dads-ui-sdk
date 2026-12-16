@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+import {
+  componentRestrictions,
+  foundationsRestrictions,
+  restrictions,
+} from '@dads-ui/oxlint-config';
 
 await test(
   'an app extending @dads-ui/oxlint-config gets Foundations rules outside its DADS components and the DADS type inside them',
@@ -79,3 +84,58 @@ export default defineConfig({
     }
   },
 );
+
+await test('class restrictions match any letter case without (?i:) groups', () => {
+  // Node 24 compiles `(?i:…)` but then misses `#FFF`; Bun and Node 26 hide the bug.
+  for (const list of [restrictions, componentRestrictions, foundationsRestrictions])
+    for (const { pattern } of list) assert.ok(!pattern.includes('(?i:'), pattern);
+  const restricted = (name: string) =>
+    restrictions.some(({ pattern }) => new RegExp(pattern).test(name));
+  for (const name of [
+    'bg-[#FFF]',
+    'bg-[#AbCdEf]',
+    'text-[Red]',
+    '[Transition:all]',
+    'transition-[ALL]',
+    '[Font-Weight:700]',
+  ])
+    assert.ok(restricted(name), name);
+  assert.ok(!restricted('bg-key-900'));
+  assert.ok(!restricted('[font-family:inherit]'));
+});
+
+await test('the published config accepts any compatible oxlint and Tailwind 4', () => {
+  // npm refuses to install next to a different patch release when a peer is pinned exactly.
+  const manifest: unknown = JSON.parse(readFileSync('packages/oxlint-config/package.json', 'utf8'));
+  assert.ok(typeof manifest === 'object' && manifest !== null && 'peerDependencies' in manifest);
+  const peers = manifest.peerDependencies;
+  assert.ok(typeof peers === 'object' && peers !== null);
+  for (const [name, range] of Object.entries(peers)) {
+    assert.match(String(range), /^\^\d/, name);
+  }
+  assert.ok('tailwindcss' in peers && String(peers.tailwindcss).startsWith('^4.'));
+});
+
+await test('the palette and color-variable rules cover every Tailwind color utility', () => {
+  const restricted = (name: string) =>
+    restrictions.some(({ pattern }) => new RegExp(pattern).test(name));
+  for (const utility of ['ring-offset', 'inset-ring', 'drop-shadow', 'text-shadow']) {
+    assert.ok(restricted(`${utility}-slate-500`), `${utility} palette`);
+    assert.ok(restricted(`hover:${utility}-blue-950`), `${utility} 950`);
+    assert.ok(restricted(`${utility}-(--color-key-900)`), `${utility} variable`);
+    assert.ok(!restricted(`${utility}-key-900`), `${utility} DADS color`);
+  }
+});
+
+await test('equivalent spellings of DADS sizes, line heights and elevations are restricted', () => {
+  const message = (name: string) =>
+    restrictions.find(({ pattern }) => new RegExp(pattern).test(name))?.message ?? '';
+  for (const name of ['text-[.875rem]', 'text-[0.8750rem]', 'text-[1.0rem]', 'text-[01rem]/7'])
+    assert.match(message(name), /text styles/u, name);
+  for (const name of ['leading-[1.50]', 'leading-[1.0]', 'text-xs/[1.750]', 'leading-[01.2]'])
+    assert.match(message(name), /line heights/u, name);
+  for (const name of ['shadow-[var(--elevation-1)]', 'hover:shadow-(--elevation-3)'])
+    assert.match(message(name), /elevation scale/u, name);
+  for (const name of ['text-[0.9rem]', 'leading-[1.55]', 'leading-[11.2]', 'text-[10.875rem]'])
+    assert.equal(message(name), '', name);
+});

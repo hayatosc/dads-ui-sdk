@@ -14,6 +14,8 @@ export default defineConfig({
       'react/jsx-runtime',
       'react-dom',
       'react-dom/client',
+      'react-dom/server.browser',
+      'axe-core',
       'vue',
       'vue/server-renderer',
       'vitest-browser-react',
