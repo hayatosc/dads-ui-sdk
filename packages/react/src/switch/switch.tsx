@@ -31,6 +31,7 @@ export function Switch({
       errorText={errorText}
       id={props.id}
       required={editableRequired}
+      disabled={props.disabled}
       readOnly={props.readOnly}
       aria-invalid={props['aria-invalid']}
       aria-describedby={props['aria-describedby']}

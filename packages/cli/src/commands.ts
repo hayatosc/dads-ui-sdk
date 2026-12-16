@@ -86,7 +86,7 @@ const addCommand = define({
     overwrite: {
       type: 'boolean',
       short: 'o',
-      description: 'Replace edited files of the requested components without asking',
+      description: 'Replace edited files of the components and their dependencies without asking',
     },
     'dry-run': {
       type: 'boolean',

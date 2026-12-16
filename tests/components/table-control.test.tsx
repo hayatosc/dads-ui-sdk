@@ -1,3 +1,5 @@
+import { TableControlPagination } from '@dads-ui/react/table-control';
+import { useState } from 'react';
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -66,4 +68,31 @@ test('submitted keywords filter all rows; reset recovers an empty search', async
   await expect.element(search).toHaveValue('');
   await expect.element(screen.getByRole('status')).toHaveTextContent('6 件');
   await expect.element(table.getByRole('cell', { name: '納税証明書' })).toBeVisible();
+});
+
+test('a page beyond a shrunk page count moves the owner back into range', async () => {
+  const pages: number[] = [];
+  function Owner({ pageCount }: { pageCount: number }) {
+    const [page, setPage] = useState(5);
+    return (
+      <TableControlPagination
+        page={page}
+        pageCount={pageCount}
+        onPageChange={(next) => {
+          pages.push(next);
+          setPage(next);
+        }}
+      />
+    );
+  }
+  const screen = await render(<Owner pageCount={3} />);
+  const status = screen.getByRole('navigation', { name: '一覧のページ' });
+  await expect.element(status).toHaveTextContent('3 / 3');
+  expect(pages).toEqual([3]);
+  await screen.getByRole('button', { name: '前のページ' }).click();
+  await expect.element(status).toHaveTextContent('2 / 3');
+  // An empty result keeps the owner's page; there is nothing to move back to.
+  await screen.rerender(<Owner pageCount={0} />);
+  await expect.element(status).toHaveTextContent('0 / 0');
+  expect(pages).toEqual([3, 2]);
 });

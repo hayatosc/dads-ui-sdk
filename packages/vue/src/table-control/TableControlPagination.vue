@@ -16,12 +16,13 @@ const props = withDefaults(
 // The model is one-based, even when there are no results to display.
 const page = defineModel<number>('page', { required: true });
 
-// The SDK clamps the rendered page without updating the owner when the count changes.
+// The SDK clamps the rendered page without updating the owner, so move the owner's page too.
 watch(
-  () => props.pageCount,
-  (pageCount) => {
-    if (pageCount > 0 && page.value > pageCount) page.value = pageCount;
+  [page, () => props.pageCount],
+  ([current, pageCount]) => {
+    if (pageCount > 0 && current > pageCount) page.value = pageCount;
   },
+  { immediate: true },
 );
 </script>
 

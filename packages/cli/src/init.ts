@@ -5,10 +5,12 @@ import {
   configFile,
   defaultComponentsDir,
   defaultRegistry,
+  parseConfig,
   readConfig,
   writeConfig,
   type DadsConfig,
 } from './config.ts';
+import { readManifest, writeManifest } from './manifest.ts';
 import { resolveCommand } from 'package-manager-detector';
 import { detectPackageManager, installPackages, missingPackages } from './package-manager.ts';
 import type { Framework } from './schema.ts';
@@ -41,15 +43,6 @@ const cssCandidates = [
 const cascadeLayers = '@layer ui-sdk, theme, base, components, utilities;';
 const tailwindImport = /^@import\s+(?:url\()?['"]tailwindcss['"]\)?[^;]*;\s*$/m;
 
-function readManifest(cwd: string): Record<string, unknown> {
-  const path = join(cwd, 'package.json');
-  if (!existsSync(path)) throw new Error('package.json not found; run dads in your app root');
-  const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'));
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed))
-    throw new Error('package.json must contain an object');
-  return { ...parsed };
-}
-
 function listedPackages(manifest: Record<string, unknown>) {
   const names = new Set<string>();
   for (const field of ['dependencies', 'devDependencies', 'peerDependencies']) {
@@ -61,7 +54,7 @@ function listedPackages(manifest: Record<string, unknown>) {
 }
 
 export function detectFramework(cwd: string): Framework {
-  const names = listedPackages(readManifest(cwd));
+  const names = listedPackages(readManifest(cwd).data);
   const found = (['react', 'vue'] as const).filter((name) => names.has(name));
   if (found.length === 1 && found[0]) return found[0];
   throw new Error('Could not tell React from Vue in package.json; pass --framework react|vue');
@@ -119,6 +112,10 @@ ${indent(test, 4)}
 `;
 }
 
+// Vitest's own lookup order; a vitest.config of any of these takes precedence over vite.config.
+const configFiles = (name: string) =>
+  ['.ts', '.mts', '.cts', '.js', '.mjs', '.cjs'].map((extension) => `${name}${extension}`);
+
 const oxlintConfigs = [
   'oxlint.config.ts',
   'oxlint.config.mts',
@@ -168,11 +165,12 @@ export async function init({
     previous = previousConfig(cwd);
   }
   if (css !== undefined && !existsSync(join(cwd, css))) throw new Error(`${css} does not exist`);
-  const config: DadsConfig = {
+  // Validate before writing anything, so a bad --components cannot leave files behind.
+  const config = parseConfig({
     framework: framework ?? previous?.framework ?? detectFramework(cwd),
     registry: registry ?? previous?.registry ?? defaultRegistry,
     components: components ?? previous?.components ?? defaultComponentsDir,
-  };
+  });
 
   const copied = await copyItems({
     cwd,
@@ -182,15 +180,26 @@ export async function init({
     log,
   });
 
+  // A forced init into another directory updates only what an earlier init wrote unchanged.
+  const moved =
+    previous && previous.components !== config.components ? previous.components : undefined;
   const stylesheet = css ?? cssCandidates.find((path) => existsSync(join(cwd, path)));
-  const theme = posix(join(config.components, 'dads-theme', 'dads-theme.css'));
+  const themeOf = (dir: string) => posix(join(dir, 'dads-theme', 'dads-theme.css'));
+  const theme = themeOf(config.components);
   if (stylesheet) {
     const path = join(cwd, stylesheet);
-    let specifier = posix(relative(dirname(path), join(cwd, theme)));
-    if (!specifier.startsWith('.')) specifier = `./${specifier}`;
-    const current = readFileSync(path, 'utf8');
-    const wired = wireStylesheet(current, `@import '${specifier}';`);
-    if (wired === current) log(`${stylesheet} already imports the DADS theme.`);
+    const themeImport = (dir: string) => {
+      const specifier = posix(relative(dirname(path), join(cwd, themeOf(dir))));
+      return `@import '${specifier.startsWith('.') ? specifier : `./${specifier}`}';`;
+    };
+    let current = readFileSync(path, 'utf8');
+    const original = current;
+    if (moved) current = current.replace(themeImport(moved), themeImport(config.components));
+    const wired = wireStylesheet(current, themeImport(config.components));
+    if (wired !== undefined && wired !== original && wired === current) {
+      writeFileSync(path, wired);
+      log(`Moved the DADS theme import in ${stylesheet}.`);
+    } else if (wired === original) log(`${stylesheet} already imports the DADS theme.`);
     else if (wired) {
       writeFileSync(path, wired);
       log(`Imported the DADS theme in ${stylesheet}.`);
@@ -198,30 +207,44 @@ export async function init({
       log(`${stylesheet} has no \`@import 'tailwindcss';\`; import ${theme} after it yourself.`);
   } else log(`Import ${theme} after \`@import 'tailwindcss';\` in your global stylesheet.`);
 
-  const existingVitest = ['vitest.config.ts', 'vitest.config.mts', 'vitest.config.js'].find(
-    (file) => existsSync(join(cwd, file)),
-  );
-  const include = `${posix(config.components)}/**/*.test.{ts,tsx}`;
-  if (existingVitest) {
+  const existingVitest = configFiles('vitest.config').find((file) => existsSync(join(cwd, file)));
+  const includeOf = (dir: string) => `${posix(dir)}/**/*.test.{ts,tsx}`;
+  const include = includeOf(config.components);
+  const viteConfig = configFiles('vite.config').find((file) => existsSync(join(cwd, file)));
+  const ownVitest =
+    existingVitest === 'vitest.config.ts' &&
+    moved !== undefined &&
+    readFileSync(join(cwd, existingVitest), 'utf8') ===
+      vitestConfig(viteConfig, includeOf(moved), stylesheet);
+  if (ownVitest) {
+    writeFileSync(join(cwd, 'vitest.config.ts'), vitestConfig(viteConfig, include, stylesheet));
+    log(`Pointed vitest.config.ts at ${posix(config.components)}.`);
+  } else if (existingVitest) {
     log(
       `${existingVitest} exists; enable browser mode with Playwright and include '${include}'${
         stylesheet ? ` with setupFiles ['./${stylesheet}']` : ''
       }.`,
     );
   } else {
-    const viteConfig = [
-      'vite.config.ts',
-      'vite.config.mts',
-      'vite.config.js',
-      'vite.config.mjs',
-    ].find((file) => existsSync(join(cwd, file)));
     writeFileSync(join(cwd, 'vitest.config.ts'), vitestConfig(viteConfig, include, stylesheet));
     log('Wrote vitest.config.ts (browser mode, Chromium).');
   }
 
   const existingOxlint = oxlintConfigs.find((file) => existsSync(join(cwd, file)));
   let lintScript: string | undefined;
-  if (existingOxlint)
+  if (
+    existingOxlint === 'oxlint.config.ts' &&
+    moved !== undefined &&
+    stylesheet &&
+    readFileSync(join(cwd, existingOxlint), 'utf8') ===
+      oxlintConfig(posix(stylesheet), posix(moved))
+  ) {
+    writeFileSync(
+      join(cwd, 'oxlint.config.ts'),
+      oxlintConfig(posix(stylesheet), posix(config.components)),
+    );
+    log(`Pointed oxlint.config.ts at ${posix(config.components)}.`);
+  } else if (existingOxlint)
     log(
       `${existingOxlint} exists; extend it with dads() from @dads-ui/oxlint-config to lint classes against DADS.`,
     );
@@ -235,19 +258,20 @@ export async function init({
   } else log('Lint classes against DADS by extending dads() from @dads-ui/oxlint-config.');
 
   const manifest = readManifest(cwd);
-  const scripts =
-    typeof manifest.scripts === 'object' && manifest.scripts !== null
-      ? { ...manifest.scripts }
+  const scripts: Record<string, unknown> =
+    typeof manifest.data.scripts === 'object' && manifest.data.scripts !== null
+      ? { ...manifest.data.scripts }
       : {};
+  if (moved && scripts['test:dads'] === `vitest run ${posix(moved)}`) delete scripts['test:dads'];
   const added = Object.entries({
     'test:dads': `vitest run ${posix(config.components)}`,
     'lint:dads': lintScript,
   }).filter((entry): entry is [string, string] => entry[1] !== undefined && !(entry[0] in scripts));
   if (added.length) {
-    writeFileSync(
-      join(cwd, 'package.json'),
-      `${JSON.stringify({ ...manifest, scripts: { ...scripts, ...Object.fromEntries(added) } }, null, 2)}\n`,
-    );
+    writeManifest(cwd, {
+      ...manifest,
+      data: { ...manifest.data, scripts: { ...scripts, ...Object.fromEntries(added) } },
+    });
     log(
       `Added the ${added.map(([name]) => name).join(' and ')} script${added.length > 1 ? 's' : ''}.`,
     );

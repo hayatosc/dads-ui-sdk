@@ -22,22 +22,33 @@ const cssNamedColors = `
 `
   .trim()
   .split(/\s+/);
+// Spelled-out case classes instead of `(?i:…)` groups: Node 24 compiles those groups but misses
+// upper-case hex such as `#FFF`, and oxlint runs JS plugins on the user's Node.
+const anyCase = (text) => text.replace(/[a-z]/g, (letter) => `[${letter}${letter.toUpperCase()}]`);
+const hex = '[0-9a-fA-F]';
 const literalColorFunction =
   'rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|device-cmyk';
 const arbitraryValueStart = '(?:^|:)!?(?:[\\w-]+-[\\[(]|\\[[\\w-]+:)';
 const colorValueBoundary = '[_(:,/]';
 const colorValueEnd = '(?=!important|[_\\],)/]|$)';
-const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?i:(?:#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})|${cssNamedColors.join('|')})${colorValueEnd}|(?:${literalColorFunction})\\()`;
+const literalColor = `${arbitraryValueStart}(?:[^\\]]*?${colorValueBoundary})?(?:(?:#(?:${hex}{8}|${hex}{6}|${hex}{4}|${hex}{3})|${cssNamedColors.map(anyCase).join('|')})${colorValueEnd}|(?:${anyCase(literalColorFunction)})\\()`;
 
 // Values of the official DADS font sizes (rem) and line heights.
 const fontSizes = [14, 16, 17, 18, 20, 22, 24, 26, 28, 32, 36, 45, 48, 57, 64].map((px) => px / 16);
 const lineHeights = [1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.75];
-const alternatives = (values) => values.join('|').replaceAll('.', '\\.');
+// Every spelling of the same number: leading zeros, a bare fraction and trailing zeros.
+const alternatives = (values) =>
+  values
+    .map((value) => {
+      const [whole = '', fraction] = String(value).split('.');
+      return `0*${whole === '0' ? '' : whole}${fraction ? `\\.${fraction}0*` : '(?:\\.0*)?'}`;
+    })
+    .join('|');
 // Tailwind's palettes that DADS does not redefine, and the shade DADS does not have.
 const tailwindPalettes =
   '(?:slate|gray|zinc|neutral|stone|amber|emerald|teal|sky|indigo|violet|fuchsia|pink|rose)-|(?:red|orange|yellow|lime|green|cyan|blue|purple)-950';
 const colorUtility =
-  '(?:bg|text|border(?:-[xytrblse]|-b[se])?|divide|ring|outline|decoration|fill|stroke|accent|caret|placeholder|shadow|inset-shadow|from|via|to)';
+  '(?:bg|text|border(?:-[xytrblse]|-b[se])?|divide|ring|ring-offset|inset-ring|outline|decoration|fill|stroke|accent|caret|placeholder|shadow|inset-shadow|drop-shadow|text-shadow|from|via|to)';
 
 export const restrictions = [
   {
@@ -50,21 +61,19 @@ export const restrictions = [
     pattern: '(?:^|:)!?(?:\\[--|dark:)',
   },
   {
-    pattern: '(?:^|:)!?(?:transition-all!?$|\\[(?i:transition):)',
+    pattern: `(?:^|:)!?(?:transition-all!?$|\\[${anyCase('transition')}:)`,
   },
   {
-    pattern:
-      '(?:^|:)!?(?:transition-\\[|\\[(?i:transition-property):)_*(?i:initial|unset)_*(?:!important)?\\]!?$',
+    pattern: `(?:^|:)!?(?:transition-\\[|\\[${anyCase('transition-property')}:)_*(?:${anyCase('initial')}|${anyCase('unset')})_*(?:!important)?\\]!?$`,
   },
   {
-    pattern:
-      '(?:^|:)!?(?:transition-\\[|transition-\\(|\\[(?i:transition-property):)_*(?:[^\\]]*,_*)?(?i:all)(?=[_,!\\]\\)])',
+    pattern: `(?:^|:)!?(?:transition-\\[|transition-\\(|\\[${anyCase('transition-property')}:)_*(?:[^\\]]*,_*)?${anyCase('all')}(?=[_,!\\]\\)])`,
   },
   {
     pattern: '(?:^|:)!?font-(?:\\[(?!inherit\\])|\\()',
   },
   {
-    pattern: '(?:^|:)!?\\[(?i:font(?:-weight|-family)?):(?!inherit\\])',
+    pattern: `(?:^|:)!?\\[${anyCase('font')}(?:${anyCase('-weight')}|${anyCase('-family')})?:(?!inherit\\])`,
   },
   {
     pattern: '(?:^|:)!?animate-(?:bounce|ping|pulse|spin)!?$',
@@ -93,13 +102,18 @@ export const restrictions = [
   },
   {
     pattern:
-      '(?:^|:)!?(?:bg|text|border|divide|ring|outline|decoration|fill|stroke|accent|caret|placeholder|from|via|to|shadow)-(?:\\(--color-[\\w-]+\\)|\\[var\\(--color-[\\w-]+\\)\\])!?$',
+      '(?:^|:)!?(?:bg|text|border|divide|ring|ring-offset|inset-ring|outline|decoration|fill|stroke|accent|caret|placeholder|from|via|to|shadow|inset-shadow|drop-shadow|text-shadow)-(?:\\(--color-[\\w-]+\\)|\\[var\\(--color-[\\w-]+\\)\\])!?$',
     message:
       'Use the official DADS color utility (such as bg-key-800 or text-solid-gray-800) instead of a --color-* variable.',
   },
   {
     pattern: '(?:^|:)!?\\[box-shadow:var\\(--elevation-(\\d)\\)\\]!?$',
     message: 'Use shadow-$1 instead of [box-shadow:var(--elevation-$1)].',
+  },
+  {
+    pattern: '(?:^|:)!?shadow-(?:\\[var\\(--elevation-(\\d)\\)\\]|\\(--elevation-(\\d)\\))!?$',
+    message:
+      'Use the DADS elevation scale (shadow-1 to shadow-8) instead of an --elevation-* variable.',
   },
   {
     pattern:

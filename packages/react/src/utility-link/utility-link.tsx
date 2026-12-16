@@ -26,7 +26,8 @@ export function UtilityLink({
         </span>
       )}{' '}
       <span className={styles.label}>{children}</span>
-      {target === '_blank' && (
+      {/* The _blank keyword is ASCII case-insensitive. */}
+      {target?.toLowerCase() === '_blank' && (
         <>
           {' '}
           <svg

@@ -27,7 +27,11 @@ export default function BreadcrumbDemo() {
     <div className="space-y-8">
       <section className="space-y-3">
         <h2 className="text-base font-bold text-solid-gray-800">基本</h2>
-        <Breadcrumb ancestors={plainAncestors} current="住民票の写しの請求" />
+        <Breadcrumb
+          ancestors={plainAncestors}
+          current="住民票の写しの請求"
+          label="現在位置（基本）"
+        />
       </section>
 
       <section className="space-y-3">
@@ -42,7 +46,11 @@ export default function BreadcrumbDemo() {
 
       <section className="space-y-3">
         <h2 className="text-base font-bold text-solid-gray-800">ホームアイコン付き</h2>
-        <Breadcrumb ancestors={homeIconAncestors} current="住民票の写しの請求" />
+        <Breadcrumb
+          ancestors={homeIconAncestors}
+          current="住民票の写しの請求"
+          label="現在位置（ホームアイコン付き）"
+        />
       </section>
     </div>
   );

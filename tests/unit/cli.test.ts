@@ -5,12 +5,14 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { add } from '../../packages/cli/src/add';
 import { diff, unifiedDiff } from '../../packages/cli/src/diff';
@@ -18,6 +20,7 @@ import { list } from '../../packages/cli/src/list';
 import { runCli } from '../../packages/cli/src/commands';
 import { init, wireStylesheet } from '../../packages/cli/src/init';
 import { planInstall, writePlan } from '../../packages/cli/src/install';
+import { registryClient } from '../../packages/cli/src/registry-client';
 import { detectPackageManager, installCommand } from '../../packages/cli/src/package-manager';
 import { parseRegistryItem } from '../../packages/cli/src/schema';
 import { buildRegistry } from '../../scripts/registry';
@@ -130,6 +133,37 @@ await test('edited dependency files are kept when another component is added', a
   }
 });
 
+await test('confirming the listed files replaces only those, not edited dependency files', async () => {
+  const cwd = project('vue');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const theme = join(cwd, 'src/components/dads/dads-theme/dads-theme.css');
+    const button = join(cwd, 'src/components/dads/button/index.ts');
+    writeFileSync(theme, '/* customised */\n');
+    writeFileSync(button, '// edited\n');
+    let asked: readonly string[] = [];
+    const result = await add({
+      cwd,
+      names: ['button'],
+      install: false,
+      log: quiet,
+      confirmOverwrite: async (paths) => {
+        asked = paths;
+        return true;
+      },
+    });
+    assert.deepEqual(asked, ['src/components/dads/button/index.ts']);
+    assert.notEqual(readFileSync(button, 'utf8'), '// edited\n');
+    assert.equal(readFileSync(theme, 'utf8'), '/* customised */\n');
+    assert.deepEqual(
+      result.kept.map((file) => file.path),
+      ['src/components/dads/dads-theme/dads-theme.css'],
+    );
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
 await test('a failed write rolls back the files and directories it created', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'dads-rollback-'));
   try {
@@ -154,6 +188,64 @@ await test('a failed write rolls back the files and directories it created', () 
   }
 });
 
+await test('a CRLF checkout of unedited files is neither a diff nor a conflict', async () => {
+  const cwd = project('react');
+  try {
+    await add({ cwd, names: ['button'], install: false, log: quiet });
+    const file = join(cwd, 'src/components/dads/button/button.tsx');
+    writeFileSync(file, readFileSync(file, 'utf8').replaceAll('\n', '\r\n'));
+    const lines: string[] = [];
+    const results = await diff({ cwd, names: ['button'], log: (line) => lines.push(line) });
+    assert.deepEqual(results[0]?.changed, [], lines.join('\n'));
+    const again = await add({ cwd, names: ['button'], install: false, log: quiet });
+    assert.deepEqual(again.written, []);
+    const edited = unifiedDiff('x.ts', 'keep\r\nold\r\n', 'keep\nnew\n');
+    assert.doesNotMatch(edited, /^[-+]keep/mu);
+    assert.match(edited, /^-old$/mu);
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('init refuses a components directory outside the project before writing anything', async () => {
+  // The project sits inside a directory the test owns, so an escape would land where it can look.
+  const sandbox = mkdtempSync(join(tmpdir(), 'dads-sandbox-'));
+  try {
+    const outside = join(sandbox, 'outside');
+    mkdirSync(outside);
+    for (const components of [
+      outside,
+      '../escape',
+      'a/../../escape',
+      'C:\\dads',
+      'C:../escape',
+      'c:escape',
+      '.',
+    ]) {
+      const cwd = join(sandbox, 'app');
+      mkdirSync(cwd);
+      writeFileSync(
+        join(cwd, 'package.json'),
+        JSON.stringify({ name: 'app', dependencies: { react: '*' } }),
+      );
+      try {
+        await assert.rejects(
+          init({ cwd, framework: 'react', registry, components, install: false, log: quiet }),
+          /components must be a relative directory inside the project/u,
+          components,
+        );
+        assert.deepEqual(readdirSync(cwd), ['package.json'], components);
+      } finally {
+        rmSync(cwd, { recursive: true, force: true });
+      }
+      assert.deepEqual(readdirSync(sandbox), ['outside'], components);
+      assert.deepEqual(readdirSync(outside), [], components);
+    }
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true });
+  }
+});
+
 await test('registry items cannot write outside their item directory', () => {
   for (const path of ['../escape.ts', '/abs.ts', 'a/../../b.ts', 'a\\b.ts'])
     assert.throws(
@@ -172,6 +264,36 @@ await test('registry items cannot write outside their item directory', () => {
       /unsafe path/,
       path,
     );
+});
+
+await test('registry package specs must be exact name@semver pins', () => {
+  const item = (spec: string) =>
+    parseRegistryItem({
+      name: 'x',
+      framework: 'react',
+      kind: 'lib',
+      title: 'x',
+      description: 'x',
+      registryDependencies: [],
+      dependencies: [spec],
+      devDependencies: [],
+      files: [],
+    });
+  for (const spec of ['cn@0.5.2', '@ui-sdk/core@0.1.0-beta.17', 'a.b_c@1.2.3+build.5'])
+    assert.doesNotThrow(() => item(spec), spec);
+  for (const spec of [
+    'cn@1.0.0&calc',
+    'cn@1|whoami',
+    'cn@1.0.0;calc',
+    'cn@file:../evil',
+    'cn@npm:evil@1.0.0',
+    'cn@https://evil.test/e.tgz',
+    'cn@github:evil/evil',
+    'cn@^1.0.0',
+    'cn@latest',
+    'cn@1.0.0"',
+  ])
+    assert.throws(() => item(spec), /Invalid registry/, spec);
 });
 
 await test('init records the framework, installs the theme and wires the stylesheet and tests', async () => {
@@ -219,6 +341,66 @@ await test('init records the framework, installs the theme and wires the stylesh
     );
   } finally {
     rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('init finds every Vitest and Vite config extension Vitest itself loads', async () => {
+  for (const [file, expect] of [
+    ['vitest.config.mjs', undefined],
+    ['vitest.config.cjs', undefined],
+    ['vitest.config.cts', undefined],
+    ['vite.config.cjs', "import viteConfig from './vite.config.cjs';"],
+    ['vite.config.cts', "import viteConfig from './vite.config.cts';"],
+  ] as const) {
+    const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+    try {
+      writeFileSync(
+        join(cwd, 'package.json'),
+        JSON.stringify({ name: 'app', dependencies: { react: '*' } }),
+      );
+      writeFileSync(join(cwd, file), 'module.exports = {};\n');
+      const lines: string[] = [];
+      await init({ cwd, registry, install: false, log: (line) => lines.push(line) });
+      const written = join(cwd, 'vitest.config.ts');
+      if (expect === undefined) {
+        // A new vitest.config.ts would take precedence over the app's own config.
+        assert.equal(existsSync(written), false, file);
+        assert.ok(
+          lines.some((line) => line.startsWith(`${file} exists`)),
+          file,
+        );
+      } else assert.ok(readFileSync(written, 'utf8').includes(expect), file);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  }
+});
+
+await test('init keeps the package.json byte order mark, indentation and line endings', async () => {
+  for (const [label, before] of [
+    ['bom and tabs', '\uFEFF{\n\t"name": "app",\n\t"dependencies": {\n\t\t"react": "*"\n\t}\n}\n'],
+    [
+      'four spaces and CRLF',
+      '{\r\n    "name": "app",\r\n    "dependencies": {\r\n        "react": "*"\r\n    }\r\n}\r\n',
+    ],
+  ] as const) {
+    const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+    try {
+      writeFileSync(join(cwd, 'package.json'), before);
+      await init({ cwd, registry, install: false, log: quiet });
+      const after = readFileSync(join(cwd, 'package.json'), 'utf8');
+      const scripts = { 'test:dads': 'vitest run src/components/dads' };
+      const newline = before.includes('\r\n') ? '\r\n' : '\n';
+      const indent = before.includes('\t') ? '\t' : '    ';
+      const expected = `${before.startsWith('\uFEFF') ? '\uFEFF' : ''}${JSON.stringify(
+        { name: 'app', dependencies: { react: '*' }, scripts },
+        null,
+        indent,
+      ).replaceAll('\n', newline)}${newline}`;
+      assert.equal(after, expected, label);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   }
 });
 
@@ -277,6 +459,50 @@ await test('a forced init keeps dads.json values and the edited theme', async ()
     await init({ cwd, registry, force: true, install: false, log: quiet });
     assert.equal(JSON.parse(readFileSync(join(cwd, 'dads.json'), 'utf8')).components, 'src/ui');
     assert.equal(readFileSync(tokens, 'utf8'), ':root { --color-primitive-blue-900: #0017c1; }\n');
+  } finally {
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('a forced init into a new directory moves what init wrote and keeps what the app edited', async () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dads-init-'));
+  try {
+    writeFileSync(
+      join(cwd, 'package.json'),
+      JSON.stringify({ name: 'app', dependencies: { react: '*' } }),
+    );
+    mkdirSync(join(cwd, 'src'));
+    writeFileSync(join(cwd, 'src/index.css'), "@import 'tailwindcss';\n");
+    await init({ cwd, registry, install: false, log: quiet });
+    await init({ cwd, registry, components: 'src/ui', force: true, install: false, log: quiet });
+
+    const read = (path: string) => readFileSync(join(cwd, path), 'utf8');
+    assert.equal(
+      read('src/index.css'),
+      "@layer ui-sdk, theme, base, components, utilities;\n@import 'tailwindcss';\n@import './ui/dads-theme/dads-theme.css';\n",
+    );
+    assert.match(read('vitest.config.ts'), /include: \['src\/ui\/\*\*\/\*\.test\.\{ts,tsx\}'\]/u);
+    assert.doesNotMatch(read('vitest.config.ts'), /components\/dads/u);
+    assert.match(read('oxlint.config.ts'), /components: 'src\/ui'/u);
+    const manifest: unknown = JSON.parse(read('package.json'));
+    assert.deepEqual(manifest, {
+      name: 'app',
+      dependencies: { react: '*' },
+      scripts: { 'test:dads': 'vitest run src/ui', 'lint:dads': 'oxlint -c oxlint.config.ts' },
+    });
+
+    writeFileSync(join(cwd, 'vitest.config.ts'), `// edited\n${read('vitest.config.ts')}`);
+    const lines: string[] = [];
+    await init({
+      cwd,
+      registry,
+      components: 'src/dads',
+      force: true,
+      install: false,
+      log: (line) => lines.push(line),
+    });
+    assert.match(read('vitest.config.ts'), /^\/\/ edited\n/u);
+    assert.ok(lines.some((line) => line.includes("include 'src/dads/**/*.test.{ts,tsx}'")));
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
@@ -350,11 +576,26 @@ await test('remote registry failures name the URL and the cause', async () => {
     await assert.rejects(at('html'), /did not return JSON/);
     const result = await at('ok');
     assert.equal(result.items[0], 'button');
+    // URL schemes are case-insensitive.
+    const upper = await registryClient(`HTTP://127.0.0.1:${port}/ok`, 'react', cwd).index();
+    assert.equal(upper.framework, 'react');
     server.closeAllConnections();
     server.close();
     await assert.rejects(at('ok'), /Could not reach the registry/);
   } finally {
     server.close();
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});
+
+await test('a file: registry URL reads the directory and other schemes are refused', async () => {
+  const cwd = project('react');
+  try {
+    const index = await registryClient(pathToFileURL(registry).href, 'react', cwd).index();
+    assert.equal(index.framework, 'react');
+    for (const base of ['ftp://example.com/r', 'git+https://example.com/r'])
+      assert.throws(() => registryClient(base, 'react', cwd), /Unsupported registry URL/u, base);
+  } finally {
     rmSync(cwd, { recursive: true, force: true });
   }
 });
@@ -506,5 +747,29 @@ await test('unified diffs count hunk lines on both sides', () => {
       ' three',
       '+four',
     ].join('\n'),
+  );
+});
+
+await test('unified diffs show a missing final newline and an empty file', () => {
+  // planInstall reports these files as changed, so the diff must not come out empty.
+  assert.equal(
+    unifiedDiff('a.ts', 'a\nb', 'a\nb\n'),
+    [
+      '--- a.ts (local)',
+      '+++ a.ts (registry)',
+      '@@ -1,2 +1,2 @@',
+      ' a',
+      '-b',
+      '\\ No newline at end of file',
+      '+b',
+    ].join('\n'),
+  );
+  assert.equal(
+    unifiedDiff('a.ts', '', 'a\n'),
+    ['--- a.ts (local)', '+++ a.ts (registry)', '@@ -0,0 +1,1 @@', '+a'].join('\n'),
+  );
+  assert.equal(
+    unifiedDiff('a.ts', 'a\r\n', ''),
+    ['--- a.ts (local)', '+++ a.ts (registry)', '@@ -1,1 +0,0 @@', '-a'].join('\n'),
   );
 });

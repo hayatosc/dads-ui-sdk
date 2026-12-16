@@ -39,7 +39,7 @@ description: 取り込んだコンポーネントを最新のレジストリに�
 
 ### スタイルが当たらない、色が Tailwind 標準のまま
 
-グローバルスタイルシートで、`@import 'tailwindcss';` の後に `dads-theme.css` を読み込んでいるか確認してください。`init` が見つけられなかった場合は、`--css src/app.css` のように指定して実行し直すか、手動で追加します。
+グローバルスタイルシートで、`@import 'tailwindcss';` の後に `dads-theme.css` を読み込んでいるか確認してください。`init` が見つけられなかった場合は、`dads init --force --css src/app.css` のように指定して実行し直すか、手動で追加します。
 
 ```css
 @layer ui-sdk, theme, base, components, utilities;

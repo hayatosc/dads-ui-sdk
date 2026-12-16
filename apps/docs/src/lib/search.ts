@@ -1,3 +1,4 @@
+// Kept here, not in docs-data, so this module type-checks without the docs build's modules.
 export interface SearchIndexEntry {
   /** Page URL, with `#id` for a section. */
   url: string;
@@ -29,7 +30,13 @@ export function normalizeSearchText(value: string): string {
 }
 
 function terms(query: string): string[] {
-  return normalizeSearchText(query).split(/\s+/).filter(Boolean);
+  return normalizeSearchText(query).split(/\s+/u).filter(Boolean);
+}
+
+/** Whether the fields together contain every word of the query; an empty query matches all. */
+export function matchesQuery(fields: readonly string[], query: string): boolean {
+  const haystack = normalizeSearchText(fields.join(' '));
+  return terms(query).every((word) => haystack.includes(word));
 }
 
 /** Entries containing every term of the query, best first: title hits before body hits, pages before sections. */
@@ -77,4 +84,14 @@ export function searchExcerpt(text: string, query: string, length = 80): string 
   const start = Math.max(0, index - Math.floor(length / 4));
   const excerpt = text.slice(start, start + length);
   return `${start > 0 ? '…' : ''}${excerpt}${start + length < text.length ? '…' : ''}`;
+}
+
+/** Loads once and keeps the result, but forgets a failure so the next call tries again. */
+export function createRetryingLoader<T>(load: () => Promise<T>) {
+  let pending: Promise<T> | undefined;
+  return () =>
+    (pending ??= load().catch((error: unknown) => {
+      pending = undefined;
+      throw error;
+    }));
 }

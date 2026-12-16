@@ -53,9 +53,17 @@ onBeforeUnmount(() => {
   dialog.value?.close();
 });
 
-function syncNativeClose() {
+async function syncNativeClose() {
+  const element = dialog.value;
   // A queued close event can arrive after the model has reopened the dialog.
-  if (open.value && dialog.value && !dialog.value.open) open.value = false;
+  if (!open.value || !element || element.open) return;
+  open.value = false;
+  await nextTick();
+  // A dialog form or the browser closed it natively; an owner that keeps it open gets it back.
+  if (open.value && dialog.value === element && !element.open) {
+    element.showModal();
+    props.initialFocus?.focus();
+  }
 }
 </script>
 

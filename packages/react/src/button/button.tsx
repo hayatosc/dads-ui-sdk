@@ -1,3 +1,5 @@
+'use client';
+
 import { isAriaDisabled } from '@dads-ui/core/aria-disabled';
 import { Children, type ComponentProps, type ReactNode } from 'react';
 import { type Appearance, buttonClasses } from '@dads-ui/styles/button';

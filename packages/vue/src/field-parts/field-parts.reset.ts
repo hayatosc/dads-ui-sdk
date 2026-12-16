@@ -12,11 +12,12 @@ export function observeResetFromRoots(field: ResetField, onReset: (event: Event)
 export function setSelectDefaultValue(field: HTMLSelectElement, value: string | number) {
   const options = Array.from(field.options);
   const initial = options.find((option) => option.value === String(value));
-  if (!initial) return;
+  if (!initial) return false;
 
   // Native reset reads the option's selected attribute, not the select's current value.
   for (const option of options) option.defaultSelected = option === initial;
   initial.selected = true;
+  return true;
 }
 
 export function observeFormReset(field: ResetField, onReset: (event: Event) => void) {

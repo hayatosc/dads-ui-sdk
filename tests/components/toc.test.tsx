@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
+import { Toc } from '@dads-ui/react/toc';
 import TocExample from '../../apps/docs/src/examples/react/toc';
 
 test('names the navigation and links to matching headings at each level', async () => {
@@ -48,5 +49,41 @@ test('names the navigation and links to matching headings at each level', async 
     }
   } finally {
     window.history.replaceState(window.history.state, '', originalUrl);
+  }
+});
+
+test('the link to the current fragment is marked as the current location, as in Vue', async () => {
+  const initialUrl = location.href;
+  try {
+    const screen = await render(
+      <>
+        <Toc
+          items={[
+            { targetId: '申請方法', label: '申請方法' },
+            { targetId: '問い合わせ先', label: '問い合わせ先' },
+          ]}
+        />
+        <h2 id="申請方法" tabIndex={-1}>
+          申請方法
+        </h2>
+        <h2 id="問い合わせ先" tabIndex={-1}>
+          問い合わせ先
+        </h2>
+      </>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'このページの目次' });
+    const apply = nav.getByRole('link', { name: '申請方法' });
+    const contact = nav.getByRole('link', { name: '問い合わせ先' });
+    expect(nav.element().querySelectorAll('[aria-current]')).toHaveLength(0);
+    await apply.click();
+    await expect.element(apply).toHaveAttribute('aria-current', 'location');
+    await contact.click();
+    await expect.element(contact).toHaveAttribute('aria-current', 'location');
+    await expect.element(apply).not.toHaveAttribute('aria-current');
+    history.back();
+    await expect.element(apply).toHaveAttribute('aria-current', 'location');
+    await expect.element(contact).not.toHaveAttribute('aria-current');
+  } finally {
+    history.replaceState(history.state, '', initialUrl);
   }
 });

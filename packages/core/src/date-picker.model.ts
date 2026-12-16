@@ -38,17 +38,23 @@ export function fromDate(date: string | null) {
   };
 }
 
-export function dateFieldsMonth({ year, month }: DateFields) {
+// Japanese IMEs commonly type full-width digits; NFKC maps them to ASCII.
+function asciiFields(fields: DateFields): DateFields {
+  return {
+    year: fields.year.normalize('NFKC'),
+    month: fields.month.normalize('NFKC'),
+    day: fields.day.normalize('NFKC'),
+  };
+}
+
+export function dateFieldsMonth(fields: DateFields) {
+  const { year, month } = asciiFields(fields);
   const candidate = `${year}-${month.padStart(2, '0')}`;
   return isISODate(`${candidate}-01`) ? candidate : undefined;
 }
 
-export function validateDate(
-  { year, month, day }: DateFields,
-  required: boolean,
-  min?: string,
-  max?: string,
-) {
+export function validateDate(fields: DateFields, required: boolean, min?: string, max?: string) {
+  const { year, month, day } = asciiFields(fields);
   const iso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
   if (!year && !month && !day)
     return { value: null, problem: required ? '日付を入力してください。' : '' };

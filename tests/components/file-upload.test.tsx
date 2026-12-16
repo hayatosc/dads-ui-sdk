@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -288,4 +289,69 @@ test('ancestor fieldset blocks drops and chooser changes without retaining files
   expect(
     new FormData(form).getAll('documents').filter((value) => value instanceof File && value.name),
   ).toEqual([]);
+});
+
+test('a reset the app cancels in its own onReset keeps the chosen files', async () => {
+  const screen = await render(
+    <form onReset={(event) => event.preventDefault()}>
+      <FileUpload label="添付" name="attachment" dropArea="none" />
+      <button type="reset">取り消す</button>
+    </form>,
+  );
+  const group = screen.getByRole('group', { name: '添付' });
+  await group
+    .getByRole('button', { name: /ファイルを選択/ })
+    .upload(new File(['data'], 'kept.pdf', { type: 'application/pdf' }));
+  await expect.element(group.getByRole('button', { name: 'kept.pdfを解除' })).toBeVisible();
+  // A real click makes a trusted reset, which runs microtasks between its listeners.
+  await screen.getByRole('button', { name: '取り消す' }).click();
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  await expect.element(group.getByRole('button', { name: 'kept.pdfを解除' })).toBeVisible();
+});
+
+test('an accepted reset clears the files even when a later reset in the same task is canceled', async () => {
+  const screen = await render(
+    <form>
+      <FileUpload label="添付" name="attachment" dropArea="none" />
+    </form>,
+  );
+  const group = screen.getByRole('group', { name: '添付' });
+  await group
+    .getByRole('button', { name: /ファイルを選択/ })
+    .upload(new File(['data'], 'old.pdf', { type: 'application/pdf' }));
+  await expect.element(group.getByRole('button', { name: 'old.pdfを解除' })).toBeVisible();
+  const form = screen.container.querySelector('form');
+  if (!form) throw new Error('Expected a form');
+  let resets = 0;
+  form.addEventListener('reset', (event) => {
+    if (++resets === 2) event.preventDefault();
+  });
+  form.reset();
+  form.dispatchEvent(new Event('reset', { cancelable: true }));
+  await expect
+    .poll(() => group.getByRole('button', { name: 'old.pdfを解除' }).elements())
+    .toEqual([]);
+});
+
+test('an accepted reset clears the files when the app re-renders in its onReset', async () => {
+  function App() {
+    const [resets, setResets] = useState(0);
+    return (
+      <form onReset={() => setResets(resets + 1)}>
+        <FileUpload label="添付" name="attachment" dropArea="none" onFilesChange={() => {}} />
+        <button type="reset">リセット（{resets}）</button>
+      </form>
+    );
+  }
+  const screen = await render(<App />);
+  const group = screen.getByRole('group', { name: '添付' });
+  await group
+    .getByRole('button', { name: /ファイルを選択/ })
+    .upload(new File(['data'], 'old.pdf', { type: 'application/pdf' }));
+  await expect.element(group.getByRole('button', { name: 'old.pdfを解除' })).toBeVisible();
+  await screen.getByRole('button', { name: /リセット/ }).click();
+  await expect.element(screen.getByRole('button', { name: 'リセット（1）' })).toBeVisible();
+  await expect
+    .poll(() => group.getByRole('button', { name: 'old.pdfを解除' }).elements())
+    .toEqual([]);
 });

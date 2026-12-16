@@ -22,7 +22,9 @@ export function Heading({
   children,
   ...props
 }: HeadingProps) {
-  const classes = headingClasses(size, !!chip, shoulder != null, rule, className);
+  // `cond && node` passes false, which React renders as nothing.
+  const hasShoulder = shoulder != null && typeof shoulder !== 'boolean';
+  const classes = headingClasses(size, !!chip, hasShoulder, rule, className);
   const decoration = {
     className: classes.root,
     'data-size': size,
@@ -31,7 +33,7 @@ export function Heading({
   };
   const title = (
     <>
-      {icon != null && (
+      {icon != null && typeof icon !== 'boolean' && (
         <span className={classes.icon} aria-hidden="true">
           {icon}
         </span>
@@ -39,7 +41,7 @@ export function Heading({
       {children}
     </>
   );
-  if (shoulder == null)
+  if (!hasShoulder)
     return (
       <Title {...decoration} {...props}>
         {title}

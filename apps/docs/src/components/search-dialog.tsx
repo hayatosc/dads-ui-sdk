@@ -1,3 +1,4 @@
+import { Button } from '@dads-ui/react/button';
 import { MenuList, MenuListLink } from '@dads-ui/react/menu-list';
 import { ModalDialog } from '@dads-ui/react/modal-dialog';
 import { NoticeBlock } from '@dads-ui/react/notice-block';
@@ -5,11 +6,15 @@ import { SearchBox } from '@dads-ui/react/search-box';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { getSearchEntries } from '../lib/docs-data';
 import {
+  createRetryingLoader,
   searchEntries,
   searchExcerpt,
   type SearchIndexEntry,
   type SearchResult,
 } from '../lib/search';
+
+// Shared by every mount: a loaded index is fetched once, a failed one again on the next open.
+const loadSearchEntries = createRetryingLoader(() => getSearchEntries());
 
 export interface SearchDialogProps {
   open: boolean;
@@ -21,7 +26,7 @@ const RESULT_LIMIT = 30;
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [entries, setEntries] = useState<SearchIndexEntry[]>([]);
   const [query, setQuery] = useState('');
-  const [loaded, setLoaded] = useState(false);
+  const [index, setIndex] = useState<'loading' | 'loaded' | 'failed'>('loading');
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -43,19 +48,34 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onOpenChange]);
 
+  function loadIndex() {
+    loadSearchEntries().then(
+      (data) => {
+        setEntries(data);
+        setIndex('loaded');
+      },
+      () => setIndex('failed'),
+    );
+  }
+
   useEffect(() => {
     if (!open) return;
     const raf = window.requestAnimationFrame(() => inputRef.current?.focus());
-    if (!loaded) {
-      getSearchEntries()
-        .then((data) => {
-          setEntries(data);
-          setLoaded(true);
-        })
-        .catch(() => setLoaded(true));
-    }
-    return () => window.cancelAnimationFrame(raf);
-  }, [open, loaded]);
+    let current = true;
+    // Opening again after a failure tries again; a loaded index resolves from the cache.
+    loadSearchEntries().then(
+      (data) => {
+        if (!current) return;
+        setEntries(data);
+        setIndex('loaded');
+      },
+      () => current && setIndex('failed'),
+    );
+    return () => {
+      current = false;
+      window.cancelAnimationFrame(raf);
+    };
+  }, [open]);
 
   const trimmed = query.trim();
   const results = useMemo<SearchResult[]>(
@@ -79,19 +99,21 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
     const links = resultLinks();
     if (links.length === 0) return;
     const active = document.activeElement;
-    const index = links.findIndex((link) => link === active);
+    const activeIndex = links.findIndex((link) => link === active);
     event.preventDefault();
     if (event.key === 'ArrowDown') {
-      links[Math.min(index + 1, links.length - 1)]?.focus();
-    } else if (index <= 0) {
+      links[Math.min(activeIndex + 1, links.length - 1)]?.focus();
+    } else if (activeIndex <= 0) {
       inputRef.current?.focus();
     } else {
-      links[index - 1]?.focus();
+      links[activeIndex - 1]?.focus();
     }
   }
 
   let status = '検索インデックスを読み込み中…';
-  if (loaded) {
+  if (index === 'failed') {
+    status = '検索インデックスを読み込めませんでした。';
+  } else if (index === 'loaded') {
     if (!trimmed) status = 'キーワードを入力してください。下はガイドの一覧です。';
     else if (results.length >= RESULT_LIMIT) status = `上位 ${results.length} 件を表示`;
     else status = `${results.length} 件`;
@@ -131,6 +153,18 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
         <p role="status" className="m-0 text-sm text-solid-gray-600">
           {status}
         </p>
+        {index === 'failed' && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setIndex('loading');
+              loadIndex();
+            }}
+          >
+            再試行
+          </Button>
+        )}
 
         {results.length > 0 ? (
           <MenuList
@@ -170,7 +204,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
             ))}
           </MenuList>
         ) : (
-          loaded && (
+          index === 'loaded' && (
             <NoticeBlock color="gray" variant="border-rounded">
               <p className="m-0 text-sm text-solid-gray-700">
                 一致するページが見つかりませんでした。別の言葉や英語のコンポーネント

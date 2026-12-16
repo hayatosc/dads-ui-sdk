@@ -5,6 +5,7 @@ import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { SearchBox } from '@dads-ui/react/search-box';
 import { createContext, useContext, useState } from 'react';
 import type { ComponentDirectoryEntry } from '../lib/docs-data';
+import { matchesQuery } from '../lib/search';
 
 export const ComponentDirectoryContext = createContext<readonly ComponentDirectoryEntry[]>([]);
 
@@ -24,14 +25,9 @@ export function ComponentDirectory({ items, headingLevel = 'h2' }: ComponentDire
   const components = items ?? contextItems;
 
   const [query, setQuery] = useState('');
-  const normalized = query.trim().toLowerCase();
 
-  const matches = components.filter(
-    (item) =>
-      !normalized ||
-      item.label.toLowerCase().includes(normalized) ||
-      item.id.toLowerCase().includes(normalized) ||
-      item.description.toLowerCase().includes(normalized),
+  const matches = components.filter((item) =>
+    matchesQuery([item.label, item.id, item.description], query),
   );
 
   const cardTitleLevel = headingLevel === 'h2' ? 'h3' : 'h4';
