@@ -11,7 +11,9 @@ import { defineConfig, type Plugin } from 'vite';
 import { buildRegistry } from '../../scripts/registry.ts';
 import { buildShadcnRegistry, shadcnDir } from '../../scripts/registry-shadcn.ts';
 import { siteUrl } from '../../scripts/site.ts';
+import { invalidateApiCache, readComponentApi } from './api-reference.ts';
 import { buildTextAssets } from './text-assets.ts';
+import catalog from '../../packages/core/catalog.json';
 
 const docsRoot = import.meta.dirname;
 const demosRoot = resolve(docsRoot, 'src/demos');
@@ -19,8 +21,18 @@ const examplesRoot = resolve(docsRoot, 'src/examples');
 const contentDir = resolve(docsRoot, 'content/docs');
 const isStaticExport = process.env.DOCS_PRERENDER !== '0';
 
+// Code sits on solid-gray-50; the theme's comment grey is 4.49:1 there, just under AA.
+const codeTheme = {
+  theme: 'github-light-high-contrast',
+  colorReplacements: { '#66707b': '#57606a' },
+} as const;
+
 const VIRTUAL_EXAMPLE_META_ID = 'virtual:dads-example-meta';
 const RESOLVED_VIRTUAL_EXAMPLE_META_ID = `\0${VIRTUAL_EXAMPLE_META_ID}`;
+const VIRTUAL_API_ID = 'virtual:dads-api-reference';
+const RESOLVED_VIRTUAL_API_ID = `\0${VIRTUAL_API_ID}`;
+const VIRTUAL_EXAMPLE_CODE_ID = 'virtual:dads-example-code';
+const RESOLVED_VIRTUAL_EXAMPLE_CODE_ID = `\0${VIRTUAL_EXAMPLE_CODE_ID}`;
 
 function collectDocPaths(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -150,24 +162,45 @@ async function renderExampleJson(id: string): Promise<string | null> {
   if (source.react) {
     payload.react = {
       code: source.react.code,
-      html: await codeToHtml(source.react.code.trimEnd(), { lang: 'tsx', theme: 'github-light' }),
+      html: await codeToHtml(source.react.code.trimEnd(), { lang: 'tsx', ...codeTheme }),
       previewPath: source.react.previewPath,
     };
   }
   if (source.vue) {
     payload.vue = {
       code: source.vue.code,
-      html: await codeToHtml(source.vue.code.trimEnd(), { lang: 'vue', theme: 'github-light' }),
+      html: await codeToHtml(source.vue.code.trimEnd(), { lang: 'vue', ...codeTheme }),
       previewPath: source.vue.previewPath,
     };
   }
   return JSON.stringify(payload);
 }
 
+async function buildApiReference() {
+  const reference: Record<string, Partial<Record<'react' | 'vue', unknown>>> = {};
+  for (const { id } of catalog.components) {
+    const entry: Partial<Record<'react' | 'vue', unknown>> = {};
+    for (const framework of ['react', 'vue'] as const) {
+      const api = readComponentApi(framework, id);
+      if (!api) continue;
+      const types = [api.declarations, ...api.components.flatMap((component) => component.extras)]
+        .filter(Boolean)
+        .join('\n\n');
+      entry[framework] = {
+        ...api,
+        typesHtml: types ? await codeToHtml(types, { lang: 'ts', ...codeTheme }) : '',
+      };
+    }
+    reference[id] = entry;
+  }
+  return reference;
+}
+
 function textAssets() {
   return buildTextAssets({
     contentDir,
     siteUrl,
+    readApi: (id, framework) => readComponentApi(framework, id),
     readExample: (id) => {
       const source = readExampleSource(id);
       return source && { react: source.react?.code, vue: source.vue?.code };
@@ -180,11 +213,24 @@ function dadsDocsPlugin(): Plugin {
     name: 'dads-docs-assets',
     resolveId(id) {
       if (id === VIRTUAL_EXAMPLE_META_ID) return RESOLVED_VIRTUAL_EXAMPLE_META_ID;
+      if (id === VIRTUAL_API_ID) return RESOLVED_VIRTUAL_API_ID;
+      if (id === VIRTUAL_EXAMPLE_CODE_ID) return RESOLVED_VIRTUAL_EXAMPLE_CODE_ID;
       return undefined;
     },
-    load(id) {
+    async load(id) {
       if (id === RESOLVED_VIRTUAL_EXAMPLE_META_ID) {
         return `export default ${JSON.stringify(buildExampleMeta())};`;
+      }
+      if (id === RESOLVED_VIRTUAL_EXAMPLE_CODE_ID) {
+        const entries: string[] = [];
+        for (const exampleId of collectExampleIds()) {
+          const json = await renderExampleJson(exampleId);
+          if (json) entries.push(`${JSON.stringify(exampleId)}: ${json}`);
+        }
+        return `export default {${entries.join(',')}};`;
+      }
+      if (id === RESOLVED_VIRTUAL_API_ID) {
+        return `export default ${JSON.stringify(await buildApiReference())};`;
       }
       return undefined;
     },
@@ -194,7 +240,19 @@ function dadsDocsPlugin(): Plugin {
 
       server.watcher.on('all', (_event, filePath) => {
         if (/\/(packages|licenses)\//.test(filePath)) cachedRegistry = undefined;
-        if (/\/src\/(demos|examples)\//.test(filePath)) cachedExamples.clear();
+        if (invalidateApiCache(filePath)) {
+          for (const environment of Object.values(server.environments)) {
+            const module = environment.moduleGraph.getModuleById(RESOLVED_VIRTUAL_API_ID);
+            if (module) environment.moduleGraph.invalidateModule(module);
+          }
+        }
+        if (/\/src\/(demos|examples)\//.test(filePath)) {
+          cachedExamples.clear();
+          for (const environment of Object.values(server.environments)) {
+            const module = environment.moduleGraph.getModuleById(RESOLVED_VIRTUAL_EXAMPLE_CODE_ID);
+            if (module) environment.moduleGraph.invalidateModule(module);
+          }
+        }
       });
 
       server.middlewares.use('/r', (req, res) => {

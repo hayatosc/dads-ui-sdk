@@ -4,11 +4,24 @@ import { Heading } from '@dads-ui/react/heading';
 import { createFileRoute } from '@tanstack/react-router';
 import catalog from '../../../../packages/core/catalog.json';
 import { ComponentDirectory } from '../components/component-directory';
-import { SiteFooter, SiteHeader } from '../components/docs-shell';
+import { SiteFooter, SiteHeader, skipLinkClass } from '../components/docs-shell';
 import { InstallCommand } from '../components/install-command';
 import { getComponentDirectory } from '../lib/docs-data';
+import { siteUrl } from '../../../../scripts/site';
+
+const homeTitle = 'DADS UI | 非公式 React / Vue コンポーネントレジストリ';
+const homeDescription =
+  'デジタル庁デザインシステム（DADS）準拠のコンポーネントを React / Vue プロジェクトへソースコードごと取り込める非公式レジストリ。';
 
 export const Route = createFileRoute('/')({
+  head: () => ({
+    meta: [
+      { property: 'og:title', content: homeTitle },
+      { property: 'og:description', content: homeDescription },
+      { property: 'og:url', content: `${siteUrl}/` },
+    ],
+    links: [{ rel: 'canonical', href: `${siteUrl}/` }],
+  }),
   loader: async () => {
     const components = await getComponentDirectory();
     return { components };
@@ -20,10 +33,7 @@ function HomePage() {
   const { components } = Route.useLoaderData();
   return (
     <div className="flex min-h-dvh flex-col bg-white dads-component-defaults text-solid-gray-800">
-      <a
-        href="#home-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-2 focus:top-2 focus:z-50 focus:rounded-4 focus:bg-yellow-300 focus:px-4 focus:py-2 focus:font-bold focus:text-blue-1000 focus:dads-focus-halo focus:dads-focus-outline focus:outline-offset-2"
-      >
+      <a href="#home-main" className={skipLinkClass}>
         本文へ移動
       </a>
 
@@ -33,7 +43,7 @@ function HomePage() {
         <section className="max-w-3xl space-y-6">
           <p className="m-0 text-sm text-solid-gray-600">
             デジタル庁デザインシステム β {catalog.version} 非公式レジストリ（React 19 / Vue 3 /
-            Tailwind CSS 4）
+            Tailwind CSS v4）
           </p>
 
           <Heading level="h1" size={32} className="m-0 text-solid-gray-900">
@@ -58,7 +68,7 @@ function HomePage() {
 
           <div className="pt-2">
             <p className="mb-2 text-sm font-bold text-solid-gray-900">
-              1. プロジェクトを初期化する（Tailwind CSS 4 の Vite アプリで 1 回だけ）
+              1. プロジェクトを初期化する（Tailwind CSS v4 の Vite アプリで 1 回だけ）
             </p>
             <InstallCommand init />
             <p className="mt-5 mb-2 text-sm font-bold text-solid-gray-900">

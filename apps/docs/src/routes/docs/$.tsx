@@ -1,6 +1,8 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import browserCollections from 'fumadocs-mdx:collections/browser';
+import { ComponentApiContext } from '../../components/component-api';
 import { ComponentDirectoryContext } from '../../components/component-directory';
+import { ComponentExampleContext } from '../../components/component-showcase';
 import { DocsShell } from '../../components/docs-shell';
 import { getMDXComponents } from '../../components/mdx-components';
 import { getDocPage, type SerializedDocPage } from '../../lib/docs-data';
@@ -14,9 +16,13 @@ const clientLoader = browserCollections.docs.createClientLoader({
     const MDX = loaded.default;
     return (
       <ComponentDirectoryContext.Provider value={props.page.components}>
-        <DocsShell page={props.page} toc={loaded.toc}>
-          <MDX components={mdxComponents} />
-        </DocsShell>
+        <ComponentApiContext.Provider value={props.page.api}>
+          <ComponentExampleContext.Provider value={props.page.examples}>
+            <DocsShell page={props.page} toc={loaded.toc}>
+              <MDX components={mdxComponents} />
+            </DocsShell>
+          </ComponentExampleContext.Provider>
+        </ComponentApiContext.Provider>
       </ComponentDirectoryContext.Provider>
     );
   },
@@ -32,30 +38,30 @@ export const Route = createFileRoute('/docs/$')({
   },
   head: ({ loaderData }) => {
     const page = loaderData?.page;
-    const title = page ? `${page.title} | DADS UI` : 'ドキュメント | DADS UI';
-    const url = page ? `${siteUrl}${page.url}` : undefined;
+    // Without a page the root route's not-found title applies.
+    if (!page) return {};
+    const title = `${page.title} | DADS UI`;
+    const url = `${siteUrl}${page.url}`;
     return {
       meta: [
         { title },
         { property: 'og:title', content: title },
-        ...(page?.description
+        ...(page.description
           ? [
               { name: 'description', content: page.description },
               { property: 'og:description', content: page.description },
             ]
           : []),
-        ...(url ? [{ property: 'og:url', content: url }] : []),
+        { property: 'og:url', content: url },
       ],
-      links: url
-        ? [
-            { rel: 'canonical', href: url },
-            {
-              rel: 'alternate',
-              type: 'text/markdown',
-              href: `${siteUrl}${page?.url === '/docs' ? '/docs/index' : page?.url}.md`,
-            },
-          ]
-        : [],
+      links: [
+        { rel: 'canonical', href: url },
+        {
+          rel: 'alternate',
+          type: 'text/markdown',
+          href: `${siteUrl}${page.url === '/docs' ? '/docs/index' : page.url}.md`,
+        },
+      ],
     };
   },
   component: DocPage,

@@ -27,7 +27,8 @@ export function TokenSwatchGrid() {
             </Heading>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
               {swatches.map(([key, value]) => {
-                const step = key.slice(prefix.length);
+                // The theme names each colour without its primitive/neutral group: bg-blue-900.
+                const name = key.replace(/^color-(?:primitive|neutral)-/, '');
                 return (
                   <div
                     key={key}
@@ -38,7 +39,9 @@ export function TokenSwatchGrid() {
                       style={{ backgroundColor: value }}
                     />
                     <div className="px-2.5 py-2">
-                      <div className="font-mono text-sm font-bold text-solid-gray-900">{step}</div>
+                      <div className="font-mono text-sm font-bold break-all text-solid-gray-900">
+                        {name}
+                      </div>
                       <div className="font-mono text-sm text-solid-gray-700">{value}</div>
                     </div>
                   </div>

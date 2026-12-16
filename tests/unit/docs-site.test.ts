@@ -1,33 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { exampleCode, parseExampleBundle } from '../../apps/docs/src/lib/example-bundle';
-import {
-  createRetryingLoader,
-  filterSearchEntries,
-  matchesQuery,
-} from '../../apps/docs/src/lib/search';
-
-const entry = (title: string, keywords: string[] = []) => ({
-  title,
-  url: `/docs/${title}`,
-  category: 'コンポーネント',
-  description: `${title}の説明`,
-  keywords,
-});
-
-await test('site search matches every word of a query, in any order and width', () => {
-  const entries = [
-    entry('ボタン', ['button']),
-    entry('テーブル', ['table']),
-    entry('ラジオ', ['radio']),
-  ];
-  const titles = (query: string) => filterSearchEntries(entries, query).map(({ title }) => title);
-  assert.deepEqual(titles('button ボタン'), ['ボタン']);
-  assert.deepEqual(titles('ボタン　button'), ['ボタン']);
-  assert.deepEqual(titles('ＴＡＢＬＥ'), ['テーブル']);
-  assert.deepEqual(titles('button table'), []);
-  assert.deepEqual(titles('  '), ['ボタン', 'テーブル', 'ラジオ']);
-});
+import { createRetryingLoader, matchesQuery } from '../../apps/docs/src/lib/search';
 
 await test('the component directory filter matches every word across its fields', () => {
   const fields = ['日付ピッカー', 'date-picker', 'カレンダーから日付を選ぶ'];

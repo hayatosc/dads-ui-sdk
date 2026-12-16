@@ -17,9 +17,11 @@ export default defineConfig({
   mdxOptions: {
     rehypeCodeOptions: {
       themes: {
-        light: 'github-light',
-        dark: 'github-light',
+        light: 'github-light-high-contrast',
+        dark: 'github-light-high-contrast',
       },
+      // Matches codeTheme in vite.config.ts: the theme's comment grey misses AA on solid-gray-50.
+      colorReplacements: { '#66707b': '#57606a' },
     },
   },
 });

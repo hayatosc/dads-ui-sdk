@@ -1,9 +1,15 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { findNeighbour } from 'fumadocs-core/page-tree';
+import apiReference from 'virtual:dads-api-reference';
+import exampleCode from 'virtual:dads-example-code';
+import catalog from '../../../../packages/core/catalog.json';
+import { importLine } from './api-import';
+import type { ExampleBundle } from './example-code';
+import type { FrameworkApiReference } from './api-types';
 import type { Node as TreeNode } from 'fumadocs-core/page-tree';
-import { source } from './source';
 import type { SearchIndexEntry } from './search';
+import { source } from './source';
 
 export type SidebarNode =
   | { kind: 'separator'; label: string }
@@ -30,9 +36,10 @@ export interface SerializedDocPage {
   breadcrumbs: { label: string; url?: string }[];
   previous?: { name: string; url: string };
   next?: { name: string; url: string };
-  pagePosition?: { current: number; total: number };
   sidebar: SidebarNode[];
   components: ComponentDirectoryEntry[];
+  api?: { react?: FrameworkApiReference; vue?: FrameworkApiReference };
+  examples?: ExampleBundle;
 }
 
 const GROUP_LABELS: Record<'display' | 'forms' | 'interaction', string> = {
@@ -74,19 +81,6 @@ function serializeNodes(nodes: readonly TreeNode[]): SidebarNode[] {
   return result;
 }
 
-function flattenTreeUrls(nodes: readonly TreeNode[]): string[] {
-  const urls: string[] = [];
-  for (const node of nodes) {
-    if (node.type === 'page') {
-      urls.push(node.url);
-    } else if (node.type === 'folder') {
-      if (node.index) urls.push(node.index.url);
-      urls.push(...flattenTreeUrls(node.children));
-    }
-  }
-  return urls;
-}
-
 function collectComponentEntries(): ComponentDirectoryEntry[] {
   const entries: ComponentDirectoryEntry[] = [];
   for (const page of source.getPages()) {
@@ -108,10 +102,42 @@ export const getComponentDirectory = createServerFn({ method: 'GET' }).handler(
   async (): Promise<ComponentDirectoryEntry[]> => collectComponentEntries(),
 );
 
+function apiText(id: string): string {
+  const reference = apiReference[id];
+  if (!reference) return '';
+  return Object.values<FrameworkApiReference>(reference)
+    .flatMap((api) => [
+      importLine(id, api.exports),
+      api.declarations,
+      ...api.components.flatMap(({ name, defaults, extras }) => [
+        ...defaults.map((entry) => `${name} ${entry.name} ${entry.value}`),
+        ...extras,
+      ]),
+    ])
+    .join(' ');
+}
+
+// structuredData keeps MDX components as tags. Expand generated sections in place
+// so their text belongs to the same heading as it does on the page.
+function plainText(content: string, id: string | undefined): string {
+  return content
+    .replace(/<\/?[A-Z][^>]*>/g, (tag) => {
+      if (id && tag.startsWith('<ComponentApi ')) return apiText(id);
+      if (id && tag.startsWith('<ComponentAccessibility ')) {
+        const entry = catalog.components.find((component) => component.id === id);
+        if (entry) return [entry.behavior, ...entry.verify].join(' ');
+      }
+      return ' ';
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const getSearchEntries = createServerFn({ method: 'GET' }).handler(
   async (): Promise<SearchIndexEntry[]> => {
-    return source.getPages().map((page) => {
-      const { title, description, componentId, group } = page.data;
+    const entries: SearchIndexEntry[] = [];
+    for (const page of source.getPages()) {
+      const { title, description, componentId, group, structuredData } = page.data;
       const category = group
         ? GROUP_LABELS[group]
         : page.url.startsWith('/docs/components')
@@ -120,14 +146,36 @@ export const getSearchEntries = createServerFn({ method: 'GET' }).handler(
       const keywords: string[] = [];
       if (componentId) keywords.push(componentId);
       if (group) keywords.push(group);
-      return {
+      const contents = structuredData.contents.map(({ heading, content }) => ({
+        heading,
+        text: plainText(content, componentId),
+      }));
+      const body = contents.map((content) => content.text).join(' ');
+      entries.push({
         title,
         url: page.url,
         category,
-        description: description ?? '',
+        text: [description ?? '', body].join(' '),
+        ...(description ? { description } : {}),
         keywords,
-      };
-    });
+      });
+      for (const heading of structuredData.headings) {
+        const text = contents
+          .filter((content) => content.heading === heading.id)
+          .map((content) => content.text)
+          .join(' ')
+          .trim();
+        entries.push({
+          title: heading.content,
+          url: `${page.url}#${heading.id}`,
+          page: title,
+          category,
+          text,
+          keywords: [],
+        });
+      }
+    }
+    return entries;
   },
 );
 
@@ -151,8 +199,6 @@ export const getDocPage = createServerFn({ method: 'GET' })
       .filter((item): item is { label: string; url?: string } => item !== null);
 
     const neighbour = findNeighbour(tree, page.url);
-    const orderedUrls = flattenTreeUrls(tree.children);
-    const pageIndex = orderedUrls.indexOf(page.url);
     const data = page.data;
     const response: SerializedDocPage = {
       slugs: page.slugs,
@@ -163,11 +209,14 @@ export const getDocPage = createServerFn({ method: 'GET' })
       sidebar: serializeNodes(tree.children),
       components: page.url === '/docs/components' ? collectComponentEntries() : [],
     };
-    if (pageIndex >= 0 && orderedUrls.length > 1) {
-      response.pagePosition = { current: pageIndex + 1, total: orderedUrls.length };
-    }
     if (data.description !== undefined) response.description = data.description;
-    if (data.componentId !== undefined) response.componentId = data.componentId;
+    if (data.componentId !== undefined) {
+      response.componentId = data.componentId;
+      const api = apiReference[data.componentId];
+      if (api) response.api = api;
+      const examples = exampleCode[data.componentId];
+      if (examples) response.examples = examples;
+    }
     if (data.group !== undefined) response.group = data.group;
     if (data.guideUrl !== undefined) response.guideUrl = data.guideUrl;
     if (neighbour.previous) {

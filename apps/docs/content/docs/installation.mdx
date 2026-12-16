@@ -120,7 +120,7 @@ jobs:
 
 ## 4. コンポーネントの使い方
 
-取り込んだディレクトリの `index.ts` からインポートします。次の例の `@/` は `src/` を指すエイリアスです。設定していない場合は、`vite.config.ts` の `resolve.alias` と `tsconfig.json` の `paths` で `@/*` を `src/*` に割り当てるか、相対パスでインポートしてください。
+取り込んだディレクトリの `index.ts` からインポートします。各コンポーネントがエクスポートする名前、プロパティと既定値は、コンポーネントページの「API」にまとめています。次の例の `@/` は `src/` を指すエイリアスです。設定していない場合は、`vite.config.ts` の `resolve.alias` と `tsconfig.json` の `paths` で `@/*` を `src/*` に割り当てるか、相対パスでインポートしてください。
 
 ```tsx
 import { Button } from '@/components/dads/button';
@@ -133,6 +133,21 @@ export function SubmitArea() {
     </div>
   );
 }
+```
+
+Vue では単一ファイルコンポーネントから同じようにインポートします。
+
+```vue
+<script setup lang="ts">
+import { Button } from '@/components/dads/button';
+</script>
+
+<template>
+  <div class="flex gap-3">
+    <Button variant="solid-fill">申請を送信</Button>
+    <Button variant="outline">下書きを保存</Button>
+  </div>
+</template>
 ```
 
 ## 次のステップ

@@ -1,7 +1,8 @@
 import { NoticeBlock } from '@dads-ui/react/notice-block';
 import { Tab } from '@dads-ui/react/tab';
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import exampleMeta from 'virtual:dads-example-meta';
+import { labelCode } from '../lib/code-label';
 import {
   exampleCode,
   parseExampleBundle,
@@ -9,7 +10,11 @@ import {
   type Framework,
 } from '../lib/example-bundle';
 import { isTrustedSameOrigin } from '../lib/origin';
+import { frameworkPreference, usePreference } from '../lib/preferences';
 import { CopyButton } from './copy-button';
+
+/** The page's example code, rendered on the server so the code tab works before hydration. */
+export const ComponentExampleContext = createContext<ExampleBundle | undefined>(undefined);
 
 type ViewMode = 'preview' | 'code';
 
@@ -33,19 +38,22 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
   const hasReact = Boolean(meta?.react);
   const hasVue = Boolean(meta?.vue);
 
-  const [framework, setFramework] = useState<Framework>(hasReact ? 'react' : 'vue');
+  const [preferred, setFramework] = usePreference(frameworkPreference);
+  const framework: Framework = (preferred === 'vue' && hasVue) || !hasReact ? 'vue' : 'react';
   const [viewMode, setViewMode] = useState<ViewMode>('preview');
   const [height, setHeight] = useState<number>(320);
+  const pageExamples = useContext(ComponentExampleContext);
   const [bundleState, setBundleState] = useState<{
     bundle: ExampleBundle | null;
     error: boolean;
-  }>({ bundle: null, error: false });
+  }>(() => ({ bundle: pageExamples ?? null, error: false }));
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const activeMeta = framework === 'vue' && meta?.vue ? meta.vue : meta?.react;
   const activeCode = exampleCode(bundleState.bundle, framework);
 
   useEffect(() => {
+    if (pageExamples) return;
     let cancelled = false;
     fetch(`/examples/${id}.json`)
       .then((res) => {
@@ -63,7 +71,7 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, pageExamples]);
 
   function updateHeight(rawHeight: number) {
     if (!Number.isFinite(rawHeight) || rawHeight <= 0) return;
@@ -103,10 +111,15 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
     };
   }, [framework]);
 
-  function handleFrameworkChange(next: Framework) {
-    if (next === framework) return;
-    setFramework(next);
+  // The iframe is keyed by framework, so a new one starts at the default height.
+  const [heightFramework, setHeightFramework] = useState(framework);
+  if (heightFramework !== framework) {
+    setHeightFramework(framework);
     setHeight(320);
+  }
+
+  function handleFrameworkChange(next: Framework) {
+    if (next !== framework) setFramework(next);
   }
 
   if (!activeMeta) {
@@ -145,8 +158,8 @@ function ComponentShowcaseBody({ id, label }: ComponentShowcaseProps) {
       {activeCode ? (
         <div
           data-docs-code=""
-          className="max-h-120 overflow-auto"
-          dangerouslySetInnerHTML={{ __html: activeCode.html }}
+          className="[&_pre]:max-h-120"
+          dangerouslySetInnerHTML={{ __html: labelCode(activeCode.html, `${label} のコード`) }}
         />
       ) : bundleState.error || bundleState.bundle ? (
         <p className="m-0 p-4 text-sm text-solid-gray-700">

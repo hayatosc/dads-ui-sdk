@@ -1,5 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import catalog from '../../packages/core/catalog.json';
+import type { FrameworkApi } from './api-reference.ts';
+import { importLine } from './src/lib/api-import.ts';
 
 /**
  * Plain-text views of the docs for AI assistants and crawlers: llms.txt, llms-full.txt, one
@@ -71,6 +74,27 @@ export function readDocs(contentDir: string): DocEntry[] {
   return entries;
 }
 
+function apiMarkdown(id: string, framework: 'react' | 'vue', api: FrameworkApi) {
+  const parts = [
+    `### ${framework === 'react' ? 'React' : 'Vue'}`,
+    fence('ts', importLine(id, api.exports)),
+  ];
+  const defaults = api.components.flatMap((component) =>
+    component.defaults.map(
+      (entry) => `| ${component.name} | \`${entry.name}\` | \`${entry.value}\` |`,
+    ),
+  );
+  if (defaults.length)
+    parts.push(
+      ['| コンポーネント | プロパティ | 既定値 |', '| --- | --- | --- |', ...defaults].join('\n'),
+    );
+  const types = [api.declarations, ...api.components.flatMap((component) => component.extras)]
+    .filter(Boolean)
+    .join('\n\n');
+  if (types) parts.push(fence('ts', types));
+  return parts.join('\n\n');
+}
+
 function fence(lang: string, code: string) {
   const ticks = code.includes('```') ? '````' : '```';
   return `${ticks}${lang}\n${code.trimEnd()}\n${ticks}`;
@@ -80,9 +104,10 @@ export interface TextAssetOptions {
   contentDir: string;
   siteUrl: string;
   readExample: (id: string) => ExampleCode | null;
+  readApi: (id: string, framework: 'react' | 'vue') => FrameworkApi | null;
 }
 
-export function buildTextAssets({ contentDir, siteUrl, readExample }: TextAssetOptions) {
+export function buildTextAssets({ contentDir, siteUrl, readExample, readApi }: TextAssetOptions) {
   const docs = readDocs(contentDir);
   const components = docs.filter((doc) => doc.group);
 
@@ -103,6 +128,21 @@ export function buildTextAssets({ contentDir, siteUrl, readExample }: TextAssetO
             `npx shadcn@latest add ${siteUrl}/r/shadcn/react/${id}.json\nnpx shadcn-vue@latest add ${siteUrl}/r/shadcn/vue/${id}.json`,
           )}`,
       )
+      .replace(/<ComponentApi id="([a-z0-9-]+)"\s*\/>/g, (_, id: string) =>
+        (['react', 'vue'] as const)
+          .flatMap((framework) => {
+            const api = readApi(id, framework);
+            if (!api) return [];
+            return [apiMarkdown(id, framework, api)];
+          })
+          .join('\n\n'),
+      )
+      .replace(/<ComponentAccessibility id="([a-z0-9-]+)"\s*\/>/g, (_, id: string) => {
+        const entry = catalog.components.find((component) => component.id === id);
+        return entry
+          ? `${entry.behavior}\n\n${entry.verify.map((item) => `- ${item}`).join('\n')}`
+          : '';
+      })
       .replace(/<InstallCommand init\s*\/>/g, fence('sh', 'npx @dads-ui/cli@latest init'))
       .replace(/<InstallCommand args="([^"]+)"\s*\/>/g, (_, args: string) =>
         fence('sh', `npx @dads-ui/cli@latest ${args}`),

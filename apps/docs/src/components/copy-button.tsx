@@ -1,5 +1,5 @@
 import { AlertCircle, Check, Copy } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 let lastAnnouncedMessage = '';
 
@@ -20,6 +20,17 @@ function legacyCopy(text: string): boolean {
   }
 }
 
+/** Selects the code next to the button so the reader can copy it by hand. */
+function selectNearbyCode(button: HTMLElement): boolean {
+  let container = button.parentElement;
+  while (container && !container.querySelector('pre')) container = container.parentElement;
+  const code = container?.querySelector('pre');
+  const selection = window.getSelection();
+  if (!code || !selection) return false;
+  selection.selectAllChildren(code);
+  return true;
+}
+
 export interface CopyButtonProps {
   text: string | (() => string);
   subject?: string;
@@ -27,7 +38,7 @@ export interface CopyButtonProps {
 }
 
 export function CopyButton({ text, subject = 'コード', className }: CopyButtonProps) {
-  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [status, setStatus] = useState<'idle' | 'copied' | 'selected' | 'failed'>('idle');
   const [announcement, setAnnouncement] = useState('');
   const timerRef = useRef<number | undefined>(undefined);
 
@@ -37,7 +48,8 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
     };
   }, []);
 
-  async function handleCopy() {
+  async function handleCopy(event: MouseEvent<HTMLButtonElement>) {
+    const button = event.currentTarget;
     const resolved = (typeof text === 'function' ? text() : text).trim();
     if (!resolved) return;
     let ok = false;
@@ -52,18 +64,26 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
     setStatus('idle');
     setAnnouncement('');
 
-    let nextMessage = ok ? 'コピーしました' : 'コピーできませんでした';
+    const selected = !ok && selectNearbyCode(button);
+    let nextMessage = 'コピーしました';
+    if (selected)
+      nextMessage =
+        'コピーできませんでした。コードを選択したので、Ctrl+C（Mac は ⌘C）でコピーしてください';
+    else if (!ok) nextMessage = 'コピーできませんでした';
     if (nextMessage === lastAnnouncedMessage) {
       nextMessage += '\u00A0';
     }
     lastAnnouncedMessage = nextMessage;
 
-    setStatus(ok ? 'copied' : 'failed');
+    setStatus(ok ? 'copied' : selected ? 'selected' : 'failed');
     window.requestAnimationFrame(() => setAnnouncement(nextMessage));
-    timerRef.current = window.setTimeout(() => {
-      setStatus('idle');
-      setAnnouncement('');
-    }, 2000);
+    timerRef.current = window.setTimeout(
+      () => {
+        setStatus('idle');
+        setAnnouncement('');
+      },
+      ok ? 2000 : 6000,
+    );
   }
 
   return (
@@ -71,19 +91,25 @@ export function CopyButton({ text, subject = 'コード', className }: CopyButto
       <button
         type="button"
         data-copied={status === 'copied' ? '' : undefined}
-        data-failed={status === 'failed' ? '' : undefined}
+        data-failed={status === 'failed' || status === 'selected' ? '' : undefined}
         className={`inline-flex min-h-9 min-w-9 items-center justify-center gap-1.5 rounded-6 border border-solid-gray-420 bg-white px-2.5 text-sm font-normal text-solid-gray-800 transition-colors hover:bg-solid-gray-50 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 ${className ?? ''}`}
         onClick={handleCopy}
       >
         {status === 'copied' ? (
           <Check className="size-3.5" aria-hidden="true" />
-        ) : status === 'failed' ? (
+        ) : status === 'failed' || status === 'selected' ? (
           <AlertCircle className="size-3.5" aria-hidden="true" />
         ) : (
           <Copy className="size-3.5" aria-hidden="true" />
         )}
         <span className="dads-text-box-trim">
-          {status === 'copied' ? '完了' : status === 'failed' ? '失敗' : 'コピー'}
+          {status === 'copied'
+            ? '完了'
+            : status === 'selected'
+              ? '選択済み：Ctrl+C でコピー'
+              : status === 'failed'
+                ? '失敗'
+                : 'コピー'}
           <span className="sr-only">（{subject}）</span>
         </span>
       </button>

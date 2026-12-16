@@ -7,6 +7,8 @@ import { Table } from '@dads-ui/react/table';
 import { UtilityLink } from '@dads-ui/react/utility-link';
 import type { MDXComponents } from 'mdx/types';
 import { useRef, type ComponentPropsWithoutRef } from 'react';
+import { ComponentAccessibility } from './component-accessibility';
+import { ComponentApi } from './component-api';
 import { ComponentDirectory } from './component-directory';
 import { ComponentShowcase } from './component-showcase';
 import { CopyButton } from './copy-button';
@@ -19,23 +21,48 @@ function CodeBlock(props: ComponentPropsWithoutRef<'pre'>) {
   return (
     <div
       data-docs-code=""
-      className="relative my-4 overflow-hidden rounded-6 border border-solid-gray-420 bg-solid-gray-50"
+      className="my-4 flex items-start overflow-hidden rounded-6 border border-solid-gray-420 bg-solid-gray-50"
     >
-      <div className="absolute inset-e-2 top-2 z-10">
+      <pre
+        ref={preRef}
+        tabIndex={0}
+        {...props}
+        className={`min-w-0 flex-1 ${props.className ?? ''}`}
+      />
+      <div className="shrink-0 p-2">
         <CopyButton text={() => preRef.current?.innerText ?? ''} subject="コードブロック" />
       </div>
-      <pre ref={preRef} tabIndex={0} {...props} />
     </div>
+  );
+}
+
+/** A link to the heading itself, shown on hover and focus, for sharing a section. */
+function HeadingAnchor({ id }: { id: string | undefined }) {
+  if (!id) return null;
+  return (
+    <a
+      href={`#${id}`}
+      aria-label="この見出しへのリンク"
+      className="ms-2 inline-block font-normal text-solid-gray-600 no-underline opacity-0 group-hover:opacity-100 hover:text-blue-900 hover:underline focus-visible:rounded-4 focus-visible:bg-yellow-300 focus-visible:opacity-100 focus-visible:dads-focus-halo focus-visible:dads-focus-outline focus-visible:outline-offset-2 [@media(hover:none)]:opacity-100"
+    >
+      #
+    </a>
   );
 }
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
-    h2: ({ className = '', ...props }) => (
-      <Heading level="h2" size={24} className={`mt-10 mb-3 ${className}`} {...props} />
+    h2: ({ className = '', id, children, ...props }) => (
+      <Heading level="h2" size={24} id={id} className={`group mt-10 mb-3 ${className}`} {...props}>
+        {children}
+        <HeadingAnchor id={id} />
+      </Heading>
     ),
-    h3: ({ className = '', ...props }) => (
-      <Heading level="h3" size={20} className={`mt-7 mb-2 ${className}`} {...props} />
+    h3: ({ className = '', id, children, ...props }) => (
+      <Heading level="h3" size={20} id={id} className={`group mt-7 mb-2 ${className}`} {...props}>
+        {children}
+        <HeadingAnchor id={id} />
+      </Heading>
     ),
     h4: ({ className = '', ...props }) => (
       <Heading level="h4" size={18} className={`mt-6 mb-2 ${className}`} {...props} />
@@ -105,6 +132,8 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     },
     pre: CodeBlock,
     ComponentShowcase,
+    ComponentAccessibility,
+    ComponentApi,
     InstallCommand,
     ComponentDirectory,
     TokenSwatchGrid,
